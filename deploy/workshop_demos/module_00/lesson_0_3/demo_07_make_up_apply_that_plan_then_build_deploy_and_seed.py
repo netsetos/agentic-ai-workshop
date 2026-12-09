@@ -3,7 +3,7 @@
 The deploy step is the reason the kit has no second copy of its deploy flags: it cuts the block between # ---- DEPLOY ---- and the next marker out of each script and runs it as it is, in the order the services must come up. The worker comes first, because the push subscription Terraform made already points at its address. Now run it. It takes a long time: Cloud SQL, the GKE cluster and the deployed index each take minutes to create, and the builds run one after another. Run it inside tmux if your shell has it, so that a closed browser tab or a dropped connection does not stop an apply halfway; an interrupted apply needs a new plan. time reports how long it took.
 
 Run order inside this file:
-1. make up: apply that plan, then build, deploy and seed (source window 45)
+1. make up: apply that plan, then build, deploy and seed (source window 46)
 
 Prerequisites: demo_06_make_plan_a_saved_plan_checked_before_you_apply_it.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -54,7 +54,7 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_45', step_01_make_up_apply_that_plan_then_build_deploy),
+        ('source_46', step_01_make_up_apply_that_plan_then_build_deploy),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

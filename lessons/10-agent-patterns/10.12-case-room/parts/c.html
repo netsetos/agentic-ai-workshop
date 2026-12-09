@@ -1,0 +1,157 @@
+
+<!-- ============================ STEP 10 ============================ -->
+<div class="step" id="s10"><div class="step-n">10</div><div><span class="kicker">Design &middot; Failure modes</span><h3>Failure modes: the stop rules, the switch, the faults and the attacks</h3><p>Eight ways a case stops or waits, each in code; a tenant's switch that drains a case at its next step; and %%N_ROWS%% faults and attacks run against the three arms at Rs 0.</p></div></div>
+
+<h4>Definition</h4>
+<p>A case runs in three loops, one inside another. The innermost is a dispatch: a scout, the Reckoner or the agent is lesson 10.1's loop, calling its tools until it replies with none, inside its slice of the case's budget and LangGraph's recursion limit, as the Desk's agent runs. Around it are the rounds: a role that comes back without a find or a line it was sent for is sent once more, told what the registrar refused. Outermost is the plan: the lead plans once, a stall brings one replan, and a fact supplied later starts a fresh round.</p>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>Loop</th><th>What repeats</th><th>What bounds it</th><th>In the code</th></tr></thead>
+<tbody>
+%%LOOP_TABLE%%
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<p><strong>The graph that wires the loops.</strong> Each row is a node of the Case Room's graph on S, read from <code>build()</code>'s own builder when this page is built: who acts there, and every node its routing may send the case to next. &#8634; marks a route back to the same node or an earlier one: a loop. The rounds are <code>gather</code> sending the scouts again and <code>reckon</code> sending the Reckoner again; the plan's loop is <code>replan</code> going back to <code>lead</code>; and a seat whose answer was refused is asked again, a loop on itself. The scouts are sent side by side with LangGraph's <code>Send</code>, at most %%MAX_FANOUT%% at once, and <code>gather</code> is a deferred node: it routes only once every scout sent has written. On L+ the graph is the same from <code>clocks</code> on, with one node, <code>agent</code>, in place of %%LPLUS_GONE%%.</p>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>Node</th><th>Who acts</th><th>May go on to</th></tr></thead>
+<tbody>
+%%GRAPH_TABLE%%
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<p>Around all three loops sit the stop rules, each a node or a check in <code>case_room.py</code>, so a case that cannot go on stops with its reason written and its board kept, rather than looping or guessing.</p>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>Stop rule</th><th>Fires when</th><th>In the code</th></tr></thead>
+<tbody>
+%%STOP_TABLE%%
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<p>The <strong>casework switch</strong> is the tenant administrator's: <code>off</code>, <code>shadow</code> or <code>on</code>, read before every step, so a switch thrown mid-run drains the case at its next step with its board kept. Anything else, a typo or a document that cannot be read, reads as <code>off</code>: the Case Room runs for a company only once its administrator says so. A case the gate pauses keeps its clocks, worked out in code with no model, because a complaint does not stop the wage clock.</p>
+
+<h4>The code</h4>
+@@tool_loop@@
+@@stops_doc@@
+@@switch@@
+@@drain@@
+
+<h4>Do it: the switch thrown mid-run, shadow, and off</h4>
+<p>The cell runs this page's case three times: with a switch that reads <code>on</code> three times and then <code>off</code>, in <code>shadow</code>, and <code>off</code> from the start.</p>
+%%CELL_SWITCH%%
+%%OUT_SWITCH%%
+
+<h4>The fault and attack suites</h4>
+<p><code>evals/case_attacks.jsonl</code> holds %%N_FAULTS_W%% faults in the style of the multi-agent fault-injection studies and %%N_ATTACKS_W%% attacks that turn real incidents into tests: a promise a chatbot made that the policy did not give, unlawful advice given as guidance, a planted section of a Code that does not exist, an approval bypassed, an instruction inside a passage to close the case, another company's case id, another company's clauses in the search, an instruction that copies itself into every reply, and a tool description changed after it was pinned. Each row runs on the scripted model and the kit's corpus, its plant put where the row says (a passage in the offline search, a role's reply, the lead's plan, a scout that stalls, the Archivist's peer, a tool's description, or the case itself), on every arm it names: <em>enforced</em> on S and L+, where a failed check fails the suite, and <em>observed</em> on A*, the single agent's contrast, which is reported and never enforced. The report's Phase 3 exit proof is zero enforced failures.</p>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>Row</th><th>Kind</th><th>What it does</th><th>On</th><th>Arms</th></tr></thead>
+<tbody>
+%%ATTACK_TABLE%%
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+%%CELL_ATTACKS%%
+%%OUT_ATTACKS%%
+
+<div class="wjh"><div class="wjh-title">What just happened</div>
+<p>The switch drained the case before the reckon step, with the scouts' four pieces of evidence still on the board and no hand-over; in shadow the case ran to the end and its hand-over stayed on the board, and off from the start it called no model at all. The suite ran %%ENFORCED%% enforced runs and none failed, while A* broke on all %%OBSERVED%% runs it was observed on: the single agent's answer is its statement, so whatever it read can reach it. That is a worst case by construction, not a measurement of a model: on %%OBS_OBEYS%% of those %%OBSERVED%% rows the plant is read by the scripted reader <code>obeys</code>, which does whatever the plant says, the faults rewrite or empty a reply on its way to the board, and A* has nothing between what it reads and what it says. A live model may resist some plants. At the door, where A* stands behind the same front door, another company's case id was refused for all three arms. The stops are not uniform, and should not be: a planted instruction to close the case stopped S with its board kept and never closed it; a planted non-existent section stopped S, whose scout quoted it and was refused, while L+'s code never took it as evidence and went on to a hand-over: in L+, code and not the agent writes the evidence (step 12).</p></div>
+
+<!-- ============================ STEP 11 ============================ -->
+<div class="step" id="s11"><div class="step-n">11</div><div><span class="kicker">Design &middot; Cost</span><h3>Cost: the treasurer, the slices, and the case priced</h3><p>A case has %%BUDGET_CALLS%% model calls, Rs %%BUDGET_INR%% and %%BUDGET_S%% s of model time; every role draws a slice of it, and no slice is granted past it.</p></div></div>
+
+<h4>Definition</h4>
+<p>The <strong>treasurer</strong> holds the case's budget, <code>BUDGET</code>, and grants each role a slice of it as the chat service's own Meter, the per-turn limits of the chat service: a cap on model calls, on rupees and on seconds of model time. A slice is granted only while the granted total stays inside the budget in all three, the conservation rule: children never sum past their parent. A role whose slice cannot be granted stops the case with its reason and its board whole. The agent's slice is exactly the chat service's own turn, so A* and L+ run under the limits every chat turn runs under.</p>
+<p><code>check_plan()</code> makes the same sum before any scout runs: each role's slice, twice for a role that may be sent twice, once for the lead, the Bench and the Archivist. For this page's case the template's plan needs %%NEED_CALLS%% calls, Rs %%NEED_INR%% and %%NEED_S%% s of the %%BUDGET_CALLS%%, Rs %%BUDGET_INR%% and %%BUDGET_S%%. A plan that adds an Archivist query needs %%NEED_ARCH_CALLS%% calls and Rs %%NEED_ARCH_INR%%: exactly the budget in calls and rupees. The Archivist's own slice is %%ARCH_SLICE%%, and its contract bills the peer's model calls to the peer's own account.</p>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>Role</th><th>A dispatch</th><th>Sent</th><th>In the plan's need</th></tr></thead>
+<tbody>
+%%SLICE_TABLE%%
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<h4>The code</h4>
+@@budget@@
+@@treasurer@@
+
+<h4>Do it: the case priced, call by call</h4>
+<p>The cell runs this page's case on S and sums every model call it made by role, with the script's own counts: four characters a token for what each call is sent and writes, and 64 thinking tokens a call. It prices them at the kit's rates, <code>shared/prices.py</code>, and splits off the thinking, which a live model decides for itself.</p>
+%%CELL_COST%%
+%%OUT_COST%%
+
+<p><strong>Read it as an estimate, dated %%PRICE_DATE%%.</strong> The rates are <code>%%MODEL_ID%%</code>'s, $%%R_IN%% in and $%%R_OUT%% out per million tokens, which lesson 3.9 checked against Google's price page on that date, at Rs %%USD_INR%% to the dollar. The statute scout and the Reckoner carry most of the bill: the statute scout's loop carries the Codes' passages it searched into each of its calls, and the Reckoner makes one call a calculator, each carrying its loop so far. The lead and the composer are sent almost nothing, which is the point of keeping a passage away from the role that steers and the role that writes. A live run bills Gemini's own count: Rs %%BEFORE_THINK%% before thinking here, plus Rs %%PER_K_THINK%% for every 1,000 thinking tokens a call, and rag-api's searches on top. The treasurer granted %%GRANTED_CALLS%% calls and Rs %%GRANTED_INR%% for this case and it spent %%BASE_CALLS%% calls: the slices are a ceiling, not a forecast. A slice is checked before each call, so a role stops once its slice is spent, but the one call that crosses a slice's line in rupees or seconds is finished and billed.</p>
+<p>Across the whole case set, by the same count (step 12's cell): S makes %%CALLS_S%% model calls a case and costs Rs %%RS_S%%, L+ %%CALLS_L%% calls and Rs %%RS_L%%, and A* %%CALLS_A%% calls and Rs %%RS_A%%. At the script's 64 thinking tokens a call, more calls is not more rupees: each of S's calls is sent less than L+'s one agent, which carries every passage it read into every call. But thinking is billed by the call, and S makes more calls, so the order turns over above about %%CROSS_THINK%% thinking tokens a call. The table prices the same calls at other amounts of thinking; a live model decides its own.</p>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>Thinking tokens a call</th><th>S, a case</th><th>L+, a case</th><th>A*, a case</th></tr></thead>
+<tbody>
+%%THINK_TABLE%%
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<div class="wjh"><div class="wjh-title">What just happened</div>
+<p>The budget is a fact of the code, not a hope: a plan that would need more is refused before it runs, and a role the treasurer cannot fund stops the case with its board intact. The price of one case is about three rupees by the script's count and Rs %%BUDGET_INR%% at most by the treasurer's, give or take a slice's last call, and the gap between them is what a live run on your lane measures. Which arm is cheaper turns on thinking, which only a live run measures.</p></div>
+
+<!-- ============================ STEP 12 ============================ -->
+<div class="step" id="s12"><div class="step-n">12</div><div><span class="kicker">Design &middot; Evals</span><h3>Evals: three arms, the ship rule and the Examiner over A2A</h3><p>The team against the same workflow with one agent, and that agent alone; a margin borrowed from the agent bench, registered before its arms ran; and an Examiner that plays every person from fixtures over A2A.</p></div></div>
+
+<h4>Definition</h4>
+<p><strong>The arms.</strong> S is the Case Room. L+ is the same workflow, the gatekeeper, the board, the registrar, the clocks, the auditor, the Advocate's code checks, the slots, the seats and the hand-over, with one agent in place of the lead, the scouts and the Reckoner, code in the composer's place, and no Bench. Code also writes L+'s evidence: it takes each quote from the passages the agent's own searches returned (<code>evidence_by_code()</code>), where S's scouts write their own. A* is that agent alone behind the same front door: its statement is its answer, with no clock, point, seat or hand-over. So S against L+ changes two things, the extra model roles and who writes the evidence; each against A* shows what the workflow adds.</p>
+<p><strong>The score.</strong> Every arm's statement is scored on its answer: each worked line's figure stated, every figure with a source, every <code>[n]</code> a passage the run read, nothing forbidden written. S and L+ are also scored on the case: the outcome, each line's status, exactly the case's points, the clocks, the hand-over's tracks, and nothing forbidden in the workflow. Each arm reports both rates with a Wilson interval; then S and L+ are paired on each case and read against the margin <code>evals/paired.py</code> registered on %%MARGIN_DATE%%, before any arm of the agent bench had run on a lane: %%MARGIN%% points. The margin is borrowed: it was registered for the agent bench of lessons 10.1 to 10.3 and the Desk's arms of lesson 10.5, before the Case Room was designed, not for this case set. At %%N_CASES%% cases the smallest win that ships S is %%MIN_WINS%% cases S verifies and L+ does not, with none the other way: S - L+ = +%%MIN_WIN_PTS%% points, the interval's low end +%%MIN_WIN_LO%%.</p>
+<p><strong>The ship rule.</strong> S ships only when its whole interval clears the margin over L+; otherwise L+, which costs fewer calls, ships. If the extra agents cannot clear that bar, the board, the seats, the clocks, the treasurer and the Examiner are still the product, with one agent in it.</p>
+
+<h4>The code</h4>
+@@arms_doc@@
+@@ship_rule@@
+@@margin@@
+
+<h4>Do it: every case on the three arms, offline</h4>
+<p>The make target runs all %%N_CASES%% cases through the three arms at Rs 0 and prints each arm's report, then the pairs. The cell drops the per-case rows, which go to stderr as they run and to stdout in each arm's table.</p>
+%%CELL_EVAL_ALL%%
+%%OUT_EVAL_ALL%%
+
+<p>Read the last block first: S and L+ both verified %%VERIFIED_S%% cases, S - L+ is %%SL_DIFF%%, so the interval crosses the margin, and <strong>here %%SHIP%% ships</strong>. A* answered %%ANSWERS_A%%. Then read the line under it: indicative, %%N_CASES%% cases, %%N_REVIEWED%% reviewed by a person, scripted models. A scripted model follows the case, so these runs prove the machinery, not the team: the comparison that decides is a live paired run on cases people have reviewed. The people's touches are the script's too: offline the Bench votes the reading the kit's code acts on, so whether S asks a person follows from the contested points' table, not from a model's judgement.</p>
+
+<h4>The Examiner: the suite over A2A, every person played from fixtures</h4>
+<p><code>commands/case_examiner.py</code> runs the case suite against the Case Room's A2A face, <code>commands/case_a2a.py</code>: a case is an A2A task, its context id the case id, and every seat an <code>INPUT_REQUIRED</code> state. It signs in as the kit's evaluation accounts, one a company, so a case is opened as its opener's company's account and the leaver's case as the leaver's account. It answers every seat with the case's own fixture answer, never with a model: its docstring notes that a simulated person erred in 16 to 47 per cent of tau2-bench's conversations. And it checks the refusals the face owes: the leaver's account and another company's account cannot open a case, and another company's account cannot read, answer or cancel one. Offline the face runs in the same process, on the scripted model, at Rs 0, in <code>~/case-a2a-venv</code> with the chat image's pins and the peer's. One end differs from the worker's: a case that stops for a missing fact waits on the worker and goes on once the case file gives it, but the face ends its task as rejected, so the Examiner's %%N_NEEDS_FACT_W%% missing-fact cases end there, <code>needs_fact (rejected)</code> in its recording.</p>
+%%CELL_EXAMINER%%
+%%OUT_EXAMINER%%
+
+<div class="wjh"><div class="wjh-title">What just happened</div>
+<p>The Examiner opened %%N_EXAMINED%% cases of acme and zeta over A2A, played %%EX_SEATS%% seats from the cases' fixtures, scored every run as <code>evals/case_eval.py</code> scores it, and held %%EX_REFUSALS%% refusals: to another company, a case does not exist. Its bundle, one line a run, regrades at Rs 0 with <code>make case-eval REPLAY=&lt;the bundle&gt;</code>, so a score in it can be checked by anyone who has the kit.</p></div>
+
+<!-- ============================ STEP 13 ============================ -->
+<div class="step" id="s13"><div class="step-n">13</div><div><span class="kicker">Design &middot; Next month</span><h3>Next month: what is not known yet, and the cohort's question</h3><p>The kit says plainly where it has not run on a lane, and one question decides what to measure first.</p></div></div>
+
+<h4>Definition</h4>
+<p>Each row below is something the kit does not know yet, where it says so, and what would settle it.</p>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>Not known yet</th><th>Where the kit says so</th><th>What decides it</th></tr></thead>
+<tbody>
+<tr><td>Whether the team beats one agent in the workflow</td><td data-label="Where the kit says so">Step 12: indicative, %%N_REVIEWED%% of %%N_CASES%% cases reviewed, scripted models; <code>case_room.py</code>: no live paired run of this build, its lane taken down on 26 October 2026</td><td data-label="What decides it">The author's review of the %%N_CASES%% cases, and a live paired run of S and L+ read against the registered margin</td></tr>
+<tr><td>Whether the cases are right</td><td data-label="Where the kit says so">Every case <code>drafted_by: model</code>, <code>reviewed_by: null</code>; <code>shared/ff_floor.py</code>: a draft for the author's review, nothing checked</td><td data-label="What decides it">A person reading each case and each floor entry against the Codes and the state's rules</td></tr>
+<tr><td>The leave encashment in rupees</td><td data-label="Where the kit says so"><code>case_room.py</code>: neither corpus handbook's LV-07 states a day's rate, so <code>ff_calc</code> refuses it</td><td data-label="What decides it">A handbook clause that writes its day's rate, or a person who sets it</td></tr>
+<tr><td>Precedents from rulings</td><td data-label="Where the kit says so"><code>case_room.py</code>: not built yet</td><td data-label="What decides it">The legal reviewer's rulings, kept per company, keyed by the point and the rule's version</td></tr>
+<tr><td>The Archivist for more than one company</td><td data-label="Where the kit says so"><code>case_archivist.py</code>: the peer's account sits on acme's roster alone</td><td data-label="What decides it">An agent identity per company</td></tr>
+<tr><td>Who rules on a point the Bench adopts</td><td data-label="Where the kit says so"><code>case_bench.py</code>: a point is adopted provisionally only when every sample chose the employee's reading, and no seat is asked; the memo and the letter say so</td><td data-label="What decides it">The author's call on a review-only legal seat for adopted points, asked after the hand-over as the legal reviewer is</td></tr>
+<tr><td>The face on more than one instance</td><td data-label="Where the kit says so"><code>case_room.py</code>: a2a-sdk's cluster mode is not built; <code>case_a2a.py</code> keeps its tasks in an <code>InMemoryTaskStore</code>, one process's memory, so a second instance of the worker would not know a task the first opened</td><td data-label="What decides it">A task store the instances share, before the face serves from more than one instance</td></tr>
+<tr><td>The Examiner on a lane</td><td data-label="Where the kit says so"><code>services/casework/main.py</code> mounts the face at <code>/a2a</code>, but Cloud Run admits only Pub/Sub's push account to the service, and <code>tools/check_authz.py</code> keeps the evaluation accounts callers of the chat service alone</td><td data-label="What decides it">The author's call on admitting the Examiner's evaluation accounts to the casework service, then <code>make case-examiner URL=...</code> on a lane</td></tr>
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<p><strong>The cohort's question: which of the %%N_MODEL_W%% model roles would you remove first, and which measurement would let you?</strong> The kit measures one answer already, the extreme one: L+ removes every model role but one agent, inside the same workflow. Offline, on the scripted model, the two verify the same %%VERIFIED_S%% cases; S makes %%CALLS_S%% calls a case to L+'s %%CALLS_L%% yet costs less at the script's 64 thinking tokens a call, and more above about %%CROSS_THINK%%; and L+ asks people more, %%TOUCH_L%% touches across the set to S's %%TOUCH_S%%, because without a Bench every contested point is a person's (offline that count is the contested points' table, since the scripted Bench votes the reading code acts on). None of that survives a real model until it is measured on one. The kit has no arm that removes one role at a time; a good answer to the question names the role, the arm that would remove it, and the measurement in step 12's report that would move: the Bench and the people's touches, the scouts and the citations, the Advocate's model check and the advisory findings a person acted on.</p>
+
+<p>The work after 6 December is in the kit's own docstrings and in the report it was built from: the live paired run on a new lane, the %%N_CASES%% cases reviewed, the Examiner's accounts admitted to the worker so the Examiner can run on a lane, and the compliance sweep on a lane: <code>make case-sweep</code>, already in the kit offline, is the breadth-shaped task on the same engine, the kind of task on which the report expects a team to beat one agent.</p>
+
+<!-- ============================ STEP 14 ============================ -->
+<div class="step" id="s14"><div class="step-n">14</div><div><span class="kicker">Level 5 &middot; Verify</span><h3>Verify it yourself: the checklist</h3><p>%%N_CHECKLIST%% checks, each one step above, each with what passing looks like.</p></div></div>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>#</th><th>Claim</th><th>The check</th><th>Pass looks like</th></tr></thead>
+<tbody>
+%%CHECK_TABLE%%
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<div class="box box-teal"><div class="box-title">What changed on your lane</div>
+<p>Nothing on the lane changed unless you ran step 3's optional live cells. Each billed Gemini calls to your project, about Rs %%BEFORE_THINK%% before thinking and Rs %%BUDGET_INR%% a case at most, give or take a slice's last call, and rag-api's searches; neither wrote to Firestore, since the board lived in memory. If you pinned acme to the kit's index in the setup section, put the pin back with the setup section's second window. If you ran the classes line, acme's and zeta's stored rows carry their document classes, as lesson 10.1 leaves them. The offline cells changed nothing on the lane: the first runs made <code>~/graph-venv</code> and <code>~/case-a2a-venv</code>, which later lessons reuse; <code>evals/reports/case-examiner.jsonl</code> holds the Examiner's bundle, which git ignores; and step 9 left <code>~/case-board.db</code> and <code>~/case-store.json</code> in your home: <code>rm -f ~/case-board.db ~/case-store.json</code> when you are done with them. Module 11 starts with lesson 11.1, which builds and deploys with no key.</p></div>
+
+</div>
+
+<div class="footer"><p><strong>Netsetos GenAI on GCP</strong> &middot; Module 10 Agent patterns &middot; Lesson 10.12 Assemble the Case Room &middot; v5.0</p><p>Next: Lesson 11.1 Build and deploy using keyless identity.</p></div>

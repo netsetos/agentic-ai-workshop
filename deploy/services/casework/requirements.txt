@@ -1,0 +1,35 @@
+# documind-casework, the Case Room's casework worker (the Case Room report's Phase 3). Every pin is the chat service's
+# own (services/chat/requirements.txt), the traces' rag-api's, and commands/tests/test_case_worker.py holds them equal:
+# the worker runs commands/case_room.py's graph, whose model roles are the chat service's Desk agent under its limits.
+# No google-adk: no brain and no peer run here.
+fastapi==0.141.1
+uvicorn==0.52.4
+gunicorn==26.2.0
+pydantic==2.13.5
+langchain==1.4.0
+langchain-core==1.6.2
+langchain-google-genai==4.4.0
+google-genai==2.22.0
+langgraph==1.2.12
+# rag-api's searches (shared/documind_tools.py) and the push token's check (shared/iap.py)
+requests==2.34.2
+google-auth==2.57.1
+# the case files, the leases, the projection and the hand-over, in the default database
+google-cloud-firestore==2.30.0
+# shared/cases.py writes a case's audit events through shared/audit_log.py, which opens google.cloud.storage. The worker
+# writes none (a hand-over's case.open waits in its record), but validate.py's shared-deps rule pins what an import
+# may open.
+google-cloud-storage==3.13.1
+# the board, on the chat service's Cloud SQL checkpointer (commands/case_board.py, as services/chat/agent.py opens it)
+langgraph-checkpoint-postgres==3.1.2
+psycopg[binary,pool]==3.3.5
+psycopg-pool==3.3.1
+# the traces (main.py's tracing(): each delivery's span and the Case Room's step spans to Cloud Trace): rag-api's own
+# pins (services/rag-api/requirements.txt), as it exports its spans
+opentelemetry-api==1.44.0
+opentelemetry-sdk==1.44.0
+opentelemetry-exporter-gcp-trace==1.15.0
+# the Case Room's A2A face at /a2a (commands/case_a2a.py) and the Archivist's client (commands/case_archivist.py): the
+# chat service's a2a-sdk with its http-server extra (starlette, sse-starlette), as the peer's image pins it
+# (services/agent/requirements.txt)
+a2a-sdk[http-server]==1.1.2

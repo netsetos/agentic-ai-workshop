@@ -71,6 +71,9 @@ SOURCES: dict[str, dict] = {
     "livelaw_oct_2026": {"who": "LiveLaw, 3 October 2026",
                          "url": "https://www.livelaw.in/articles/two-working-days-code-wages-employee-final-"
                                 "settlement-552780"},
+    "kerala_hc_2015": {"who": "Kerala High Court, B. Sreeja v. Regional Labour Commissioner, Kollam (2015), as "
+                              "secondary sources report it: read the judgment before relying on it",
+                       "url": "https://cdj.library.keralalawacademy.in/view_judgment1.php?id=991466"},
     "zoho_aug_2026": {"who": "Zoho Payroll Academy, 19 August 2026",
                       "url": "https://zdblogs.zohocorp.com/payroll/academy/in/payroll-administration/fnf.html"},
 }
@@ -91,6 +94,11 @@ def _floor(kind: str, part: str, track: str, what: str, *, instrument: str | Non
             "applies_to": applies_to, "effective": effective, "use": use, "note": note, "checked": None}
 
 
+# The gratuity ceiling secondary sources report as notified under s.53(3) (Rs 20 lakh, notified under the Payment of
+# Gratuity Act in 2018 and reported not raised for private employers as of March 2026). The corpus does not hold the
+# notification: the auditor raises the point above it, and a person enters the notified amount.
+GRATUITY_CEILING_REPORTED = 2_000_000
+
 FLOOR: dict[str, dict] = {
     # ------------------------------------------------------------------ wages and the clock
     "wages_two_working_days": _floor(
@@ -98,9 +106,10 @@ FLOOR: dict[str, dict] = {
         "The wages of an employee who resigns, or is removed, dismissed or retrenched, are paid within two working "
         "days of the resignation, removal, dismissal or retrenchment.",
         instrument=WAGES, section="s.17(2)", rule="wages_s17_2",
-        use="the Clock Keeper's wages-due clock, worked out by desk_calc.statutory_deadline from the last working day",
-        note="The desk counts from the last working day, Monday to Friday, with no holiday calendar: a holiday in "
-             "between makes the true date later, never earlier."),
+        use="the Clock Keeper's wages-due clock, worked out by ff_calc.wages_deadline from the last working day",
+        note="The Case Room counts from the last working day on the state's calendar (shared/ff_calendar.py): Monday to "
+             "Friday less the state's published holidays, a year not yet published counting the national holidays "
+             "alone. The Desk's own clock (desk_calc.statutory_deadline) still counts Monday to Friday."),
     "wages_other_time_limit": _floor(
         "corpus", "wages", "clock",
         "The appropriate Government may set another time limit for paying wages.",
@@ -187,13 +196,15 @@ FLOOR: dict[str, dict] = {
         effective="central_rules", applies_to="an establishment whose appropriate Government is the Centre",
         use="the length of the dispute track's wait for a damage deduction, where the Central Rules apply"),
     "notice_pay_not_a_head": _floor(
-        "secondary", "deductions", "dispute",
+        "contested", "deductions", "dispute",
         "Recovering unserved notice pay, a joining bonus or a training bond from the final wages is not among the "
         "heads of s.18(2), so setting it off is hard to reconcile with the Code; the employer may pursue it "
         "separately.",
-        instrument=WAGES, section="s.18(2)", sources=("livelaw_oct_2026",),
+        instrument=WAGES, section="s.18(2)", sources=("livelaw_oct_2026", "zoho_aug_2026"),
         use="never on the pay-now track: a proposed notice-pay recovery is a dispute-track point for the legal "
-            "reviewer"),
+            "reviewer",
+        note="Contested: a payroll vendor's guide (Zoho) reads the same Code as allowing a deduction for unserved "
+             "notice; the legal reviewer decides."),
     "no_clearance_condition": _floor(
         "secondary", "clearance", "bar",
         "Payment of the final wages cannot be made conditional on exit clearance or a no-dues declaration; a "
@@ -234,6 +245,15 @@ FLOOR: dict[str, dict] = {
         use="no ceiling is applied (desk_calc.NO_CEILING): a large estimate is a point for the legal reviewer",
         note="The notified amount must be entered by a person who has read the notification; until then the "
              "estimate says no ceiling was applied."),
+    "gratuity_deemed_year": _floor(
+        "contested", "gratuity", "dispute",
+        "A year of continuous service is deemed from 240 days' actual work in the twelve months before (190 where the "
+        "establishment works under six days a week); High Courts are reported to read this into s.53(1)'s five years, "
+        "so four completed years and most of a fifth may qualify.",
+        instrument=CSS, section="s.54(B)(a), with s.53(1)", sources=("kerala_hc_2015",),
+        use="a point for the legal reviewer when four completed years and most of a fifth are served (service_months "
+            "of 9 or more stands in for the days worked)",
+        note="The judgments are reported by secondary sources: a person reads them before the point is decided."),
     "gratuity_better_terms": _floor(
         "corpus", "gratuity", "figure",
         "An award, agreement or contract that gives better gratuity terms wins.",

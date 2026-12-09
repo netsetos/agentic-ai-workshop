@@ -92,6 +92,10 @@ jobs:
       # (workshop lesson 10.2). test_agent_shapes.py's two ADK desks in a ping-pong, stopped by a transfer cap
       # (workshop lesson 10.7; make agent-shapes OFFLINE=1). test_case_room.py's the Case Room (after Module 10):
       # one full and final case carried by a team of agents on a typed board, offline (make case-eval).
+      # test_ff_calc.py's its rupee calculators and the states' calendars through its calculator tools,
+      # test_case_bench.py's its Bench and Advocate, test_case_attacks.py's its fault and attack suites and the
+      # compliance sweep (make case-attacks, make case-sweep), test_case_worker.py's its board kept on the checkpointer
+      # and its casework worker (make casework-local), each offline on the scripted model.
       - name: Chat brain regressions, in the chat image's pins (offline)
         run: |
           python -m venv /tmp/chat-venv
@@ -117,6 +121,10 @@ jobs:
           DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_adk_planner.py -v
           DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_agent_shapes.py -v
           DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_case_room.py -v
+          DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_ff_calc.py -v
+          DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_case_bench.py -v
+          DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_case_attacks.py -v
+          DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_case_worker.py -v
 
       # The A2A peer (workshop lessons 10.6-10.8) runs its own image's pins - google-adk with its a2a and mcp extras,
       # a2a-sdk's server - which no step above installs. They get a venv of their own, from services/agent/requirements.txt,
@@ -135,6 +143,15 @@ jobs:
           DOCUMIND_REQUIRE_LIBS=1 /tmp/agent-venv/bin/python -m unittest commands/tests/test_a2a_peer.py -v
           DOCUMIND_REQUIRE_LIBS=1 /tmp/agent-venv/bin/python -m unittest commands/tests/test_pins.py -v
           DOCUMIND_REQUIRE_LIBS=1 /tmp/agent-venv/bin/python -m unittest commands/tests/test_attack_agents.py -v
+
+      # The Case Room's A2A face, its Archivist and the Examiner (after Module 10, Phase 3): the face is an A2A server
+      # (a2a-sdk's http-server extra) and the Archivist's test runs the kit's own peer (google-adk's mcp extra), so the
+      # test needs the chat image's pins and the peer's together, in a venv of their own (make case-examiner).
+      - name: Case Room A2A face regressions, in the chat and peer images' pins (offline)
+        run: |
+          python -m venv /tmp/case-a2a-venv
+          /tmp/case-a2a-venv/bin/pip install -q -r services/chat/requirements.txt -r services/agent/requirements.txt
+          DOCUMIND_REQUIRE_LIBS=1 /tmp/case-a2a-venv/bin/python -m unittest commands/tests/test_case_a2a.py -v
 
       - name: Extraction check (a kit-only checkout has no notebooks, so it reports and passes)
         run: python extract_documind.py --check

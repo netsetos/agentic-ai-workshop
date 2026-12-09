@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_10.11_Incident_Remediation_WIX.html`, reviewed at blob `05a7640fa25b236c78e6696879fc67de8b6e8121`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_10.11_Incident_Remediation_WIX.html`, reviewed at blob `a114cb7b548e6ac0a0cc380b8bea797699ceeb8e`. Learners read that page on the course site; this guide keeps its prose.
 
 An incident on the lane is a revision that fails: a service answering 5xx, or chat turns stopped by one of their limits. This page designs what happens next. `make remediate` reads the service three times at Rs 0, applies nine rules in a fixed order, and prints a plan: the rollback, the verify and the restore, each a command to paste. It runs none of them, and it calls no model. You hold a real fault on documind-chat with `make incident-drill`, read the plan remediate prints for it, run that plan by hand, and put the lane back. It is a design page, written in the shape of the capstone rubric that lesson 11.8 publishes, and its central choice is the one step 5 defends: rules, and not a model. Every number on it is computed from the kit when the page is built, or recorded from the author's run of the drill.
 
@@ -306,8 +306,8 @@ The work after 6 December is named in the kit's catalog and in the plan: the age
 
 Thirteen checks, each one step above, each with what passing looks like.
 
-documind-chat has two more revisions than before the drill: the fault's, at 0%, and the restore's, which takes all the traffic and follows the latest revision. `CHAT_MODEL` is as it was before `HOLD=1`, `deploy/.fault-hold` is gone, and `evals/reports/` holds the three recordings, which git ignores. If you stopped before `RESTORE=1`, run it now: until then every agent turn on the lane fails. Nothing else changed: every remediate run only read, and the offline cells read the kit's files. If you pinned acme to the kit's index in the setup section, put the pin back. Module 11 starts with lesson 11.1, which builds and deploys with no key.
+documind-chat has two more revisions than before the drill: the fault's, at 0%, and the restore's, which takes all the traffic and follows the latest revision. `CHAT_MODEL` is as it was before `HOLD=1`, `deploy/.fault-hold` is gone, and `evals/reports/` holds the three recordings, which git ignores. If you stopped before `RESTORE=1`, run it now: until then every agent turn on the lane fails. Nothing else changed: every remediate run only read, and the offline cells read the kit's files. If you pinned acme to the kit's index in the setup section, put the pin back. Lesson 10.12, the next page, is a second design page in this one's format: the Case Room, a team of agents on a full and final settlement, with its cells at Rs 0.
 
 Netsetos GenAI on GCP · Module 10 Agent patterns · Lesson 10.11 System design: incident auto-remediation · v5.0
 
-Next: Lesson 11.1 Build and deploy using keyless identity.
+Next: Lesson 10.12 Assemble the Case Room.

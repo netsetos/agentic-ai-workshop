@@ -46,11 +46,11 @@ def step_01_prove_a_first_success_make_dryrun(session):
       DocuMind AI — Tier-A offline dry run
       ------------------------------------------------------------
       [SKIP] extract       kit-only checkout (the learner repo): deploy/ is the extracted tree, nothing to compare  (Ns)
-      [PASS] py_compile    150 python files parse  (Ns)
+      [PASS] py_compile    160 python files parse  (Ns)
       [PASS] imports       all local imports resolve  (Ns)
       [PASS] shared-deps   every google.cloud client a shared module opens is pinned by its importers  (Ns)
-      [PASS] requirements  11 files, all deps pinned  (Ns)
-      [PASS] pins          30 shared packages agree across 12 files  (Ns)
+      [PASS] requirements  12 files, all deps pinned  (Ns)
+      [PASS] pins          37 shared packages agree across 13 files  (Ns)
       [PASS] dockerfile
     """
     # Preserve the kit CLI's arguments, conditions and observation order.

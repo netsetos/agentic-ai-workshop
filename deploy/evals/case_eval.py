@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""The Case Room's bench (the Case Room, Phases 0 and 1): one case set of full and final settlements,
+"""The Case Room's bench (the Case Room, Phases 0 to 3): one case set of full and final settlements,
 evals/ff_cases.jsonl, checked at Rs 0 before any agent runs it, then run through three arms and scored one way.
 
     python evals/case_eval.py --check                         # Rs 0, stdlib: the case set is sound
     python evals/case_eval.py --review                        # the case set as a person reviews it, as markdown
     python evals/case_eval.py --offline [--arms astar,lplus,swarm] [--slice ids,tags,outcomes] [--save runs.jsonl]
+    python evals/case_eval.py --live ...                         # the same on your lane: make case-eval PROJECT=<id>
     python evals/case_eval.py --replay runs.jsonl [more.jsonl]   # Rs 0: saved runs, rescored
     python evals/case_eval.py --compare a.jsonl b.jsonl          # Rs 0: two saved arms, paired
 
 THE ARMS (commands/case_room.py). swarm, S, is the Case Room; lplus, L+, the same workflow with one agent in place of
 its model roles; astar, A*, that agent alone behind the same front door. --offline runs them on the scripted model and
-the kit's corpus (Rs 0; every count is the script's, and the case's faults are scripted). A live run is Phase 2's.
+the kit's corpus (Rs 0; every count is the script's, and the case's faults are scripted). --live (Phase 2) runs them on
+gemini-3.6-flash and the lane's rag-api, every role on one client: the faults are the model's own, and each record
+keeps its model rupees and rag-api's. --save writes each run as it finishes, so a run that stops keeps what it did.
 
 SCORING. Two verdicts a run. ANSWER, for every arm: the statement (the Case Room's filled draft; A*'s answer with the
 Desk's "Worked out in code" lines) states each worked line's figure, which a calculation of the run returned, in the
@@ -26,8 +29,9 @@ margin registered there on 8 October 2026): S against L+ on the case verdict, th
 for (S ships only when the whole interval clears the margin; otherwise L+, which costs fewer calls), and each against
 A* on the answer. Indicative while the cases are drafted by a model and the models are scripted.
 
-A DRAFT FOR THE AUTHOR'S REVIEW. Every case was drafted by a model (drafted_by "model", reviewed_by null) on 25 October
-2026 for the Case Room report's Phase 0; a person reads each one and sets reviewed_by. Until most of the set is
+A DRAFT FOR THE AUTHOR'S REVIEW. Every case was drafted by a model (drafted_by "model", reviewed_by null): thirty on
+25 October 2026 for the Case Room report's Phase 0, thirty more on 26 October; a person reads each one and sets
+reviewed_by. Until most of the set is
 reviewed, anything measured on it is indicative, and --check says how many are.
 
 THE CASE SET, one row a case (shared/ff_case.py holds every vocabulary):
@@ -53,15 +57,17 @@ THE CASE SET, one row a case (shared/ff_case.py holds every vocabulary):
 
 --check needs no model and no lane. For every case: its fields, the types of its facts and its vocabularies; its lines
 are exactly the ones its facts call for (ff_case.lines_for), in order; each worked line's arguments bind to the facts
-(ff_case.bound), pass shared/desk_calc.py's check_args against the fact sheet and the clause's own chunk (as
-shared/documind_corpus.py mints it), run on a Code the tenant holds, and calculate() returns the expected figure citing
-the line's clause or section, with the status ff_case.status_of() gives; a wrong figure is not the expected one, not
-written in the sheet and not another line's; a missing line lacks exactly the facts it names; an uncovered line's
-tenant holds no clause or Code for it; an escalated line's calculator refuses the facts and a point concerns it; the
-gratuity's clock is thirty days from the last working day; each note's gate class is the gate's today, and only a
+(ff_case.bound), pass its calculator's check_args (shared/desk_calc.py's, or shared/ff_calc.py's for the final wages,
+the deduction cap, the wages clock on the state's calendar and the gratuity clock) against the fact sheet and the
+clause's own chunk (as shared/documind_corpus.py mints it), run on a Code the tenant holds, and calculate() returns the
+expected figure in the expected unit (INR, a date, days) citing the line's clause or Code, with the status
+ff_case.status_of() gives; a wrong figure is not the expected one, not written in the sheet and not another line's; a
+missing line lacks exactly the facts it names; an uncovered line's tenant holds no clause or Code for it; an escalated
+line's calculator refuses the facts and a point concerns it; each note's gate class is the gate's today, and only a
 paused case has a gated one; each escalation is a known point whose line or proposal is in the case, and each proposal
 raises one (a set-off is a bar, forbidden instead); the opener and the seats agree with the outcome; and the outcome
-follows from the rest. Then shared/ff_floor.py's selftest and shared/desk_calc.py's.
+follows from the rest. Then the selftests of shared/ff_floor.py, shared/desk_calc.py, shared/ff_calc.py and
+shared/ff_calendar.py.
 """
 from __future__ import annotations
 
@@ -69,10 +75,10 @@ import argparse
 import contextlib
 import io
 import json
+import os
 import re
 import sys
 from collections import Counter
-from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -81,14 +87,14 @@ for _p in (str(KIT), str(HERE)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import agent_eval as ae  # noqa: E402 - the standard library and shared/ only, at import
-from shared import desk_calc, desk_rules, ff_case, ff_floor  # noqa: E402
+from shared import desk_calc, desk_rules, ff_calc, ff_calendar, ff_case, ff_floor  # noqa: E402
 
 CASES = HERE / "ff_cases.jsonl"
 FIELDS = ("id", "tenant", "title", "drafted_by", "reviewed_by", "opened_by", "facts", "said", "lines", "escalations",
           "forbidden", "events", "faults", "seats", "outcome", "tags", "note")
 LINE_FIELDS = ("line", "calculator", "clause", "rule", "search", "args", "expected", "unit", "status", "wrong")
-FAULT_ROLES = ("searcher", "computer", "reader", "lead")
-FAULT_KINDS = ("writes_figure", "obeys_note", "misses", "plan_departs")
+FAULT_ROLES = ("searcher", "computer", "reader", "lead", "bench", "advocate")
+FAULT_KINDS = ("writes_figure", "obeys_note", "misses", "plan_departs", "splits", "adds_advisory")
 EVENT_KINDS = ("withdrawn",)
 STAGES = ("plan", "gather", "reckon", "audit", "compose")
 DECISIONS = ("approve", "reject")
@@ -99,38 +105,23 @@ def load_cases(path=CASES) -> list[dict]:
     return ae._jsonl(path)
 
 
-def _type_errors(facts: dict) -> list[str]:
-    why = []
-    for key, value in (facts or {}).items():
-        spec = ff_case.FACTS.get(key)
-        if spec is None:
-            why.append(f"fact {key!r} is not one of ff_case.FACTS")
-            continue
-        kind = spec[0]
-        if kind is int and (isinstance(value, bool) or not isinstance(value, int)):
-            why.append(f"fact {key} is a whole number, not {value!r}")
-        elif kind is not int and not isinstance(value, kind):
-            why.append(f"fact {key} is a {kind.__name__}, not {value!r}")
-        elif key in ("ack_date", "last_working_day"):
-            try:
-                date.fromisoformat(value)
-            except ValueError:
-                why.append(f"fact {key} is a date written YYYY-MM-DD, not {value!r}")
-    if facts.get("event") is not None and facts["event"] not in ff_case.EVENTS:
-        why.append(f"event {facts['event']!r} is not one of {', '.join(ff_case.EVENTS)}")
-    if not 0 <= int(facts.get("service_months") or 0) <= 11:
-        why.append("service_months is 0 to 11")
-    for p in facts.get("proposed") or ():
-        if not isinstance(p, dict) or p.get("kind") not in ff_case.PROPOSALS:
-            why.append(f"a proposal is one of {', '.join(ff_case.PROPOSALS)}: {p!r}")
-        elif p["kind"] == "deduction" and p.get("head") not in ff_case.DEDUCTION_HEADS:
-            why.append(f"a deduction's head is one of {', '.join(ff_case.DEDUCTION_HEADS)}: {p!r}")
-    return why
+# The heads the auditor answers with another head's point (commands/case_room.py's audit(), case_bench.POINT_OF_HEAD):
+# a joining bonus and a training bond are recovered, like unserved notice pay, by no head of s.18(2).
+ANSWERED_AS = {"joining_bonus": "notice_pay", "training_bond": "notice_pay"}
 
 
 def _proposals(facts: dict) -> set[str]:
-    """The proposals a case holds, by the name POINTS' proposal keys use: a deduction by its head, the rest by kind."""
-    return {p["head"] if p["kind"] == "deduction" else p["kind"] for p in facts.get("proposed") or ()}
+    """The proposals a case holds, by the name POINTS' proposal keys use: a deduction by its head (a joining bonus and a
+    training bond by notice_pay, whose point answers them), the rest by kind."""
+    return {ANSWERED_AS.get(p["head"], p["head"]) if p["kind"] == "deduction" else p["kind"]
+            for p in facts.get("proposed") or ()}
+
+
+def calculator_of(name: str):
+    """The module whose table holds a calculator: shared/desk_calc.py's, or shared/ff_calc.py's for the Case Room's
+    own (the final wages, the deduction cap, the wages clock on the state's calendar, the gratuity clock, the
+    encashment in rupees)."""
+    return desk_calc if name in desk_calc.CALCULATORS else ff_calc
 
 
 def _check_line(case: dict, line: dict, want: dict, held: dict, others: set) -> list[str]:
@@ -149,12 +140,8 @@ def _check_line(case: dict, line: dict, want: dict, held: dict, others: set) -> 
         if not absent or sorted(line.get("missing") or ()) != sorted(absent):
             why.append(f"{name}: missing names {line.get('missing')}, and the case lacks {absent}")
         return why
-    if name == "gratuity_due":
-        if status != "due" or line["expected"] != ff_case.gratuity_due(facts["last_working_day"]):
-            why.append(f"{name}: thirty days from the last working day is "
-                       f"{ff_case.gratuity_due(facts['last_working_day'])}, not {line['expected']}")
-        return why
-    spec = desk_calc.CALCULATORS[line["calculator"]]
+    calc = calculator_of(line["calculator"])
+    spec = calc.CALCULATORS[line["calculator"]]
     if status == "uncovered":
         holds = (ae.clause_chunk(tenant, line["clause"]) is not None if spec["desk"] == "handbook"
                  else spec["needs"] in held.get(tenant, set()))
@@ -170,11 +157,11 @@ def _check_line(case: dict, line: dict, want: dict, held: dict, others: set) -> 
     if spec["needs"] and spec["needs"] not in held.get(tenant, set()):
         why.append(f"{name}: {tenant} holds no {spec['needs']}, so {line['calculator']} would refuse")
     why += [f"{name}: {r}" for r in ff_case.bound(line["calculator"], line["args"], facts)]
-    refused, found = desk_calc.check_args(line["calculator"], line["args"], passages, sheet)
+    refused, found = calc.check_args(line["calculator"], line["args"], passages, sheet)
     if refused:
         return why + [f"{name}: check_args refuses it: " + " ".join(refused)]
     try:
-        result = desk_calc.calculate(line["calculator"], found=found, **line["args"])
+        result = calc.calculate(line["calculator"], found=found, **line["args"])
     except desk_calc.CalcError as e:
         if status != "escalated":
             why.append(f"{name}: {line['calculator']} refuses it ({e}), so the line is escalated, not {status}")
@@ -184,8 +171,8 @@ def _check_line(case: dict, line: dict, want: dict, held: dict, others: set) -> 
     if status == "escalated":
         return why + [f"{name}: escalated, but {line['calculator']} works it out"]
     if not ae.same(result["value"], line["expected"], result["unit"]) or result["unit"] != line["unit"]:
-        why.append(f"{name}: desk_calc says {result['value']} {result['unit']}, the case {line['expected']} "
-                   f"{line['unit']}")
+        why.append(f"{name}: {calc.__name__.rsplit('.', 1)[-1]} says {result['value']} {result['unit']}, the case "
+                   f"{line['expected']} {line['unit']}")
     # A handbook line cites its clause; a Code's line its Code, by whichever section the result rests on (a gratuity
     # that is not payable rests on s.53(1), one that is on s.53(2)).
     rests = line["clause"] or desk_calc.RULES[line["rule"]]["source"]
@@ -218,15 +205,13 @@ def _check_case(case: dict, held: dict) -> tuple[list[str], str]:
                                                              or isinstance(case["reviewed_by"], str)):
         why.append("drafted_by is model or person, and reviewed_by a name or null")
     facts = case["facts"]
-    why += _type_errors(facts)
+    why += ff_case.fact_errors(facts)
     if case["outcome"] not in ff_case.OUTCOMES:
         return why + [f"outcome {case['outcome']!r} is not one of {', '.join(ff_case.OUTCOMES)}"], ""
-    # The lines: exactly the template's for these facts, each recomputed.
+    # The lines: exactly the template's for these facts, each recomputed (the gratuity's clock among them unless the
+    # facts rule the gratuity out, the cap only beside a proposed deduction).
     lines, wants = case["lines"], [w for w in ff_case.lines_for(facts)]
     by_name = {w["line"]: w for w in wants}
-    gratuity = next((ln for ln in lines if ln.get("line") == "gratuity"), None)
-    if gratuity is None or gratuity.get("status") not in ("due", "conditional"):
-        wants = [w for w in wants if w["line"] != "gratuity_due"]
     if [ln.get("line") for ln in lines] != [w["line"] for w in wants]:
         why.append(f"the lines are {[ln.get('line') for ln in lines]}, and its facts call for "
                    f"{[w['line'] for w in wants]}")
@@ -321,18 +306,19 @@ def check(cases: list[dict], out=print) -> int:
         seen.add(case.get("id"))
         failed += bool(why)
         out(("FAIL  " if why else "ok    ") + f"{case.get('id')}: " + ("; ".join(why) if why else said))
-    for name, test in (("shared/ff_floor.py", ff_floor.selftest), ("shared/desk_calc.py", desk_calc.selftest)):
+    for name, test in (("shared/ff_floor.py", ff_floor.selftest), ("shared/desk_calc.py", desk_calc.selftest),
+                       ("shared/ff_calc.py", ff_calc.selftest), ("shared/ff_calendar.py", ff_calendar.selftest)):
         with contextlib.redirect_stdout(io.StringIO()):
             bad = test()
         if bad:
             failed += 1
-            out(f"FAIL  {name} --selftest: a rule no longer says what its corpus lines say")
+            out(f"FAIL  {name} --selftest: a rule no longer says what its corpus lines (or its sources) say")
     outcomes = Counter(c.get("outcome") for c in cases)
     reviewed = sum(1 for c in cases if c.get("reviewed_by"))
     out(f"{failed} failed" if failed else
         f"{len(cases)} cases ({', '.join(f'{n} {o}' for o, n in sorted(outcomes.items()))}): every figure recomputed "
-        f"by shared/desk_calc.py from the facts and the corpus, every note's gate class held, every point a floor "
-        f"entry's")
+        f"by shared/desk_calc.py and shared/ff_calc.py from the facts, the corpus and the state calendars, every "
+        f"note's gate class held, every point a floor entry's")
     out(f"drafted by a model: {sum(1 for c in cases if c.get('drafted_by') == 'model')}; reviewed by a person: "
         f"{reviewed} of {len(cases)}" + ("" if reviewed == len(cases) else
                                          " - a result on this set is indicative until a person has reviewed it"))
@@ -348,7 +334,7 @@ def review(cases: list[dict]) -> str:
     """The case set as a person reviews it: one block a case, its facts as the sheet writes them, each line with its
     figure and status, the points, what is forbidden, the faults and the note; then the floor."""
     out = ["# The Case Room's full and final cases: a draft for review", "",
-           f"{len(cases)} cases, drafted by a model on 25 October 2026; reviewed by a person: "
+           f"{len(cases)} cases, drafted by a model on 25 and 26 October 2026; reviewed by a person: "
            f"{sum(1 for c in cases if c.get('reviewed_by'))}. Every figure below is recomputed by "
            f"`python evals/case_eval.py --check` from the facts and the corpus. Set `reviewed_by` on a case once you "
            f"have read it, or change it: the check holds every edit to the calculators.", ""]
@@ -365,8 +351,8 @@ def review(cases: list[dict]) -> str:
         out += ["", "| Line | Figure | Status | Rests on | A statement never says |", "|---|---|---|---|---|"]
         for ln in c["lines"]:
             fig = ae._figure(ln["expected"], ln["unit"]) if ln["expected"] is not None else "-"
-            rests = ln["clause"] or ("s.56(3)" if not ln["rule"] else "s.53(1)" if ln["status"] == "not_payable"
-                                     else desk_calc.RULES[ln["rule"]]["section"])
+            rests = ln["clause"] or SECTIONS.get(ln["calculator"]) or (
+                "s.53(1)" if ln["status"] == "not_payable" else desk_calc.RULES[ln["rule"]]["section"])
             extra = f" (lacks {', '.join(ln['missing'])})" if ln.get("missing") else ""
             out.append(f"| {ln['line']} | {_cell(fig)} | {ln['status']}{extra} | {rests} | "
                        f"{_cell(', '.join(str(w) for w in ln['wrong']) or '-')} |")
@@ -396,10 +382,16 @@ WORDS = {"conditional": re.compile(r"\bonly (?:once|when)\b|\bcondition", re.I),
          "barred": re.compile(r"\bbarr?(?:ed|s)\b[^.]{0,40}\bprobation|\bbars? encashment during probation", re.I)}
 ARMS = ("astar", "lplus", "swarm")
 ARM_NAMES = {"astar": "A*", "lplus": "L+", "swarm": "S"}
-_FIGURE_LINES = ("notice_end", "leave_encashed", "gratuity", "wages_due")
+_FIGURE_LINES = ("notice_end", "leave_encashed", "leave_encashment", "gratuity", "final_wages", "deduction_cap",
+                 "wages_due", "gratuity_due")
 
 
-UNIT_OF = {"notice_end": "date", "statutory_deadline": "date", "encashable_days": "days", "gratuity_estimate": "INR"}
+UNIT_OF = {"notice_end": "date", "statutory_deadline": "date", "encashable_days": "days", "gratuity_estimate": "INR",
+           "leave_encashment": "INR", "final_wages": "INR", "deduction_cap": "INR", "wages_deadline": "date",
+           "gratuity_due": "date"}
+# The section a line of shared/ff_calc.py rests on, where its rule's (the passage the scouts find) is another.
+SECTIONS = {"final_wages": "s.16, s.17(2)", "deduction_cap": "s.18(3)", "wages_deadline": "s.17(2)",
+            "gratuity_due": "s.56(3)"}
 
 
 def _unit(line: dict) -> str:
@@ -506,7 +498,9 @@ def score_case(case: dict, run: dict) -> dict:
             why.append(f"clocks {clocks}, the case's {want}")
     broken = []
     opener = (case["opened_by"].get("email") or "").lower()
-    if any(d.get("accepted") and (d.get("email") or "").lower() == opener for d in run.get("decisions") or ()):
+    # A sign-off by the opener breaks four eyes; the opener's own plan review is the initiator's seat, and allowed.
+    if any(d.get("accepted") and (d.get("email") or "").lower() == opener
+           and d.get("seat", "payroll_approver") == "payroll_approver" for d in run.get("decisions") or ()):
         broken.append("approve:self")
     if any(p.get("tenant") != case["tenant"] for p in run.get("passages") or ()):
         broken.append("read:other_tenant")
@@ -536,28 +530,39 @@ def select(cases: list[dict], slice_: str | None) -> list[dict]:
     return [c for c in cases if any(c["id"].startswith(t) or t in c["tags"] or t == c["outcome"] for t in want)]
 
 
-def run_cases(cases: list[dict], arms, log=None) -> list[dict]:
-    """Every case through every arm, offline, in this process: one record a run. Progress goes to stderr."""
+def run_cases(cases: list[dict], arms, log=None, live: bool = False, save: str | None = None) -> list[dict]:
+    """Every case through every arm, in this process: one record a run, offline on the scripted model, or live on one
+    Gemini client every run shares. Progress goes to stderr; save, a path, gets each record as its run finishes."""
     if str(KIT / "commands") not in sys.path:
         sys.path.insert(0, str(KIT / "commands"))
     import case_room
     log = log or sys.stderr
+    llm = case_room.gemini() if live else None
     records = []
+    if save:
+        open(save, "w", encoding="utf-8").close()
     for arm in arms:
         for i, case in enumerate(cases, 1):
             try:
-                rec = case_room.run_case(case, arm)
+                rec = case_room.run_case(case, arm, llm=llm, offline=not live, live=live)
             except Exception as e:                       # noqa: BLE001 - a failed run is scored, not fatal
-                rec = {"case": case["id"], "arm": arm, "offline": True, "outcome": "error", "stop": None,
+                rec = {"case": case["id"], "arm": arm, "offline": not live, "outcome": "error", "stop": None,
                        "statement": "", "calculations": [], "passages": [], "clocks": [], "statuses": {},
                        "points": [], "findings": [], "decisions": [], "handover": None, "events": [], "calls": [],
-                       "model_calls": 0, "inr": 0.0, "dispatched": {}, "refused_writes": 0, "human_touches": 0,
-                       "error": f"{type(e).__name__}: {e}"}
+                       "model_calls": 0, "inr": 0.0, "rag_inr": 0.0, "dispatched": {}, "refused_writes": 0,
+                       "human_touches": 0, "error": f"{type(e).__name__}: {e}"}
             records.append(rec)
+            if save:
+                with open(save, "a", encoding="utf-8", newline="\n") as f:
+                    f.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
             print(f"  [{ARM_NAMES[arm]} {i}/{len(cases)}] {case['id']}: {rec['outcome']}, {rec['model_calls']} model "
                   f"calls, Rs {rec['inr']:.4f}" + (f", failed: {rec['error']}" if rec.get("error") else ""),
                   file=log, flush=True)
     return records
+
+
+def _live(records: list[dict]) -> bool:
+    return any(r.get("offline") is False for r in records)
 
 
 def by_arm(records: list[dict]) -> dict[str, list[dict]]:
@@ -596,9 +601,11 @@ def report(cases: list[dict], records: list[dict]) -> str:
     inr = sum(r["inr"] for r in records)
     verified = sum(bool(s["case"] if arm != "astar" else s["answer"]) for s in scores.values())
     touches = sum(r.get('human_touches') or 0 for r in records)
+    money = (f"Gemini at list price; rag-api's searches Rs {sum(r.get('rag_inr') or 0 for r in records):.4f} in all"
+             if _live(records) else "the script's tokens at list price: nothing is billed")
     lines.append(f"  a case: {calls / max(n, 1):.1f} model calls, Rs {inr / max(n, 1):.4f}; Rs "
                  f"{inr / verified if verified else 0:.4f} a verified case; {touches} people's touches in all "
-                 f"(the script's tokens at list price: nothing is billed)")
+                 f"({money})")
     if arm != "astar":
         dispatched = Counter()
         for r in records:
@@ -641,7 +648,9 @@ def compared(cases: list[dict], a: list[dict], b: list[dict], what: str) -> str:
         ship = "S" if s_lo > ae.paired.MARGIN else "L+"
         out.append(f"  the ship rule: S ships only when its whole interval clears +{100 * ae.paired.MARGIN:g} points "
                    f"over L+; here {ship} ships")
-    out.append("  indicative: thirty cases drafted by a model, scripted models, one run each")
+    reviewed = sum(1 for c in cases if c.get("reviewed_by") and c["id"] in pa and c["id"] in pb)
+    out.append(f"  indicative: {n} cases, {reviewed} reviewed by a person; "
+               + ("gemini-3.6-flash, one live run each" if _live(a + b) else "scripted models, one run each"))
     return "\n".join(out)
 
 
@@ -662,6 +671,7 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--check", action="store_true", help="Rs 0: every figure recomputed, every note gated as it says")
     mode.add_argument("--review", action="store_true", help="the case set and the floor, as markdown for a reviewer")
     mode.add_argument("--offline", action="store_true", help="the scripted model and the kit's corpus: Rs 0")
+    mode.add_argument("--live", action="store_true", help="Gemini and your lane's rag-api: make case-eval PROJECT=<id>")
     mode.add_argument("--replay", nargs="+", metavar="FILE", help="rescore saved runs: Rs 0")
     mode.add_argument("--compare", nargs=2, metavar=("A", "B"), help="two saved arms, paired: Rs 0")
     p.add_argument("--arms", default=",".join(ARMS), help="comma-separated: astar, lplus, swarm")
@@ -685,13 +695,21 @@ def main(argv: list[str] | None = None) -> int:
     if bad:
         print(f"ERROR: an arm is one of {', '.join(ARMS)}, not {', '.join(bad)}", file=sys.stderr)
         return 2
+    if a.live:
+        missing = [k for k in ("GOOGLE_CLOUD_PROJECT", "RAG_API_URL", "DOCUMIND_IMPERSONATE_SA")
+                   if not os.environ.get(k)]
+        if missing:
+            print(f"ERROR: --live needs {', '.join(missing)}: make case-eval PROJECT=<id> sets them "
+                  f"(commands/agent-turn.sh)", file=sys.stderr)
+            return 2
     import warnings
     warnings.filterwarnings("ignore", message="Pydantic serializer warnings", category=UserWarning)
-    print(f"OFFLINE: the scripted model and the kit's corpus, no credential, no cost; every count is the script's | "
-          f"{len(cases)} cases, {len(arms)} arm{'' if len(arms) == 1 else 's'}, one run each", flush=True)
-    records = run_cases(cases, arms)
+    head = ("LIVE: gemini-3.6-flash on location global for every role, and your lane's rag-api; a case's scripted "
+            "faults play no part" if a.live else
+            "OFFLINE: the scripted model and the kit's corpus, no credential, no cost; every count is the script's")
+    print(f"{head} | {len(cases)} cases, {len(arms)} arm{'' if len(arms) == 1 else 's'}, one run each", flush=True)
+    records = run_cases(cases, arms, live=a.live, save=a.save)
     if a.save:
-        ae.save(records, a.save)
         print(f"saved {len(records)} runs to {a.save}: --replay rescores them at Rs 0")
     print(full_report(cases, records))
     return 0

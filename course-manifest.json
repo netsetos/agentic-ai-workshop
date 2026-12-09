@@ -4,7 +4,7 @@
   "platform": "Netsetos (netsetos.com)",
   "location": "Hyderabad, India",
   "total_modules": 14,
-  "total_lessons": 96,
+  "total_lessons": 97,
   "default_sdk": "google-genai",
   "default_model": "gemini-3.6-flash",
   "default_region": "us-central1",
@@ -717,6 +717,13 @@
           "slug": "incident-remediation",
           "topic_filename": "Incident_Remediation",
           "proof": "a held fault diagnosed by `make remediate` with 0 model calls; the rollback verified and restored",
+          "status": "Drafted"
+        },
+        "10.12": {
+          "name": "Assemble the Case Room",
+          "slug": "case-room",
+          "topic_filename": "Case_Room",
+          "proof": "one full and final case carried offline from its facts to a signed hand-over: every line a calculator's and admitted by the registrar, a contested point decided by a person, and a payroll case due two working days after the last working day",
           "status": "Drafted"
         }
       }

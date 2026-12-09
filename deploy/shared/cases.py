@@ -60,7 +60,7 @@ NEXT = {"open": ("acknowledged", "in_progress", "resolved", "closed"),
         "acknowledged": ("in_progress", "resolved", "closed"),
         "in_progress": ("resolved", "closed"),
         "resolved": ("in_progress", "closed")}
-SOURCES = ("rule", "model", "desk", "button")
+SOURCES = ("rule", "model", "desk", "button", "casework")     # casework: the Case Room's hand-over to payroll
 TYPES = tuple(desk_law.CASE_TYPES)
 DRAFT_TTL = timedelta(minutes=30)
 TOKEN_TTL = timedelta(days=1)
@@ -79,7 +79,8 @@ SECTIONS = ("posh", "grc", "privacy", "payroll", "people", "clause_prefixes")
 EXIT_LATE = "exit_dues_date_may_have_passed"
 VIEW = ("case_id", "tenant", "requester", "case_type", "queue", "unit", "chosen_contacts", "status", "source", "via",
         "created_at", "opened_at", "acknowledged_at", "status_at", "due_at", "sla_basis", "summary", "statutory_flags", "route_trace",
-        "route_tried", "partial_answer_citations", "expire_at", "people_ops_opt_in", "last_working_day")
+        "route_tried", "partial_answer_citations", "expire_at", "people_ops_opt_in", "last_working_day",
+        "casework", "settlement")     # the Case Room's: the worker's view of a case it carries, and what it handed over
 
 
 class CaseError(Exception):
@@ -108,7 +109,15 @@ def _ref(db, case_id: str):
 
 
 def _iso(v):
-    return v.isoformat() if isinstance(v, (datetime, date)) else v
+    """A value as the routes return it: a date as ISO text, inside a dict or a list too (the casework worker's view of
+    a case and the settlement it hands over carry dates of their own)."""
+    if isinstance(v, (datetime, date)):
+        return v.isoformat()
+    if isinstance(v, dict):
+        return {k: _iso(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_iso(x) for x in v]
+    return v
 
 
 def sensitive(case_type: str) -> bool:

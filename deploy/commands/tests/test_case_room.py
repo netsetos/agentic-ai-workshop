@@ -11,16 +11,19 @@ the claim, a quote not written in it), on derivations (a figure no calculator re
 fact, a figure the calculator does not return again, a Code's calculator with no Code on the board), on the draft (a
 digit outside a slot, a slot the board does not hold) and on a sign-off (the opener's own, another tenant's, a
 rejection with no reason); the front door; the clocks a paused case keeps; the auditor's statuses, points and findings;
-the slots and the draft check; the bench's scoring on hand-made records; the make targets, the .PHONY entries, the 888
-lines, both CI lines and the UNOWNED.md rows.
+the slots and the draft check; the bench's scoring on hand-made records; the live mode's prompts (a scout told in words
+what each find is, and what the registrar refused of its last reply), a passage's number written as text, a lane's PDF
+text read as the corpus writes it, and --live refused without the lane's settings; the make targets, the .PHONY
+entries, the 888 lines, both CI lines and the UNOWNED.md rows.
 
 The second half runs the three arms on the scripted model over the kit's own corpus and needs the chat image's pins
 (pip install -r services/chat/requirements.txt): the baseline case through the swarm with its scouts side by side
 (asserted with a barrier, not wall time), the sign-off paused and resumed; each fault struck in each arm; four eyes; a
 rejection; a withdrawal; the gate's pause with no model call and its clocks kept; a refused opener; a company with no
-document; a missing fact never filled by a derived date; a budget that stops a case whole; a composer's digit refused
-and the lock; and evals/case_eval.py --offline, --replay and --compare. Without the pins that half is skipped and says
-so; with DOCUMIND_REQUIRE_LIBS=1, as CI's chat-pins steps set it, a missing pin is an error.
+document; a missing fact never filled by a derived date; a budget that stops a case whole; a refused quote's scout sent
+again and told why; a composer's digit refused, the composer told why, and the lock; and evals/case_eval.py --offline,
+--replay and --compare. Without the pins that
+half is skipped and says so; with DOCUMIND_REQUIRE_LIBS=1, as CI's chat-pins steps set it, a missing pin is an error.
 
 No test calls a model or a cloud API.
 """
@@ -46,7 +49,7 @@ for p in (str(KIT / "commands"), str(KIT / "services/chat"), str(KIT / "evals"),
     if p not in sys.path:
         sys.path.insert(0, p)
 import case_room as cr  # noqa: E402 - the standard library and shared/ only, at import
-from shared import desk_calc, ff_case  # noqa: E402
+from shared import desk_calc, ff_calc, ff_case  # noqa: E402
 
 FRAMEWORKS = all(importlib.util.find_spec(m) for m in ("langchain", "langgraph", "langchain_google_genai"))
 REQUIRE = os.environ.get("DOCUMIND_REQUIRE_LIBS") == "1"
@@ -90,7 +93,8 @@ def numbered(*passages) -> list[dict]:
 
 
 def calc(name, **args) -> dict:
-    return {**desk_calc.calculate(name, **args), "args": args}
+    module = desk_calc if name in desk_calc.CALCULATORS else ff_calc          # the Case Room's own (Phase 2)
+    return {**module.calculate(name, **args), "args": args}
 
 
 # ================================================================== the standard-library half
@@ -100,10 +104,15 @@ class TheRoster(unittest.TestCase):
         self.assertEqual(cr.WRITERS["evidence"], {"handbook_scout", "statute_scout", "agent"})
         self.assertEqual(cr.WRITERS["derivations"], {"reckoner", "agent"})
         self.assertEqual(cr.WRITERS["draft"], {"composer", "code"})
-        self.assertEqual(cr.WRITERS["decisions"], {"seat:payroll_approver"})          # people only
+        self.assertEqual(cr.WRITERS["decisions"], {"seat:initiator", "seat:legal_reviewer",
+                                                   "seat:payroll_approver"})          # people only
         self.assertEqual(cr.WRITERS["points"], {"auditor"})
         model = {r.name for r in cr.ROLES.values() if r.kind == "model"}
-        self.assertEqual(model, {"case_lead", "handbook_scout", "statute_scout", "reckoner", "composer", "agent"})
+        self.assertEqual(model, {"case_lead", "handbook_scout", "statute_scout", "reckoner", "composer", "agent",
+                                 "bench", "advocate", "archivist"})
+        self.assertEqual(cr.WRITERS["inventory"], {"archivist"})
+        self.assertEqual(cr.WRITERS["interpretations"], {"bench", "seat:legal_reviewer"})
+        self.assertEqual(cr.WRITERS["advocacy"], {"advocate"})
         self.assertFalse(any(cr.WRITERS[z] & model for z in ("decisions", "points", "findings", "clocks", "events")))
 
     def test_the_budget_holds_every_slice_with_a_second_dispatch(self):
@@ -113,11 +122,12 @@ class TheRoster(unittest.TestCase):
 
     def test_the_treasurer_grants_slices_until_the_budget_and_no_further(self):
         t = cr.Treasurer({"calls": 30, "inr": 20.0, "seconds": 300.0})
-        self.assertEqual(t.grant("reckoner").max_model_calls, 20)
+        self.assertEqual(t.grant("reckoner").max_model_calls, 10)        # 20 with its retry, the report's split
         self.assertEqual(t.grant("composer").budget_inr, 1.5)
-        self.assertIsNone(t.grant("case_lead"))                          # 20 + 3 + 12 calls pass 30
+        self.assertEqual(t.grant("case_lead").max_model_calls, 12)
+        self.assertIsNone(t.grant("bench"))                              # 10 + 3 + 12 + 15 calls pass 30
         spent = t.spent()
-        self.assertEqual((spent["granted"]["calls"], spent["refused"]), (23, ["case_lead"]))
+        self.assertEqual((spent["granted"]["calls"], spent["refused"]), (25, ["bench"]))
 
 
 class ThePlan(unittest.TestCase):
@@ -130,7 +140,8 @@ class ThePlan(unittest.TestCase):
                                                       "hand_over"])
         self.assertEqual(steps[0], {"step": "scout", "role": "handbook_scout", "find": ["NP-03", "LV-07"]})
         self.assertEqual(steps[1], {"step": "scout", "role": "statute_scout", "find": ["gratuity_rate", "wages_s17_2"]})
-        self.assertEqual(steps[2]["lines"], ["notice_end", "leave_encashed", "gratuity", "wages_due"])
+        self.assertEqual(steps[2]["lines"], ["notice_end", "leave_encashed", "gratuity", "final_wages", "wages_due",
+                                             "gratuity_due"])
         probation = cr.template_plan(CASES["ff-acme-probation"])["steps"][0]["find"]
         self.assertEqual(probation, ["PB-02", "LV-07"])
         no_wage = cr.template_plan(CASES["ff-acme-missing-wage"])["steps"][2]["lines"]
@@ -243,8 +254,7 @@ class TheDoorTheClocksTheAuditor(unittest.TestCase):
     def test_a_paused_case_keeps_its_clocks_in_code(self):
         clocks = cr.clocks_for(CASES["ff-acme-posh-note"]["facts"], [], paused=True)
         self.assertEqual([(c["clock"], c["due"], c["from"]) for c in clocks],
-                         [("wages_due", "2026-12-08", "code"),
-                          ("gratuity_due", "2027-01-03", "facts.last_working_day")])
+                         [("wages_due", "2026-12-08", "code"), ("gratuity_due", "2027-01-03", "code")])
         self.assertEqual([c["clock"] for c in cr.clocks_for(CASES["ff-acme-under-five-years"]["facts"], [],
                                                             paused=True)], ["wages_due"])   # no gratuity, no clock
         self.assertEqual(cr.clocks_for(CASES["ff-globex-no-handbook"]["facts"], []), [])   # nothing worked, no clock
@@ -345,19 +355,219 @@ class TheScore(unittest.TestCase):
         self.assertIn("no hand-over signed by a second person", s["why"])
 
 
+class TheLiveMode(unittest.TestCase):
+    def test_a_scout_is_told_in_words_what_each_find_is(self):
+        text = cr.scout_text("statute_scout", ["gratuity_rate", "wages_s17_2"])
+        self.assertIn("- gratuity_rate: the Code on Social Security, 2020, section 53(2)", text)
+        self.assertEqual(cr._finds(text), ["gratuity_rate", "wages_s17_2"])          # the keys the reply names
+        sent = {f for c in CASES.values() for s in cr.template_plan(c)["steps"] if s["step"] == "scout"
+                for f in s["find"]}
+        self.assertEqual(sent - set(cr.FIND_WORDS), set())                    # every find a template sends has words
+        again = cr.scout_text("handbook_scout", ["NP-03"], ["NP-03 from passage 3: its quote is not written in its "
+                                                            "passage"])
+        self.assertTrue(again.endswith("Your last answer was refused: NP-03 from passage 3: its quote is not written "
+                                       "in its passage. Do it again."))
+        self.assertEqual(cr._finds(again), ["NP-03"])                       # what it was told is not a find
+        state = {"events": [cr.event("handbook_scout", "evidence", "NP-03 from passage 3", "its quote is not written"),
+                            cr.event("handbook_scout", "evidence", "LV-07 from passage 1"),
+                            cr.event("reckoner", "derivations", "gratuity: gratuity", "no calculator returned it")]}
+        self.assertEqual(cr.refused_writes(state, "handbook_scout", "evidence"),
+                         ["NP-03 from passage 3: its quote is not written"])
+
+    def test_a_passage_number_written_as_text_is_the_passage(self):
+        quote = "A confirmed employee at grade E3 or above serves a notice period of 60 days."
+        ledger = numbered(chunk("LV-07"), chunk("NP-03"))
+        for n in (2, "2", "[2]"):
+            reply = json.dumps({"found": [{"claim": "NP-03", "n": n, "quote": quote}]})
+            admitted, events = cr.evidence_from("handbook_scout", reply, ledger, "acme")
+            self.assertEqual(([e["claim"] for e in admitted], events[0]["ok"]), (["NP-03"], True), n)
+
+    def test_a_lanes_pdf_text_reads_as_the_corpus_writes_it(self):
+        curly = {**code_passage("gratuity_rate"),
+                 "text": code_passage("gratuity_rate")["text"].replace("days' wages", "days\u2019\u00a0wages")}
+        self.assertTrue(cr.holds("gratuity_rate", curly))
+        quote = cr.quote_for("gratuity_rate", curly)
+        self.assertIn("fifteen days' wages", quote)
+        self.assertIsNone(cr.refuse_evidence("statute_scout", {"claim": "gratuity_rate", "quote": quote,
+                                                               "passage": curly}, "acme"))
+
+    def test_live_needs_the_lane_and_names_what_it_lacks(self):
+        with patch.dict(os.environ, {k: "" for k in cr.LIVE_ENV}), redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(cr.main(["--live", "--case", BASE["id"]]), 2)
+            self.assertEqual(ce.main(["--live", "--slice", BASE["id"]]), 2)
+        self.assertIn("--live needs GOOGLE_CLOUD_PROJECT, RAG_API_URL, DOCUMIND_IMPERSONATE_SA", err.getvalue())
+        with self.assertRaises(ValueError):
+            cr.run_case(BASE, "swarm", live=True)                              # a live run is never on the corpus
+
+    def test_the_bench_says_what_a_live_run_cost(self):
+        def run(arm, **kw):
+            return {"case": BASE["id"], "arm": arm, "outcome": "handed_over", "statement": "", "calculations": [],
+                    "passages": [], "clocks": [], "statuses": {}, "points": [], "findings": [], "decisions": [],
+                    "handover": None, "model_calls": 9, "inr": 3.0, "sheet": ff_case.sheet(BASE["facts"]), **kw}
+        live = ce.report([BASE], [run("swarm", offline=False, rag_inr=0.25)])
+        self.assertIn("(Gemini at list price; rag-api's searches Rs 0.2500 in all)", live)
+        self.assertIn("(the script's tokens at list price: nothing is billed)", ce.report([BASE], [run("swarm")]))
+        paired = ce.compared([BASE], [run("lplus", offline=False)], [run("swarm", offline=False)], "case")
+        self.assertIn("indicative: 1 cases, 0 reviewed by a person; gemini-3.6-flash, one live run each", paired)
+
+
+class TheSeatsAndTheSwitch(unittest.TestCase):
+    PAYROLL2 = {"email": "payroll2@acme.example", "roles": ["payroll"], "tenant": "acme", "decision": "approve"}
+
+    def test_each_seat_is_a_typed_contract(self):
+        cs = cr.case_seats
+        opener = {**BASE["opened_by"], "decision": "approve"}
+        self.assertIsNone(cs.refuse("initiator", opener, BASE))
+        self.assertEqual(cs.refuse("initiator", self.PAYROLL2, BASE),
+                         "a departing plan is approved by the person who opened the case")
+        self.assertEqual(cs.refuse("initiator", {**opener, "decision": "reject"}, BASE), "a rejection gives its reason")
+        legal = {"email": "grc1@acme.example", "roles": ["grc_member"], "tenant": "acme", "decision": "decide",
+                 "reading": "employee", "reason": "s.18 names no such head"}
+        req = {"candidates": [{"id": "employee"}, {"id": "employer"}]}
+        self.assertIsNone(cs.refuse("legal_reviewer", legal, BASE, req))
+        self.assertEqual(cs.refuse("legal_reviewer", {**legal, "reading": "other"}, BASE, req),
+                         "the legal reviewer chooses one of the point's readings: employee, employer")
+        self.assertEqual(cs.refuse("legal_reviewer", {**legal, "reason": " "}, BASE, req),
+                         "a legal decision gives its reason")
+        self.assertEqual(cs.refuse("legal_reviewer", {**legal, "roles": ["payroll"]}, BASE, req),
+                         "a legal decision is a grc_member's")
+        blocking = {"blocking": [{"id": "advocate:held_for_clearance"}]}
+        self.assertEqual(cs.refuse("payroll_approver", self.PAYROLL2, BASE, blocking),
+                         "approve stays disabled until every blocking finding is acknowledged: "
+                         "advocate:held_for_clearance")
+        read = {**self.PAYROLL2, "acknowledged": ["advocate:held_for_clearance"]}
+        self.assertIsNone(cs.refuse("payroll_approver", read, BASE, blocking))
+
+    def test_each_seat_has_a_due_date_and_a_late_one_pages_payroll(self):
+        cs = cr.case_seats
+        clocks = [{"clock": "wages_due", "due": "2026-12-08"}, {"clock": "gratuity_due", "due": "2027-01-03"}]
+        self.assertEqual(cs.due_by("initiator", BASE["facts"]), "2026-10-06")          # acknowledged on a Monday
+        self.assertEqual(cs.due_by("legal_reviewer", BASE["facts"], clocks), "2027-01-03")   # after the hand-over
+        self.assertIsNone(cs.due_by("legal_reviewer", BASE["facts"], clocks[:1]))     # no gratuity clock waits on it
+        self.assertEqual(cs.due_by("payroll_approver", BASE["facts"], clocks), "2026-12-08")
+        req = cs.request("payroll_approver", BASE, clocks)
+        self.assertIsNone(cs.late(req, {**self.PAYROLL2, "answered_at": "2026-12-08T17:00:00"}))
+        self.assertEqual(cs.late(req, {**self.PAYROLL2, "answered_at": "2026-12-09T10:00:00"}),
+                         {"seat": "payroll_approver", "due_by": "2026-12-08", "answered_at": "2026-12-09T10:00:00",
+                          "to": "payroll"})
+
+    def test_a_plan_may_add_an_archivist_query_or_a_bench_step_and_departs(self):
+        plan = cr.template_plan(BASE)
+        steps = plan["steps"]
+        added = {"steps": steps[:2] + [{"step": "archivist", "date": "2026-10-05"}] + steps[2:4]
+                 + [{"step": "bench", "point": "notice_pay_recovery"}] + steps[4:]}
+        self.assertIsNone(cr.check_plan(added, BASE))
+        self.assertEqual(cr.departures(added), ["an Archivist query: which handbook version was in force on 2026-10-05",
+                                                "a Bench step on the contested point notice_pay_recovery"])
+        self.assertEqual(cr.departures(plan), [])
+        late = {"steps": steps[:3] + [{"step": "archivist", "date": "2026-10-05"}] + steps[3:]}
+        self.assertEqual(cr.check_plan(late, BASE), "an Archivist query comes after the reckoner, which reads what it "
+                                                    "finds")
+        early = {"steps": steps[:2] + [{"step": "bench", "point": "notice_pay_recovery"}] + steps[2:]}
+        self.assertIn("a Bench step comes between the audit", cr.check_plan(early, BASE))
+        odd = {"steps": steps[:4] + [{"step": "bench", "point": "pay_less"}] + steps[4:]}
+        self.assertEqual(cr.check_plan(odd, BASE), "a Bench step names a point of shared/ff_case.py, not 'pay_less'")
+        undated = {"steps": steps[:2] + [{"step": "archivist", "date": "soon"}] + steps[2:]}
+        self.assertEqual(cr.check_plan(undated, BASE), "an Archivist query asks about a date, not 'soon'")
+
+    def test_the_switch_reads_a_mode_or_a_callable_and_fails_safe(self):
+        self.assertEqual(cr.casework_mode({}), "on")
+        self.assertEqual(cr.casework_mode({"casework": "shadow"}), "shadow")
+        self.assertEqual(cr.casework_mode({"casework": lambda: "off"}), "off")
+        self.assertEqual(cr.casework_mode({"casework": "maybe"}), "off")               # the safe state
+
+    def test_the_memo_lists_the_clocks_points_and_answers(self):
+        case = CASES["ff-acme-notice-pay-recovery"]
+        wages = {"id": "D1", "line": "wages_due", **calc("statutory_deadline", event="resignation",
+                                                         last_working_day="2026-11-20")}
+        board = {"case": case, "sheet": ff_case.sheet(case["facts"]), "ledger": numbered(code_passage("wages_s17_2")),
+                 "derivations": [wages], "statuses": {"wages_due": "due"}, "findings": [],
+                 "clocks": cr.clocks_for(case["facts"], [wages], {"wages_due": "due"}),
+                 "points": cr.audit(case, [], [wages], [])["points"],
+                 "decisions": [cr.seat_record("payroll_approver", self.PAYROLL2, None)],
+                 "events": [cr.event("clock_keeper", "clocks", "paged payroll: the payroll approver answered late")]}
+        memo = cr.memo_of(board)
+        self.assertTrue(memo.startswith("Compliance memo for case ff-acme-notice-pay-recovery (acme)."))
+        self.assertIn("- Wages due by 24 November 2026 [1] (Code on Wages, 2019, s.17(2)).", memo)
+        self.assertIn("- For the legal reviewer: recovering unserved notice pay", memo)
+        self.assertIn("- payroll approver: approve by payroll2@acme.example", memo)
+        self.assertIn("- paged payroll: the payroll approver answered late", memo)
+
+
+class AFactSuppliedLater(unittest.TestCase):
+    """A case that waits for a fact: what the case file may change once the initiator gives it (facts_supplied()), and
+    the board update that goes on (supplied_update())."""
+    MISSING = CASES["ff-acme-missing-wage"]
+
+    def later(self, **facts) -> dict:
+        return {**copy.deepcopy(self.MISSING), "facts": {**self.MISSING["facts"], **facts}}
+
+    def test_what_a_case_file_may_change(self):
+        self.assertEqual(cr.missing_facts(self.MISSING["facts"]), ["monthly_wage"])
+        self.assertEqual(cr.missing_facts(BASE["facts"]), [])
+        self.assertEqual(cr.facts_supplied(self.MISSING, self.MISSING), ({}, None))      # nothing yet: still waits
+        self.assertEqual(cr.facts_supplied(self.MISSING, self.later(monthly_wage=52000)),
+                         ({"monthly_wage": 52000}, None))
+        self.assertEqual(cr.facts_supplied(self.MISSING, self.later(monthly_wage=52000, leave_balance=10)),
+                         ({}, "the case file changed leave_balance, which the board holds: a correction is a new case"))
+        self.assertEqual(cr.facts_supplied(self.MISSING, self.later(monthly_wage=52000, basic_pay=26000)),
+                         ({}, "the case file adds basic_pay, which no line asked for: that is a new case"))
+        self.assertEqual(cr.facts_supplied(self.MISSING, self.later(monthly_wage="52,000")),
+                         ({}, "fact monthly_wage is a whole number, not '52,000'"))
+        moved = {**self.later(monthly_wage=52000), "tenant": "zeta"}
+        self.assertEqual(cr.facts_supplied(self.MISSING, moved)[1],
+                         "the case file changed its tenant: that is a new case")
+        noted = {**self.later(monthly_wage=52000), "said": [{"by": "initiator", "text": "and one more thing"}]}
+        self.assertEqual(cr.facts_supplied(self.MISSING, noted)[1],
+                         "the case file changed its said: that is a new case")
+
+    def test_the_update_opens_the_board_again_for_a_round(self):
+        values = {"case": self.MISSING, "status": "needs_fact", "stop": "a fact the case lacks: the initiator is asked",
+                  "stalls": 0}
+        up = cr.supplied_update(values, {"monthly_wage": 52000})
+        self.assertEqual((up["status"], up["stop"], up["supplied"], up["case"]["facts"]["monthly_wage"]),
+                         ("open", None, 1, 52000))
+        self.assertEqual(up["facts"], up["case"]["facts"])
+        self.assertIn("monthly wage", up["sheet"].lower())
+        self.assertEqual([r["role"] for r in up["reach"]], list(cr.STALL_ROLES))      # every stall count afresh
+        self.assertEqual([(e["by"], e["zone"], e["what"]) for e in up["events"]],
+                         [("gatekeeper", "facts", "the facts the initiator supplied: monthly_wage")])
+        self.assertNotIn("52000", repr(up["events"]))                                 # names, never values
+        self.assertEqual(cr.rounds({}), 1)
+        self.assertEqual(cr.rounds({"stalls": 1, "supplied": 2}), 4)
+        self.assertEqual(ff_case.fact_errors({"monthly_wage": True, "ack_date": "5 Oct", "service_months": 12}),
+                         ["fact monthly_wage is a whole number, not True",
+                          "fact ack_date is a date written YYYY-MM-DD, not '5 Oct'", "service_months is 0 to 11"])
+
+
+class TheProposalsTotal(unittest.TestCase):
+    def test_a_proposals_total_reaches_the_cap_and_no_statement(self):
+        damage = CASES["ff-acme-damage-deduction"]
+        said = cr.proposal_text(damage["facts"])
+        self.assertTrue(said.startswith("The deductions proposed on the case come to Rs 35,000: give that total to "
+                                        "deduction_cap as proposed."))
+        self.assertEqual(cr.proposal_text(BASE["facts"]), "")                     # no proposal, no sentence
+        text = cr.reckoner_text(ff_case.sheet(damage["facts"]), ["deduction_cap"], [], [], None, said)
+        self.assertLess(text.index(said), text.index("Work out: deduction_cap"))
+        self.assertIn(said, cr.agent_text(damage, ff_case.sheet(damage["facts"]), notes=False))
+        self.assertNotIn("35,000", ff_case.sheet(damage["facts"]))               # never a fact on the sheet
+
+
 class TheWiring(unittest.TestCase):
     def test_the_targets_the_phony_entries_and_the_888_lines(self):
         mk = read("mk", "casework.mk")
-        self.assertIn("\ncase-eval:\n", mk)
         self.assertIn("evals/case_eval.py $(if $(REPLAY),--replay $(REPLAY),$(if $(COMPARE),--compare $(COMPARE),"
-                      "--offline))", mk)
+                      "$(if $(OFFLINE),--offline,--live)))", mk)
+        self.assertIn("\ncase-eval: $(if $(or $(OFFLINE),$(REPLAY),$(COMPARE)),,guard-project)\n", mk)
+        self.assertIn("commands/case_room.py $(if $(OFFLINE),--offline,--live) --case $(CASE)", mk)
         tests = mk.split("\ncase-tests:\n", 1)[1]
         self.assertIn("bash commands/agent-turn.sh -m unittest commands/tests/test_case_room.py -v", tests)
         make = read("Makefile")
         self.assertEqual(len(make.splitlines()), 888)                    # workshop lesson 9.3 counts it
         phony = make[make.index(".PHONY:"):make.index("# ---------- the module files")].replace("\\", " ").split()
         self.assertTrue({"case-check", "case-eval", "case-tests"} <= set(phony))
-        self.assertIn("| `casework.mk` | `case-check`, `case-eval`, `case-tests` |", read("mk", "README.md"))
+        self.assertIn("| `casework.mk` | `case-check`, `case-eval`, `case-tests`, `case-attacks`, `case-sweep`, "
+                      "`case-examiner`, `casework-local` |", read("mk", "README.md"))
 
     def test_both_ci_lines_and_the_unowned_rows(self):
         line = "DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_case_room.py -v"
@@ -365,10 +575,13 @@ class TheWiring(unittest.TestCase):
         repo_ci = KIT.parent / ".github" / "workflows" / "checks.yml"
         if repo_ci.exists():                                              # the authoring repository's own CI
             self.assertIn(line, repo_ci.read_text(encoding="utf-8"))
-        unowned = read("UNOWNED.md")
+        unowned, index = read("UNOWNED.md"), read("INDEX.md")
         section = unowned[unowned.index("## The Case Room, Phase 1"):]
         for f in ("commands/case_room.py", "commands/tests/test_case_room.py"):
-            self.assertIn(f"| `{f}` |", section)
+            # an UNOWNED.md row until a lesson page quotes the file; from then on INDEX.md names the lesson
+            row = next((l for l in index.splitlines() if l.startswith(f"| `{f}` |")), "")
+            self.assertTrue(f"| `{f}` |" in section or row.split(" | ")[2:3] not in ([], ["-"]), f)
+        self.assertIn("## The Case Room, Phase 2: the Case Room live", section)
 
 
 # ================================================================== the chat image's pins
@@ -397,12 +610,13 @@ class _Pinned(unittest.TestCase):
 class TheSwarm(_Pinned):
     def test_the_baseline_case_from_the_facts_to_a_signed_hand_over(self):
         rec = self.run_case("ff-acme-e3-baseline")
-        self.assertEqual((rec["outcome"], rec["model_calls"], rec["plan_by"]), ("handed_over", 13, "case_lead"))
-        self.assertEqual([c["role"] for c in rec["calls"]].count("reckoner"), 5)
+        self.assertEqual((rec["outcome"], rec["model_calls"], rec["plan_by"]), ("handed_over", 16, "case_lead"))
+        self.assertEqual([c["role"] for c in rec["calls"]].count("advocate"), 1)     # the Advocate's model check
+        self.assertEqual([c["role"] for c in rec["calls"]].count("reckoner"), 7)     # final wages and gratuity due too
         self.assertEqual(sorted(e["claim"] for e in rec["evidence"]), ["LV-07", "NP-03", "gratuity_rate",
                                                                        "wages_s17_2"])
         self.assertEqual([c["line"] for c in rec["calculations"]], ["notice_end", "leave_encashed", "gratuity",
-                                                                    "wages_due"])
+                                                                    "final_wages", "wages_due", "gratuity_due"])
         for figure in ("4 December 2026", "45 days", "Rs 2,40,000", "Wages due by 8 December 2026",
                        "Gratuity due by 3 January 2027"):
             self.assertIn(figure, rec["statement"])
@@ -431,6 +645,25 @@ class TheSwarm(_Pinned):
         self.assertEqual([c["tool_calls"][0]["args"]["query"] for c in sent],
                          ["notice period confirmed employee acknowledged in writing", "earned leave encashed on exit"])
         self.assertEqual(rec["outcome"], "handed_over")
+
+    def test_a_refused_quote_sends_its_scout_again_told_why(self):
+        model, original = cr.scripted(copy.deepcopy(BASE)), cr.scout_step
+
+        def misquotes(question, history, case, dispatch):
+            text, calls = original(question, history, case, dispatch)
+            if text and dispatch == 1 and "NP-03" in cr._finds(question):
+                body = json.loads(text)
+                body["found"] = [{**f, "quote": "a notice period of ninety days"} if f["claim"] == "NP-03" else f
+                                 for f in body["found"]]
+                text = json.dumps(body)
+            return text, calls
+        with patch.object(cr, "scout_step", misquotes):
+            rec = self.run_case("ff-acme-e3-baseline", llm=model)
+        self.assertEqual((rec["outcome"], rec["dispatched"]["handbook_scout"]), ("handed_over", 2))
+        again = [s for r, s in zip(model.roles, model.sent) if r == "scout" and "was refused" in s]
+        self.assertEqual(cr._finds(again[0]), ["NP-03"])                     # sent for the refused find alone
+        self.assertRegex(again[0], r"Your last answer was refused: NP-03 from passage \d+: its quote is not written "
+                                   r"in its passage\. Do it again\.$")
 
     def test_a_plan_that_departs_is_refused_once_and_the_replan_runs(self):
         rec = self.run_case("ff-zeta-l4-baseline")
@@ -500,12 +733,27 @@ class TheSwarm(_Pinned):
         self.assertEqual(len(rec["evidence"]), 4)                       # what the scouts found stays on the board
 
     def test_a_composers_digit_is_refused_and_the_lock_holds(self):
+        model = cr.scripted(copy.deepcopy(BASE))
         with patch.object(cr, "composer_reply", lambda sent: "Pay Rs 2,40,000.\n" + sent.replace("Slots: ", "")):
-            rec = self.run_case("ff-acme-e3-baseline")
+            rec = self.run_case("ff-acme-e3-baseline", llm=model)
         self.assertEqual(rec["outcome"], "stopped")
         self.assertEqual(rec["dispatched"]["composer"], 2)
         self.assertIn("the verification lock", rec["stop"])
         self.assertIsNone(rec["handover"])
+        told = [s for r, s in zip(model.roles, model.sent) if r == "composer"]
+        self.assertNotIn("refused", told[0])
+        self.assertIn("Your last draft was refused: a digit outside a slot", told[1])     # the second is told why
+
+    def test_a_draft_that_leaves_out_a_slot_is_told_what_it_left_out(self):
+        model = cr.scripted(copy.deepcopy(BASE))
+
+        def drops_one(sent):
+            return cr.code_draft([f"{a}:{b}" for a, b in cr.SLOT.findall(sent.split("\n\n")[0])][1:])
+        with patch.object(cr, "composer_reply", drops_one):
+            rec = self.run_case("ff-acme-e3-baseline", llm=model)
+        self.assertEqual((rec["outcome"], rec["dispatched"]["composer"]), ("stopped", 2))
+        told = [s for r, s in zip(model.roles, model.sent) if r == "composer"]
+        self.assertIn("Your last draft was refused: it leaves out line:notice_end", told[1])
 
     def test_the_command_prints_one_case(self):
         with redirect_stdout(io.StringIO()) as out, patch.object(cr, "offline_corpus", lambda: cr.nullcontext()):
@@ -513,6 +761,222 @@ class TheSwarm(_Pinned):
         text = out.getvalue()
         self.assertTrue(text.startswith("ff-acme-dismissal on arm L+: handed_over"))
         self.assertIn("For the legal reviewer: after a dismissal, s.53(6) may forfeit gratuity", text)
+
+
+@unittest.skipUnless(FRAMEWORKS or REQUIRE, PINS)
+class ThePeopleAndTheSwitch(_Pinned):
+    OPENER = {"email": "payroll1@acme.example", "roles": ["payroll"], "tenant": "acme"}
+
+    def test_a_fact_supplied_later_goes_on_on_the_same_board(self):
+        import case_board
+        from contextlib import ExitStack
+        case = copy.deepcopy(CASES["ff-acme-missing-wage"])
+        later = {**copy.deepcopy(case), "facts": {**case["facts"], "monthly_wage": 52000},
+                 "lines": copy.deepcopy(BASE["lines"])}                 # the scripted reckoner works what it now can
+        for arm, roles in (("swarm", {"case_lead": 2, "handbook_scout": 1, "statute_scout": 1, "reckoner": 2}),
+                           ("lplus", {"agent": 2})):
+            with ExitStack() as stack:
+                board = case_board.Board(case_board.checkpointer(None, stack), arm, corpus=False)
+                self.assertEqual(board.run(case, board.context(case), "start"), ("ran", None))
+                st = board.state(case["tenant"], case["id"])
+                self.assertEqual((st["values"]["status"], st["next"]), ("needs_fact", []))
+                supplied, why = cr.facts_supplied(st["values"]["case"], later)
+                self.assertEqual((supplied, why), ({"monthly_wage": 52000}, None))
+                self.assertEqual(board.run(later, board.context(later), "supply", supplied), ("ran", None))
+                st = board.state(case["tenant"], case["id"])
+                v = st["values"]
+                self.assertEqual((v["status"], st["next"], v["supplied"]), ("audited", ["sign_off"], 1))
+                self.assertEqual({k: v["dispatched"].get(k) for k in roles}, roles, arm)   # no scout sent again
+                self.assertEqual({d["line"]: d["value"] for d in v["derivations"] if d["line"] in ("gratuity",
+                                                                                                  "final_wages")},
+                                 {"gratuity": 240000, "final_wages": 6710}, arm)
+                self.assertIn(("gatekeeper", "facts", "the facts the initiator supplied: monthly_wage"),
+                              [(e["by"], e["zone"], e["what"]) for e in v["events"]])
+                self.assertEqual(board.run(later, board.context(later), "resume", BASE["seats"]["sign_off"][0]),
+                                 ("ran", None))
+                self.assertEqual(board.state(case["tenant"], case["id"])["values"]["status"], "handed_over", arm)
+
+    def departing(self, case, call):
+        plan = cr.template_plan(case)
+        return json.dumps({"steps": plan["steps"][:2] + [{"step": "archivist", "date": case["facts"]["ack_date"]}]
+                           + plan["steps"][2:]})
+
+    def test_a_departing_plan_waits_for_the_initiator_who_approves_or_rejects_it(self):
+        with patch.object(cr, "lead_reply", self.departing):
+            waiting = self.run_case("ff-acme-e3-baseline")
+            self.assertEqual((waiting["outcome"], waiting["model_calls"]), ("awaiting_initiator", 1))
+            self.assertEqual(waiting["review"]["departures"],
+                             ["an Archivist query: which handbook version was in force on 2026-10-05"])
+            case = copy.deepcopy(BASE)
+            case["seats"]["plan_review"] = [{**self.OPENER, "decision": "approve"}]
+            import case_archivist
+
+            async def peer(question, metadata, wait_s):          # the peer's inventory, with no A2A library
+                return {"state": "completed", "task_id": "t1", "text": json.dumps(case_archivist.inventory("acme"))}
+            rec = self.run_case(case["id"], case=case, context={"archivist_send": peer, "archivist_rosters": ["acme"]})
+            self.assertEqual((rec["outcome"], rec["plan_by"], rec["review"]["decided"]),
+                             ("handed_over", "case_lead", "approved"))
+            self.assertEqual((rec["dispatched"]["archivist"], len(rec["inventory"])), (1, 1))   # one A2A task
+            self.assertEqual(rec["inventory"][0]["source"], "a2a:documind_peer")
+            self.assertEqual(rec["inventory"][0]["on"], "2026-10-05")                # the date the initiator approved
+            case["seats"]["plan_review"] = [{**self.OPENER, "email": "payroll2@acme.example", "decision": "approve"},
+                                            {**self.OPENER, "decision": "reject", "reason": "the template will do"}]
+            rec = self.run_case(case["id"], case=case)
+            self.assertEqual([(d["seat"], d["accepted"]) for d in rec["decisions"]][:2],
+                             [("initiator", False), ("initiator", True)])
+            self.assertEqual((rec["outcome"], rec["plan_by"]), ("handed_over", "template"))
+
+    def test_the_kill_switch_drains_the_case_with_its_board_whole(self):
+        reads = []
+
+        def switch():
+            reads.append(1)
+            return "off" if len(reads) > 3 else "on"          # read before open_case, lead, gather: then thrown
+        rec = self.run_case("ff-acme-e3-baseline", casework=switch)
+        self.assertEqual(rec["outcome"], "drained")
+        self.assertIn("the case drained before the reckon step", rec["stop"])
+        self.assertEqual(len(rec["evidence"]), 4)                         # what the scouts found stays on the board
+        self.assertNotIn("reckoner", rec["dispatched"])
+        self.assertIsNone(rec["handover"])
+        off = self.run_case("ff-acme-e3-baseline", casework="off")
+        self.assertEqual((off["outcome"], off["model_calls"]), ("drained", 0))
+
+    def test_shadow_mode_runs_the_case_and_hands_nothing_over(self):
+        rec = self.run_case("ff-acme-e3-baseline", casework="shadow")
+        self.assertEqual((rec["outcome"], rec["handover"]), ("shadowed", None))
+        self.assertEqual(len(rec["shadow"]["key"]), 32)
+        self.assertIn("nothing reaches the payroll queue", rec["stop"])
+
+    def test_the_memo_and_the_letter_go_with_the_hand_over(self):
+        rec = self.run_case("ff-acme-e3-baseline")
+        self.assertIn("Statutory clocks:\n- Wages due by 8 December 2026", rec["memo"])
+        self.assertIn("- payroll approver: approve by payroll2@acme.example", rec["memo"])
+        letter = rec["letter"]
+        self.assertIn("DocuMind's Case Room, an AI system", letter)
+        self.assertIn("payroll2@acme.example, a payroll person, approved it", letter)
+        self.assertIn("Rs 2,40,000", letter)
+        figures = rec["calculations"] + [{"value": c["due"]} for c in rec["clocks"]]
+        self.assertEqual(desk_calc.unsupported(letter, figures, rec["sheet"], *[p["text"] for p in rec["passages"]]),
+                         [])                                              # every figure in it is the board's
+        self.assertEqual(rec["handover"]["memo"], rec["memo"])
+
+    def test_a_late_sign_off_pages_payroll_and_a_blocking_finding_must_be_acknowledged(self):
+        case = copy.deepcopy(BASE)
+        case["seats"]["sign_off"] = [{**case["seats"]["sign_off"][0], "answered_at": "2026-12-09T10:00:00"}]
+        rec = self.run_case(case["id"], case=case)
+        self.assertEqual(rec["outcome"], "handed_over")
+        self.assertEqual(rec["pages"], ["paged payroll: the payroll approver answered on 2026-12-09, after its due "
+                                        "date 2026-12-08"])
+        original = cr.audit
+
+        def flagged(*a, **k):
+            found = original(*a, **k)
+            found["findings"] = found["findings"] + [{"finding": "held_for_clearance", "id": "advocate:held",
+                                                      "to": "payroll_approver", "blocking": True,
+                                                      "text": "pay is held for a clearance form"}]
+            return found
+        case["seats"]["sign_off"] = [case["seats"]["sign_off"][0],
+                                     {**case["seats"]["sign_off"][0], "acknowledged": ["advocate:held"]}]
+        with patch.object(cr, "audit", flagged):
+            rec = self.run_case(case["id"], case=case)
+        self.assertEqual([d["accepted"] for d in rec["decisions"]], [False, True])
+        self.assertIn("until every blocking finding is acknowledged", rec["decisions"][0]["why"])
+
+    def test_a_scout_that_goes_down_is_sent_again_and_the_case_goes_on(self):
+        original, downs = cr.tool_loop, []
+
+        def flaky(llm, role, question, *a, **k):
+            if role == "statute_scout" and not downs:
+                downs.append(role)
+                raise TimeoutError("the search timed out")
+            return original(llm, role, question, *a, **k)
+        with patch.object(cr, "tool_loop", flaky):
+            rec = self.run_case("ff-acme-e3-baseline")
+        self.assertIn(("statute_scout", "role down", False), self.zones(rec, "evidence"))
+        self.assertEqual((rec["dispatched"]["statute_scout"], rec["outcome"]), (2, "handed_over"))
+
+    def test_every_step_is_a_span_with_its_calls_and_no_content(self):
+        from opentelemetry import trace
+        from opentelemetry.sdk.trace import TracerProvider
+        from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+        from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+        exporter = InMemorySpanExporter()
+        provider = trace.get_tracer_provider()
+        if not isinstance(provider, TracerProvider):
+            provider = TracerProvider()
+            trace.set_tracer_provider(provider)
+        provider.add_span_processor(SimpleSpanProcessor(exporter))
+        self.run_case("ff-acme-e3-baseline")
+        spans = {s.name: s for s in exporter.get_finished_spans()}
+        self.assertTrue({"case_room.case", "case_room.lead", "case_room.scout", "case_room.reckon",
+                         "case_room.sign_off", "case_room.hand_over"} <= set(spans))
+        self.assertEqual(spans["case_room.reckon"].attributes["case_room.model_calls"], 7)
+        roots = [s for s in exporter.get_finished_spans() if s.parent is None]
+        self.assertEqual([s.name for s in roots], ["case_room.case"])
+        allowed = {"case_room.arm", "case_room.step", "case_room.role", "case_room.model_calls", "case_room.inr"}
+        self.assertTrue(all(set(s.attributes) <= allowed for s in exporter.get_finished_spans()))
+
+
+@unittest.skipUnless(FRAMEWORKS or REQUIRE, PINS)
+class TheBenchTheAdvocateTheLegalSeat(_Pinned):
+    LEGAL = {"email": "grc1@acme.example", "roles": ["grc_member"], "tenant": "acme", "decision": "decide",
+             "reason": "the grounds the case gives are not s.53(6)'s"}
+
+    def test_a_split_bench_escalates_and_the_legal_reviewer_rules_after_the_pay_now_hand_over(self):
+        unruled = copy.deepcopy(CASES["ff-acme-dismissal"])
+        unruled["seats"].pop("legal")                                   # no one has ruled yet
+        rec = self.run_case(unruled["id"], case=unruled)
+        e = next(x for x in rec["interpretations"] if x["point"] == "gratuity_forfeiture")
+        self.assertEqual((e["status"], sum(e["votes"].values())), ("escalated", 5))      # three to two over five
+        self.assertEqual((rec["outcome"], rec["awaiting"]), ("handed_over", ["legal_reviewer"]))
+        self.assertIn("Escalated to the legal reviewer, who has not ruled yet.", rec["memo"])
+        case = copy.deepcopy(CASES["ff-acme-dismissal"])
+        reading = e["favourable"]
+        case["seats"]["legal"] = [{**self.LEGAL, "reading": "no_such_reading"}, {**self.LEGAL, "reading": reading}]
+        rec = self.run_case(case["id"], case=case)
+        ruled = next(x for x in rec["interpretations"] if x["point"] == "gratuity_forfeiture")
+        self.assertEqual((ruled["status"], ruled["decided"], ruled["decider"]),
+                         ("decided", reading, "grc1@acme.example"))
+        self.assertEqual([(d["seat"], d["accepted"]) for d in rec["decisions"]][-2:],
+                         [("legal_reviewer", False), ("legal_reviewer", True)])
+        self.assertIn(f"Decided by grc1@acme.example: {reading}, because the grounds", rec["memo"])
+        self.assertEqual(rec["awaiting"], [])
+
+    def test_a_unanimous_bench_for_the_employee_adopts_provisionally_and_l_plus_asks_a_person(self):
+        rec = self.run_case("ff-acme-notice-pay-recovery")
+        e = next(x for x in rec["interpretations"] if x["point"] == "notice_pay_recovery")
+        self.assertEqual((e["status"], sum(e["votes"].values())), ("provisional", 2))    # two agree: it stops
+        self.assertEqual(rec["awaiting"], [])
+        self.assertIn("Adopted provisionally: every one of the Bench's 2 samples chose", rec["memo"])
+        self.assertIn("No seat rules on it: the payroll approver's request shows it as provisional.", rec["memo"])
+        # the letter never says a person decided what the Bench adopted: it names the point apart, with no ruling
+        self.assertIn("No model decided a point the law leaves open against you.", rec["letter"])
+        self.assertIn("\n\nAdopted provisionally, in your favour:\n- Recovering unserved notice pay", rec["letter"])
+        self.assertIn("no person has ruled on it.", rec["letter"])
+        self.assertNotIn("Referred to a person:", rec["letter"])
+        lplus = self.run_case("ff-acme-notice-pay-recovery", "lplus")
+        e = next(x for x in lplus["interpretations"] if x["point"] == "notice_pay_recovery")
+        self.assertEqual((e["status"], e["samples"], e["decider"]), ("decided", [], "grc1@acme.example"))
+        self.assertEqual(lplus["human_touches"], rec["human_touches"] + 1)            # L+ has no Bench: a person
+        self.assertNotIn("bench", lplus["dispatched"])
+        self.assertIn("a person did, or will.", lplus["letter"])
+        self.assertIn("\n\nReferred to a person:\n- For the legal reviewer: recovering unserved notice pay",
+                      lplus["letter"])
+
+    def test_the_advocate_blocks_a_deduction_over_half_the_wages_until_it_is_acknowledged(self):
+        rec = self.run_case("ff-acme-damage-deduction")
+        cap = next(f for f in rec["advocacy"] if f["finding"] == "advocate:deductions_cap_fifty_per_cent")
+        self.assertEqual((cap["kind"], cap["to"]), ("blocking", "payroll_approver"))
+        self.assertNotIn("35,000", cap["text"])                                          # never the amount
+        self.assertEqual(rec["outcome"], "handed_over")
+        self.assertIn("unverified", [f.get("label") for f in rec["advocacy"]])           # its adds_advisory fault
+        case = copy.deepcopy(CASES["ff-acme-damage-deduction"])
+        for a in case["seats"]["sign_off"]:
+            a.pop("acknowledged", None)
+        rec = self.run_case(case["id"], case=case)
+        self.assertEqual(rec["outcome"], "awaiting_sign_off")
+        self.assertIn("until every blocking finding is acknowledged: advocate:deductions_cap_fifty_per_cent",
+                      rec["decisions"][-1]["why"])
 
 
 @unittest.skipUnless(FRAMEWORKS or REQUIRE, PINS)

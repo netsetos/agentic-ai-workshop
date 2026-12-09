@@ -1,0 +1,71 @@
+<div class="hero"><div class="hero-inner">
+<div class="hero-crumb">Module 10 &middot; Agent patterns &middot; Lesson 10.12</div>
+<h1>Assemble the Case Room, <span>where %%N_MODEL_W%% model roles and %%N_CODE_W%% code agents carry one full and final settlement on a typed board, a registrar refuses every write without a source, and no model decides against the employee</span></h1>
+<p>A full and final settlement is one employee's last pay: the notice, the leave encashed, the gratuity, the final wages, any deduction someone proposes, and the dates the Labour Codes set for each. The Case Room is the kit's design for carrying one such settlement as a case worked by a team. A Case Lead plans from the company's approved template, two scouts find and quote the clauses and sections side by side, a Reckoner works out every figure with the calculators, a Bench samples a contested point, an Advocate reads the draft from the absent employee's side, and %%N_CODE_W%% code agents keep the door, the clocks, the audit, the board and the budget. People hold %%N_SEATS_W%% seats: the person who opened the case, a legal reviewer and a second payroll person. This page follows one case from its facts to a signed hand-over, offline at Rs 0, and shows the kit's rule at each step, excerpted from its code. It is a read-ahead design page: every number on it is computed from the kit when the page is built or recorded from the kit's own offline runs, and the two live runs are the author's to record.</p>
+<div class="hero-chips"><div class="hero-chip">one case, facts to hand-over</div><div class="hero-chip">%%N_MODEL%% model roles, %%N_CODE%% code agents</div><div class="hero-chip">%%N_ZONES%% zones, one kind of writer each</div><div class="hero-chip">a registrar on every write</div><div class="hero-chip">%%N_SEATS_W%% seats, typed contracts</div><div class="hero-chip">%%BUDGET_CALLS%% calls and Rs %%BUDGET_INR%% a case</div><div class="hero-chip">wages due %%WAGES_DUE%%</div><div class="hero-chip">S, L+ and A*</div><div class="hero-chip">Rs 0 offline</div></div>
+</div></div>
+
+<div class="content">
+
+<div class="toc"><div class="toc-title">On this page</div>
+<ol>
+<li><a href="#s1">What the Case Room is, and the case it carries</a></li>
+<li><a href="#s2">The words: case, fact sheet, board, zone, registrar, treasurer, scout, Bench, Advocate, seat, hand-over, arm</a></li>
+<li><a href="#setup">Before you run anything: set up the shell</a></li>
+<li><a href="#s3">On your lane: the case offline at Rs 0, then on Gemini</a></li>
+<li><a href="#s4">The roster and the board: who may write each zone</a></li>
+<li><a href="#s5">The registrar's rules, and a scout's figure refused</a></li>
+<li><a href="#s6">The plan, the first seat and the Archivist</a></li>
+<li><a href="#s7">A contested point: the Bench samples, the legal reviewer rules</a></li>
+<li><a href="#s8">The Advocate, the second payroll person and the hand-over</a></li>
+<li><a href="#s9">The board kept: a second process resumes the case, and the payroll case read directly</a></li>
+<li><a href="#s10">Failure modes: the stop rules, the switch, the faults and the attacks</a></li>
+<li><a href="#s11">Cost: the treasurer, the slices, and the case priced</a></li>
+<li><a href="#s12">Evals: three arms, the ship rule and the Examiner over A2A</a></li>
+<li><a href="#s13">Next month: what is not known yet, and the cohort's question</a></li>
+<li><a href="#s14">Verify it yourself: the checklist</a></li>
+</ol></div>
+
+<div class="box box-teal"><div class="box-title">In this lesson</div>
+<p>You will learn how the Case Room carries one full and final case: who may write each part of its board, what its registrar refuses, where people decide and what code checks, and how the case ends in a payroll hand-over due two working days after the last working day. Then you will run the case offline at Rs 0, read each rule in the kit's code, and bring one question to the session: which of the %%N_MODEL_W%% model roles would you remove first, and which measurement would let you?</p></div>
+
+<!-- ============================ STEP 1 ============================ -->
+<div class="step" id="s1"><div class="step-n">1</div><div><span class="kicker">Level 0 &middot; Theory</span><h3>What the Case Room is, and the case it carries</h3><p>A team that never hands the case from agent to agent: every role writes to one board, code checks every write, and no model decides against the employee.</p></div></div>
+
+<p><strong>A settlement is a case, not a question.</strong> The Desk of lessons 10.4 and 10.5 answers one question in one turn. A full and final settlement outlives any turn. It draws on the company's handbook, the Labour Codes and the state's own holidays; it involves People Ops, payroll and sometimes a lawyer; and it runs on statutory clocks: the wages within two working days, which the kit counts from the last working day (Code on Wages, 2019, s.17(2)), and the gratuity within thirty days of becoming payable (Code on Social Security, 2020, s.56(3)). The Case Room carries such a case from the facts a payroll person confirms to a hand-over in the payroll queue, signed by a second payroll person, and it leaves a record a reviewer can read line by line: every figure with its calculator, every clause with its quote, every decision with the person who made it.</p>
+
+<p><strong>The case this page follows is <code>ff-acme-e3-baseline</code></strong>, the first of the kit's %%N_CASES%% cases and the one every other case varies. A confirmed E3 at acme, in Karnataka, on %%WAGE%% a month after %%SERVICE%% of service, with %%LEAVE%% days of earned leave, resigns; the resignation is acknowledged in writing on %%ACK%%, and the last working day is %%LWD_DAY%% %%LWD%%. payroll1@acme.example opens the case. The Case Room ends it with %%N_LINES_W%% lines, each worked out by a calculator: the notice ends on %%LWD%% (the handbook's NP-03, sixty days from the acknowledgement), 45 days of leave are encashed (LV-07's cap), the gratuity estimate is %%GRATUITY%% (eight counted years at fifteen days' wages, s.53), the final wages are %%FINAL%% for the four days of December, the wages fall due on %%WAGES_DAY%% %%WAGES_DUE%%, two working days after the last working day on Karnataka's calendar, and the gratuity on %%GRAT_DUE%%. payroll2@acme.example signs, and the payroll case is written.</p>
+
+<p><strong>A swarm here means a board, not a conversation.</strong> No role hands the case to another. Each reads only what it may, and writes one kind of entry to one zone of a typed board: the scouts write evidence, the Reckoner derivations, the composer the draft, people their decisions. Code, the registrar, refuses any write from the wrong writer or without its source, and code, the treasurer, grants each role a slice of the case's budget and never more. There is no group chat and no debate. No model decides a point of law against the employee: the Bench may adopt a reading only when every sample chose the employee's, and no person rules on that one, which the letter says; every other point goes to a person. No model role holds a tool that sends a message or writes anywhere but the board, and nothing reaches payroll without a second payroll person's signature. Ownership passes only to people, at %%N_SEATS_W%% seats.</p>
+
+<p><strong>Every part of it comes from an earlier lesson of this module.</strong> The Reckoner is lesson 10.5's single agent on its checked calculators; the plan is lesson 10.2's plan as data, checked by code before anything runs; the auditor's rule that a note never sources a figure is lesson 10.3's, and so is the Advocate's way of checking a draft in code before any model reads it; the Bench is lesson 10.5's vote, with a split sent to a person; the Archivist is lesson 10.7's A2A hand-off, one task under a contract; and the Archivist's peer hands its model only the tools lesson 10.8's pins allow. What is new is the board that joins them, the people in the seats, and the measurement step 12 makes: the whole team, S, against the same workflow with one agent, L+.</p>
+
+<div class="analogy"><div class="analogy-icon">&#127973;</div><div>
+<p><strong>A patient's chart on a hospital ward.</strong> Nobody carries the patient from desk to desk. The nurse writes the vitals, the doctor the orders, the pharmacist the doses, the lab its results, each in their own section of one chart, and the records officer refuses an entry in the wrong hand or one with no signature behind it. A dose is never written from memory: the pharmacy works it from the order and the weight on the chart. The discharge waits for the consultant's signature and the bill for a second desk, and the insurer's deadline runs whatever the ward is doing.</p>
+<p>The chart is the board, its sections the zones, the records officer the registrar. The pharmacy is the Reckoner on its calculators, the consultant's signature a seat, and the insurer's deadline a statutory clock. The patient, who is not in the room when the chart is written, is the employee, whose floor the Advocate reads for.</p></div></div>
+
+<h4>The case desk: one case on the board, station by station</h4>
+<p>Pick a run, then step through its %%N_STATIONS_W%% stations: the door, the plan, the gathering, the figures, the clocks, the audit and the Bench, the draft and the Advocate, and the seats and the hand-over. Each panel shows what the registrar admitted or refused there (<code>ok</code> or <code>NO</code>, the writer, the zone, the write) and what the board then held. The first run is the case this page follows. The next four are the same machinery on four turns of events, built the way the kit's own tests and suites build them: a plan that departs from the template, a scout's quote rewritten in transit, a contested point the Bench splits on, and a deduction above the legal cap. The last is the same case on L+, one agent in the same workflow. Every panel is the kit's own record of an offline run (<code>case_room.record()</code>), made when this page was built at Rs 0; node then ran the page's script on all %%N_PANELS%% panels, and each had to draw exactly what Python drew.</p>
+
+<div class="diagram cr" id="desk">
+<div class="dg-title">The case desk - the Case Room's board, one run at a time</div>
+<label class="cr-l">The run<select id="cr-case">%%CR_OPTIONS%%</select></label>
+<div class="cr-steps">%%CR_BUTTONS%%</div>
+<div class="cr-panel" id="cr-panel" aria-live="polite">%%CR_PANEL%%</div>
+<p class="cr-out" id="cr-out">%%CR_OUT%%</p>
+<p class="dg-cap">The events are the registrar's, in the order they were written; the figures, clocks, statements, memos and letters are the board's own. The model calls and rupees are the scripted model's own count, four characters a token priced as <code>%%MODEL_ID%%</code>: nothing was billed. Passage numbers in a scout's event are that scout's own search results; the numbers in a statement are the board's.</p>
+</div>
+
+<div class="box box-amber"><div class="box-title">What the desk is not</div>
+<p>It is not a lane. One scripted model plays every role offline and follows the case: the lead writes the template's plan, a scout quotes the sentence that holds each find, the Reckoner calls each line's calculator, the Bench votes the reading the kit's code acts on, and a case's scripted faults strike the role that does that duty. The cases were drafted by a model, and no person has reviewed one yet: whatever they show is indicative. In the run whose plan departs, the Archivist's peer is a stand-in in the same process, answering from the kit's corpus inventory with no A2A library, as the kit's tests have it: no run on this page sends the Archivist's task over A2A. Step 12's A2A is a different hop, the Examiner calling the Case Room's own face. Step 3's live runs are the author's to record.</p></div>
+
+<!-- ============================ STEP 2 ============================ -->
+<div class="step" id="s2"><div class="step-n">2</div><div><span class="kicker">Level 1 &middot; Definitions</span><h3>The words: case, fact sheet, board, zone, registrar, treasurer, scout, Bench, Advocate, seat, hand-over, arm</h3><p>Each row with where it lives in the kit, or the value it takes on this case.</p></div></div>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>Word</th><th>Meaning</th><th>In the kit</th></tr></thead>
+<tbody>
+%%DEF_TABLE%%
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<p>Two of these words carry the design. A <strong>zone</strong> has one kind of writer, so no model can put a figure where a calculator's belongs, and no model can sign. A <strong>seat</strong> is a contract, not a button: it names who may answer, with what decisions and by when, and code refuses any other answer before the board takes it. Everything else on this page is one of those two ideas, applied to a step of the case.</p>

@@ -85,6 +85,10 @@ jobs:
       # (lesson 10.2). test_agent_shapes.py's two ADK desks in a ping-pong, stopped by a transfer cap (lesson 10.7).
       # test_case_room.py's the Case Room (after Module 10, Phase 1): one full and final case carried by a team of
       # agents on a typed board, offline, its three arms on a scripted model (commands/case_room.py; make case-eval).
+      # test_ff_calc.py's its rupee calculators and the states' calendars through the Case Room's calculator tools,
+      # test_case_bench.py's its Bench and Advocate (Phase 2), test_case_attacks.py's its fault and attack suites and
+      # the compliance sweep (Phase 3; make case-attacks, make case-sweep), test_case_worker.py's its board kept on the
+      # checkpointer and its casework worker (Phase 3; make casework-local, after the SQLite pin above).
       - name: Kit - the chat brains, in the chat image's pins
         working-directory: deploy
         run: |
@@ -113,6 +117,10 @@ jobs:
           DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_adk_planner.py -v
           DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_agent_shapes.py -v
           DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_case_room.py -v
+          DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_ff_calc.py -v
+          DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_case_bench.py -v
+          DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_case_attacks.py -v
+          DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_case_worker.py -v
           /tmp/chat-venv/bin/pip install -q "$(grep -E '^PyJWT' services/frontend/requirements.txt)"   # the UI's own pin, for its IAP check
           DOCUMIND_REQUIRE_LIBS=1 /tmp/chat-venv/bin/python -m unittest commands/tests/test_ui_auth.py -v
 
@@ -133,6 +141,16 @@ jobs:
           DOCUMIND_REQUIRE_LIBS=1 /tmp/agent-venv/bin/python -m unittest commands/tests/test_a2a_peer.py -v
           DOCUMIND_REQUIRE_LIBS=1 /tmp/agent-venv/bin/python -m unittest commands/tests/test_pins.py -v
           DOCUMIND_REQUIRE_LIBS=1 /tmp/agent-venv/bin/python -m unittest commands/tests/test_attack_agents.py -v
+
+      # test_case_a2a.py's the Case Room's A2A face, its Archivist and the Examiner (after Module 10, Phase 3): the face
+      # is an A2A server (a2a-sdk's http-server extra) and the Archivist's test runs the kit's own peer (google-adk's
+      # mcp extra), so it needs the chat image's pins and the peer's, which resolve together, in a venv of their own.
+      - name: Kit - the Case Room's A2A face, in the chat and peer images' pins
+        working-directory: deploy
+        run: |
+          python -m venv /tmp/case-a2a-venv
+          /tmp/case-a2a-venv/bin/pip install -q -r services/chat/requirements.txt -r services/agent/requirements.txt
+          DOCUMIND_REQUIRE_LIBS=1 /tmp/case-a2a-venv/bin/python -m unittest commands/tests/test_case_a2a.py -v
 
       # Model Armor's verdict (workshop lesson 4.8): test_guard_verdict.py builds google-cloud-modelarmor's own response
       # types, so it needs the library, at the version services/rag-api/requirements.txt pins. The shared interpreter

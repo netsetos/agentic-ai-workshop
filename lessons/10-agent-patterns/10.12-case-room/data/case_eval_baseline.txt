@@ -1,0 +1,35 @@
+ff-acme-e3-baseline on arm S: handed_over (achieved: signed by a second payroll person)
+  16 model calls, Rs 3.3447 (the script's tokens at list price: nothing is billed); plan by case_lead; dispatched {"case_lead": 1, "handbook_scout": 1, "statute_scout": 1, "reckoner": 1, "composer": 1, "advocate": 1}
+  ok              gatekeeper -> facts       the fact sheet
+  ok               case_lead -> plan        plan 1
+  ok          handbook_scout -> evidence    NP-03 from passage 1
+  ok          handbook_scout -> evidence    LV-07 from passage 3
+  ok           statute_scout -> evidence    gratuity_rate from passage 2
+  ok           statute_scout -> evidence    wages_s17_2 from passage 6
+  ok                reckoner -> derivations notice_end: notice_end
+  ok                reckoner -> derivations leave_encashed: encashable_days
+  ok                reckoner -> derivations gratuity: gratuity_estimate
+  ok                reckoner -> derivations final_wages: final_wages
+  ok                reckoner -> derivations wages_due: wages_deadline
+  ok                reckoner -> derivations gratuity_due: gratuity_due
+  ok                composer -> draft       draft 1
+  ok                 auditor -> draft       the filled draft
+  ok   seat:payroll_approver -> decisions   approve by payroll2@acme.example
+  ok               registrar -> handover    payroll case 85a4646f1ba4e0e6688cbd970bb0a7a8
+  lines: notice_end due, leave_encashed due, gratuity due, final_wages due, wages_due due, gratuity_due due
+  clock wages_due: 2026-12-08 (Code on Wages, 2019, s.17(2))
+  clock gratuity_due: 2027-01-03 (Code on Social Security, 2020, s.56(3))
+
+Full and final settlement statement.
+
+The settlement, line by line:
+- Last day of notice: 4 December 2026 [1] (NP-03)
+- Earned leave encashed on exit: 45 days [2] (LV-07)
+- Gratuity, an estimate: Rs 2,40,000 [3] (Code on Social Security, 2020, s.53(1), s.53(2), s.53 Explanation 3, s.53(3))
+- Final wages for the last month: Rs 6,710 [4] (Code on Wages, 2019, s.16, s.17(2))
+
+Due dates:
+- Wages due by 8 December 2026 [4] (Code on Wages, 2019, s.17(2); counted on Karnataka's public holidays for 2026).
+- Gratuity due by 3 January 2027 (Code on Social Security, 2020, s.56(3)).
+
+  handed over to payroll as 85a4646f1ba4e0e6688cbd970bb0a7a8, signed by payroll2@acme.example

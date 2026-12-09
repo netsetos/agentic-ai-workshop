@@ -147,13 +147,13 @@ kit-only checkout: no curriculum notebooks under Module */ - nothing to extract 
   DocuMind AI — Tier-A offline dry run
   ------------------------------------------------------------
   [SKIP] extract       kit-only checkout (the learner repo): deploy/ is the extracted tree, nothing to compare  (Ns)
-  [PASS] py_compile    150 python files parse  (Ns)
+  [PASS] py_compile    160 python files parse  (Ns)
   [PASS] imports       all local imports resolve  (Ns)
   [PASS] shared-deps   every google.cloud client a shared module opens is pinned by its importers  (Ns)
-  [PASS] requirements  11 files, all deps pinned  (Ns)
-  [PASS] pins          30 shared packages agree across 12 files  (Ns)
-  [PASS] dockerfile    11 services have a Dockerfile  (Ns)
-  [WARN] copy-paths    10 of 11 Dockerfiles resolve; needs a later lesson's artefact: slm: build/ (11.4's make deploy-slm writes services/slm/build/ (the GGUF and the Modelfile the image copies); gitignored, so absent in a fresh checkout)  (Ns)
+  [PASS] requirements  12 files, all deps pinned  (Ns)
+  [PASS] pins          37 shared packages agree across 13 files  (Ns)
+  [PASS] dockerfile    12 services have a Dockerfile  (Ns)
+  [WARN] copy-paths    11 of 12 Dockerfiles resolve; needs a later lesson's artefact: slm: build/ (11.4's make deploy-slm writes services/slm/build/ (the GGUF and the Modelfile the image copies); gitignored, so absent in a fresh checkout)  (Ns)
   [SKIP] terraform     terraform not on PATH (CI runs it)  (Ns)
   [SKIP] tflint        tflint not on PATH (optional)  (Ns)
   [SKIP] docker        docker not on PATH (CI builds images)  (Ns)
@@ -221,13 +221,13 @@ kit-only checkout: no curriculum notebooks under Module */ - nothing to extract 
   DocuMind AI — Tier-A offline dry run
   ------------------------------------------------------------
   [SKIP] extract       kit-only checkout (the learner repo): deploy/ is the extracted tree, nothing to compare  (Ns)
-  [PASS] py_compile    150 python files parse  (Ns)
+  [PASS] py_compile    160 python files parse  (Ns)
   [PASS] imports       all local imports resolve  (Ns)
   [PASS] shared-deps   every google.cloud client a shared module opens is pinned by its importers  (Ns)
-  [PASS] requirements  11 files, all deps pinned  (Ns)
-  [PASS] pins          30 shared packages agree across 12 files  (Ns)
-  [PASS] dockerfile    11 services have a Dockerfile  (Ns)
-  [WARN] copy-paths    10 of 11 Dockerfiles resolve; needs a later lesson's artefact: slm: build/ (11.4's make deploy-slm writes services/slm/build/ (the GGUF and the Modelfile the image copies); gitignored, so absent in a fresh checkout)  (Ns)
+  [PASS] requirements  12 files, all deps pinned  (Ns)
+  [PASS] pins          37 shared packages agree across 13 files  (Ns)
+  [PASS] dockerfile    12 services have a Dockerfile  (Ns)
+  [WARN] copy-paths    11 of 12 Dockerfiles resolve; needs a later lesson's artefact: slm: build/ (11.4's make deploy-slm writes services/slm/build/ (the GGUF and the Modelfile the image copies); gitignored, so absent in a fresh checkout)  (Ns)
   [SKIP] terraform     terraform not on PATH (CI runs it)  (Ns)
   [SKIP] tflint        tflint not on PATH (optional)  (Ns)
   [SKIP] docker        docker not on PATH (CI builds images)  (Ns)
@@ -274,6 +274,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_0.2_Local_Environment_WIX.html`. All 39 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `594d2c7c68d214d7e4283d448fdeef74fd783ae4`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_0.2_Local_Environment_WIX.html`. All 39 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `85e2202e72428915b7e756ed7b78580c0a2044a3`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

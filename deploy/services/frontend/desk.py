@@ -30,6 +30,11 @@ else: shared/roles.py allows only the case desk then. The routed Desk's answers 
 routed_half(), which desk_page() reaches only for an employee while desk_route is on or single; with desk_route off or
 shadow, the page is the case half alone.
 
+A case the Case Room carries (after Module 10) shows, under Your cases and in the inbox, where the casework worker
+has it: its stage, how far it has come in counts, why it stopped, and the payroll case it was handed over as
+(shared/cases.py's "casework" view). The payroll case it hands over shows the signed settlement: who signed it, what is
+paid now and what waits for a ruling, its clocks and the statement. Both come from the service, shown as text.
+
 Every call goes to the chat service with chat.py's _headers(CHAT_URL): the UI's own ID token for Cloud Run, and the
 person's IAP assertion forwarded, so the service decides who is asking and for which company, never this page. The page
 holds none of shared/desk_law.py's wording: the fixed replies, the clocks and the law a case rests on are shown as the
@@ -86,6 +91,18 @@ START = {"grievance": "Raise a grievance", "privacy_request": "Make a personal d
          "human_requested": "Ask for a person"}
 STATUS = {"draft": "Not sent yet", "open": "Sent", "acknowledged": "Seen by the team", "in_progress": "Being worked on",
           "resolved": "Resolved", "closed": "Closed", "withdrawn": "Withdrawn"}
+# services/casework/worker.STAGES: where the Case Room has a case, in plain words.
+CASEWORK_STAGES = {
+    "queued": "Waiting to start", "working": "Being worked out",
+    "awaiting_sign_off": "Waiting for a second payroll person to sign", "drained": "Paused",
+    "switched_off": "Paused: casework is off for this company",
+    "shadow": "Worked out in shadow mode: nothing was handed over",
+    "failed": "Could not be worked out: People Ops is told",
+    "ended": "Ended", "handed_over": "Handed over to payroll", "rejected": "Sent back at the sign-off",
+    "withdrawn": "Withdrawn: the resignation was withdrawn", "stopped": "Stopped: a person looks at it",
+    "needs_fact": "Waiting for a fact from the person who opened it",
+    "unachievable": "Cannot be worked out from the company's documents: People Ops is told",
+    "paused_gate": "Paused for People Ops", "refused": "Refused at the front door"}
 MOVE = {"acknowledged": "Acknowledged (we have seen it)", "in_progress": "In progress", "resolved": "Resolved",
         "closed": "Closed"}
 # shared/cases.NEXT: the moves a queue may make from each status.
@@ -291,11 +308,74 @@ def _target(case: dict) -> None:
         st.caption(_md(line))
 
 
+def _count(pair) -> tuple[int, int] | None:
+    """A progress count from the service, [done, of], or None when it sent something else."""
+    if isinstance(pair, list) and len(pair) == 2 and all(isinstance(n, int) and not isinstance(n, bool) for n in pair):
+        return pair[0], pair[1]
+    return None
+
+
+def _casework_lines(case: dict) -> list[str]:
+    """Where the Case Room has a case (its "casework" view, which the casework worker writes): the stage, how far it
+    has come in counts, why it stopped, and the payroll case it was handed over as. Counts and the board's own words:
+    never a fact or a figure of the case."""
+    cw = case.get("casework") if isinstance(case.get("casework"), dict) else None
+    if cw is None:
+        return []
+    stage = _word(cw.get("stage"))
+    out = [f"**The Case Room:** {_md(CASEWORK_STAGES.get(stage, 'Being worked out'))}"
+           + (f" (as of {_when(cw['updated_at'])})" if _when(cw.get("updated_at")) else "")]
+    p = cw.get("progress") if isinstance(cw.get("progress"), dict) else {}
+    lines, finds = _count(p.get("lines")), _count(p.get("finds"))
+    parts = ([f"{lines[0]} of {lines[1]} lines"] if lines else []) + (
+        [f"{finds[0]} of {finds[1]} clauses and sections found"] if finds else [])
+    if parts:
+        out.append("**Worked out so far:** " + ", ".join(parts))
+    if cw.get("stop") and stage not in ("handed_over", "shadow", "working", "queued"):
+        out.append(f"**Why:** {_md(cw['stop'])}")
+    handover = cw.get("handover") if isinstance(cw.get("handover"), dict) else {}
+    if handover.get("written") and CASE_ID.match(str(handover.get("key") or "")):
+        out.append(f"**Handed over to payroll as:** case reference {_ref({'case_id': handover['key']})}")
+    return out
+
+
+def _settlement_lines(case: dict) -> list[str]:
+    """The signed settlement a payroll case carries (the Case Room's hand-over): who signed it, what is paid now and
+    what waits for a ruling, its clocks, and the statement as the Case Room wrote it."""
+    s = case.get("settlement") if isinstance(case.get("settlement"), dict) else None
+    if s is None:
+        return []
+    def words(items) -> str:
+        return ", ".join(_md(i.replace("_", " ")) for i in _list(items) if isinstance(i, str))
+
+    out = [f"**Settlement signed by:** {_md(s.get('signed_by'))}"]
+    if words(s.get("pay_now")):
+        out.append(f"**Paid now:** {words(s.get('pay_now'))}")
+    if words(s.get("dispute")):
+        out.append(f"**Waits for a ruling:** {words(s.get('dispute'))}")
+    for c in _list(s.get("clocks")):
+        if isinstance(c, dict) and _word(c.get("clock")) and c.get("due"):
+            out.append(f"**{_md(c['clock'].replace('_', ' ').capitalize())}:** by {_md(c['due'])}"
+                       + (f" ({_md(c['cites'])})" if _word(c.get("cites")) else ""))
+    if _word(s.get("statement")):
+        out.append("**The statement:**  \n" + _md(s["statement"]))
+    return out
+
+
+def _case_room(case: dict) -> None:
+    """The Case Room's lines for a case, when it carries any: its progress, and the settlement it handed over."""
+    lines = _casework_lines(case) + _settlement_lines(case)
+    if lines:
+        st.markdown("  \n".join(lines))
+
+
 def _person_view(case: dict) -> None:
-    """A case as the person who raised it reads it: who has it, the target date and its clock, and the law."""
+    """A case as the person who raised it reads it: who has it, the target date and its clock, the Case Room's lines,
+    and the law."""
     for line in _owner_lines(case):
         st.markdown(line)
     _target(case)
+    _case_room(case)
     basis = [b for b in _list(case.get("basis")) if isinstance(b, dict)]
     if basis:
         st.markdown("**The law it rests on:**  \n" + "  \n".join(
@@ -589,6 +669,7 @@ def inbox_section(rows, email: str, roles) -> None:
                 lines.append(f"**Last working day:** {_md(c['last_working_day'])}")
             st.markdown("  \n".join(lines))
             _target(c)
+            _case_room(c)
             if c.get("summary"):
                 st.markdown("**In their words:**  \n" + _md(c["summary"]))
             nxt = NEXT.get(_word(c.get("status")))

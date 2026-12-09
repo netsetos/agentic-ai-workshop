@@ -6,7 +6,7 @@ tree on every pull request. **Named in**: a lesson page names the file (a comman
 Lesson numbers are the Agents Workshop's (course-manifest.json). A file with neither is not yet explained
 by a lesson; its own docstring, README.md and UNOWNED.md are where it is described.
 
-1674 files; 235 quoted by a lesson, 349 shown or named by one.
+1717 files; 244 quoted by a lesson, 370 shown or named by one.
 
 | File | Kind | Quoted in | Named in |
 |---|---|---|---|
@@ -26,7 +26,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `capstone/templates/RUNBOOK.md` | doc | - | 11.8 |
 | `cloudbuild.yaml` | config | 0.3, 11.1 | B.1, 0.5, 3.6, 5.3, 9.3 |
 | `commands/agent-drill.sh` | code | 10.7 | - |
-| `commands/agent-turn.sh` | code | - | 10.1, 10.2, 10.3, 10.5 |
+| `commands/agent-turn.sh` | code | - | 10.1, 10.2, 10.3, 10.5, 10.12 |
 | `commands/agent_patterns.py` | code | 10.1, 10.2, 10.3 | - |
 | `commands/agent_shapes.py` | code | 10.7 | - |
 | `commands/agent_turn.py` | code | 10.2, 10.3 | - |
@@ -35,7 +35,16 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `commands/bq-views-when-ready.sh` | code | - | - |
 | `commands/build-access.sh` | code | - | - |
 | `commands/capstone_check.py` | code | 11.8 | - |
-| `commands/case_room.py` | code | - | - |
+| `commands/case-examiner.sh` | code | - | - |
+| `commands/case_a2a.py` | code | - | 10.12 |
+| `commands/case_archivist.py` | code | 10.12 | - |
+| `commands/case_bench.py` | code | 10.12 | - |
+| `commands/case_board.py` | code | 10.12 | - |
+| `commands/case_examiner.py` | code | - | 10.12 |
+| `commands/case_room.py` | code | 10.12 | - |
+| `commands/case_seats.py` | code | 10.12 | - |
+| `commands/case_sweep.py` | code | - | - |
+| `commands/case_tools.py` | code | - | 10.12 |
 | `commands/check-firestore-fallback.py` | code | 2.4, 11.4 | 1.4 |
 | `commands/check-hybrid-plumbing.sh` | code | - | - |
 | `commands/check_callers.py` | code | 10.7 | - |
@@ -50,8 +59,8 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `commands/handoff.sh` | code | - | - |
 | `commands/incident-drill.sh` | code | 10.11 | 11.8 |
 | `commands/infrastructure.py` | code | 0.1, 0.3, 0.4, 11.1 | 0.5, 1.8, 5.6, 10.4, 11.5 |
-| `commands/ingest-one.sh` | code | 8.1 | 0.4, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
-| `commands/lane.py` | code | 0.3, 0.4, 0.5, 3.9, 4.6, 5.3 | 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 4.1, 4.2, 4.3, 4.4, 4.5, 4.7, 4.8, 4.9, 5.1, 5.2, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
+| `commands/ingest-one.sh` | code | 8.1 | 0.4, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
+| `commands/lane.py` | code | 0.3, 0.4, 0.5, 3.9, 4.6, 5.3 | 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 4.1, 4.2, 4.3, 4.4, 4.5, 4.7, 4.8, 4.9, 5.1, 5.2, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
 | `commands/lesson-12.1.sh` | code | 0.3 | 0.1, 0.5 |
 | `commands/lesson-12.2.sh` | code | 2.5, 3.9, 4.6 | 0.3, 4.4, 4.7, 5.6, 10.4, 11.6, 11.7 |
 | `commands/lesson-12.3.sh` | code | - | 0.3, 11.7 |
@@ -66,7 +75,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `commands/managed_peer.py` | code | 10.9 | - |
 | `commands/managed_peer_agent.py` | code | 10.9 | - |
 | `commands/pin_tools.py` | code | 10.8 | - |
-| `commands/poison.sh` | code | 1.5 | 0.4, 1.1, 1.2, 1.3, 1.4, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
+| `commands/poison.sh` | code | 1.5 | 0.4, 1.1, 1.2, 1.3, 1.4, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
 | `commands/prompt_pin.py` | code | 3.6 | 12.4 |
 | `commands/ralph.py` | code | 10.10 | - |
 | `commands/ralph/Dockerfile` | code | 10.10 | - |
@@ -80,11 +89,11 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `commands/ralph/settings.json` | config | 10.10 | - |
 | `commands/ralph/spec.md` | doc | - | - |
 | `commands/ralph/statute.md` | doc | 10.10 | - |
-| `commands/reindex.sh` | code | 1.6, 8.4 | 0.4, 1.1, 1.2, 1.3, 1.4, 1.5, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
+| `commands/reindex.sh` | code | 1.6, 8.4 | 0.4, 1.1, 1.2, 1.3, 1.4, 1.5, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
 | `commands/release.py` | code | 11.1, 11.2, 11.3 | 11.7 |
 | `commands/remediate.py` | code | 10.11 | - |
 | `commands/review_diff.py` | code | 10.10 | - |
-| `commands/session-restart.sh` | code | 0.2, 0.4 | 0.5, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
+| `commands/session-restart.sh` | code | 0.2, 0.4 | 0.5, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
 | `commands/tests/capstone_fork/ARCHITECTURE.md` | doc | - | - |
 | `commands/tests/capstone_fork/COST-MODEL.md` | doc | - | - |
 | `commands/tests/capstone_fork/FAILURE-MODES.md` | doc | - | 11.8 |
@@ -109,7 +118,11 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `commands/tests/test_attack_agents.py` | code | - | - |
 | `commands/tests/test_capstone_check.py` | code | - | 11.8 |
 | `commands/tests/test_capstone_templates.py` | code | - | 11.8 |
+| `commands/tests/test_case_a2a.py` | code | - | - |
+| `commands/tests/test_case_attacks.py` | code | - | - |
+| `commands/tests/test_case_bench.py` | code | - | - |
 | `commands/tests/test_case_room.py` | code | - | - |
+| `commands/tests/test_case_worker.py` | code | - | - |
 | `commands/tests/test_cases.py` | code | - | 5.6 |
 | `commands/tests/test_chat_brains.py` | code | - | 5.4, 5.7 |
 | `commands/tests/test_chat_limits.py` | code | - | 5.5 |
@@ -123,6 +136,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `commands/tests/test_desk_rules.py` | code | - | 5.6, 5.8 |
 | `commands/tests/test_doc_types.py` | code | - | - |
 | `commands/tests/test_document_embeddings.py` | code | - | 0.5, 1.3 |
+| `commands/tests/test_ff_calc.py` | code | - | - |
 | `commands/tests/test_gate_prompt.py` | code | - | - |
 | `commands/tests/test_gateway_config.py` | code | - | - |
 | `commands/tests/test_gchat.py` | code | - | 10.4 |
@@ -163,7 +177,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `commands/thread_replay.py` | code | 6.8 | - |
 | `commands/vector-status.sh` | code | 1.4 | 0.3, 2.4 |
 | `commands/verify-vector-index.py` | code | - | 0.5, 1.4, 11.4 |
-| `commands/wait-vectors.sh` | code | - | 0.4, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
+| `commands/wait-vectors.sh` | code | - | 0.4, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
 | `commands/window_check.py` | code | - | 6.9 |
 | `evals/README.md` | doc | - | 0.2, 4.8 |
 | `evals/ablate.py` | code | 2.2, 2.5, 7.4 | 2.3, 4.3, 11.4 |
@@ -179,8 +193,10 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `evals/build_media.py` | code | - | 7.5 |
 | `evals/build_routes.py` | code | - | 10.4 |
 | `evals/cache_threshold.py` | code | 4.1, 6.4 | - |
-| `evals/case_eval.py` | code | - | - |
-| `evals/combine.py` | code | 10.5 | - |
+| `evals/case_attacks.jsonl` | data | - | 10.12 |
+| `evals/case_attacks.py` | code | - | 10.12 |
+| `evals/case_eval.py` | code | 10.12 | - |
+| `evals/combine.py` | code | 10.5 | 10.12 |
 | `evals/corpus/acme/annual_report_2026.md` | data | - | - |
 | `evals/corpus/acme/annual_report_2026_fig3.png` | data | - | - |
 | `evals/corpus/acme/cgst_act_2017.md` | data | - | 2.3, 3.4 |
@@ -243,7 +259,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `evals/desk/queues.globex.json` | config | - | 10.4 |
 | `evals/desk/queues.zeta.json` | config | - | 10.4 |
 | `evals/fetch_real.py` | code | - | 0.2 |
-| `evals/ff_cases.jsonl` | data | - | - |
+| `evals/ff_cases.jsonl` | data | - | 10.12 |
 | `evals/golden.jsonl` | data | B.5, 0.2, 3.1 | B.1, 0.4, 1.6, 2.5, 2.6, 3.2, 4.1, 4.2, 4.3, 6.4, 9.4, 11.2, 11.3, 11.8, 12.1, 12.2, 12.3, 12.4 |
 | `evals/improve.py` | code | 12.4 | - |
 | `evals/judge.py` | code | 3.9, 4.2, 4.3, 4.4, 4.5, 12.3 | - |
@@ -251,7 +267,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `evals/make_evalset.py` | code | 4.1 | - |
 | `evals/make_trainset.py` | code | 3.3, 3.9, 12.1 | 3.2, 3.6, 12.2, 12.4 |
 | `evals/manifest.json` | config | - | 5.2, 10.1, 10.4, 11.2, 11.3, 12.4 |
-| `evals/paired.py` | code | 10.5 | 3.2, 10.1, 10.2, 10.3 |
+| `evals/paired.py` | code | 10.5, 10.12 | 3.2, 10.1, 10.2, 10.3 |
 | `evals/paraphrases.jsonl` | data | 6.4 | 2.5, 4.1 |
 | `evals/prompt_bench.py` | code | 3.1, 3.2, 3.3, 3.6 | - |
 | `evals/real_sources.json` | config | - | 0.2, 11.8 |
@@ -266,6 +282,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `evals/sft/documind_sft_v1.chat.jsonl` | data | - | - |
 | `evals/sft/documind_sft_v1.manifest.json` | data | - | - |
 | `evals/sft/documind_sft_v1.vertex.jsonl` | data | - | - |
+| `evals/sweep_key.jsonl` | data | - | - |
 | `evals/tests/judge_fixtures/capture.ndjson` | other | - | - |
 | `evals/tests/judge_fixtures/judge_set.json` | config | - | - |
 | `evals/tests/judge_fixtures/labels.FX1.csv` | data | - | - |
@@ -304,13 +321,13 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `mk/README.md` | doc | - | - |
 | `mk/agents.mk` | code | 0.3, 3.2, 5.8, 10.1, 10.2, 10.3, 10.5, 10.8 | 10.4 |
 | `mk/capstone.mk` | code | 11.8 | - |
-| `mk/casework.mk` | code | - | - |
+| `mk/casework.mk` | code | 0.3, 10.12 | - |
 | `mk/coding.mk` | code | - | 10.10 |
 | `mk/evaluation.mk` | code | 4.5, 4.9 | 10.8 |
 | `mk/generation.mk` | code | 3.1, 3.2, 3.3, 3.6, 12.4 | - |
-| `mk/ingestion.mk` | code | 0.3, 0.5, 1.3, 1.5, 2.4 | 0.4, 1.1, 1.2, 1.4, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
+| `mk/ingestion.mk` | code | 0.3, 0.5, 1.3, 1.5, 2.4 | 0.4, 1.1, 1.2, 1.4, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
 | `mk/lane.mk` | code | - | - |
-| `mk/lifecycle.mk` | code | 1.7, 1.8 | 0.4, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
+| `mk/lifecycle.mk` | code | 1.7, 1.8 | 0.4, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
 | `mk/managed.mk` | code | 10.9 | - |
 | `mk/memory.mk` | code | 6.1, 6.8, 6.9 | - |
 | `mk/operations.mk` | code | 10.11, 11.7 | - |
@@ -336,28 +353,34 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `services/admin/dlp.py` | code | - | - |
 | `services/admin/requirements.txt` | config | - | B.1 |
 | `services/agent/Dockerfile` | code | - | 0.5, 10.6, 10.9 |
-| `services/agent/agent.py` | code | 10.6, 10.7, 10.8 | 10.9 |
+| `services/agent/agent.py` | code | 10.6, 10.7, 10.8 | 10.9, 10.12 |
 | `services/agent/chain.py` | code | 10.7 | 10.9 |
 | `services/agent/pins.py` | code | 10.8 | 10.9 |
 | `services/agent/requirements.txt` | config | - | B.1, 10.6, 10.8, 10.9 |
 | `services/agent/tool_pins.json` | config | 10.8 | 10.9 |
+| `services/casework/Dockerfile` | code | - | - |
+| `services/casework/leases.py` | code | - | - |
+| `services/casework/main.py` | code | - | 10.12 |
+| `services/casework/requirements.txt` | config | - | B.1 |
+| `services/casework/store.py` | code | - | - |
+| `services/casework/worker.py` | code | 10.12 | - |
 | `services/chat/Dockerfile` | code | - | 0.5 |
 | `services/chat/agent.py` | code | 0.2, 5.1, 5.4, 5.5, 5.6, 5.7, 5.8, 6.5, 6.6, 6.7, 10.8, 10.11 | 4.6, 11.7 |
-| `services/chat/approval.py` | code | 5.8 | - |
+| `services/chat/approval.py` | code | 5.8 | 10.12 |
 | `services/chat/approval_routes.py` | code | 5.8 | - |
 | `services/chat/brains.py` | code | 0.2, 5.1, 5.4, 5.5, 5.7, 5.8, 6.1, 6.5, 6.6, 6.8, 6.9, 10.2, 10.7 | 10.1, 12.4 |
 | `services/chat/context_window.py` | code | 6.9 | - |
 | `services/chat/delegation.py` | code | 10.4 | - |
 | `services/chat/desk.py` | code | B.1, 5.6, 6.9, 10.4, 10.5 | - |
-| `services/chat/desk_agent.py` | code | 6.1, 10.1, 10.3, 10.5, 10.8 | 10.2, 10.4 |
+| `services/chat/desk_agent.py` | code | 6.1, 10.1, 10.3, 10.5, 10.8 | 10.2, 10.4, 10.12 |
 | `services/chat/desk_graph.py` | code | 6.9, 10.4, 10.5 | - |
 | `services/chat/desk_overdue.py` | code | 5.6 | - |
 | `services/chat/desk_router.py` | code | 3.2, 10.4 | 10.11 |
 | `services/chat/desk_routes.py` | code | 3.2, 10.4 | - |
-| `services/chat/limits.py` | code | 5.1, 5.5, 5.7, 6.1, 6.8, 10.11, 11.7 | 10.2, 10.7 |
+| `services/chat/limits.py` | code | 5.1, 5.5, 5.7, 6.1, 6.8, 10.11, 11.7 | 10.2, 10.7, 10.12 |
 | `services/chat/migrate.py` | code | 6.6 | 0.5 |
-| `services/chat/peer.py` | code | 10.7 | - |
-| `services/chat/requirements-local.txt` | config | - | 0.2, 5.8, 10.8 |
+| `services/chat/peer.py` | code | 10.7 | 10.12 |
+| `services/chat/requirements-local.txt` | config | - | 0.2, 5.8, 10.8, 10.12 |
 | `services/chat/requirements.txt` | config | B.1 | 0.2, 5.8, 6.1, 10.4, 10.8 |
 | `services/chat/tools.py` | code | 5.1, 5.4, 5.5, 5.7, 6.1, 10.8 | 10.1, 10.2, 10.3, 10.7 |
 | `services/frontend/.streamlit/config.toml` | config | - | - |
@@ -400,7 +423,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `services/ingest/parser.py` | code | 1.2 | - |
 | `services/ingest/reconcile.py` | code | 1.7, 1.8, 2.4, 5.8, 7.4, 8.1, 8.2, 8.3, 8.4 | 1.3 |
 | `services/ingest/relabel.py` | code | 10.4 | - |
-| `services/ingest/requirements.txt` | config | - | B.1, 0.2, 0.4, 0.5, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
+| `services/ingest/requirements.txt` | config | - | B.1, 0.2, 0.4, 0.5, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
 | `services/litellm/Dockerfile` | code | - | - |
 | `services/litellm/config.yaml` | config | 9.2, 9.3 | 9.1, 9.4 |
 | `services/litellm/dlp_audit.py` | code | - | - |
@@ -411,7 +434,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `services/litellm/requirements.txt` | config | - | B.1, 9.1 |
 | `services/litellm/token_proxy.py` | code | 9.1 | 9.3 |
 | `services/mcp/Dockerfile` | code | - | 0.5 |
-| `services/mcp/requirements.txt` | config | - | B.1, 0.2, 0.4, 0.5, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
+| `services/mcp/requirements.txt` | config | - | B.1, 0.2, 0.4, 0.5, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
 | `services/mcp/server.py` | code | 5.2, 5.3, 10.8 | 4.6 |
 | `services/rag-api/Dockerfile` | code | B.1 | 0.5 |
 | `services/rag-api/auth.py` | code | 0.4, 2.1, 4.6, 4.7, 11.2 | - |
@@ -431,7 +454,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `services/rag-api/prompt_rules.json` | config | 12.4 | - |
 | `services/rag-api/prompt_rules.py` | code | 12.4 | - |
 | `services/rag-api/prompt_versions.json` | config | 3.6 | 3.1, 3.2, 12.4 |
-| `services/rag-api/requirements.txt` | config | - | B.1, 0.2, 0.3, 0.4, 0.5, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
+| `services/rag-api/requirements.txt` | config | - | B.1, 0.2, 0.3, 0.4, 0.5, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
 | `services/rag-api/retriever.py` | code | B.2, B.4, 1.3, 1.4, 1.7, 2.1, 2.2, 2.3, 2.4, 3.7, 4.7, 7.2, 7.3, 11.4 | 11.7 |
 | `services/rag-api/rewrite.py` | code | 2.5 | - |
 | `services/rag-api/router.py` | code | - | 10.4, 11.6 |
@@ -446,8 +469,8 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `services/slm/requirements.txt` | config | - | B.1, 9.2 |
 | `shared/approvals.py` | code | 5.8 | - |
 | `shared/audit_log.py` | code | 1.4, 4.8, 5.8 | - |
-| `shared/cases.py` | code | 5.6 | 10.10 |
-| `shared/desk_calc.py` | code | 10.1, 10.3, 10.5, 10.8, 10.10 | 10.2, 10.4 |
+| `shared/cases.py` | code | 5.6 | 10.10, 10.12 |
+| `shared/desk_calc.py` | code | 10.1, 10.3, 10.5, 10.8, 10.10 | 10.2, 10.4, 10.12 |
 | `shared/desk_law.py` | code | 5.6, 10.4 | - |
 | `shared/desk_recall.py` | code | - | 5.6, 10.11 |
 | `shared/desk_rules.py` | code | 3.9, 5.6 | - |
@@ -456,16 +479,18 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `shared/documind_graph.py` | code | 7.2 | 0.5 |
 | `shared/documind_schemas.py` | code | B.5, 2.3, 3.2, 3.5, 3.6, 3.9, 6.1, 7.5 | 0.5, 3.1, 3.3, 6.2, 12.1 |
 | `shared/documind_tools.py` | code | B.1, 0.2, 2.6, 3.9, 5.1, 5.5, 9.4 | B.2, B.5 |
-| `shared/ff_case.py` | code | - | - |
-| `shared/ff_floor.py` | code | - | - |
+| `shared/ff_calc.py` | code | 10.12 | - |
+| `shared/ff_calendar.py` | code | - | 10.12 |
+| `shared/ff_case.py` | code | - | 10.12 |
+| `shared/ff_floor.py` | code | - | 10.12 |
 | `shared/iap.py` | code | 3.8, 4.6 | 0.4, 0.5, 5.5, 11.7 |
 | `shared/identifiers.py` | code | - | 5.6 |
 | `shared/local_corpus.py` | code | 0.2 | - |
 | `shared/pii.py` | code | 4.8 | 4.1, 12.2 |
-| `shared/prices.py` | code | B.2, B.5, 3.9, 6.1 | 0.1, 0.2, 0.3, 0.4, 2.5, 2.6, 3.1, 3.2, 3.3, 5.7, 6.9, 8.2, 10.2, 10.4, 10.8, 10.9, 10.11, 11.1, 11.3, 12.4 |
+| `shared/prices.py` | code | B.2, B.5, 3.9, 6.1 | 0.1, 0.2, 0.3, 0.4, 2.5, 2.6, 3.1, 3.2, 3.3, 5.7, 6.9, 8.2, 10.2, 10.4, 10.8, 10.9, 10.11, 10.12, 11.1, 11.3, 12.4 |
 | `shared/profile.py` | code | 0.2, 10.8 | B.2, B.5, 5.1, 6.1, 10.1 |
 | `shared/query_rewrite.py` | code | 2.5 | - |
-| `shared/requirements.txt` | config | - | B.1, 0.2, 0.4, 0.5, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
+| `shared/requirements.txt` | config | - | B.1, 0.2, 0.4, 0.5, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
 | `shared/roles.py` | code | 5.6, 5.8 | - |
 | `shared/sparse_encoder.py` | code | 1.3 | 0.5, 2.2 |
 | `shared/spotlight.py` | code | 10.8 | - |
@@ -489,6 +514,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `terraform/backend.tf` | code | - | 0.2, 0.3 |
 | `terraform/batch.tf` | code | 1.5 | - |
 | `terraform/budget.tf` | code | 0.1, 11.8 | 0.3, 0.4 |
+| `terraform/casework.tf` | code | - | 0.3 |
 | `terraform/clouddeploy.tf` | code | - | 0.3 |
 | `terraform/cloudsql.tf` | code | 0.1, 0.3, 0.4, 6.6 | 6.5 |
 | `terraform/dataplex.tf` | code | 1.4 | 0.3 |
@@ -1358,6 +1384,23 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `workshop_demos/module_10/lesson_10_11/setup/finish.py` | code | - | - |
 | `workshop_demos/module_10/lesson_10_11/setup/prepare.py` | code | - | - |
 | `workshop_demos/module_10/lesson_10_11/setup/restore_settings.py` | code | - | - |
+| `workshop_demos/module_10/lesson_10_12/GUIDE.md` | doc | - | - |
+| `workshop_demos/module_10/lesson_10_12/README.md` | doc | - | - |
+| `workshop_demos/module_10/lesson_10_12/demo_03_on_your_lane_the_case_offline_at_rs_0_then_on_gemini.py` | code | - | - |
+| `workshop_demos/module_10/lesson_10_12/demo_04_the_roster_and_the_board_who_may_write_each_zone.py` | code | - | - |
+| `workshop_demos/module_10/lesson_10_12/demo_05_the_registrar_s_rules_and_a_scout_s_figure_refused.py` | code | - | - |
+| `workshop_demos/module_10/lesson_10_12/demo_06_the_plan_the_first_seat_and_the_archivist.py` | code | - | - |
+| `workshop_demos/module_10/lesson_10_12/demo_07_a_contested_point_the_bench_samples_the_legal_reviewer_rules.py` | code | - | - |
+| `workshop_demos/module_10/lesson_10_12/demo_08_the_advocate_the_second_payroll_person_and_the_hand_over.py` | code | - | - |
+| `workshop_demos/module_10/lesson_10_12/demo_09_the_board_kept_a_second_process_resumes_the_case_and_the_payroll_case_read_direc.py` | code | - | - |
+| `workshop_demos/module_10/lesson_10_12/demo_10_failure_modes_the_stop_rules_the_switch_the_faults_and_the_attacks.py` | code | - | - |
+| `workshop_demos/module_10/lesson_10_12/demo_11_cost_the_treasurer_the_slices_and_the_case_priced.py` | code | - | - |
+| `workshop_demos/module_10/lesson_10_12/demo_12_evals_three_arms_the_ship_rule_and_the_examiner_over_a2a.py` | code | - | - |
+| `workshop_demos/module_10/lesson_10_12/lesson_map.json` | config | - | - |
+| `workshop_demos/module_10/lesson_10_12/optional/demo_03_on_your_lane_the_case_offline_at_rs_0_then_on_gemini.py` | code | - | - |
+| `workshop_demos/module_10/lesson_10_12/setup/finish.py` | code | - | - |
+| `workshop_demos/module_10/lesson_10_12/setup/prepare.py` | code | - | - |
+| `workshop_demos/module_10/lesson_10_12/setup/restore_settings.py` | code | - | - |
 | `workshop_demos/module_10/lesson_10_2/GUIDE.md` | doc | - | - |
 | `workshop_demos/module_10/lesson_10_2/README.md` | doc | - | - |
 | `workshop_demos/module_10/lesson_10_2/demo_04_plan_and_execute_a_plan_an_executor_one_replan_offline.py` | code | - | - |

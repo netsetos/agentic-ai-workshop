@@ -1,0 +1,1063 @@
+"""The Case Room's board, kept, and its casework worker (the Case Room report's Phases 2 and 3): commands/case_board.py,
+services/casework/ and terraform/casework.tf.
+
+    python -m unittest commands/tests/test_case_worker.py -v         # from deploy/
+
+The first half needs the standard library only and runs in CI's shared interpreter: the board's thread (a hash of the
+tenant and the case, never their names); the casework switch; the push envelope; the lease (taken, busy, taken over
+once it expires, renewed and let go only by its holder, done); and the worker on a stand-in board and a stand-in
+Firestore (services/casework/store.py): a duplicate delivery skipped, an expired lease taken over, a drain (asked for
+at rest and mid-run, by the switch, at the open), a delivery out of time answering 503 and the next going on, shadow's
+no hand-over, an idempotent hand-over, the projection written into the tenant's own queue record and no other, a case
+file of another tenant never run, an unread switch, failures acknowledged after five, the budget across deliveries;
+the payroll case's fields; casework.tf's resources behind var.casework and their grants; the image's build files.
+
+The second half runs the Case Room's graph itself on the scripted model over the kit's corpus, with the chat image's
+pins and the local lane's langgraph-checkpoint-sqlite (services/chat/requirements-local.txt): the saver for each kind of
+URL; a case run to the payroll approver's pause by one graph and resumed by a fresh graph in a second process on the
+same SQLite file; the worker carrying the baseline case from open to a hand-over written once, in shadow, through the
+switch turned off mid-run, a drain asked for mid-run and a delivery out of time; and the app's route. Without the pins
+it is skipped and says so; with DOCUMIND_REQUIRE_LIBS=1 a missing pin is an error.
+
+No test calls a model or a cloud API.
+"""
+from __future__ import annotations
+
+import ast
+import base64
+import copy
+import hashlib
+import importlib.util
+import json
+import logging
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+import warnings
+from contextlib import ExitStack
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+KIT = Path(__file__).resolve().parents[2]
+for _p in (str(KIT / "services" / "casework"), str(KIT / "commands"), str(KIT / "services" / "chat"), str(KIT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+import case_board  # noqa: E402 - the standard library at import
+import case_room as cr  # noqa: E402
+import leases  # noqa: E402
+import store  # noqa: E402
+import worker  # noqa: E402
+from shared import cases  # noqa: E402
+
+
+def _found(name: str) -> bool:
+    try:
+        return importlib.util.find_spec(name) is not None
+    except ModuleNotFoundError:
+        return False
+
+
+FRAMEWORKS = all(_found(m) for m in ("langchain", "langgraph", "langchain_google_genai", "langgraph.checkpoint.sqlite",
+                                     "fastapi", "httpx"))
+REQUIRE = os.environ.get("DOCUMIND_REQUIRE_LIBS") == "1"
+PINS = ("needs the chat image's pins and langgraph-checkpoint-sqlite: pip install -r services/chat/requirements.txt "
+        "langgraph-checkpoint-sqlite==3.1.1")
+BASE = cr.case_by_id("ff-acme-e3-baseline")
+CASE = "5f1c0e7a9b3d4c2e8a6f0b1d3c5e7a9b"           # a queue case id: 32 hex digits, as shared/cases.py makes them
+PROJECT = "documind-ai-YOUR-ID"
+SUB = f"projects/{PROJECT}/subscriptions/{worker.SUBSCRIPTION}"
+T0 = datetime(2026, 12, 7, 5, 0, tzinfo=timezone.utc)
+
+
+def read(*parts) -> str:
+    return KIT.joinpath(*parts).read_text(encoding="utf-8")
+
+
+def envelope(msg: dict, subscription: str = SUB) -> bytes:
+    data = base64.b64encode(json.dumps(msg).encode()).decode()
+    return json.dumps({"message": {"data": data, "messageId": "1"}, "subscription": subscription}).encode()
+
+
+def the_case(case_id: str = CASE, tenant: str = "acme") -> dict:
+    """The baseline case as a case file in production: the queue's id, its own tenant, and no seat answered yet."""
+    return {**copy.deepcopy(BASE), "id": case_id, "tenant": tenant, "seats": {"sign_off": []}}
+
+
+# ================================================================== a stand-in board
+class FakeTreasurer:
+    def __init__(self):
+        self.calls, self.inr, self.granted = 0, 0.0, {"calls": 0.0, "inr": 0.0, "seconds": 0.0}
+
+    def step(self):
+        self.calls += 1
+        self.inr += 0.5
+        for k, v in (("calls", 4), ("inr", 2.0), ("seconds", 50.0)):
+            self.granted[k] += v
+
+    def spent(self) -> dict:
+        return {"calls": self.calls, "inr": self.inr, "rag_inr": 0.0, "granted": dict(self.granted)}
+
+
+class FakeBoard:
+    """case_board.Board's contract on a scripted case: open_case, lead, scout, reckon and compose, each a step, then the
+    payroll approver's pause; a resume runs sign_off (four eyes: the opener's own answer is refused and the pause
+    stays) and hand_over. Each step's end calls on_step, and a reason it returns stops the run before the next step,
+    as Board.run() drains. during(node), when set, runs at each step's end first: a message, a switch or the clock
+    moving while a delivery runs."""
+    STEPS = ("open_case", "lead", "scout", "reckon", "compose")
+
+    def __init__(self):
+        self.boards, self.runs, self.contexts, self.fail, self.during = {}, [], [], 0, None
+        self.records = True                       # False: a resume that writes no decision (a seat built otherwise)
+
+    def state(self, tenant: str, case_id: str) -> dict:
+        b = self.boards.get((tenant, case_id))
+        if b is None:
+            return {"values": {}, "next": [], "waiting": []}
+        return copy.deepcopy({"values": b["values"], "next": b["next"], "waiting": b["waiting"]})
+
+    def context(self, case: dict, granted=None, **extra) -> dict:
+        ctx = {"llm": None, "treasurer": FakeTreasurer(), "calls": [], "granted_before": dict(granted or {}), **extra}
+        self.contexts.append(ctx)
+        return ctx
+
+    def _apply(self, case: dict, b: dict, node: str, ctx: dict) -> None:
+        v = b["values"]
+        plan = v.get("plan") or {}
+        if node == "open_case":
+            v.update(status="open", facts=case["facts"])
+        elif node == "lead":
+            v["plan"] = cr.template_plan(case)
+            ctx["treasurer"].step()
+        elif node == "scout":
+            v["evidence"] = [{"claim": f, "quote": "q", "passage": {"chunk_id": f}}
+                             for s in plan["steps"] if s["step"] == "scout" for f in s["find"]]
+            ctx["treasurer"].step()
+        elif node == "reckon":
+            lines = next(s["lines"] for s in plan["steps"] if s["step"] == "reckon")
+            v["derivations"] = [{"line": ln} for ln in lines]
+            ctx["treasurer"].step()
+        elif node == "compose":
+            v.update(clocks=[{"clock": "wages_due"}, {"clock": "gratuity_due"}], points=[], findings=[],
+                     status="audited", draft={"statement": "Full and final settlement statement."})
+            ctx["treasurer"].step()
+        elif node == "hand_over":
+            signer = next(d for d in reversed(v["decisions"]) if d["accepted"])
+            record = {"case": case["id"], "tenant": case["tenant"], "queue": "payroll",
+                      "statement": "Full and final settlement statement.", "pay_now": ["leave_encashed", "wages_due"],
+                      "dispute": [], "clocks": [{"clock": "wages_due", "due": "2026-12-08",
+                                                 "cites": "Code on Wages, 2019, s.17(2)"},
+                                                {"clock": "gratuity_due", "due": "2027-01-03",
+                                                 "cites": "Code on Social Security, 2020, s.56(3)"}],
+                      "signed_by": signer["email"], "points": []}
+            record["key"] = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()[:32]
+            v.update(handover=record, status="handed_over", stop="achieved: signed by a second payroll person")
+
+    def run(self, case, context, how="start", value=None, on_step=None):
+        self.runs.append(how)
+        if self.fail:
+            self.fail -= 1
+            raise RuntimeError("the model is unwell")
+        key = (case["tenant"], case["id"])
+        if how == "start":
+            self.boards[key] = {"values": {"case": case, "decisions": [], "events": []}, "next": list(self.STEPS),
+                                "waiting": []}
+        b = self.boards[key]
+        if how == "resume":
+            if not self.records:
+                return "ran", None
+            ok = value.get("email") != case["opened_by"]["email"] and value.get("decision") == "approve"
+            b["values"]["decisions"].append({"email": value.get("email"), "accepted": ok})
+            if not ok:
+                return "ran", None
+            b["waiting"], b["next"] = [], ["hand_over"]
+            b["values"]["status"] = "approved"
+        while b["next"]:
+            node = b["next"].pop(0)
+            self._apply(case, b, node, context)
+            if not b["next"] and node == "compose":
+                b["next"], b["waiting"] = ["sign_off"], [{"seat": "payroll_approver", "case": case["id"]}]
+            if self.during:
+                self.during(node)
+            why = on_step(copy.deepcopy(b["values"]), [node]) if on_step else None
+            if why and b["next"] and not b["waiting"]:
+                return "drained", why
+            if b["waiting"]:
+                break
+        return "ran", None
+
+
+class Clock:
+    def __init__(self):
+        self.t = 1000.0
+
+    def __call__(self) -> float:
+        return self.t
+
+
+# ================================================================== the standard-library half
+class TheBoardsThread(unittest.TestCase):
+    def test_the_thread_is_a_hash_of_the_tenant_and_the_case(self):
+        t = case_board.thread_id("acme", CASE)
+        self.assertRegex(t, r"^case:[0-9a-f]{64}$")
+        self.assertEqual(t, "case:" + hashlib.sha256(json.dumps(["acme", CASE], separators=(",", ":"))
+                                                     .encode()).hexdigest())
+        self.assertEqual(t, case_board.thread_id("acme", CASE))                        # the same case, the same board
+        self.assertNotEqual(t, case_board.thread_id("zeta", CASE))                     # another company's never
+        self.assertNotEqual(t, case_board.thread_id("acme", CASE, "swarm"))            # the bench names its arm
+        self.assertNotEqual(case_board.thread_id("acme", CASE, "lplus"), case_board.thread_id("acme", CASE, "swarm"))
+        self.assertNotEqual(case_board.thread_id("a:b", "c"), case_board.thread_id("a", "b:c"))
+        self.assertNotIn("acme", t)
+        self.assertEqual(t.count(":"), 1)               # a chat thread is tenant:user:session, three parts
+        self.assertEqual(case_board.config("acme", CASE), {"configurable": {"thread_id": t}, "recursion_limit": 200})
+        for bad in (("", CASE), ("acme", ""), (None, CASE)):
+            with self.assertRaises(ValueError):
+                case_board.thread_id(*bad)
+
+    def test_the_switch(self):
+        mode = case_board.casework_mode
+        for doc, want in (({"casework": "on"}, "on"), ({"casework": " Shadow "}, "shadow"),
+                          ({"casework": "off"}, "off"), ({"casework": "yes"}, "off"), ({}, "off"), (None, "off"),
+                          ({"desk_route": "on"}, "off")):
+            with self.subTest(doc=doc):
+                self.assertEqual(mode("acme", doc), want)
+        self.assertEqual(mode("acme", lambda t: {"casework": "on" if t == "acme" else "off"}), "on")
+        self.assertEqual(mode("zeta", lambda t: {"casework": "on" if t == "acme" else "off"}), "off")
+
+        def unwell(tenant):
+            raise RuntimeError("firestore is unwell")
+        self.assertEqual(mode("acme", unwell), "off")                    # never on for want of a read
+        self.assertEqual(mode("acme", unwell, unread="shadow"), "shadow")  # what the caller read last
+        self.assertIsNone(mode("acme", unwell, unread=None))             # the worker's 503
+
+    def test_the_budget_left_after_earlier_deliveries(self):
+        self.assertEqual(case_board.budget_left(None), {"calls": 80.0, "inr": 40.0, "seconds": 900.0})
+        self.assertEqual(case_board.budget_left({"calls": 43, "inr": 21.5, "seconds": 520.0}),
+                         {"calls": 37.0, "inr": 18.5, "seconds": 380.0})
+        self.assertEqual(case_board.budget_left({"calls": 99})["calls"], 0.0)          # never below nothing
+        t = cr.Treasurer(case_board.budget_left({"calls": 70, "inr": 0, "seconds": 0}))
+        self.assertIsNone(t.grant("case_lead"))          # 12 calls do not fit in the 10 left: the slice is refused
+
+
+class ThePush(unittest.TestCase):
+    def test_a_message_is_read_field_by_field(self):
+        ok = {"tenant": "acme", "case_id": CASE, "action": "open"}
+        self.assertEqual(worker.message_of(json.loads(envelope(ok))), ok)
+        bad = [{**ok, "action": "close"}, {**ok, "tenant": "Acme"}, {**ok, "case_id": "../x"}, {**ok, "facts": {}},
+               {"tenant": "acme", "case_id": CASE}, {**ok, "case_id": 7}]
+        for msg in bad:
+            with self.subTest(msg=msg):
+                self.assertIsNone(worker.message_of(json.loads(envelope(msg))))
+        listed = {"message": {"data": base64.b64encode(b"[1]").decode()}}
+        for env in ({"message": {"data": "not base64!"}}, {"message": {}}, None, [], listed):
+            self.assertIsNone(worker.message_of(env))
+
+    def test_the_envelope_is_the_casework_subscriptions(self):
+        deps = worker.Deps(store.LocalStore(), FakeBoard(), lambda t: {"casework": "on"})
+        p = patch.object(worker.log, "warning", lambda *a: None)
+        p.start()
+        self.addCleanup(p.stop)
+        status, row = worker.handle(envelope({"tenant": "acme", "case_id": CASE, "action": "open"},
+                                             f"projects/{PROJECT}/subscriptions/documind-gchat-push"), deps, PROJECT)
+        self.assertEqual((status, row["reason"]), (401, "wrong_subscription"))
+        status, row = worker.handle(envelope({"tenant": "acme", "case_id": CASE, "action": "close"}), deps, PROJECT)
+        self.assertEqual((status, row["outcome"]), (204, "bad_message"))   # not ours: acknowledged, never retried
+        self.assertEqual(deps.board.runs, [])
+
+
+class TheLease(unittest.TestCase):
+    def setUp(self):
+        self.db, self.t = store.LocalStore(), [T0]
+        p = patch.object(leases, "_now", lambda: self.t[0])
+        p.start()
+        self.addCleanup(p.stop)
+
+    def later(self, seconds):
+        self.t[0] += timedelta(seconds=seconds)
+
+    def test_one_delivery_a_case_and_a_dead_ones_lease_expires(self):
+        k = case_board.case_key("acme", CASE)
+        got = leases.take(k, "acme", CASE, "first", self.db)
+        self.assertEqual((got["state"], got["attempts"], got["took_over"]), ("working", 1, False))
+        self.assertEqual(leases.take(k, "acme", CASE, "second", self.db)["state"], "busy")
+        self.later(leases.LEASE_S - 1)
+        self.assertEqual(leases.take(k, "acme", CASE, "second", self.db)["state"], "busy")
+        self.assertIsNotNone(leases.renew(k, "first", {"spent": {"calls": 3}}, self.db))   # the heartbeat
+        self.later(leases.LEASE_S - 1)
+        self.assertEqual(leases.take(k, "acme", CASE, "second", self.db)["state"], "busy")  # renewed: still alive
+        self.later(2)
+        got = leases.take(k, "acme", CASE, "second", self.db)                    # not renewed for LEASE_S: dead
+        self.assertEqual((got["state"], got["attempts"], got["took_over"]), ("working", 2, True))
+        self.assertEqual(got["record"]["spent"], {"calls": 3})                   # what the first had spent is kept
+        self.assertIsNone(leases.renew(k, "first", {}, self.db))                 # the first, alive after all, lost it
+        self.assertFalse(leases.release(k, "first", "idle", {}, self.db))       # and cannot let go of another's
+        self.assertTrue(leases.release(k, "second", "done", {}, self.db))
+        self.assertEqual(leases.take(k, "acme", CASE, "third", self.db)["state"], "done")
+        doc = self.db.doc(f"{leases.COLLECTION}/{k}")
+        self.assertEqual(set(doc) - {"spent"}, {"tenant", "case_id", "state", "owner", "attempts", "leased_at",
+                                               "created_at"})                   # no fact, note or name
+        with self.assertRaises(ValueError):
+            leases.release(k, "second", "working", {}, self.db)
+
+    def test_a_drain_marks_a_resting_case_and_reaches_a_running_one(self):
+        k = case_board.case_key("acme", CASE)
+        self.assertEqual(leases.drain(k, "acme", CASE, "stop", self.db), {})       # never leased: a resting lease
+        self.assertEqual(self.db.doc(f"{leases.COLLECTION}/{k}")["view"]["stage"], "drained")
+        leases.take(k, "acme", CASE, "first", self.db)
+        self.assertEqual(leases.drain(k, "acme", CASE, "stop", self.db)["state"], "working")
+        self.assertEqual(leases.renew(k, "first", {}, self.db)["drain"], "stop")  # seen at the next step
+
+
+class TheWorker(unittest.TestCase):
+    def setUp(self):
+        self.db, self.board, self.clock, self.t = store.LocalStore(), FakeBoard(), Clock(), [T0]
+        self.mode = {"acme": "on"}
+        self.db.collection(worker.CASE_FILES).document(CASE).set(the_case())
+        self.db.collection(worker.QUEUE).document(CASE).set({"case_id": CASE, "tenant": "acme",
+                                                             "case_type": "exit_dues", "queue": "payroll"})
+        for t, m in self.mode.items():
+            self.db.collection(worker.SETTINGS).document(t).set({"casework": m})
+        self.deps = worker.Deps(self.db, self.board, worker.Settings(self.db, ttl_s=0), self.clock)
+        for p in (patch.object(leases, "_now", lambda: self.t[0]), patch.object(worker.log, "info", lambda *a: None),
+                  patch.object(worker.log, "warning", lambda *a: None)):
+            p.start()
+            self.addCleanup(p.stop)
+
+    # helpers
+    def deliver(self, action: str, case_id: str = CASE, tenant: str = "acme"):
+        return worker.handle(envelope({"tenant": tenant, "case_id": case_id, "action": action}), self.deps, PROJECT)
+
+    def switch(self, mode: str, tenant: str = "acme"):
+        self.db.collection(worker.SETTINGS).document(tenant).set({"casework": mode})
+
+    def lease(self) -> dict:
+        return self.db.doc(f"{leases.COLLECTION}/{case_board.case_key('acme', CASE)}") or {}
+
+    def queue_view(self) -> dict:
+        return (self.db.doc(f"{worker.QUEUE}/{CASE}") or {}).get("casework") or {}
+
+    def payroll(self) -> list[dict]:
+        return [d for p, d in self.db.docs.items() if p.startswith("cases/") and d.get("source") == "casework"]
+
+    def answers(self, *emails):
+        self.db.collection(worker.CASE_FILES).document(CASE).update({"seats": {"sign_off": [
+            {"email": e, "roles": ["payroll"], "tenant": "acme", "decision": "approve"} for e in emails]}})
+
+    # the path
+    def test_open_runs_to_the_seat_and_resume_hands_over_once(self):
+        status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"], row["stage"], row["calls"]), (204, "waiting", "awaiting_sign_off", 4))
+        self.assertEqual(self.board.runs, ["start"])
+        view = self.queue_view()
+        self.assertEqual((view["stage"], view["mode"]), ("awaiting_sign_off", "on"))
+        self.assertEqual(view["progress"], {"finds": [4, 4], "lines": [6, 6], "clocks": 2, "points": 0, "findings": 0,
+                                            "decisions": 0, "refused_writes": 0})
+        self.assertEqual(view["cost"], {"calls": 4, "inr": 2.0, "rag_inr": 0.0})
+        self.assertEqual((self.lease()["state"], self.lease()["attempts"]), ("idle", 1))
+        self.answers("payroll2@acme.example")
+        status, row = self.deliver("resume")
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "handed_over", "handed_over"))
+        [pay] = self.payroll()
+        self.assertEqual((pay["queue"], pay["case_type"], pay["status"]), ("payroll", "exit_dues", "open"))
+        self.assertEqual(self.queue_view()["handover"], {"key": pay["case_id"], "written": True})
+        self.assertEqual(self.lease()["state"], "done")
+        self.assertEqual(set(row), {"event", "tenant", "case", "action", "outcome", "stage", "mode", "attempts",
+                                    "calls", "inr", "latency_ms"})          # no fact, note, figure or name
+
+    def test_the_case_view_shows_the_progress_and_the_settlement(self):
+        self.deliver("open")
+        view = cases.view(self.db.doc(f"{worker.QUEUE}/{CASE}"))         # GET /v1/cases/{id}, as the opener reads it
+        cw = view["casework"]
+        self.assertEqual((cw["stage"], cw["progress"]["lines"]), ("awaiting_sign_off", [6, 6]))
+        self.assertEqual(cw["updated_at"], T0.isoformat())                # a date inside the view, as text
+        self.assertIn(cw["stage"], worker.STAGES)
+        self.answers("payroll2@acme.example")
+        self.deliver("resume")
+        [pay] = self.payroll()
+        shown = cases.view(pay)                                           # the payroll queue's own read of it
+        self.assertEqual((shown["source"], shown["settlement"]["signed_by"]), ("casework", "payroll2@acme.example"))
+        self.assertIn(shown["source"], cases.SOURCES)
+        self.assertEqual(cases.view(self.db.doc(f"{worker.QUEUE}/{CASE}"))["casework"]["handover"],
+                         {"key": pay["case_id"], "written": True})
+
+    def test_a_duplicate_delivery_is_skipped(self):
+        self.deliver("open")
+        status, row = self.deliver("open")                       # the same message again: the case waits at its seat
+        self.assertEqual((status, row["outcome"], self.board.runs), (204, "skipped", ["start"]))
+        self.assertEqual(self.deliver("resume")[1]["outcome"], "waiting")      # nobody has answered the seat yet
+        self.assertEqual(self.board.runs, ["start"])
+        # Two deliveries at once: the second meets the first's lease, runs nothing, and Pub/Sub delivers it again.
+        self.answers("payroll2@acme.example")
+        first = {}
+
+        def second_arrives(node):
+            if not first:
+                first["got"] = self.deliver("resume")
+        self.board.during = second_arrives
+        status, row = self.deliver("resume")
+        self.assertEqual((first["got"][0], first["got"][1]["outcome"]), (503, "busy"))
+        self.assertEqual((status, row["outcome"]), (204, "handed_over"))
+        self.board.during = None
+        runs = list(self.board.runs)
+        status, row = self.deliver("resume")                     # delivered again after the hand-over
+        self.assertEqual((status, row["outcome"], self.board.runs), (204, "done", runs))
+        self.assertEqual(len(self.payroll()), 1)
+
+    def test_an_expired_lease_is_taken_over(self):
+        # A worker that died mid-run: its lease working, its board stopped after the lead's step.
+        key = case_board.case_key("acme", CASE)
+        leases.take(key, "acme", CASE, "dead", self.db)
+        self.board.run(the_case(), self.board.context(the_case()), "start",
+                       on_step=lambda values, nodes: "the process died" if nodes == ["lead"] else None)
+        self.assertEqual(self.board.state("acme", CASE)["next"], ["scout", "reckon", "compose"])
+        status, row = self.deliver("open")                       # Pub/Sub delivers it again: the lease is still fresh
+        self.assertEqual((status, row["outcome"]), (503, "busy"))
+        self.t[0] += timedelta(seconds=leases.LEASE_S + 1)
+        status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"], row["attempts"]), (204, "waiting", 2))
+        self.assertEqual(self.board.runs[-1], "continue")       # from the dead worker's last step, not the start
+        self.assertEqual(self.queue_view()["stage"], "awaiting_sign_off")
+        self.assertIsNone(leases.renew(key, "dead", {}, self.db))
+
+    def test_a_drain_at_rest_and_mid_run(self):
+        self.deliver("open")
+        status, row = self.deliver("drain")                      # at rest: the case says so, and stays there
+        self.assertEqual((status, row["outcome"]), (204, "drained"))
+        self.assertEqual((self.queue_view()["stage"], self.queue_view()["stop"]), ("drained", worker.ASKED))
+        self.assertEqual(self.deliver("open")[1]["outcome"], "drained")
+        self.answers("payroll2@acme.example")
+        self.assertEqual(self.deliver("resume")[1]["outcome"], "handed_over")    # a resume clears it and goes on
+        self.assertIsNone(self.lease().get("drain"))
+
+        # Mid-run: a drain message arrives while a delivery runs another case.
+        other = "6a2d1f8b0c4e5d3f9b7a1c2e4d6f8a0b"
+        self.db.collection(worker.CASE_FILES).document(other).set(the_case(other))
+        asked = {}
+
+        def drain_arrives(node):
+            if node == "lead" and not asked:
+                asked["row"] = self.deliver("drain", other)
+        self.board.during = drain_arrives
+        status, row = self.deliver("open", other)
+        self.assertEqual(asked["row"][1]["outcome"], "drain_asked")
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "drained", "drained"))
+        self.assertEqual(self.board.state("acme", other)["next"], ["scout", "reckon", "compose"])  # stopped there
+        self.board.during = None
+        self.assertEqual(self.deliver("resume", other)[1]["outcome"], "waiting")    # resumed: on to the seat
+
+    def test_the_switch_refuses_a_new_case_and_drains_an_open_one(self):
+        self.switch("off")
+        status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"], row["stage"], self.board.runs),
+                         (204, "refused_off", "switched_off", []))
+        self.switch("on")
+
+        def turned_off(node):
+            if node == "scout":
+                self.switch("off")
+        self.board.during = turned_off
+        status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"]), (204, "drained"))
+        self.assertEqual(self.queue_view()["stop"], worker.OFF)
+        self.assertEqual(self.board.state("acme", CASE)["next"], ["reckon", "compose"])
+        self.board.during = None
+        self.assertEqual(self.deliver("resume")[1]["outcome"], "drained_off")   # still off: it stays drained
+        self.switch("on")
+        self.assertEqual(self.deliver("resume")[1]["outcome"], "waiting")       # on again: it goes on to the seat
+
+    def test_a_delivery_out_of_time_answers_503_and_the_next_goes_on(self):
+        def time_passes(node):
+            self.clock.t += worker.WORK_BUDGET_S / 2
+        self.board.during = time_passes
+        status, row = self.deliver("open")                      # 400 s pass at the lead's step's end
+        self.assertEqual((status, row["outcome"]), (503, "continues"))          # Pub/Sub delivers it again
+        self.assertEqual(self.board.state("acme", CASE)["next"], ["scout", "reckon", "compose"])
+        self.assertEqual(self.queue_view()["stage"], "working")
+        self.board.during = None
+        status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"], self.board.runs), (204, "waiting", ["start", "continue"]))
+        # The budget holds across deliveries: the second treasurer was given what the first had not been granted.
+        self.assertEqual(self.board.contexts[-1]["granted_before"], {"calls": 4.0, "inr": 2.0, "seconds": 50.0})
+        self.assertEqual(self.lease()["spent"]["calls"], 4)
+        self.assertIs(self.board.contexts[-1]["settings"], self.deps.settings)   # the graph can read the switch
+
+    def test_shadow_hands_nothing_over(self):
+        self.switch("shadow")
+        self.deliver("open")
+        self.answers("payroll2@acme.example")
+        status, row = self.deliver("resume")
+        self.assertEqual((status, row["outcome"], row["mode"]), (204, "shadow", "shadow"))
+        self.assertEqual(self.payroll(), [])
+        view = self.queue_view()
+        self.assertEqual((view["stage"], view["handover"]["written"]), ("shadow", False))
+        self.assertEqual(self.lease()["state"], "done")
+
+    def test_the_switch_turned_off_before_the_write_holds_it(self):
+        self.deliver("open")
+        self.answers("payroll2@acme.example")
+
+        def turned_off(node):
+            if node == "hand_over":
+                self.switch("off")
+        self.board.during = turned_off
+        status, row = self.deliver("resume")
+        self.assertEqual((status, row["outcome"]), (204, "held_off"))
+        self.assertEqual(self.payroll(), [])
+        self.board.during = None
+        self.switch("on")
+        self.assertEqual(self.deliver("resume")[1]["outcome"], "handed_over")      # the board ended: the write is due
+        self.assertEqual(len(self.payroll()), 1)
+
+    def test_the_hand_over_is_idempotent_on_its_key(self):
+        self.deliver("open")
+        self.answers("payroll1@acme.example", "payroll2@acme.example")    # the opener's own refused, then a second
+        real = leases.release
+        crashed = []
+
+        def dies_once(*a, **k):
+            if not crashed:
+                crashed.append(1)
+                raise RuntimeError("the instance stopped")
+            return real(*a, **k)
+        with patch.object(leases, "release", dies_once):
+            status, row = self.deliver("resume")
+        self.assertEqual((status, row["outcome"]), (503, "error"))       # after the write, before the lease let go
+        self.assertEqual(len(self.payroll()), 1)
+        status, row = self.deliver("resume")
+        self.assertEqual((status, row["outcome"]), (204, "handed_over_before"))
+        [pay] = self.payroll()
+        self.assertEqual(pay["settlement"]["signed_by"], "payroll2@acme.example")
+        record = self.board.state("acme", CASE)["values"]["handover"]
+        again, fresh = worker.hand_over(self.db, the_case(), record, now=T0 + timedelta(days=1))
+        self.assertEqual((fresh, again["created_at"]), (False, pay["created_at"]))   # the first, unchanged
+        for bad in ({**record, "key": "ff-acme"}, {**record, "tenant": "zeta"}, {**record, "signed_by": None}):
+            with self.assertRaises(ValueError):
+                worker.hand_over(self.db, the_case(), bad)
+        self.db.collection(worker.QUEUE).document("b" * 32).set({"tenant": "zeta"})
+        with self.assertRaises(ValueError):                                   # a key another company's case holds
+            worker.hand_over(self.db, the_case(), {**record, "key": "b" * 32})
+
+    def test_a_resume_answers_each_seat_once(self):
+        self.deliver("open")
+        self.answers("payroll1@acme.example", "payroll2@acme.example")
+        self.board.records = False                    # a seat that keeps no decision: the next answer is never sent
+        status, row = self.deliver("resume")
+        self.assertEqual((status, row["outcome"], self.board.runs), (204, "waiting", ["start", "resume"]))
+        self.assertEqual(self.deliver("open", "1" * 32)[1]["outcome"], "no_case")
+        self.db.collection(worker.CASE_FILES).document("1" * 32).set(the_case("1" * 32))
+        self.assertEqual(self.deliver("resume", "1" * 32)[1]["outcome"], "not_open")   # only an open starts a case
+
+    def test_the_projection_writes_only_the_tenants_own_queue_record(self):
+        self.db.docs.pop(f"{worker.QUEUE}/{CASE}")
+        self.deliver("open")
+        self.assertIsNone(self.db.doc(f"{worker.QUEUE}/{CASE}"))                 # never made
+        self.assertEqual(self.lease()["view"]["stage"], "awaiting_sign_off")   # the lease keeps the view
+        self.db.collection(worker.QUEUE).document(CASE).set({"tenant": "zeta"})
+        self.deliver("drain")
+        self.assertEqual(self.db.doc(f"{worker.QUEUE}/{CASE}"), {"tenant": "zeta"})   # never another company's
+        self.assertTrue(worker.project(self.db, "zeta", CASE, {"stage": "x"}))
+
+    def test_a_case_file_that_is_not_the_messages_is_never_run(self):
+        self.db.collection(worker.CASE_FILES).document(CASE).set(the_case(tenant="zeta"))
+        status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"], self.board.runs, self.lease()), (204, "not_this_tenant", [], {}))
+        self.db.collection(worker.CASE_FILES).document(CASE).set({**the_case(), "id": "ff-acme-e3-baseline"})
+        self.assertEqual(self.deliver("open")[1]["outcome"], "not_this_case")
+        self.assertEqual(self.deliver("open", "0" * 32)[1]["outcome"], "no_case")
+
+    def test_an_unread_switch_is_a_503_and_failures_end_after_five(self):
+        def unwell(tenant):
+            raise RuntimeError("firestore is unwell")
+        status, row = worker.work({"tenant": "acme", "case_id": CASE, "action": "open"},
+                                  worker.Deps(self.db, self.board, unwell, self.clock))
+        self.assertEqual((status, row["outcome"], self.lease()), (503, "switch_unread", {}))
+        self.board.fail = worker.MAX_FAILURES
+        got = [self.deliver("open") for _ in range(worker.MAX_FAILURES)]
+        self.assertEqual([(s, r["outcome"]) for s, r in got], [(503, "error")] * 4 + [(204, "failed")])
+        self.assertEqual((self.queue_view()["stage"], self.lease()["failures"]), ("failed", 5))
+        self.assertEqual(self.deliver("open")[1]["outcome"], "waiting")      # a later message tries again
+
+    def test_the_payroll_case_is_the_queues_own_record(self):
+        record = {"key": "c" * 32, "tenant": "acme", "statement": "Full and final settlement statement.",
+                  "pay_now": ["wages_due"], "dispute": ["notice_pay_recovery"], "signed_by": "payroll2@acme.example",
+                  "clocks": [{"clock": "wages_due", "due": "2026-12-08", "cites": "Code on Wages, 2019, s.17(2)"}],
+                  "points": [{"point": "notice_pay_recovery", "to": "legal_reviewer", "basis": "x"}]}
+        rec = worker.payroll_case(the_case(), record, T0)
+        self.assertEqual(rec["due_at"], datetime(2026, 12, 8, 23, 59, 59, tzinfo=cases.IST))
+        self.assertEqual((rec["sla_basis"], rec["requester"], rec["statutory_flags"]),
+                         ("Code on Wages, 2019, s.17(2)", "payroll1@acme.example", []))
+        self.assertEqual([p["action"] for p in rec["audit_pending"]], ["case.open"])
+        self.assertEqual(cases.access(rec, "payroll2@acme.example", ["payroll"]), (True, True))   # the queue reads it
+        self.assertEqual(cases.access(rec, "someone@acme.example", ["employee"]), (False, False))
+        self.assertEqual(cases.view(rec)["case_id"], "c" * 32)
+        late = worker.payroll_case(the_case(), record, datetime(2026, 12, 10, 5, 0, tzinfo=timezone.utc))
+        self.assertEqual(late["statutory_flags"], [cases.EXIT_LATE])        # past s.17(2)'s two working days
+
+
+class TheTerraform(unittest.TestCase):
+    TF = read("terraform", "casework.tf")
+
+    def blocks(self, text=None) -> list[tuple[str, str, str]]:
+        return re.findall(r'^resource "(\w+)" "(\w+)" \{\n(.*?)^\}', text or self.TF, re.M | re.S)
+
+    def block(self, kind: str, name: str) -> str:
+        return next(b for k, n, b in self.blocks() if (k, n) == (kind, name))
+
+    def test_every_resource_waits_for_var_casework(self):
+        variables = read("terraform", "variables.tf")
+        self.assertRegex(variables, r'variable "casework" \{\n  type += bool\n  default += false\n')
+        self.assertRegex(variables, r'variable "casework_image" \{\n  type += string\n  default += ""\n')
+        self.assertRegex(self.TF, r'(?m)^  casework_service = var\.casework && var\.casework_image != ""$')
+        self.assertGreaterEqual(len(self.blocks()), 12)
+        for kind, name, body in self.blocks():
+            self.assertRegex(body, r"^  count +=( var\.casework| local\.casework_service) \? 1 : 0\n", name)
+        for kind, name in (("google_cloud_run_v2_service", "casework"),     # the service waits for its image as well
+                           ("google_cloud_run_v2_service_iam_member", "casework_push_invoker")):
+            self.assertRegex(self.block(kind, name), r"^  count += local\.casework_service ")
+        self.assertNotRegex(self.TF, r"(?m)^(variable|output) ")                # declared in variables.tf
+
+    def test_the_push_subscription_and_who_mints_its_token(self):
+        sub = self.block("google_pubsub_subscription", "casework_push")
+        self.assertIn(f'name  = "{worker.SUBSCRIPTION}"', sub)
+        self.assertIn('push_endpoint = "${local.casework_url}/work"', sub)
+        self.assertIn("service_account_email = google_service_account.caseworkpush[0].email", sub)
+        self.assertIn("audience              = local.casework_url", sub)
+        self.assertRegex(sub, r'(?m)^  expiration_policy \{\n    ttl = ""\n  \}$')     # test_infrastructure's rule
+        self.assertNotIn("dead_letter_policy", sub)
+        self.assertEqual(int(re.search(r"(?m)^  ack_deadline_seconds += (\d+)$", sub).group(1)), worker.ACK_DEADLINE_S)
+        self.assertIn(f'account_id   = "{worker.PUSH_ACCOUNT}"', self.block("google_service_account", "caseworkpush"))
+        grants = [(k, n, b) for k, n, b in self.blocks() if "caseworkpush" in b and k != "google_pubsub_subscription"
+                  and k != "google_service_account"]
+        self.assertEqual([(k, n) for k, n, _ in grants], [
+            ("google_service_account_iam_member", "pubsub_mints_caseworkpush_token"),
+            ("google_cloud_run_v2_service_iam_member", "casework_push_invoker")])
+        self.assertIn('role               = "roles/iam.serviceAccountTokenCreator"', grants[0][2])
+        self.assertIn("@gcp-sa-pubsub.iam.gserviceaccount.com", grants[0][2])     # Pub/Sub's agent, and nobody else
+        self.assertIn('role     = "roles/run.invoker"', grants[1][2])             # the push account: the one invoker
+        self.assertEqual(sum("roles/run.invoker" in b for _, _, b in self.blocks()), 1)
+
+    def test_the_workers_roles_are_its_least(self):
+        project = {re.search(r'role += "([^"]+)"', b).group(1): b for k, n, b in self.blocks()
+                   if k == "google_project_iam_member"}
+        self.assertEqual(sorted(project), ["roles/aiplatform.user", "roles/cloudsql.client", "roles/cloudtrace.agent",
+                                           "roles/datastore.user", "roles/logging.logWriter"])
+        for body in project.values():
+            self.assertIn("google_service_account.casework[0].email", body)        # never the push account
+        self.assertIn('expression  = "resource.name == \\"projects/${var.project_id}/databases/(default)\\""',
+                      project["roles/datastore.user"])
+        code = "\n".join(ln for ln in self.TF.splitlines() if not ln.lstrip().startswith("#"))
+        self.assertNotRegex(code, r"roles/pubsub\.")                                 # no publisher, editor or admin
+        dsn = self.block("google_secret_manager_secret_iam_member", "casework_dsn")
+        self.assertIn("secret_id = google_secret_manager_secret.checkpoint_dsn.id", dsn)
+        self.assertIn('"roles/secretmanager.secretAccessor"', dsn)
+
+    def test_the_service(self):
+        svc = self.block("google_cloud_run_v2_service", "casework")
+        self.assertIn('name                = "documind-casework"', svc)
+        self.assertIn("deletion_protection = false", svc)            # the provider's own default is true: make down
+        self.assertIn(f'timeout                          = "{worker.ACK_DEADLINE_S}s"', svc)
+        self.assertIn("max_instance_request_concurrency = 1", svc)
+        self.assertIn("image = var.casework_image", svc)
+        self.assertIn("secret  = google_secret_manager_secret.checkpoint_dsn.secret_id", svc)
+        self.assertIn("instances = [google_sql_database_instance.checkpoint.connection_name]", svc)
+        for name, value in (("SELF_URL", "local.casework_url"), ("RAG_API_URL", "local.casework_rag_url"),
+                            ("DOCUMIND_PROFILE", '"gcp"'), ("GOOGLE_CLOUD_PROJECT", "var.project_id")):
+            self.assertRegex(svc, rf'name  = "{name}"\n +value = {re.escape(value)}\n')
+        self.assertIn('"https://documind-casework-${data.google_project.current.number}.${var.region}.run.app"',
+                      self.TF)
+
+    def test_the_clock_fits_the_ack_deadline(self):
+        self.assertLess(worker.WORK_BUDGET_S + worker.STEP_MAX_S, worker.ACK_DEADLINE_S)
+        self.assertGreater(leases.LEASE_S, worker.STEP_MAX_S)          # a live worker renews before it expires
+        self.assertLess(leases.LEASE_S, worker.ACK_DEADLINE_S)        # a dead one's has expired when Pub/Sub retries
+        slowest = max(s for _, _, s in cr.SLICES.values())
+        self.assertGreater(worker.STEP_MAX_S, slowest)
+        self.assertIn('"-t", "600"', read("services", "casework", "Dockerfile"))
+
+    def test_the_authorization_gate_still_holds(self):
+        tools = KIT.parent / "tools" / "check_authz.py"
+        if not tools.exists():                                    # the learner's kit has no tools/
+            self.skipTest("tools/check_authz.py is the authoring repository's")
+        spec = importlib.util.spec_from_file_location("check_authz_for_casework", tools)
+        authz = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(authz)
+        tf = {f"terraform/{p.name}": p.read_text(encoding="utf-8") for p in sorted((KIT / "terraform").glob("*.tf"))}
+        texts = {"Makefile": read("Makefile"), **tf}
+        for sub, ext in (("mk", ".mk"), ("commands", ".sh"), ("commands", ".py")):
+            texts.update({f"{sub}/{p.name}": p.read_text(encoding="utf-8")
+                          for p in sorted((KIT / sub).glob(f"*{ext}"))})
+        self.assertEqual(authz.minting_as(texts, authz.GCHAT), [])
+        self.assertEqual(authz.gchat_door_problems(tf, texts), [])
+        # Only Pub/Sub's agent may mint as the push account: its one grant is the gate's only line about it.
+        push = authz.minting_as(texts, worker.PUSH_ACCOUNT)
+        self.assertEqual(len(push), 1, push)
+        self.assertIn("pubsub_mints_caseworkpush_token grants roles/iam.serviceAccountTokenCreator", push[0])
+        # The worker's own account: its five project roles, and no line that mints as it.
+        own = authz.minting_as(texts, "documind-casework-sa")
+        self.assertEqual(len(own), 5, own)
+        self.assertTrue(all(f.endswith("gives documind-casework-sa a project role") for f in own), own)
+
+
+class TheBuild(unittest.TestCase):
+    def pins(self, *parts) -> dict:
+        out = {}
+        for ln in read(*parts).splitlines():
+            m = re.match(r"^([A-Za-z0-9_.\-]+)(\[[\w,\-]+\])?==([\w.]+)\s*$", ln.split("#", 1)[0].strip())
+            if m:
+                out[m.group(1)] = m.group(3)
+        return out
+
+    def test_the_requirements_are_the_chat_services_pins(self):
+        mine = self.pins("services", "casework", "requirements.txt")
+        chat = self.pins("services", "chat", "requirements.txt")
+        api = self.pins("services", "rag-api", "requirements.txt")
+        traces = {k for k in mine if k.startswith("opentelemetry")}
+        self.assertEqual(traces, {"opentelemetry-api", "opentelemetry-sdk", "opentelemetry-exporter-gcp-trace"})
+        self.assertEqual({k: api.get(k) for k in traces}, {k: mine[k] for k in traces})        # rag-api's, as it traces
+        mine = {k: v for k, v in mine.items() if k not in traces}
+        self.assertTrue(mine)
+        self.assertEqual({k: chat.get(k) for k in mine}, mine)
+        self.assertNotIn("google-adk", mine)                                  # no brain and no peer run here
+        face = "a2a-sdk[http-server]==1.1.2"                                    # the face's server: the peer's own pin
+        self.assertIn(face, read("services", "casework", "requirements.txt").splitlines())
+        self.assertIn(face, read("services", "agent", "requirements.txt").splitlines())
+
+    def test_the_image_is_laid_out_as_deploy_is(self):
+        df = read("services", "casework", "Dockerfile")
+        for line in ("COPY --chown=app:app shared/ ./shared/", "COPY --chown=app:app services/chat/ ./services/chat/",
+                     "COPY --chown=app:app commands/case_room.py commands/case_board.py commands/agent_patterns.py "
+                     "./commands/", "COPY --chown=app:app services/casework/ ./services/casework/",
+                     "WORKDIR /app/services/casework", '"-w", "1"'):
+            self.assertIn(line, df)
+        spec = importlib.util.spec_from_file_location("validate_for_casework", KIT / "validate.py")
+        validate = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(validate)
+        svc = KIT / "services" / "casework"
+        self.assertEqual(validate.docker_context(svc), (KIT, []))     # every COPY source is in deploy/
+        copied = validate.copied_modules(svc)
+        self.assertLessEqual({"case_room", "case_board", "agent_patterns", "limits", "desk_agent", "tools",
+                              "case_seats", "case_bench", "case_tools", "case_archivist", "case_a2a"}, copied)
+        # Closed: every module of commands/ that a copied one imports, anywhere in its code, is copied too (the image
+        # once lacked case_seats and case_bench, which case_room imports, and no import check reads a copied module).
+        todo, seen = sorted(m for m in copied if (KIT / "commands" / f"{m}.py").is_file()), set()
+        while todo:
+            m = todo.pop()
+            if m in seen:
+                continue
+            seen.add(m)
+            for top, relative in validate.top_imports(ast.parse(read("commands", f"{m}.py"))):
+                if not relative and (KIT / "commands" / f"{top}.py").is_file():
+                    self.assertIn(top, copied, f"commands/{m}.py imports {top}, which the image does not copy")
+                    todo.append(top)
+        self.assertIn("case_a2a", seen)
+        self.assertEqual(validate.copied_modules(KIT / "services" / "chat"), set())     # no other service changes
+        del validate.results[:]
+        validate.check_imports()
+        self.assertEqual(validate.results[-1][:2], ("imports", "PASS"), validate.results[-1])
+
+
+# ================================================================== the chat image's pins
+def _second_process(db_path: str, case_id: str) -> None:
+    """A second process: a fresh graph on the SQLite file the first wrote, the payroll approver's pause read back, and
+    the case resumed with Command(resume=...) and handed over. Prints one JSON line."""
+    warnings.filterwarnings("ignore")
+    logging.disable(logging.CRITICAL)
+    from langgraph.types import Command
+    case = copy.deepcopy(cr.case_by_id(case_id))
+    with ExitStack() as stack:
+        graph = cr.build("swarm", checkpointer=case_board.checkpointer(db_path, stack))
+        config = case_board.config(case["tenant"], case["id"], "swarm")
+        before = graph.get_state(config)
+        ctx = {"llm": cr.scripted(case), "treasurer": cr.Treasurer(), "calls": []}
+        out = graph.invoke(Command(resume=case["seats"]["sign_off"][0]), config, context=ctx)
+    print(json.dumps({"next_before": list(before.next), "seat": [i.value.get("seat") for i in before.interrupts],
+                      "status": out.get("status"), "signed_by": (out.get("handover") or {}).get("signed_by"),
+                      "key": (out.get("handover") or {}).get("key"), "model_calls": len(ctx["calls"])}))
+
+
+class _Pinned(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        warnings.filterwarnings("ignore")
+        logging.disable(logging.CRITICAL)
+        cls.lane = cr.offline_corpus()            # one offline lane for the class, as test_case_room.py holds it
+        cls.lane.__enter__()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.lane.__exit__(None, None, None)
+        logging.disable(logging.NOTSET)
+
+
+@unittest.skipUnless(FRAMEWORKS or REQUIRE, PINS)
+class TheBoardOnDisk(_Pinned):
+    def test_the_saver_for_each_kind_of_url(self):
+        from langgraph.checkpoint.memory import InMemorySaver
+        from langgraph.checkpoint.postgres import PostgresSaver
+        from langgraph.checkpoint.sqlite import SqliteSaver
+        with tempfile.TemporaryDirectory() as d, ExitStack() as stack:
+            self.assertIsInstance(case_board.checkpointer(), InMemorySaver)
+            self.assertIsInstance(case_board.checkpointer("memory"), InMemorySaver)
+            path = os.path.join(d, "boards", "board.db")
+            self.assertIsInstance(case_board.checkpointer(path, stack), SqliteSaver)
+            self.assertTrue(os.path.exists(path))
+            # A Postgres URL is the chat service's saver on its pool; nothing listens here, and the pool is closed
+            # with the stack before it ever connects.
+            pg = case_board.checkpointer("postgresql://chat:PASSWORD@127.0.0.1:9/documind?connect_timeout=1", stack)
+            self.assertIsInstance(pg, PostgresSaver)
+            self.assertEqual(pg.conn.kwargs, {"autocommit": True, "prepare_threshold": 0,
+                                              "row_factory": pg.conn.kwargs["row_factory"]})
+            self.assertEqual(pg.conn.kwargs["row_factory"].__name__, "dict_row")
+            with self.assertRaises(ValueError):
+                case_board.checkpointer("mysql://x/y")
+
+    def test_a_second_process_resumes_the_case_from_the_sqlite_file(self):
+        case = copy.deepcopy(BASE)
+        with tempfile.TemporaryDirectory() as d:
+            db_path = os.path.join(d, "board.db")
+            with ExitStack() as stack:
+                graph = cr.build("swarm", checkpointer=case_board.checkpointer(db_path, stack))
+                config = case_board.config(case["tenant"], case["id"], "swarm")
+                ctx = {"llm": cr.scripted(case), "treasurer": cr.Treasurer(), "calls": []}
+                out = graph.invoke({"case": case, "arm": "swarm"}, config, context=ctx)
+                self.assertEqual(out["__interrupt__"][0].value["seat"], "payroll_approver")
+                self.assertEqual(tuple(graph.get_state(config).next), ("sign_off",))
+                self.assertEqual(len(ctx["calls"]), 16)          # the final wages, the gratuity due, the Advocate
+            p = subprocess.run([sys.executable, str(Path(__file__).resolve()), "resume", db_path, case["id"]],
+                               cwd=str(KIT), capture_output=True, text=True, encoding="utf-8", timeout=600)
+            self.assertEqual(p.returncode, 0, p.stderr[-3000:])
+            child = json.loads(p.stdout.strip().splitlines()[-1])
+            self.assertEqual({k: child[k] for k in ("next_before", "seat", "status", "signed_by", "model_calls")},
+                             {"next_before": ["sign_off"], "seat": ["payroll_approver"], "status": "handed_over",
+                              "signed_by": "payroll2@acme.example", "model_calls": 0})
+            self.assertRegex(child["key"], r"^[0-9a-f]{32}$")
+            with ExitStack() as stack:                            # this process reads what the other wrote
+                graph = cr.build("swarm", checkpointer=case_board.checkpointer(db_path, stack))
+                state = graph.get_state(case_board.config(case["tenant"], case["id"], "swarm"))
+                self.assertEqual((tuple(state.next), state.values["status"], state.values["handover"]["key"]),
+                                 ((), "handed_over", child["key"]))
+
+
+@unittest.skipUnless(FRAMEWORKS or REQUIRE, PINS)
+class TheWorkerOnTheGraph(_Pinned):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.stack = ExitStack()
+        self.addCleanup(self.dir.cleanup)
+        self.addCleanup(self.stack.close)
+        self.db, self.clock = store.LocalStore(), Clock()
+        self.board = case_board.Board(case_board.checkpointer(os.path.join(self.dir.name, "board.db"), self.stack),
+                                      corpus=False)
+        self.db.collection(worker.CASE_FILES).document(CASE).set(the_case())
+        self.db.collection(worker.QUEUE).document(CASE).set({"case_id": CASE, "tenant": "acme"})
+        self.switch("on")
+        self.deps = worker.Deps(self.db, self.board, worker.Settings(self.db, ttl_s=0), self.clock)
+        for p in (patch.object(worker.log, "info", lambda *a: None),
+                  patch.object(worker.log, "warning", lambda *a: None)):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def switch(self, mode: str):
+        self.db.collection(worker.SETTINGS).document("acme").set({"casework": mode})
+
+    def deliver(self, action: str):
+        return worker.handle(envelope({"tenant": "acme", "case_id": CASE, "action": action}), self.deps, PROJECT)
+
+    def payroll(self) -> list[dict]:
+        return [d for p, d in self.db.docs.items() if p.startswith("cases/") and d.get("source") == "casework"]
+
+    def queue_view(self) -> dict:
+        return self.db.doc(f"{worker.QUEUE}/{CASE}")["casework"]
+
+    def answer(self):
+        self.db.collection(worker.CASE_FILES).document(CASE).update({"seats": BASE["seats"]})
+
+    def test_open_then_resume_hands_over_once(self):
+        self.db.collection(worker.CASE_FILES).document(CASE).update({"seats": {"sign_off": []}})
+        status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"], row["calls"]), (204, "waiting", 16))
+        view = self.queue_view()
+        self.assertEqual((view["stage"], view["status"]), ("awaiting_sign_off", "audited"))
+        self.assertEqual(view["progress"], {"finds": [4, 4], "lines": [6, 6], "clocks": 2, "points": 0, "findings": 0,
+                                            "decisions": 0, "refused_writes": 0})
+        self.answer()
+        status, row = self.deliver("resume")
+        self.assertEqual((status, row["outcome"], row["calls"]), (204, "handed_over", 0))
+        [pay] = self.payroll()
+        self.assertEqual(pay["due_at"], datetime(2026, 12, 8, 23, 59, 59, tzinfo=cases.IST))
+        self.assertIn("Rs 2,40,000", pay["settlement"]["statement"])
+        self.assertEqual((pay["settlement"]["signed_by"], pay["settlement"]["pay_now"]),
+                         ("payroll2@acme.example", ["leave_encashed", "wages_due"]))
+        self.assertEqual(self.deliver("resume")[1]["outcome"], "done")
+        self.assertEqual(len(self.payroll()), 1)
+        self.assertEqual(self.queue_view()["cost"]["calls"], 16)
+
+    def test_a_case_waiting_for_a_fact_goes_on_once_it_is_supplied(self):
+        missing = {**copy.deepcopy(cr.case_by_id("ff-acme-missing-wage")), "id": CASE, "seats": {"sign_off": []}}
+        files = self.db.collection(worker.CASE_FILES).document(CASE)
+        files.set(missing)
+        status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "needs_fact", "needs_fact"))
+        self.assertEqual(self.queue_view()["stage"], "needs_fact")
+        lease = self.db.doc(f"{leases.COLLECTION}/{case_board.case_key('acme', CASE)}")
+        self.assertEqual(lease["state"], "idle")                          # waits for the fact: not done
+        self.assertEqual(self.deliver("open")[1]["outcome"], "skipped")
+        self.assertEqual(self.deliver("resume")[1]["outcome"], "waiting")  # nothing supplied yet
+        files.update({"facts": {**missing["facts"], "monthly_wage": 52000, "leave_balance": 10}})
+        self.assertEqual(self.deliver("resume")[1]["outcome"], "refused_facts")     # a correction: a new case
+        files.update({"facts": {**missing["facts"], "monthly_wage": 52000}, "lines": BASE["lines"]})
+        status, row = self.deliver("resume")
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "waiting", "awaiting_sign_off"))
+        self.assertGreater(row["calls"], 0)
+        self.assertEqual(self.queue_view()["progress"]["lines"], [6, 6])
+        self.answer()
+        self.assertEqual(self.deliver("resume")[1]["outcome"], "handed_over")
+        [pay] = self.payroll()
+        self.assertIn("Rs 2,40,000", pay["settlement"]["statement"])
+
+    def test_shadow_runs_the_case_and_hands_nothing_over(self):
+        self.switch("shadow")
+        self.deliver("open")
+        self.answer()
+        self.assertEqual(self.deliver("resume")[1]["outcome"], "shadow")
+        self.assertEqual(self.payroll(), [])
+        self.assertEqual(self.board.state("acme", CASE)["values"]["status"], "handed_over")   # the board ran it all
+
+    def test_the_switch_off_mid_run_drains_and_a_resume_goes_on(self):
+        reads = []
+        real = self.deps.settings
+
+        def turns_off(tenant):
+            reads.append(tenant)
+            return {"casework": "off"} if len(reads) > 2 else real(tenant)
+        self.deps.settings = turns_off
+        status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"]), (204, "drained"))
+        state = self.board.state("acme", CASE)
+        self.assertTrue(state["next"])
+        self.assertFalse(state["waiting"])
+        self.deps.settings = real
+        status, row = self.deliver("resume")
+        self.assertEqual((status, row["outcome"]), (204, "waiting"))
+        self.assertEqual(self.board.state("acme", CASE)["next"], ["sign_off"])
+
+    def test_a_drain_asked_mid_run(self):
+        real = self.board.run
+
+        def run(case, context, how="start", value=None, on_step=None):
+            def step(values, nodes):
+                if "lead" in nodes:
+                    worker.work({"tenant": "acme", "case_id": CASE, "action": "drain"}, self.deps)
+                return on_step(values, nodes)
+            return real(case, context, how, value, on_step=step)
+        with patch.object(self.board, "run", run):
+            status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"]), (204, "drained"))
+        self.assertEqual(self.queue_view()["stop"], worker.ASKED)
+        self.assertEqual(self.deliver("resume")[1]["outcome"], "waiting")
+
+    def test_a_delivery_out_of_time_answers_503_and_the_next_goes_on(self):
+        with patch.object(worker, "WORK_BUDGET_S", 0):
+            status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"]), (503, "continues"))
+        calls = row["calls"]
+        status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"]), (204, "waiting"))
+        self.assertEqual(calls + row["calls"], 16)                       # nothing run twice
+        lease = self.db.doc(f"{leases.COLLECTION}/{case_board.case_key('acme', CASE)}")
+        self.assertEqual((lease["spent"]["calls"], lease["attempts"]), (16, 2))
+
+    def test_a_delivery_is_one_trace_of_its_steps_with_no_content(self):
+        from opentelemetry import trace
+        from opentelemetry.sdk.trace import TracerProvider
+        from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+        from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+        exporter = InMemorySpanExporter()
+        provider = trace.get_tracer_provider()
+        if not isinstance(provider, TracerProvider):
+            provider = TracerProvider()
+            trace.set_tracer_provider(provider)
+        provider.add_span_processor(SimpleSpanProcessor(exporter))
+        self.db.collection(worker.CASE_FILES).document(CASE).update({"seats": {"sign_off": []}})
+        self.deliver("open")
+        spans = exporter.get_finished_spans()
+        roots = [s for s in spans if s.parent is None]
+        self.assertEqual([s.name for s in roots], ["case_room.delivery"])
+        self.assertTrue({"case_room.open_case", "case_room.lead", "case_room.scout", "case_room.reckon",
+                         "case_room.sign_off"} <= {s.name for s in spans})
+        self.assertEqual({s.context.trace_id for s in spans}, {roots[0].context.trace_id})     # one trace a delivery
+        self.assertEqual((roots[0].attributes["casework.action"], roots[0].attributes["case_room.model_calls"]),
+                         ("open", 16))
+        allowed = {"case_room.arm", "case_room.step", "case_room.role", "case_room.model_calls", "case_room.inr",
+                   "casework.action"}
+        self.assertTrue(all(set(s.attributes) <= allowed for s in spans))       # no fact, note, figure or name
+
+    def test_the_tracer_sends_to_cloud_trace_or_is_a_missing_span(self):
+        import types
+        from opentelemetry import trace
+        from opentelemetry.sdk.trace.export import SpanExportResult
+        spec = importlib.util.spec_from_file_location("casework_main_trace", KIT / "services" / "casework" / "main.py")
+        main = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(main)
+        made = []
+
+        class CloudTraceSpanExporter:              # stands in for Cloud Trace's exporter: the project it was made for
+            def __init__(self, project_id=None):
+                made.append(project_id)
+
+            def export(self, spans):
+                return SpanExportResult.SUCCESS
+
+            def force_flush(self, timeout_millis=30000):
+                return True
+
+            def shutdown(self):
+                made.append("shut")
+
+        stand_in = types.ModuleType("opentelemetry.exporter.cloud_trace")
+        stand_in.CloudTraceSpanExporter = CloudTraceSpanExporter
+        with patch.dict(sys.modules, {"opentelemetry.exporter.cloud_trace": stand_in}), \
+                patch.object(trace, "set_tracer_provider", made.append):
+            provider = main.tracing(PROJECT)
+        self.assertEqual(made[:2], [PROJECT, provider])
+        self.assertEqual(provider.resource.attributes["service.name"], "documind-casework")
+        provider.shutdown()
+        self.assertEqual(made[-1], "shut")                                      # the last batch sent at the end
+        with patch.dict(sys.modules, {"opentelemetry.exporter.cloud_trace": None}), \
+                patch.object(main.log, "warning") as warned:
+            self.assertIsNone(main.tracing(PROJECT))                            # a missing span, never a crash
+        self.assertIn('"event": "casework_trace_off"', warned.call_args[0][0])
+
+    def test_the_apps_route(self):
+        from fastapi.testclient import TestClient
+        spec = importlib.util.spec_from_file_location("casework_main", KIT / "services" / "casework" / "main.py")
+        main = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(main)
+        client = TestClient(main.app)                 # not entered: no lifespan, so no Cloud SQL and no Firestore
+        main.app.state.deps = self.deps
+        with patch.object(main.worker, "PROJECT", PROJECT), patch.object(main, "SELF_URL", "https://casework"):
+            self.assertEqual(main.expected_caller(),                # lower-cased, as the token's email is
+                             f"documind-caseworkpush-sa@{PROJECT}.iam.gserviceaccount.com".lower())
+            self.assertEqual(client.post("/work", content=b"{}").status_code, 401)       # no token: refused
+            with patch.object(main.iap, "bearer_email", lambda headers, audience: "someone@example.com"):
+                self.assertEqual(client.post("/work", content=b"{}").status_code, 401)   # not the push account
+            handle = worker.handle
+            with patch.object(main.iap, "bearer_email", lambda headers, audience: main.expected_caller()), \
+                    patch.object(main.worker, "handle", lambda raw, deps: handle(raw, deps, PROJECT)):
+                self.assertEqual(client.post("/work", content=envelope({"tenant": "acme", "case_id": CASE,
+                                                                        "action": "drain"})).status_code, 204)
+                self.assertEqual(client.post("/work", content=envelope({"tenant": "acme", "case_id": CASE,
+                                                                        "action": "open"}, "projects/x/subscriptions/y")
+                                             ).status_code, 401)
+        self.assertEqual(client.get("/health").json()["arm"], "swarm")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["resume"]:
+        _second_process(*sys.argv[2:4])
+    else:
+        unittest.main()

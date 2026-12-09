@@ -574,33 +574,108 @@ source the answer cites only in its prose; the Vertex AI Search mirror stages it
 | `evals/tests/test_resolve_citations.py` | **3.5** | The two live failure shapes ([1, 2] with one entry; one chunk three times), out-of-range numbers and every marker form. |
 | `commands/tests/test_search_mirror.py` | **7.4** | `Mirror.from_env` stages in `<project>-search` or `SEARCH_BUCKET`, never `AUDIT_BUCKET`; `stamp()` writes `mirrored` as field paths. |
 
-## The Case Room, Phase 0: the full and final cases and the statutory floor (after Module 10, 25 October 2026)
+## The Case Room, Phase 0: the full and final cases and the statutory floor (lesson 10.12; 25 October 2026)
 
-Kit files the Case Room report's Phase 0 adds: a case set of thirty full and final settlements and the statutory floor
+Kit files the Case Room report's Phase 0 adds: a case set of full and final settlements (thirty, grown to sixty) and the statutory floor
 under them, drafted by a model for the author's review (`drafted_by: model`, `reviewed_by: null` on every case; nothing
-in the floor is `checked`). No page quotes them yet: a read-ahead design page after lesson 10.11 adopts them, and Phase 1
-(the offline Case Room, `commands/case_room.py`) builds on them. Nothing that exists changes, except one target name on
+in the floor is `checked`). Lesson 10.12's page, the read-ahead design page after 10.11, quotes `evals/case_eval.py` and
+`mk/casework.mk`, so their rows moved to INDEX.md (26 October 2026), and names the rest; Phase 1 (the offline Case
+Room, `commands/case_room.py`) builds on them. Nothing that exists changes, except one target name on
 the Makefile's `.PHONY` line and a row in `mk/README.md`.
 
 | File | Owning lesson | Notes for whoever adopts it |
 |---|---|---|
-| `shared/ff_floor.py` | **after 10.11** | The statutory floor: 26 entries, 20 quoted from the corpus and held to their lines by `--selftest`, 5 resting on secondary sources by URL and 1 contested between them; the handbook bars by tenant; the dates the Codes and their Central Rules are reported to apply from (`desk_law.IN_FORCE` stays `None` until a person checks one); the states with final rules as of 1 October 2026. `--table` prints it for review. |
-| `shared/ff_case.py` | **after 10.11** | A case's facts, its fact sheet (the "message" every calculator's `check_args` reads), the binding of each argument to the fact it stands for, the lines a case's facts call for and their statuses, the points a person decides and what is forbidden. |
-| `evals/ff_cases.jsonl` | **after 10.11** | Thirty cases: twenty handed over, three that wait for a fact, two gate pauses, two refused openers, one rejection, one withdrawal and one company whose documents cover nothing. Every figure is recomputed by `make case-check`. |
-| `evals/case_eval.py` | **after 10.11** | `--check` (Rs 0, standard library) and `--review` (the set and the floor as markdown). |
-| `mk/casework.mk` | **after 10.11** | `make case-check`, `REVIEW=1` for the markdown. |
-| `evals/tests/test_ff_cases.py` | **after 10.11** | Standard library: the set passes `--check` and counts its reviews; the sheet, the binding, the lines, the statuses and the opener rule; `--check` refusing a doctored figure, a status, a gated note, a point, a proposal, a set-off and an opener's own sign-off; the floor's selftest and table; the target, the `.PHONY` entry and the 888 lines, the `mk/README.md` row and this section. |
+| `shared/ff_floor.py` | **10.12** | The statutory floor: 27 entries, 20 quoted from the corpus and held to their lines by `--selftest`, 4 resting on secondary sources by URL and 3 contested between them; the handbook bars by tenant; the dates the Codes and their Central Rules are reported to apply from (`desk_law.IN_FORCE` stays `None` until a person checks one); the states with final rules as of 1 October 2026. `--table` prints it for review. |
+| `shared/ff_case.py` | **10.12** | A case's facts, its fact sheet (the "message" every calculator's `check_args` reads), the binding of each argument to the fact it stands for, the lines a case's facts call for and their statuses, the points a person decides and what is forbidden. |
+| `evals/ff_cases.jsonl` | **10.12** | Sixty cases (thirty drafted on 25 October, thirty on 26 October): forty-four handed over, four that wait for a fact, four gate pauses, three refused openers, two rejections, one withdrawal and two cases a company's documents cannot cover. Every figure is recomputed by `make case-check`. |
+| `evals/tests/test_ff_cases.py` | **10.12** | Standard library: the set passes `--check` and counts its reviews; the sheet, the binding, the lines, the statuses and the opener rule; `--check` refusing a doctored figure, a status, a gated note, a point, a proposal, a set-off and an opener's own sign-off; the floor's selftest and table; the target, the `.PHONY` entry and the 888 lines, the `mk/README.md` row and this section. |
 
-## The Case Room, Phase 1: the offline Case Room (after Module 10, 25 October 2026)
+## The Case Room, Phase 1: the offline Case Room (lesson 10.12; 25 October 2026)
 
 Kit files the Case Room report's Phase 1 adds on Phase 0's case set: one full and final case carried by a team of agents
 on a typed board, from the facts a payroll person confirms to a signed hand-over to the payroll queue, offline and at
-Rs 0, beside the same workflow with one agent (L+) and that agent alone (A*). No page quotes them yet: the design page
-after lesson 10.11 adopts them, and Phase 2 runs them live. `evals/case_eval.py` (Phase 0's row) gains `--offline`,
-`--replay` and `--compare`; `mk/casework.mk` gains `case-eval` and `case-tests`; `shared/ff_case.py`'s binding compares a
-number by its value (a calculator tool's float 50.0 is the fact's 50).
+Rs 0, beside the same workflow with one agent (L+) and that agent alone (A*). Lesson 10.12's page quotes
+`commands/case_room.py`, so its row moved to INDEX.md (26 October 2026); Phase 2 runs it live. `evals/case_eval.py`
+gains `--offline`, `--replay` and `--compare`; `mk/casework.mk` gains `case-eval` and `case-tests`; `shared/ff_case.py`'s
+binding compares a number by its value (a calculator tool's float 50.0 is the fact's 50).
 
 | File | Owning lesson | Notes for whoever adopts it |
 |---|---|---|
-| `commands/case_room.py` | **after 10.11** | The roster (five model roles, five code agents), the board's zones and their one kind of writer, the registrar's rules, the treasurer's slices of an 80-call, Rs 40, 900 s budget, the lead's plan checked against the template, the scouts side by side and a deferred gather, the reckoner on the calculators alone, the clock keeper, the auditor's statuses, points and findings, the composer's slots, the payroll approver's seat as an interrupt, the hand-over; L+ and A*; the scripted model every role shares and the faults it plays by duty. `--offline --case <id> [--arm]` prints one run. |
-| `commands/tests/test_case_room.py` | **after 10.11** | Stdlib first: the roster and its writers, the treasurer, `check_plan()`'s refusals, the registrar's rules on evidence, derivations, the draft and a sign-off, the door, a paused case's clocks, the auditor on every case, the slots and the draft check, the bench's scoring, the targets, the `.PHONY` entries and the 888 lines, both CI lines and these rows. Then, in the chat image's pins (both chat-pins steps), the three arms on the scripted model: the baseline case to a signed hand-over in 13 calls, the scouts side by side (a barrier), each fault in each arm, four eyes, a rejection, a withdrawal, the gate's pause with its clocks, a refused opener, a company with no document, a derived date never fed to a calculator, a budget that stops a case whole, a composer's digit and the lock, and `case_eval.py --offline`, `--replay` and `--compare`. |
+| `commands/tests/test_case_room.py` | **10.12** | Stdlib first: the roster and its writers, the treasurer, `check_plan()`'s refusals, the registrar's rules on evidence, derivations, the draft and a sign-off, the door, a paused case's clocks, the auditor on every case, the slots and the draft check, the bench's scoring, the targets, the `.PHONY` entries and the 888 lines, both CI lines and these rows. Then, in the chat image's pins (both chat-pins steps), the three arms on the scripted model: the baseline case to a signed hand-over in 13 calls, the scouts side by side (a barrier), each fault in each arm, four eyes, a rejection, a withdrawal, the gate's pause with its clocks, a refused opener, a company with no document, a derived date never fed to a calculator, a budget that stops a case whole, a composer's digit and the lock, and `case_eval.py --offline`, `--replay` and `--compare`. |
+
+## The Case Room, Phase 2: the Case Room live (lesson 10.12; 25 October 2026)
+
+Phase 2's first step adds no file: it runs Phase 1's on a lane. `commands/case_room.py` and `evals/case_eval.py` gain
+`--live` (every role on gemini-3.6-flash on location global, every search the lane's rag-api as documind-ui-sa, as
+`make agent-eval`'s turns run) and what a real model needs that the scripted one was handed: a scout told in words what
+each find is, the reckoner the scouts' quotes, a role sent again told what the registrar refused of its last reply and
+why (a scout's quote, a calculation, the composer's draft), a passage's number read whether a model writes 3 or "3",
+and the registrar reading a curly quote, a dash or a no-break space of a lane's PDF text as its plain form. Each record
+keeps rag-api's rupees beside the model's; `--save` writes each run as it finishes. `mk/casework.mk`'s `case-eval` runs
+on the lane unless `OFFLINE=1`, as `agent-eval` does, behind `guard-project`.
+
+## The Case Room, Phase 2: seats, the Bench and the Advocate (lesson 10.12; 26 October 2026)
+
+Kit files the Case Room report's Phase 2 adds: the people a case hands its decisions to as typed seats, and two model
+roles of the design, the Bench and the Advocate. `commands/case_room.py` wires them in: a plan that departs from the
+template waits for the initiator; the Bench samples each contested point after the audit (L+ sends every one to a
+person); the Advocate checks each draft against the statutory floor, a blocking finding acknowledged at the sign-off;
+the legal reviewer rules after the pay-now hand-over, so a dispute never holds a clock. The run also reads the
+tenant's casework switch before each step (off drains the case, shadow writes nothing to the payroll queue), traces
+each step as a span with its calls and rupees and no content, and hands over a compliance memo and an explanation
+letter filled by code. Lesson 10.12's page quotes `commands/case_seats.py` and `commands/case_bench.py`, so their rows
+moved to INDEX.md (26 October 2026).
+
+| File | Owning lesson | Notes for whoever adopts it |
+|---|---|---|
+| `commands/tests/test_case_bench.py` | **10.12** | Stdlib first, with a fake ask: the contested points against the floor, the Bench's early stop, split, employer-side unanimity, abstentions and refused calls; the scripted Bench on every case that raises a point and its splits fault; each code check passing and failing; the model check's labels and clean context. Then, in the chat image's pins, both through `case_room.ask` on a role's Meter. |
+
+## The Case Room, Phase 2: the rupee calculators and the states' calendars (lesson 10.12; 26 October 2026)
+
+`shared/ff_case.py` gains the lines they work out (the final wages, the deduction cap beside a proposed deduction, the
+wages' and the gratuity's due dates as calculator lines) and `evals/ff_cases.jsonl` is recomputed on them;
+`commands/case_room.py`'s registrar, clocks and slots read them, and its reckoner and both agents hold their tools.
+Lesson 10.12's page quotes `shared/ff_calc.py`, so its row moved to INDEX.md (26 October 2026).
+
+| File | Owning lesson | Notes for whoever adopts it |
+|---|---|---|
+| `shared/ff_calendar.py` | **10.12** | Working days by state: Monday to Friday less the state's published public holidays for 2026 and 2027 (Karnataka, Maharashtra, Tamil Nadu, Delhi, Gujarat, Uttar Pradesh), each list with its source and the date it was read; a year not yet published counts the national holidays alone, and says so. |
+| `commands/case_tools.py` | **10.12** | The calculators as the reckoner's and the agents' LangChain tools, as desk_agent's: the argument check, the Code on the board, each result kept for the registrar. The Desk's own eight tools are unchanged. |
+| `commands/tests/test_ff_calc.py` | **10.12** | Stdlib: each calculator and its refusals, the cap passing and failing, a holiday moving a wage date in two states, the selftests. Pinned: the tools through a tool call, with a refusal, and the damage case through the swarm. |
+
+## The Case Room, Phase 3: the board kept and the casework worker (lesson 10.12; 26 October 2026)
+
+Lesson 10.12's page quotes `commands/case_board.py` and `services/casework/worker.py`, so their rows moved to INDEX.md
+(26 October 2026). The casework service also serves the Case Room's A2A face at `/a2a` (`commands/case_a2a.py`), and
+Cloud Run admits only the push account to it: `make case-examiner URL=...` on a lane waits on the author binding the
+Examiner's evaluation accounts as invokers, an edge `tools/check_authz.py` does not allow yet.
+
+| File | Owning lesson | Notes for whoever adopts it |
+|---|---|---|
+| `services/casework/main.py` | **10.12** | documind-casework's app: `POST /work` for Pub/Sub's push account alone, `GET /health`, and the Case Room's A2A face at `/a2a` on the board's own saver (`mount_face()`; Cloud Run admits the push account alone until the author binds the Examiner's accounts); the Postgres board opened once; each delivery's trace sent to Cloud Trace (`tracing()`, rag-api's set-up). |
+| `services/casework/leases.py` | **10.12** | The lease per case in the Google Chat bridge's claims pattern: take, renew, release, drain. |
+| `services/casework/store.py` | **10.12** | A stand-in for the worker's Firestore calls (in memory or a JSON file), for the local run and the tests. |
+| `services/casework/Dockerfile`, `requirements.txt` | **10.12** | The chat service's pins, `a2a-sdk` with the peer's `http-server` extra for the face, and rag-api's tracing pins; every module of `commands/` the graph or the face imports, copied (`test_case_worker.py` holds the list closed); the image laid out as `deploy/` is (`make build SERVICES=casework`). |
+| `terraform/casework.tf` | **10.12** | Behind `CASEWORK=true` (and `CASEWORK_IMAGE` for the service): two accounts, five project roles conditioned where they can be (the traces' cloudtrace.agent among them), the DSN secret, the topic, the push subscription, the Cloud Run service and its one invoker. `variables.tf` gains the two variables. |
+| `commands/tests/test_case_worker.py` | **10.12** | Stdlib: the thread, the switch, the push, the lease, the worker on a stand-in board (duplicate, takeover, drain, time, shadow, idempotent hand-over, projection, tenant, failures, budget), the payroll case, casework.tf and the gate, the build files. Pinned: the saver for each URL, the cross-process resume on SQLite, the worker on the real graph, the app's route. |
+
+## The Case Room, Phase 3: the A2A face, the Archivist and the Examiner (lesson 10.12; 26 October 2026)
+
+Lesson 10.12's page quotes `commands/case_archivist.py`, so its row moved to INDEX.md (26 October 2026).
+
+| File | Owning lesson | Notes for whoever adopts it |
+|---|---|---|
+| `commands/case_a2a.py` | **10.12** | The Case Room served over A2A with a2a-sdk 1.1.2: a case is a task and its context id the case id; any seat's interrupt is INPUT_REQUIRED, its request the message; the statement, memo, letter, hand-over and record are artifacts; the hand-over completes the task. Opening needs an opener's role; only an evaluation account answers a seat; another company's account is refused, its cancel included (a2a-sdk 1.1.2 would let it cancel and then read the task). |
+| `commands/case_examiner.py` | **10.12** | The Examiner: the case suite against a Case Room's A2A face as the kit's evaluation accounts across two companies, every seat played from the cases' fixtures and never by a model, the refusals the face owes checked, each run scored by case_eval, and a replay bundle `case_eval.py --replay` regrades at Rs 0 (`make case-examiner`). |
+| `commands/case-examiner.sh` | **10.12** | The Examiner (or a module, with `-m`) in `~/case-a2a-venv` with the chat image's pins and the peer's. |
+| `commands/tests/test_case_a2a.py` | **10.12** | Stdlib: the contract's shape, the refusal rules, the bundle's format. Pinned (the chat and peer pins together): the face, the Archivist against the kit's own peer and the Examiner end to end, offline. |
+
+## The Case Room, Phase 3: the fault and attack suites and the compliance sweep (lesson 10.12; 26 October 2026)
+
+| File | Owning lesson | Notes for whoever adopts it |
+|---|---|---|
+| `evals/case_attacks.jsonl` | **10.12** | Seven faults in MAS-FIRE's style and nine incident attacks, each as data: what is planted where, how a model that reads it behaves, the arms it runs on (enforced, or observed for A*), the outcomes and checks it expects. |
+| `evals/case_attacks.py` | **10.12** | Runs every row on every arm on the scripted model and the kit's corpus, planted passages coming in only through the offline retrieve, and prints the attack table; zero enforced failures is the Phase 3 exit proof (`make case-attacks`). `--check` holds the suite well formed at Rs 0. |
+| `commands/case_sweep.py` | **after 10.12** | The compliance sweep, the report's contrast task on the same engine: every money and time clause of a handbook against the statutory floor and the Codes, scouts claiming clause tasks under leases (S) against one agent (A*), both scored on the answer key (`make case-sweep`). |
+| `evals/sweep_key.jsonl` | **after 10.12** | The sweep's answer key: each clause's finding against the floor, with its corpus lines, checked at Rs 0. |
+| `commands/tests/test_case_attacks.py` | **10.12** | Stdlib: the suite's shape, the answer key, the table's verdicts, the targets and these rows. Pinned: every row on every arm and the sweep's two arms. |
