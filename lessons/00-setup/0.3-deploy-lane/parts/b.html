@@ -109,7 +109,7 @@ gcloud iap settings set "$HOME/iap-oauth.yaml" --project="$PROJECT" &amp;&amp; r
 <!-- ============================ STEP 4 ============================ -->
 <div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 3 &middot; The kit's Terraform</span><h3>Identities: %%N_SA%% accounts, %%N_SERVICES_WORD%% of them running a service</h3><p>Who each account is, who may become it, and who may call what.</p></div></div>
 
-<p>The kit declares %%N_SA%% service accounts on a default lane (%%N_SA_ALL%% with the Google Chat door on). Most live in <code>terraform/sa.tf</code>; the rest sit beside the resource that needs them, so the file that creates a thing also creates the identity it runs as. Read the table by its third column: %%N_SERVICES_WORD%% accounts run the services <code>make up</code> deploys, %%N_JOBS_WORD%% run a job or a machine, one is the pipeline, %%N_FIXTURES_WORD%% are fixtures (identities that exist only so a test can call the lane as someone it must refuse or admit), %%N_ONREQ_WORD%% run services a later module deploys on request, and %%N_UNUSED_WORD%% is declared for a job no target deploys yet.</p>
+<p>The kit declares %%N_SA%% service accounts on a default lane (%%N_SA_DOOR%% with the Google Chat door on, %%N_SA_ALL%% with the Case Room's casework worker on too). Most live in <code>terraform/sa.tf</code>; the rest sit beside the resource that needs them, so the file that creates a thing also creates the identity it runs as. Read the table by its third column: %%N_SERVICES_WORD%% accounts run the services <code>make up</code> deploys, %%N_JOBS_WORD%% run a job or a machine, one is the pipeline, %%N_FIXTURES_WORD%% are fixtures (identities that exist only so a test can call the lane as someone it must refuse or admit), %%N_ONREQ_WORD%% run services a later module deploys on request, and %%N_UNUSED_WORD%% is declared for a job no target deploys yet.</p>
 %%SA_TABLE%%
 
 <p>The file's own first comment still says three accounts, as the README's layout does (ui, api, admin). Most accounts added since carry a comment saying why they are not a reuse of an older one:</p>
@@ -165,7 +165,7 @@ gcloud iap settings set "$HOME/iap-oauth.yaml" --project="$PROJECT" &amp;&amp; r
 %%FILE_TABLE%%
 
 <h4>The switches: off now, and refused once they have been on</h4>
-<p>Some of the kit's resources exist only while a Makefile variable says so: jobs that need an image to exist first, alerts that need data first, a door that needs Google Workspace. All %%N_SWITCHES_WORD%% are off on a first lane. The trap is turning one off again: a later plan without it would delete what it declared, so the plan's guard refuses, and its refusal names these switches.</p>
+<p>Some of the kit's resources exist only while a Makefile variable says so: jobs that need an image to exist first, alerts that need data first, a door that needs Google Workspace, and the worker that runs the Case Room's cases (lesson 10.12), whose image must exist first too. All %%N_SWITCHES_WORD%% are off on a first lane. The trap is turning one off again: a later plan without it would delete what it declared, so the plan's guard refuses, and its refusal names these switches.</p>
 @@infra_switches@@
 %%SWITCH_TABLE%%
 <p>Nothing on this page turns a switch on. When a later lesson does, the rule is the same for all of them: keep the switch on every later <code>make plan</code> and <code>make up</code>, and on the other job targets, or the next plan stops.</p>

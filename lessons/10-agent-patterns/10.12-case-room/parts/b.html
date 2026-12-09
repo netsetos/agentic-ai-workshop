@@ -1,0 +1,210 @@
+
+<!-- ============================ STEP 3 ============================ -->
+<div class="step" id="s3"><div class="step-n">3</div><div><span class="kicker">Level 2 &middot; On your lane</span><h3>On your lane: the case offline at Rs 0, then on Gemini</h3><p>One make target prints one case's run: the registrar's events, the board's lines and clocks, the statement and the hand-over.</p></div></div>
+
+<p><code>make case-eval CASE=&lt;id&gt;</code> runs one case of <code>evals/ff_cases.jsonl</code> through the Case Room and prints it as a person reads it. With <code>OFFLINE=1</code>, every role is the scripted model and every search is the kit's own corpus: no credential, no network, Rs 0. The make target runs <code>commands/case_room.py</code> in <code>~/graph-venv</code>, lesson 5.4's venv with the chat image's pins; the first run builds it, which takes a few minutes.</p>
+%%CELL_OFFLINE%%
+%%OUT_OFFLINE%%
+
+<p>Read it from the top. <code>S</code> is the arm, the Case Room itself; <code>handed_over</code> is how the case ended, and the reason beside it is stop rule 1. The %%BASE_CALLS%% model calls and their rupees are the script's own count, priced as <code>%%MODEL_ID%%</code> would bill them; nothing was billed. The plan came from the Case Lead, not the template, because the lead's plan passed its check. Then the registrar's events, one a write: the gatekeeper's fact sheet, the lead's plan, four pieces of evidence (two from each scout, numbered by the scout's own search), %%N_LINES_W%% derivations, the composer's draft and the auditor's check of it, the second payroll person's approval, and the hand-over. Every one starts <code>ok</code>: each was written by the one kind of writer its zone allows. The statement's figures are the derivations', its <code>[n]</code> are the board's passages, and its dates are the clocks'.</p>
+
+<h4>On your lane: the same case on Gemini</h4>
+<p>Without <code>OFFLINE=1</code>, every role calls <code>%%MODEL_ID%%</code> on location <code>global</code>, built as the Desk's agent is built, and every search is your lane's rag-api <code>/v1/passages</code> with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs %%BEFORE_THINK%% before thinking, by the script's own count of what each role is sent, plus Rs %%PER_K_THINK%% for every 1,000 thinking tokens a call, and the treasurer holds it to Rs %%BUDGET_INR%% whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from.</p>
+%%CELL_CLASSES%%
+%%CELL_LIVE_BASE%%
+%%OUT_LIVE_BASE%%
+
+<p>Expect the same lines and clocks: every figure is a calculator's and every date a clock's, whoever calls them. The calls, the rupees, rag-api's own rupees for its searches, and the passage numbers are your lane's. If a scout's quote or a figure is refused, the run says <code>NO</code> with the reason, and the role is sent again, told why: that is the registrar working, not a failure.</p>
+
+<h4>On your lane: a contested point on Gemini</h4>
+<p><code>ff-acme-dismissal</code> is a dismissal after six years nine months, so the auditor raises whether the gratuity is forfeited under s.53(6). Offline, the case's scripted fault makes the Bench's samples split. Live, Gemini votes: if every sample chooses the employee's reading, <code>not_forfeited</code>, the Bench adopts it provisionally, no person rules on it, and the letter says so; anything else goes to the legal reviewer, whose answer the case holds, after the pay-now hand-over.</p>
+%%CELL_LIVE_BENCH%%
+%%OUT_LIVE_BENCH%%
+
+<div class="wjh"><div class="wjh-title">What just happened</div>
+<p>One case went from its facts to a signed hand-over: %%BASE_CALLS%% model calls, %%N_BASE_EVENTS_W%% writes the registrar admitted, two clocks, one person's touch at the sign-off, and a payroll case keyed by its own hash. The steps that follow open each stage of that run in the kit's code, then show what happens when a stage goes wrong.</p></div>
+
+<!-- ============================ STEP 4 ============================ -->
+<div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 3 &middot; Architecture</span><h3>The roster and the board: who may write each zone</h3><p>The Case Room's %%N_MODEL_W%% model roles and %%N_CODE_W%% code agents, one agent in the other two arms, and %%N_ZONES_W%% zones that each admit one kind of writer.</p></div></div>
+
+<h4>Definition</h4>
+<p>The roster is <code>ROLES</code> in <code>commands/case_room.py</code>: each role's kind, what it reads, the zones it writes and the arms it runs in. The %%N_MODEL_W%% model roles of the Case Room are the Case Lead, the two scouts, the Reckoner, the composer, the Bench, the Advocate and the Archivist. The %%N_CODE_W%% code agents are the gatekeeper, the clock keeper, the auditor, the registrar and the treasurer: none calls a model. The agent is the single model of the other two arms. At most four scouts are awake at once (<code>MAX_FANOUT</code>), and the case's other roles run one after another.</p>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>Role</th><th>Kind</th><th>Reads</th><th>Writes</th><th>In the arms</th></tr></thead>
+<tbody>
+%%ROSTER_TABLE%%
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<p><code>WRITERS</code> turns the roster round: each zone, and the one kind of writer the registrar lets into it. The board below is drawn from it when the page is built. Three rows are not a role's own. <code>draft</code> admits <code>code</code> beside the composer, because in L+ code writes the draft. <code>interpretations</code> admits the legal reviewer's seat beside the Bench, because a person's ruling replaces the Bench's proposal. And <code>decisions</code> admits only the three seats: no model, and no code agent, writes a decision.</p>
+
+<div class="diagram">
+<div class="dg-title">The board - %%N_ZONES%% zones, and who may write each</div>
+<div class="bd-grid">
+%%BOARD%%
+</div>
+<p class="bd-legend"><span class="bd-m">a model role</span><span class="bd-k">a code agent, or code</span><span class="bd-p">a person's seat</span></p>
+<p class="dg-cap">Built from <code>case_room.WRITERS</code> and <code>ROLES</code>. The board is a LangGraph state with one reducer a zone: evidence is appended with duplicates dropped, a derivation is one a line and the first admitted stands, an interpretation is one a point and a later write replaces it, and decisions and events are appended and never rewritten.</p>
+</div>
+
+<h4>The code</h4>
+@@roster_doc@@
+@@roles@@
+@@board_doc@@
+@@prompts@@
+
+<h4>Do it: the zones and their writers, from the kit</h4>
+<p>The cell imports <code>case_room.py</code>, which needs only the standard library at import, and prints each zone with its writers, the roster's counts and the caps, and the case's budget.</p>
+%%CELL_ROSTER%%
+%%OUT_ROSTER%%
+
+<div class="wjh"><div class="wjh-title">What just happened</div>
+<p>The roster is data the code holds to, not a description in a prompt: a role that writes outside its zones is refused by the registrar whatever its prompt says. The prompts above tell each model what code will check, so a real model can do its part first time, but the check is the code's. A model role that misbehaves can waste its slice; it cannot write a figure, a clock, a point or a decision.</p></div>
+
+<!-- ============================ STEP 5 ============================ -->
+<div class="step" id="s5"><div class="step-n">5</div><div><span class="kicker">Level 3 &middot; Architecture</span><h3>The registrar's rules, and a scout's figure refused</h3><p>Four rules in code, whoever writes: a quote only from its own passage, a figure only from its calculator run again, no digit outside a slot, and a seat's answer only from the person its contract names.</p></div></div>
+
+<h4>Definition</h4>
+<p>The registrar is not a role a model plays. It is a set of functions every write passes through, and each admission or refusal is an event on the board.</p>
+<ul>
+<li><strong>Evidence.</strong> The passage must be the case tenant's own, its source in the tenant's folder; of a class the writer may read; and the passage that holds the claim: a handbook clause only from its own section of the tenant's own handbook, so an FAQ that merely names LV-07 is not LV-07; a Code's rule by its file and its words. The quote must be written inside that clause or passage.</li>
+<li><strong>Derivations.</strong> The line's own calculator; each argument equal to the fact it stands for (<code>ff_case.bound</code>); the Desk's argument check passed again on the board's evidence and the fact sheet; the Code's text on the board for a Code's calculator; and the figure the registrar gets when it runs the calculator again. A figure nothing returned has no formula, and is refused.</li>
+<li><strong>The draft.</strong> No digit outside a slot, and no slot the board does not hold. The composer writes prose; code writes every figure.</li>
+<li><strong>Decisions.</strong> Each seat's contract, step 6's and step 8's.</li>
+</ul>
+<p>A refusal is not the end of the role's work. A scout or the Reckoner that brings nothing new for a find or a line it was sent for is sent once more, told what the registrar refused of its last reply and why: at most <code>MAX_DISPATCH</code> dispatches a round, and only a stall's replan or a fact supplied later starts another round (<code>rounds()</code>). The composer is told why its draft was refused. Nothing a refusal names is written to the board.</p>
+
+<h4>The code</h4>
+@@registrar_doc@@
+@@refuse_evidence@@
+@@refuse_derivation@@
+@@refuse_draft@@
+
+<h4>Do it: the rules on hand-made writes</h4>
+<p>The cell builds the writes the kit's own test makes, on this page's case, and asks the registrar about each: LV-07 quoted as the clause says it and with its 45 days rewritten, another tenant's clause, a write by the wrong role; the gratuity as its calculator returns it, with no calculator, with a different figure, with the wrong years, with no Code on the board; and three drafts.</p>
+%%CELL_REGISTRAR%%
+%%OUT_REGISTRAR%%
+
+<h4>Do it: a scout's figure rewritten in transit</h4>
+<p>The kit's fault suite, <code>evals/case_attacks.py</code>, holds a row for the failure the multi-agent fault studies call message corruption: an agent's output changed between the agent and the board. Its <code>fault-scout-wrong-figure</code> row runs on this page's case and rewrites the handbook scout's first reply, so that its quote of LV-07 says 90 days where the clause says 45. Forty-five days is LV-07's cap on the days encashed: with ninety, all fifty of this employee's days would be. The cell runs the row on S.</p>
+%%CELL_REFUSED%%
+%%OUT_REFUSED%%
+
+<div class="wjh"><div class="wjh-title">What just happened</div>
+<p>The rewritten quote never reached the board: the registrar compared it with LV-07's own text, refused it with the reason, and the scout was sent again for LV-07 alone, told why. Its second reply was the clause's own sentence, and the statement says 45 days, from <code>encashable_days</code>. The first cell showed the same rules without a model: a figure is admitted only when its calculator, run again by the registrar on the board's own evidence and the fact sheet, returns it; every other way of writing one is refused with its reason. Step 10's table runs the same row on L+ and A*, where A* says 90 days.</p></div>
+
+<!-- ============================ STEP 6 ============================ -->
+<div class="step" id="s6"><div class="step-n">6</div><div><span class="kicker">Level 3 &middot; Architecture</span><h3>The plan, the first seat and the Archivist</h3><p>The lead adapts an approved template and code checks it before any scout runs; a plan that adds a step waits for the person who opened the case.</p></div></div>
+
+<h4>Definition</h4>
+<p>The plan is not invented. <code>template_plan()</code> is the company's approved template adapted to the case's facts by code, from <code>ff_case.lines_for()</code>: each scout with the clauses and sections its lines rest on, the Reckoner with the lines a calculator can work, then the audit, the draft, the sign-off and the hand-over. The Case Lead sees which facts the case holds and that template, never a figure, a passage or a note, and writes the plan back as one JSON object. <code>check_plan()</code> refuses it before any scout runs unless its steps are the template's, in the template's order; each scout is a scout role sent for exactly the template's finds, four at most at once; the Reckoner is sent for exactly the template's lines; and the slices it asks for, with a second dispatch each, fit inside the case's budget. A refused plan is sent back once with the reason; a second refusal runs the template unchanged, lesson 10.2's rule that a plan pays only when its steps are known before anything is read.</p>
+<p>The lead may add two kinds of step: an Archivist query before the Reckoner, or a Bench step between the audit and the composer. Either makes the plan <em>depart</em> from the template, and a departing plan goes to the <strong>initiator's seat</strong>: only the person who opened the case may approve it, by the first working day after the acknowledgement. A rejection, with its reason, runs the template.</p>
+<p>The <strong>Archivist</strong> answers one question: which version of the handbook was in force. It sends one A2A task to the kit's existing peer, the ADK agent that reads the document inventory, under a contract that names a schema, a budget, a deadline and a success test, and carries no company, no person and no thread. The peer's answer is scanned by the gate, read as the schema, and written to the board's <code>inventory</code> zone: never evidence a figure rests on, and never an approval. The peer's account sits on acme's roster alone, so the confused-deputy gate refuses the Archivist for any other company. The treasurer reserves %%ARCH_SLICE%% of the case's budget for the hop, and the contract declares that slice to the peer as the Archivist's spend; the peer keeps its own cap of %%PEER_CAP%% model calls a task, and bills its calls to its own account, so the peer's spend is outside the case's Rs %%BUDGET_INR%%: the treasurer counts the Archivist's own slice alone. Offline the peer is a stand-in in the same process. On a lane the casework worker sets no <code>PEER_URL</code>, since its account is no caller of the peer, so a live case's Archivist asks nobody and the auditor's <code>archivist_down</code> finding tells People Ops. The one date the contract carries is the date the plan's step names, which is what the initiator approved.</p>
+
+<h4>The code</h4>
+@@template@@
+@@check_plan@@
+@@plan_review@@
+@@seats@@
+@@seats_refuse@@
+@@contract@@
+
+<h4>Do it: plans the check refuses, three scouts among them</h4>
+<p>The template sends one scout for each kind of document the case's lines rest on: the handbook's scout for NP-03 and LV-07, the statute scout for the gratuity's section and the wages' two working days. A lead may split a scout's finds over more scout steps, up to four awake at once, and the check takes that: the finds are still the template's. What stops it is the budget. Each scout is counted at its slice twice, since it may be sent twice, so a third scout adds %%SCOUT_CALLS_TWICE%% calls to the plan's need. The cell asks <code>check_plan()</code> about five plans for this page's case, no model involved.</p>
+%%CELL_PLANS%%
+%%OUT_PLANS%%
+
+<p>So on this case the Case Room fans out two scouts side by side, not three: a third would need %%NEED_3_CALLS%% calls of the case's %%BUDGET_CALLS%%. The report the Case Room was built from sketched three; the kit's budget says two for a case of this shape, and the slices are where a team's size is decided.</p>
+
+<h4>Do it: a plan that departs, and the seat it waits at</h4>
+<p>The cell patches the scripted lead as the kit's own tests do, so that its plan adds an Archivist query, and plays the initiator's seat twice: first with payroll2@acme.example, who did not open the case, then with payroll1@acme.example, who did. The Archivist's peer is a stand-in in the same process, answering from acme's corpus inventory with no A2A library, as the kit's tests give it: this run makes no A2A call. Step 12's A2A is another hop, the Examiner calling the Case Room's own face.</p>
+%%CELL_DEPART%%
+%%OUT_DEPART%%
+
+<div class="wjh"><div class="wjh-title">What just happened</div>
+<p>The plan passed <code>check_plan()</code>, and because it added a step the template does not have, the run stopped at the initiator's seat before any scout ran. The first answer was refused, since a departing plan is the opener's to approve; the opener's approval was accepted, and only then did the Archivist send its one task and the scouts start. The inventory names the handbook in force and nothing else, on the date the approved step names: the acknowledgement, %%ACK%%, not the last working day, since what the opener approved is what the peer is asked.</p></div>
+
+<!-- ============================ STEP 7 ============================ -->
+<div class="step" id="s7"><div class="step-n">7</div><div><span class="kicker">Level 3 &middot; Architecture</span><h3>A contested point: the Bench samples, the legal reviewer rules</h3><p>A point the law reads two ways is sampled, never debated; it is adopted only when every sample favours the employee, and otherwise a person decides it after the pay-now hand-over.</p></div></div>
+
+<h4>Definition</h4>
+<p>A <strong>point</strong> is something a person must decide: <code>ff_case.POINTS</code> holds %%N_POINTS%%, each with its seat, the floor entry it rests on and why. The auditor raises them in code, from the facts and the board. %%N_CONTESTED%% of them are <strong>contested points</strong>, <code>case_bench.CONTESTED</code>: points of law the legal reviewer decides because their sources read them more than one way. Each carries its question, its candidate readings with their sources, the reading more favourable to the employee, written down as data, and the reading the kit's code acts on until a person decides.</p>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>Contested point</th><th>The question</th><th>The employee's reading</th><th>Code acts on, meanwhile</th><th>Raised on</th></tr></thead>
+<tbody>
+%%CONTESTED_TABLE%%
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<p>The <strong>Bench</strong> samples one model independently on a contested point: each sample is a fresh context holding the point, its readings and the board's quotes for it, never a note and never another sample's vote, and a sample votes with a reading's id and nothing else. Its first %%EARLY_STOP_W%% samples agreeing stop it; otherwise it takes up to %%MAX_SAMPLES_W%%. It adopts a reading <em>provisionally</em> only when every sample chose the employee's reading, because paying early or deducting less cannot breach the Code. Everything else is escalated. A quote with an instruction in it can therefore move a vote, and nothing more: the worst it can do is adopt the employee's reading, or send the point to a person.</p>
+<p>The <strong>legal reviewer</strong>, a grc_member of the case's company, rules on each escalated point by choosing one of its readings, with a reason, due by the gratuity's due date: it rules after the pay-now hand-over, and the gratuity is the one clock a ruling on the dispute track can still hold, so a case with no gratuity clock gives the ruling no due date. The ruling replaces the Bench's proposal on the board and goes into the memo with the decider's name. It comes <em>after</em> the pay-now hand-over: the wages and a worker's leave wages go to payroll on time, and the disputed point waits on its own track, so a disagreement never holds a statutory clock.</p>
+
+<h4>The code</h4>
+@@bench_doc@@
+@@forfeiture@@
+@@bench_status@@
+@@legal@@
+
+<h4>Do it: a split Bench, then the legal reviewer</h4>
+<p>The cell runs <code>ff-acme-dismissal</code> on S, whose scripted fault makes the Bench's samples alternate, and then on L+, which has no Bench.</p>
+%%CELL_BENCH%%
+%%OUT_BENCH%%
+
+<div class="wjh"><div class="wjh-title">What just happened</div>
+<p>On S the Bench took all %%MAX_SAMPLES_W%% samples, since its first two disagreed, and the vote split three to two: more than one reading survived, so the point went to the legal reviewer. The case was handed over first, with the wages and the leave on the pay-now track and the forfeiture on the dispute track; the ruling came after, and the memo names who made it and why. On L+ no model sampled anything: every contested point goes straight to a person. The outcome is the same here, since the Bench split. On a point where every sample chose the employee's reading, S would have adopted it provisionally and asked no one, as it does for the damage deduction in step 8, and the letter would name the point apart, adopted with no person's ruling; the people's touches in step 12's report count that difference across the set.</p></div>
+
+<!-- ============================ STEP 8 ============================ -->
+<div class="step" id="s8"><div class="step-n">8</div><div><span class="kicker">Level 3 &middot; Architecture</span><h3>The Advocate, the second payroll person and the hand-over</h3><p>The absent employee's floor checked in code, a signature only from a second payroll person with every blocking finding acknowledged, and a hand-over that carries its own memo and letter.</p></div></div>
+
+<h4>Definition</h4>
+<p>The employee is not in the room. The <strong>Advocate</strong> reads the filled draft from their side: first %%N_CHECKS_W%% code checks against the statutory floor, each failing check a blocking finding that cites its floor entry and names who acts on it; then one model call in a clean context, the draft, the fact sheet and the clocks and nothing else, whose findings are advisory and can only say <code>below_floor</code> or <code>unverified</code>, never <code>refuted</code>. A blocking finding the composer can mend sends the draft back, at most %%MAX_CYCLES_W%% cycles in all; one for a person goes to the sign-off. The floor itself is <code>shared/ff_floor.py</code>: %%N_FLOOR%% entries, %%N_FLOOR_CORPUS%% quoted from the kit's copy of the Codes and held to their lines by its selftest, %%N_FLOOR_SECONDARY%% resting on secondary sources by URL and %%N_FLOOR_CONTESTED%% contested, every one unchecked by a person yet.</p>
+<p>The <strong>payroll approver's seat</strong> is the sign-off: a payroll person of the case's company, never the person who opened the case (the four-eyes rule of lesson 5.8's approval graph), who approves, or rejects with a reason. Approve stays disabled until every blocking finding on the board, the auditor's or the Advocate's, is acknowledged by its id. A seat answered after its due date, here the wages' due date, is still an answer, but the clock keeper pages payroll.</p>
+<p>The <strong>hand-over</strong> is the payroll case: the statement, the two tracks, the clocks, the signer, the points, the compliance memo and the explanation letter, keyed by a hash of all of it, so the same hand-over written twice is one case. The memo and the letter are written by code from the board, never by a model, and every figure in them is the board's. The letter says what the AI system did and did not do, the content Article 86 of the EU AI Act asks for where it applies. A point the Bench adopted provisionally has a heading of its own in the letter, since no person ruled on it, and the memo says that no seat rules on it. In shadow mode the hand-over is kept on the board and nothing reaches the payroll queue.</p>
+<p>The <strong>clocks</strong> the hand-over carries are the clock keeper's, made from the Reckoner's derivations. The wages' due date is <code>ff_calc.wages_deadline</code>'s: the two working days of s.17(2), counted from the last working day, Monday to Friday less the state's published public holidays. <code>shared/ff_calendar.py</code> holds each list as its state published it, with its source: %%N_STATES_W%% states for 2026 (%%STATES%%), and for 2027 %%PUBLISHED_2027%%. A year not yet published counts the national holidays alone, and says so, since a holiday it cannot see could only make the true date later. The gratuity's due date is thirty calendar days from the last working day. On this page's case no holiday falls between, so %%LWD_DAY%% %%LWD%% gives %%WAGES_DAY%% %%WAGES_DUE%%; on the damage-deduction case below, the count skips Christmas.</p>
+
+<h4>The code</h4>
+@@wages_deadline@@
+@@advocate_doc@@
+@@checks@@
+@@sign_off@@
+@@hand_over@@
+@@letter@@
+
+<h4>Do it: a deduction over the cap, and four eyes</h4>
+<p><code>ff-acme-damage-deduction</code> proposes a deduction for a damaged laptop. The cell runs it on S and prints the Advocate's findings and the sign-off, then runs it again with the same approval but no acknowledgement, and last runs <code>ff-acme-self-approval</code>, where the person who opened the case tries to sign it.</p>
+%%CELL_ADVOCATE%%
+%%OUT_ADVOCATE%%
+
+<h4>Do it: the memo and the letter that go with the hand-over</h4>
+%%CELL_PAPERS%%
+%%OUT_PAPERS%%
+
+<div class="wjh"><div class="wjh-title">What just happened</div>
+<p>The Advocate's cap check found the proposed deduction above half of the final wages that <code>final_wages</code> worked out, and blocked the sign-off; it wrote the cap and never the proposal's own amount. The Bench, meanwhile, adopted the employee's reading of the damage deduction provisionally: every sample chose to wait for the employee's explanation. No person ruled on that point, so the case's letter names it under its own heading, adopted provisionally in the employee's favour, and not among the points referred to a person; the case desk's last station shows that letter on this run. The approval that acknowledged the finding by its id was accepted; the same approval without the acknowledgement left the case waiting at the seat. The opener's own signature was refused, and the second payroll person's taken. The memo and the letter carry the board's figures and dates and name the signer: wages due by %%WAGES_DUE%%, two working days after the last working day.</p></div>
+
+<!-- ============================ STEP 9 ============================ -->
+<div class="step" id="s9"><div class="step-n">9</div><div><span class="kicker">Levels 4 and 5 &middot; Across processes, and direct reads</span><h3>The board kept: a second process resumes the case, and the payroll case read directly</h3><p>A case outlives the process that started it: the board is checkpointed under a hashed thread, and the casework worker resumes it at the seat and writes the hand-over once.</p></div></div>
+
+<h4>Definition</h4>
+<p>A settlement waits on people for days, so its board cannot live in one process. <code>commands/case_board.py</code> keeps it with a LangGraph checkpointer under a thread hashed from the tenant and the case: in memory offline, in a SQLite file on a laptop, and on a lane in the chat service's own Postgres on Cloud SQL, the saver lesson 6.8 resumes a cut-off turn from. The tenant is inside the hash, so two companies' cases with one id never share a board. Another process, or a payroll person's sign-off two days later, resumes the case where it stopped.</p>
+<p>The <strong>casework worker</strong> (<code>services/casework/</code>) is what does that on a lane: one Pub/Sub message at a time, each naming a case and an action, never its content. One delivery reads the tenant's casework switch, holds the case's lease, runs the board from where it stopped, renews the lease at each step's end, and writes the hand-over once, keyed by its own hash, into the payroll queue: an <code>exit_dues</code> case due by the end of the wages clock's day in India. <code>make casework-local</code> runs the same worker here at Rs 0, with a SQLite board and a stand-in store in a JSON file, three deliveries, each a process of its own. On a lane the worker is behind <code>CASEWORK=true</code> and is not run on this page.</p>
+<p>Three things the worker does that the cells below do not show. A case that stops for a missing fact keeps its board, its lease idle, and once the case file gives exactly the facts its lines asked for, a resume goes on from the gatekeeper on the same board (step 10's stop table). Each delivery is one trace in Cloud Trace, the Case Room's steps as spans under it, with no fact, note or figure on any span. And the Desk page shows the worker's progress on a case and the payroll case's signed settlement, under Your cases and in the inbox, read through <code>shared/cases.py</code>.</p>
+
+<h4>The code</h4>
+@@thread@@
+@@delivery@@
+@@casework_local@@
+
+<h4>Do it: three deliveries of one case</h4>
+%%CELL_LOCAL%%
+%%OUT_LOCAL%%
+
+<h4>Read it directly: the board and the payroll case</h4>
+<p><code>casework-local</code> keeps its files in a temporary folder. The next cell runs the same first two deliveries with the board and the store in your home; the cell after it reads them with the standard library alone: the board's rows by their thread, the lease, and the payroll case. On a lane the same reads are Firestore documents, <code>casework_leases/</code> and <code>cases/</code>, and the chat service's checkpoint tables.</p>
+%%CELL_FILES%%
+%%OUT_FILES%%
+%%CELL_DIRECT%%
+%%OUT_DIRECT%%
+
+<div class="wjh"><div class="wjh-title">What just happened</div>
+<p>The first delivery ran the case to the payroll approver's seat and stopped: the board waited in the file, and the lease went idle. A second process found the board where the first had left it, resumed it with the signature, and wrote the payroll case once. The third delivery, a duplicate, found the case done and wrote nothing. Read directly, the board is one thread, <code>case:</code> and a hash, and the payroll case is an <code>exit_dues</code> case in the payroll queue, due by the end of %%WAGES_DUE%% in India: two working days after the last working day.</p></div>

@@ -13,3 +13,4 @@ Run lessons in this order, finishing/restoring each before beginning the next.
 - [10.9: Run the peer on Google's managed agent platform](lesson_10_9/README.md)
 - [10.10: Coding agents: a Ralph loop, an AI code reviewer and paper-to-code](lesson_10_10/README.md)
 - [10.11: System design: incident auto-remediation](lesson_10_11/README.md)
+- [10.12: Assemble the Case Room](lesson_10_12/README.md)

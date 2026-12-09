@@ -6,6 +6,7 @@
 @@mk_plan@@
 @@mk_extra_vars@@
 @@agents_vars@@
+@@casework_vars@@
 
 <p><code>plan()</code> does five things in order: it unselects any older plan, so a failed run can never leave yesterday's plan ready to apply; it reads the project, billing and trust again; it writes a new plan to a file with a unique name; it checks that file; and only then records it as the selected plan, with a hash of the file and the state's serial number, so that <code>make up</code> can tell whether anything moved in between.</p>
 @@infra_plan@@

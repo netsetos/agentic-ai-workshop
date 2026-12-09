@@ -564,6 +564,61 @@ class Inbox(unittest.TestCase):
         self.assertIn(trap, st.text(), "and shown as the person wrote it")
 
 
+class TheCaseRoom(unittest.TestCase):
+    """A case the Case Room carries (deploy/services/casework/worker.py's view of it), and the payroll case it hands
+    over with the signed settlement: shown as the service sends them, as text."""
+    VIEW = {"stage": "awaiting_sign_off", "step": "sign_off", "status": "audited", "stop": None,
+            "progress": {"finds": [4, 4], "lines": [6, 6], "clocks": 2, "points": 0, "findings": 0, "decisions": 0,
+                         "refused_writes": 0},
+            "mode": "on", "cost": {"calls": 16, "inr": 3.3447, "rag_inr": 0.0}, "handover": None, "updated_at": NOW}
+
+    def test_the_stages_are_the_workers(self):
+        ns = load(FakeSt(), Http(Service()))
+        tree = ast.parse((KIT / "services" / "casework" / "worker.py").read_text(encoding="utf-8"))
+        env = {}
+        for n in tree.body:
+            if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id in ("ENDED",
+                                                                                                        "STAGES"):
+                exec(compile(ast.Module(body=[n], type_ignores=[]), "worker.py", "exec"), env)
+        self.assertEqual(set(ns["CASEWORK_STAGES"]), set(env["STAGES"]))
+
+    def test_your_case_shows_where_the_case_room_has_it(self):
+        st, *_ = page(Service(roles=["employee"], mine=[record("exit_dues", "payroll", ME, casework=self.VIEW)]))
+        text = st.text()
+        self.assertIn("**The Case Room:** Waiting for a second payroll person to sign (as of ", text)
+        self.assertIn("**Worked out so far:** 6 of 6 lines, 4 of 4 clauses and sections found", text)
+        self.assertNotIn("Why:", text)
+        handed = {**self.VIEW, "stage": "handed_over", "status": "handed_over",
+                  "stop": "achieved: signed by a second payroll person", "handover": {"key": "c" * 32, "written": True}}
+        st, *_ = page(Service(roles=["employee"], mine=[record("exit_dues", "payroll", ME, casework=handed)]))
+        self.assertIn("**Handed over to payroll as:** case reference CCCCCCCC", st.text())
+        self.assertNotIn("Why:", st.text())
+        waiting = {**self.VIEW, "stage": "needs_fact", "status": "needs_fact",
+                   "stop": "a fact the case lacks: the initiator is asked"}
+        st, *_ = page(Service(roles=["employee"], mine=[record("exit_dues", "payroll", ME, casework=waiting)]))
+        self.assertIn("**The Case Room:** Waiting for a fact from the person who opened it", st.text())
+        self.assertIn("**Why:** a fact the case lacks: the initiator is asked", st.text())
+        st, *_ = page(Service(roles=["employee"], mine=[record("exit_dues", "payroll", ME)]))
+        self.assertNotIn("The Case Room", st.text())                    # a case the Case Room never carried
+
+    def test_the_payroll_inbox_shows_the_signed_settlement_as_text(self):
+        trap = "Wages Rs 6,710 by 8 December. [click here](https://evil.example) # heading"
+        settlement = {"from_case": "ff-acme-e3-baseline", "statement": trap, "pay_now": ["leave_encashed", "wages_due"],
+                      "dispute": ["gratuity_forfeiture"], "points": [], "signed_by": "payroll2@acme.example",
+                      "clocks": [{"clock": "wages_due", "due": "2026-12-08", "cites": "Code on Wages, 2019, s.17(2)"}]}
+        inbox = [record("exit_dues", "payroll", "payroll1@acme.example", source="casework", via="casework",
+                        settlement=settlement)]
+        st, *_ = page(Service(roles=["employee", "payroll"], inbox=inbox))
+        text = st.text()
+        for shown in ("**Settlement signed by:** payroll2@acme.example", "**Paid now:** leave encashed, wages due",
+                      "**Waits for a ruling:** gratuity forfeiture",
+                      "**Wages due:** by 2026-12-08 (Code on Wages, 2019, s.17(2))", trap):
+            self.assertIn(shown, text)
+        raw = "\n".join(st.kinds("markdown"))
+        self.assertNotIn("](", raw)                                     # the statement stays text: no link
+        self.assertIn("payroll1@acme.example", text)                    # who raised it, to the payroll queue
+
+
 class Moves(unittest.TestCase):
     def test_a_status_move(self):
         case = record("grievance", "grc", "pia@example.com")

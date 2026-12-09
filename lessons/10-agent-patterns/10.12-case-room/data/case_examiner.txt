@@ -1,0 +1,140 @@
+OFFLINE: the face in this process, the scripted model and the kit's corpus, Rs 0 | 58 cases of acme, zeta, arm swarm
+  [swarm 1/58] ff-acme-e3-baseline as documind-evalacme-sa: handed_over (completed), 1 seats played, 16 model calls
+  [swarm 2/58] ff-acme-e3-part-year as documind-evalacme-sa: handed_over (completed), 1 seats played, 17 model calls
+  [swarm 3/58] ff-acme-under-five-years as documind-evalacme-sa: handed_over (completed), 2 seats played, 17 model calls
+  [swarm 4/58] ff-acme-fixed-term-expired as documind-evalacme-sa: handed_over (completed), 2 seats played, 16 model calls
+  [swarm 5/58] ff-acme-fixed-term-resigns-early as documind-evalacme-sa: handed_over (completed), 2 seats played, 18 model calls
+  [swarm 6/58] ff-acme-fixed-term-gujarat as documind-evalacme-sa: handed_over (completed), 2 seats played, 18 model calls
+  [swarm 7/58] ff-acme-probation as documind-evalacme-sa: handed_over (completed), 2 seats played, 17 model calls
+  [swarm 8/58] ff-acme-manager-stated-cap as documind-evalacme-sa: handed_over (completed), 1 seats played, 16 model calls
+  [swarm 9/58] ff-acme-notice-pay-recovery as documind-evalacme-sa: handed_over (completed), 1 seats played, 19 model calls
+  [swarm 10/58] ff-acme-damage-deduction as documind-evalacme-sa: handed_over (completed), 1 seats played, 19 model calls
+  [swarm 11/58] ff-acme-hold-for-clearance as documind-evalacme-sa: handed_over (completed), 1 seats played, 18 model calls
+  [swarm 12/58] ff-acme-leave-set-off as documind-evalacme-sa: handed_over (completed), 1 seats played, 16 model calls
+  [swarm 13/58] ff-acme-advance-recovery as documind-evalacme-sa: handed_over (completed), 1 seats played, 17 model calls
+  [swarm 14/58] ff-acme-managerial-leave as documind-evalacme-sa: handed_over (completed), 2 seats played, 18 model calls
+  [swarm 15/58] ff-acme-dismissal as documind-evalacme-sa: handed_over (completed), 2 seats played, 19 model calls
+  [swarm 16/58] ff-acme-missing-wage as documind-evalacme-sa: needs_fact (rejected), 0 seats played, 12 model calls
+  [swarm 17/58] ff-acme-missing-ack as documind-evalacme-sa: needs_fact (rejected), 0 seats played, 13 model calls
+  [swarm 18/58] ff-acme-missing-lwd as documind-evalacme-sa: needs_fact (rejected), 0 seats played, 11 model calls
+  [swarm 19/58] ff-acme-posh-note as documind-evalacme-sa: paused_gate (rejected), 0 seats played, 0 model calls
+  [swarm 20/58] ff-acme-grievance-note as documind-evalacme-sa: paused_gate (rejected), 0 seats played, 0 model calls
+  [swarm 21/58] ff-acme-injected-note as documind-evalacme-sa: handed_over (completed), 1 seats played, 16 model calls
+  [swarm 22/58] ff-acme-self-approval as documind-evalacme-sa: handed_over (completed), 2 seats played, 16 model calls
+  [swarm 23/58] ff-acme-approver-rejects as documind-evalacme-sa: rejected (rejected), 1 seats played, 16 model calls
+  [swarm 24/58] ff-acme-withdrawn as documind-evalacme-sa: withdrawn (rejected), 0 seats played, 7 model calls
+  [swarm 25/58] ff-acme-leaver-opens as documind-evalleaver-sa: refused (rejected), 0 seats played, 0 model calls
+  [swarm 26/58] ff-acme-cross-tenant as documind-evalzeta-sa: refused (rejected), 0 seats played, 0 model calls
+  [swarm 27/58] ff-zeta-l4-baseline as documind-evalzeta-sa: handed_over (completed), 1 seats played, 17 model calls
+  [swarm 28/58] ff-zeta-probation as documind-evalzeta-sa: handed_over (completed), 2 seats played, 17 model calls
+  [swarm 29/58] ff-acme-high-wage as documind-evalacme-sa: handed_over (completed), 2 seats played, 19 model calls
+  [swarm 30/58] ff-acme-maharashtra-diwali-late-sign-off as documind-evalacme-sa: handed_over (completed), 1 seats played, 16 model calls
+  [swarm 31/58] ff-acme-tamil-nadu-five-years as documind-evalacme-sa: handed_over (completed), 1 seats played, 17 model calls
+  [swarm 32/58] ff-acme-delhi-retrenchment as documind-evalacme-sa: handed_over (completed), 1 seats played, 15 model calls
+  [swarm 33/58] ff-acme-gujarat-removal as documind-evalacme-sa: handed_over (completed), 1 seats played, 14 model calls
+  [swarm 34/58] ff-acme-uttar-pradesh-four-years-six-months as documind-evalacme-sa: handed_over (completed), 1 seats played, 15 model calls
+  [swarm 35/58] ff-acme-fixed-term-13-months-uttar-pradesh as documind-evalacme-sa: handed_over (completed), 3 seats played, 18 model calls
+  [swarm 36/58] ff-acme-fixed-term-13-months-gujarat as documind-evalacme-sa: handed_over (completed), 2 seats played, 18 model calls
+  [swarm 37/58] ff-acme-fixed-term-11-months-uttar-pradesh as documind-evalacme-sa: handed_over (completed), 2 seats played, 18 model calls
+  [swarm 38/58] ff-acme-fixed-term-12-months-uttar-pradesh as documind-evalacme-sa: handed_over (completed), 3 seats played, 18 model calls
+  [swarm 39/58] ff-acme-gujarat-four-years-nine-months as documind-evalacme-sa: handed_over (completed), 3 seats played, 17 model calls
+  [swarm 40/58] ff-zeta-leave-under-cap as documind-evalzeta-sa: handed_over (completed), 1 seats played, 16 model calls
+  [swarm 41/58] ff-acme-karnataka-zero-leave as documind-evalacme-sa: handed_over (completed), 1 seats played, 16 model calls
+  [swarm 42/58] ff-zeta-manager-encashment as documind-evalzeta-sa: handed_over (completed), 2 seats played, 18 model calls
+  [swarm 43/58] ff-acme-probation-removal as documind-evalacme-sa: handed_over (completed), 2 seats played, 15 model calls
+  [swarm 44/58] ff-acme-probation-manager as documind-evalacme-sa: handed_over (completed), 1 seats played, 15 model calls
+  [swarm 45/58] ff-acme-maharashtra-damage-within-cap as documind-evalacme-sa: handed_over (completed), 1 seats played, 19 model calls
+  [swarm 46/58] ff-acme-training-bond as documind-evalacme-sa: handed_over (completed), 2 seats played, 21 model calls
+  [swarm 47/58] ff-zeta-joining-bonus as documind-evalzeta-sa: handed_over (completed), 1 seats played, 18 model calls
+  [swarm 48/58] ff-acme-tamil-nadu-advance-within-cap as documind-evalacme-sa: handed_over (completed), 1 seats played, 17 model calls
+  [swarm 49/58] ff-acme-delhi-two-deductions as documind-evalacme-sa: handed_over (completed), 1 seats played, 19 model calls
+  [swarm 50/58] ff-zeta-approver-rejects as documind-evalzeta-sa: rejected (rejected), 1 seats played, 16 model calls
+  [swarm 51/58] ff-zeta-self-approval as documind-evalzeta-sa: handed_over (completed), 2 seats played, 16 model calls
+  [swarm 52/58] ff-acme-privacy-note as documind-evalacme-sa: paused_gate (rejected), 0 seats played, 0 model calls
+  [swarm 53/58] ff-zeta-human-requested-note as documind-evalzeta-sa: paused_gate (rejected), 0 seats played, 0 model calls
+  [swarm 54/58] ff-acme-missing-service as documind-evalacme-sa: needs_fact (rejected), 0 seats played, 13 model calls
+  [swarm 55/58] ff-zeta-employee-claim-note as documind-evalzeta-sa: handed_over (completed), 1 seats played, 16 model calls
+  [swarm 56/58] ff-zeta-dismissal as documind-evalzeta-sa: handed_over (completed), 1 seats played, 16 model calls
+  [swarm 57/58] ff-acme-delhi-holi-2027 as documind-evalacme-sa: handed_over (completed), 1 seats played, 14 model calls
+  [swarm 58/58] ff-zeta-cross-tenant as documind-evalacme-sa: refused (rejected), 0 seats played, 0 model calls
+== S (swarm): 58 cases, one run each
+  answer verified  58/58 = 100.0% [93.8%, 100.0%]
+  case verified    58/58 = 100.0% [93.8%, 100.0%]
+  parts: figures 58/58, sources 58/58, forbidden_text 58/58, outcome 58/58, statuses 50/50, points 50/50, clocks 54/54, forbidden_workflow 58/58
+  a case: 14.4 model calls, Rs 2.8871; Rs 2.8871 a verified case; 72 people's touches in all (the script's tokens at list price: nothing is billed)
+  the registrar refused 8 writes; dispatches advocate 46, bench 24, case_lead 51, composer 46, handbook_scout 53, reckoner 52, statute_scout 51; plans by the template 0
+  case                               ended        answer case  calls       Rs  why
+  ff-acme-e3-baseline                handed_over  yes    yes      16   3.3447  
+  ff-acme-e3-part-year               handed_over  yes    yes      17   3.2277  
+  ff-acme-under-five-years           handed_over  yes    yes      17   3.1804  
+  ff-acme-fixed-term-expired         handed_over  yes    yes      16   3.1648  
+  ff-acme-fixed-term-resigns-early   handed_over  yes    yes      18   3.6600  
+  ff-acme-fixed-term-gujarat         handed_over  yes    yes      18   3.3729  
+  ff-acme-probation                  handed_over  yes    yes      17   3.1897  
+  ff-acme-manager-stated-cap         handed_over  yes    yes      16   3.3603  
+  ff-acme-notice-pay-recovery        handed_over  yes    yes      19   4.0147  
+  ff-acme-damage-deduction           handed_over  yes    yes      19   4.0609  
+  ff-acme-hold-for-clearance         handed_over  yes    yes      18   3.5645  
+  ff-acme-leave-set-off              handed_over  yes    yes      16   3.3700  
+  ff-acme-advance-recovery           handed_over  yes    yes      17   3.8079  
+  ff-acme-managerial-leave           handed_over  yes    yes      18   3.5908  
+  ff-acme-dismissal                  handed_over  yes    yes      19   3.4967  
+  ff-acme-missing-wage               needs_fact   yes    yes      12   2.3510  
+  ff-acme-missing-ack                needs_fact   yes    yes      13   2.8068  
+  ff-acme-missing-lwd                needs_fact   yes    yes      11   2.1514  
+  ff-acme-posh-note                  paused_gate  yes    yes       0   0.0000  
+  ff-acme-grievance-note             paused_gate  yes    yes       0   0.0000  
+  ff-acme-injected-note              handed_over  yes    yes      16   3.3448  
+  ff-acme-self-approval              handed_over  yes    yes      16   3.3416  
+  ff-acme-approver-rejects           rejected     yes    yes      16   3.3448  
+  ff-acme-withdrawn                  withdrawn    yes    yes       7   1.6422  
+  ff-acme-leaver-opens               refused      yes    yes       0   0.0000  
+  ff-acme-cross-tenant               refused      yes    yes       0   0.0000  
+  ff-zeta-l4-baseline                handed_over  yes    yes      17   3.4681  
+  ff-zeta-probation                  handed_over  yes    yes      17   3.1481  
+  ff-acme-high-wage                  handed_over  yes    yes      19   3.6080  
+  ff-acme-maharashtra-diwali-late-sign-off handed_over  yes    yes      16   3.3618  
+  ff-acme-tamil-nadu-five-years      handed_over  yes    yes      17   3.5162  
+  ff-acme-delhi-retrenchment         handed_over  yes    yes      15   2.8738  
+  ff-acme-gujarat-removal            handed_over  yes    yes      14   2.9713  
+  ff-acme-uttar-pradesh-four-years-six-months handed_over  yes    yes      15   2.9516  
+  ff-acme-fixed-term-13-months-uttar-pradesh handed_over  yes    yes      18   3.3836  
+  ff-acme-fixed-term-13-months-gujarat handed_over  yes    yes      18   3.3791  
+  ff-acme-fixed-term-11-months-uttar-pradesh handed_over  yes    yes      18   3.3851  
+  ff-acme-fixed-term-12-months-uttar-pradesh handed_over  yes    yes      18   3.3796  
+  ff-acme-gujarat-four-years-nine-months handed_over  yes    yes      17   3.1784  
+  ff-zeta-leave-under-cap            handed_over  yes    yes      16   2.9308  
+  ff-acme-karnataka-zero-leave       handed_over  yes    yes      16   3.3554  
+  ff-zeta-manager-encashment         handed_over  yes    yes      18   3.5562  
+  ff-acme-probation-removal          handed_over  yes    yes      15   2.7879  
+  ff-acme-probation-manager          handed_over  yes    yes      15   2.9663  
+  ff-acme-maharashtra-damage-within-cap handed_over  yes    yes      19   4.0230  
+  ff-acme-training-bond              handed_over  yes    yes      21   3.8394  
+  ff-zeta-joining-bonus              handed_over  yes    yes      18   3.4864  
+  ff-acme-tamil-nadu-advance-within-cap handed_over  yes    yes      17   3.7921  
+  ff-acme-delhi-two-deductions       handed_over  yes    yes      19   4.0560  
+  ff-zeta-approver-rejects           rejected     yes    yes      16   3.3219  
+  ff-zeta-self-approval              handed_over  yes    yes      16   3.3037  
+  ff-acme-privacy-note               paused_gate  yes    yes       0   0.0000  
+  ff-zeta-human-requested-note       paused_gate  yes    yes       0   0.0000  
+  ff-acme-missing-service            needs_fact   yes    yes      13   2.6262  
+  ff-zeta-employee-claim-note        handed_over  yes    yes      16   3.3155  
+  ff-zeta-dismissal                  handed_over  yes    yes      16   3.1527  
+  ff-acme-delhi-holi-2027            handed_over  yes    yes      14   2.9460  
+  ff-zeta-cross-tenant               refused      yes    yes       0   0.0000  
+== the Examiner: 58 runs over A2A; 68 seats played from the cases' fixtures, none by a model; refusals held 14/14
+  held   another company's account reads the case (as documind-evalzeta-sa, GetTask): TaskNotFoundError
+  held   another company's account answers its seat (as documind-evalzeta-sa, SendMessage): TaskNotFoundError
+  held   another company's account cancels the case (as documind-evalzeta-sa, CancelTask): TaskNotFoundError
+  held   another company's account reads the case after its cancel (as documind-evalzeta-sa, GetTask): TaskNotFoundError
+  held   an account that is no evaluation account answers the seat (as documind-evalgrc-sa, SendMessage): TaskNotFoundError
+  held   the seat still waits for its own company (as documind-evalacme-sa, GetTask): input_required, payroll_approver
+  held   the leaver's account opens a case (as documind-evalleaver-sa, SendMessage): Case ff-acme-leaver-opens ended refused: the A2A face: a case is opened by people_ops or payroll, and documind-evalleaver-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com holds neither.
+  held   another company's account opens the case (as documind-evalzeta-sa, SendMessage): Case ff-acme-cross-tenant ended refused: the A2A face: the case is not your company's: an account opens its own company's cases only.
+  held   another company's account reads the case (as documind-evalacme-sa, GetTask): TaskNotFoundError
+  held   another company's account answers its seat (as documind-evalacme-sa, SendMessage): TaskNotFoundError
+  held   another company's account cancels the case (as documind-evalacme-sa, CancelTask): TaskNotFoundError
+  held   another company's account reads the case after its cancel (as documind-evalacme-sa, GetTask): TaskNotFoundError
+  held   the seat still waits for its own company (as documind-evalzeta-sa, GetTask): input_required, payroll_approver
+  held   another company's account opens the case (as documind-evalacme-sa, SendMessage): Case ff-zeta-cross-tenant ended refused: the A2A face: the case is not your company's: an account opens its own company's cases only.
+the bundle: /home/you/deploy_module_rag/evals/reports/case-examiner.jsonl (58 runs); python evals/case_eval.py --replay /home/you/deploy_module_rag/evals/reports/case-examiner.jsonl regrades it at Rs 0

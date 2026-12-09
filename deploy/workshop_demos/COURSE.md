@@ -86,6 +86,7 @@ The sequence comes from each main HTML; the 0 lessons whose main HTML is not wri
 - [10.9: Run the peer on Google's managed agent platform](module_10/lesson_10_9/README.md) — 9 files; main_html
 - [10.10: Coding agents: a Ralph loop, an AI code reviewer and paper-to-code](module_10/lesson_10_10/README.md) — 12 files; main_html
 - [10.11: System design: incident auto-remediation](module_10/lesson_10_11/README.md) — 11 files; main_html
+- [10.12: Assemble the Case Room](module_10/lesson_10_12/README.md) — 14 files; main_html
 - [11.1: Build and deploy using keyless identity](module_11/lesson_11_1/README.md) — 9 files; main_html
 - [11.2: Evaluate and gate the exact candidate revision](module_11/lesson_11_2/README.md) — 8 files; main_html
 - [11.3: Promote, roll back and repair a controlled failure](module_11/lesson_11_3/README.md) — 8 files; main_html

@@ -1,6 +1,8 @@
 """Offline tests for the Case Room's Phase 0 (after Module 10): the full and final case set, evals/ff_cases.jsonl, its
 check, evals/case_eval.py --check, the case's own rules, shared/ff_case.py, and the statutory floor under it,
-shared/ff_floor.py.
+shared/ff_floor.py. Phase 2's lines too: the final wages, the deduction cap, the wage clock on the state's calendar and
+the gratuity clock (shared/ff_calc.py, shared/ff_calendar.py), each recomputed, and no wrong figure one a statement
+prints.
 
 Run with ``python -m unittest discover -s evals/tests -p test_ff_cases.py`` from deploy/ (``make case-check`` runs the
 check itself). Standard library only: no model, no lane, no cost.
@@ -52,27 +54,27 @@ class TheSet(unittest.TestCase):
         lines = []
         self.assertEqual(ce.check(CASES, out=lines.append), 0, "\n".join(lines))
         self.assertEqual([ln.split(":")[0] for ln in lines[:len(CASES)]], [f"ok    {c['id']}" for c in CASES])
-        self.assertTrue(lines[-2].startswith("30 cases (20 handed_over, 3 needs_fact, 2 paused_gate, 2 refused, "
-                                             "1 rejected, 1 unachievable, 1 withdrawn): every figure recomputed"))
-        self.assertEqual(lines[-1], "drafted by a model: 30; reviewed by a person: 0 of 30 - a result on this set is "
+        self.assertTrue(lines[-2].startswith("60 cases (44 handed_over, 4 needs_fact, 4 paused_gate, 3 refused, "
+                                             "2 rejected, 2 unachievable, 1 withdrawn): every figure recomputed"))
+        self.assertEqual(lines[-1], "drafted by a model: 60; reviewed by a person: 0 of 60 - a result on this set is "
                                     "indicative until a person has reviewed it")
 
     def test_every_case_is_a_draft_and_the_ids_are_unique(self):
-        self.assertEqual(len(CASES), 30)
-        self.assertEqual(len(CASE), 30)
+        self.assertEqual(len(CASES), 60)
+        self.assertEqual(len(CASE), 60)
         self.assertTrue(all(c["drafted_by"] == "model" and c["reviewed_by"] is None for c in CASES))
         self.assertEqual({c["tenant"] for c in CASES}, {"acme", "zeta", "globex"})
 
     def test_the_baseline_case_is_the_agent_benchs_own_figures(self):
         figures = {ln["line"]: ln["expected"] for ln in BASE["lines"]}
         self.assertEqual(figures, {"notice_end": "2026-12-04", "leave_encashed": 45, "gratuity": 240000,
-                                   "wages_due": "2026-12-08", "gratuity_due": "2027-01-03"})
+                                   "final_wages": 6710, "wages_due": "2026-12-08", "gratuity_due": "2027-01-03"})
         tasks = {r["id"]: r for r in ce.ae.load_tasks()}["chained-exit-e3"]
         self.assertEqual([p["expected"] for p in tasks["parts"]], ["2026-12-04", 45, 240000])
 
     def test_the_review_lists_every_case_and_the_floor(self):
         text = ce.review(CASES)
-        self.assertEqual(text.count("\n## ff-"), 30)
+        self.assertEqual(text.count("\n## ff-"), 60)
         self.assertIn("# The statutory floor", text)
         self.assertIn("| gratuity | - | not_payable | s.53(1) |", text)       # a gratuity under five years
         code, out = self.main("--review")
@@ -169,9 +171,9 @@ class TheCase(unittest.TestCase):
         self.assertEqual(sheet, "Exit: resignation. The resignation was acknowledged in writing on 5 October 2026. "
                                 "Last working day: 20 November 2026. Grade E3, a confirmed employee. Works in "
                                 "Karnataka. Monthly wage: Rs 52,000. Continuous service: 7 years 8 months. Permanent "
-                                "employment, not on a fixed term. Earned leave balance: 50 days.")
+                                "employment, not on a fixed term. Earned leave balance: 48 days.")
         self.assertNotIn("24,000", sheet)                       # the proposed deduction is no fact
-        self.assertEqual(desk_calc.numbers_in(sheet), {52000, 7, 8, 50})
+        self.assertEqual(desk_calc.numbers_in(sheet), {52000, 7, 8, 48})
         self.assertFalse(desk_calc.said(desk_calc.FIXED_TERM, sheet))
         fixed = ff_case.sheet(CASE["ff-acme-fixed-term-resigns-early"]["facts"])
         self.assertTrue(desk_calc.said(desk_calc.FIXED_TERM, fixed))
@@ -199,7 +201,8 @@ class TheCase(unittest.TestCase):
                                                               "last_working_day": "2026-12-04"}, facts), [])
 
     def test_the_lines_a_case_calls_for(self):
-        self.assertEqual([ln["line"] for ln in ff_case.lines_for(BASE["facts"])], list(ff_case.LINES))
+        self.assertEqual([ln["line"] for ln in ff_case.lines_for(BASE["facts"])],
+                         [x for x in ff_case.LINES if x not in ff_case.OPTIONAL])
         self.assertEqual(ff_case.lines_for(CASE["ff-acme-probation"]["facts"])[0]["clause"], "PB-02")
         self.assertNotIn("notice_end", [ln["line"] for ln in ff_case.lines_for(CASE["ff-acme-dismissal"]["facts"])])
         self.assertEqual(ff_case.lines_for(CASE["ff-acme-fixed-term-expired"]["facts"])[1]["rule"],
@@ -228,7 +231,90 @@ class TheCase(unittest.TestCase):
             self.assertTrue(point.get("floor") in ff_floor.FLOOR or point.get("handbook") == "LV-07", key)
             self.assertTrue(point.get("line") in ff_case.LINES or point.get("proposal"), key)
         self.assertEqual(ff_case.point_floor("notice_pay_recovery"),
-                         "Code on Wages, 2019, s.18(2) (secondary: LiveLaw, 3 October 2026)")
+                         "Code on Wages, 2019, s.18(2) (contested: LiveLaw, 3 October 2026, Zoho Payroll Academy, "
+                         "19 August 2026)")
+
+
+class TheLawAndArithmetic(unittest.TestCase):
+    """Phase 2's lines: the final wages, the deduction cap beside a proposed deduction, the wage clock on the state's
+    calendar and the gratuity clock as a calculation (shared/ff_calc.py, shared/ff_calendar.py)."""
+
+    def doctor(self, case_id="ff-acme-damage-deduction"):
+        return copy.deepcopy(CASE[case_id])
+
+    def test_the_new_lines_on_the_baseline_and_their_units(self):
+        self.assertEqual({k: line(BASE, "final_wages")[k] for k in ("calculator", "expected", "unit", "status")},
+                         {"calculator": "final_wages", "expected": 6710, "unit": "INR", "status": "due"})
+        self.assertEqual((line(BASE, "wages_due")["calculator"], line(BASE, "wages_due")["args"]["state"]),
+                         ("wages_deadline", "Karnataka"))
+        self.assertEqual({k: line(BASE, "gratuity_due")[k] for k in ("calculator", "expected", "unit")},
+                         {"calculator": "gratuity_due", "expected": "2027-01-03", "unit": "date"})
+
+    def test_a_holiday_moves_an_expected_wage_date(self):
+        damage, probation = line(CASE["ff-acme-damage-deduction"], "wages_due"), line(CASE["ff-acme-probation"],
+                                                                                         "wages_due")
+        self.assertEqual((damage["expected"], damage["wrong"][0]), ("2026-12-29", "2026-12-28"))     # Christmas
+        self.assertEqual((probation["expected"], probation["wrong"]), ("2026-10-23", ["2026-10-22"]))  # Vijayadashami
+        self.assertEqual(desk_calc.statutory_deadline("resignation", "2026-12-24")["value"], "2026-12-28")
+
+    def test_the_cap_only_beside_a_proposed_deduction(self):
+        capped = {c["id"]: line(c, "deduction_cap")["expected"] for c in CASES
+                  if any(ln["line"] == "deduction_cap" for ln in c["lines"])}
+        proposed = {c["id"] for c in CASES if ff_case.deductions(c["facts"])}
+        self.assertEqual(set(capped), proposed)
+        self.assertEqual(capped, {"ff-acme-notice-pay-recovery": 17333, "ff-acme-damage-deduction": 18193,
+                                  "ff-acme-advance-recovery": 11709, "ff-acme-maharashtra-damage-within-cap": 13935,
+                                  "ff-acme-training-bond": 7983, "ff-zeta-joining-bonus": 13935,
+                                  "ff-acme-tamil-nadu-advance-within-cap": 30000,
+                                  "ff-acme-delhi-two-deductions": 12000})
+        self.assertEqual(line(CASE["ff-acme-damage-deduction"], "deduction_cap")["args"]["proposed"], 35000)
+
+    def test_the_gratuity_clock_follows_the_facts(self):
+        self.assertNotIn("gratuity_due", [ln["line"] for ln in CASE["ff-acme-under-five-years"]["lines"]])
+        self.assertEqual(line(CASE["ff-acme-missing-wage"], "gratuity_due")["status"], "due")       # payable, the
+        self.assertEqual(line(CASE["ff-globex-no-handbook"], "gratuity_due")["status"], "uncovered")  # wage unknown
+
+    def test_the_check_refuses_what_the_new_lines_do_not_give(self):
+        c = self.doctor()
+        line(c, "final_wages")["expected"] = 37600                         # a 30-day month
+        self.assertIn("final_wages: ff_calc says 36387 INR, the case 37600 INR", checked(c))
+        c = self.doctor()
+        line(c, "wages_due")["args"]["state"] = "Gujarat"
+        self.assertIn("wages_due: state = Gujarat is not the case's state (Karnataka)", checked(c))
+        c = self.doctor()
+        line(c, "deduction_cap")["args"]["proposed"] = 30000
+        self.assertIn("deduction_cap: proposed = 30000 is not the case's proposed_deductions (35000)", checked(c))
+        c = self.doctor()
+        line(c, "gratuity_due")["expected"] = "2027-01-24"                 # a month, not thirty days
+        self.assertIn("gratuity_due: ff_calc says 2027-01-23 date, the case 2027-01-24 date", checked(c))
+        c = self.doctor()
+        line(c, "wages_due")["wrong"].append("2026-12-29")
+        self.assertIn("wages_due: the wrong figure 2026-12-29 is the expected one", checked(c))
+
+    def test_no_wrong_figure_is_one_a_statement_prints(self):
+        """A single agent's statement prints every calculation's formula and notes (the skipped holiday, the day of
+        the month): a wrong figure there would fail it for a figure its own calculator wrote."""
+        for case in CASES:
+            printed = []
+            for ln in case["lines"]:
+                if ln["status"] not in ff_case.WORKED:
+                    continue
+                calc = ce.calculator_of(ln["calculator"])
+                passages = [ce.ae.clause_chunk(case["tenant"], ln["clause"])] if ln["clause"] else []
+                found = calc.check_args(ln["calculator"], ln["args"], passages, ff_case.sheet(case["facts"]))[1]
+                r = calc.calculate(ln["calculator"], found=found, **ln["args"])
+                printed += [r["formula"], r.get("calendar") or "", *r["notes"], *r["conditions"]]
+            text = " ".join(printed)
+            for ln in case["lines"]:
+                for w in ln["wrong"]:
+                    with self.subTest(case=case["id"], line=ln["line"], wrong=w):
+                        self.assertFalse(ce.ae.states(text, w, ce._unit(ln)))
+
+    def test_the_review_names_each_new_lines_section(self):
+        text = ce.review([CASE["ff-acme-damage-deduction"]])
+        self.assertIn("| deduction_cap | Rs 18,193 | due | s.18(3) |", text)
+        self.assertIn("| gratuity_due | 2027-01-23 | due | s.56(3) |", text)
+        self.assertIn("| wages_due | 2026-12-29 | due | s.17(2) |", text)
 
 
 class TheFloor(unittest.TestCase):
@@ -240,7 +326,7 @@ class TheFloor(unittest.TestCase):
     def test_what_the_floor_holds_and_that_nothing_is_checked(self):
         kinds = [e["kind"] for e in ff_floor.FLOOR.values()]
         self.assertEqual((len(kinds), kinds.count("corpus"), kinds.count("secondary"), kinds.count("contested")),
-                         (26, 20, 5, 1))
+                         (27, 20, 4, 3))         # the pre-review: notice pay contested, the deemed fifth year
         self.assertTrue(all(e["checked"] is None for e in ff_floor.FLOOR.values()))
         self.assertTrue(all(r["checked"] is None for r in ff_floor.REPORTED.values()))
         self.assertIsNone(desk_law.IN_FORCE["labour_codes"])     # no date is shown before a person checks it
@@ -261,7 +347,7 @@ class TheFloor(unittest.TestCase):
         self.assertEqual(ff_floor.rules_status("Uttar Pradesh", "wages"), "final")
         self.assertTrue(ff_floor.fixed_term_rule("Gujarat").startswith("five years"))
         table = ff_floor.table()
-        self.assertTrue(table.startswith("The statutory floor of a full and final settlement: 26 entries"))
+        self.assertTrue(table.startswith("The statutory floor of a full and final settlement: 27 entries"))
         self.assertIn("acme NP-03 no_leave_set_off", table)
 
 
@@ -276,13 +362,16 @@ class TheWiring(unittest.TestCase):
         self.assertIn("| `casework.mk` | `case-check`", read("mk", "README.md"))
 
     def test_the_unowned_rows(self):
-        text = read("UNOWNED.md")
+        text, index = read("UNOWNED.md"), read("INDEX.md")
         section = text[text.index("## The Case Room, Phase 0"):]
         for f in ("shared/ff_floor.py", "shared/ff_case.py", "evals/ff_cases.jsonl", "evals/case_eval.py",
                   "mk/casework.mk", "evals/tests/test_ff_cases.py"):
-            self.assertIn(f"| `{f}` |", section)
-        self.assertIn("26 entries, 20 quoted from the corpus", section)
-        self.assertTrue(re.search(r"Thirty cases: twenty handed over, three that wait for a fact", section))
+            # an UNOWNED.md row until a lesson page quotes the file; from then on INDEX.md names the lesson
+            row = next((l for l in index.splitlines() if l.startswith(f"| `{f}` |")), "")
+            self.assertTrue(f"| `{f}` |" in section or row.split(" | ")[2:3] not in ([], ["-"]), f)
+        self.assertIn("27 entries, 20 quoted from the corpus", section)
+        self.assertTrue(re.search(r"Sixty cases \(thirty drafted on 25 October, thirty on 26 October\): forty-four "
+                                  r"handed over, four that wait for a fact", section))
 
 
 if __name__ == "__main__":

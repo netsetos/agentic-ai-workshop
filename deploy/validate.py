@@ -135,6 +135,26 @@ def top_imports(tree: ast.AST):
                 yield a.name.split(".")[0], False
 
 
+def copied_modules(svc: Path) -> set[str]:
+    """The modules a service's Dockerfile copies into its image from elsewhere in deploy/: each .py file it names, and
+    each .py of a directory it names. The casework worker (26 October 2026) runs commands/case_room.py's graph on the
+    chat service's own modules, so its Dockerfile copies them in beside it. shared/ is a package (`from shared import
+    ...`, above) and the service's own files are its siblings, so neither is counted here."""
+    if not (svc / "Dockerfile").is_file() or docker_context(svc)[0] != DEPLOY:
+        return set()
+    out: set[str] = set()
+    for m in COPY_RX.finditer((svc / "Dockerfile").read_text(encoding="utf-8")):
+        for src in (s.strip('"').rstrip("/") for s in m.group(1).split()):
+            path = DEPLOY / src
+            if src in ("", ".", "shared") or src.startswith("shared/") or path.resolve() == svc.resolve():
+                continue
+            if path.is_file() and path.suffix == ".py":
+                out.add(path.stem)
+            elif path.is_dir():
+                out |= {p.stem for p in path.glob("*.py")}
+    return out
+
+
 def check_imports() -> None:
     unresolved = []
     # deploy/shared/ is copied into every service image beside the service's own files (see the
@@ -156,7 +176,7 @@ def check_imports() -> None:
                 name = re.split(r"[=<>!\[;]", ln, maxsplit=1)[0].strip()
                 if name:
                     declared.add(name.replace("-", "_").lower())
-        stems = {p.stem for p in svc.glob("*.py")} | shared_pkgs | declared
+        stems = {p.stem for p in svc.glob("*.py")} | shared_pkgs | declared | copied_modules(svc)
         for py in svc.glob("*.py"):
             try:
                 tree = ast.parse(py.read_text(encoding="utf-8"))

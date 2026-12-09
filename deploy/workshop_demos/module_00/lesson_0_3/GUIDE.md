@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_0.3_Deploy_Lane_WIX.html`, reviewed at blob `17f0725e414e34f01369f2c5e5156d893ad7cfdd`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_0.3_Deploy_Lane_WIX.html`, reviewed at blob `84a7071778d333aadbb1abca876e6f4fcaf15711`. Learners read that page on the course site; this guide keeps its prose.
 
 Lesson 0.2 left you with an operator shell and a lane that runs on your laptop for nothing. This lesson builds the real one in your Google Cloud project, and reads it before it exists: the accounts the kit creates and what each of them may touch, the stores it declares, the switches that would add more, and the items that bill by the hour whether anyone uses them or not. Then you run one `make plan`, read it, let the kit's guard check it, and run one `make up` from a blank project: images built, every service deployed as its own account, the UI behind Google's sign-in, and your address on the roster.
 
@@ -108,7 +108,7 @@ documind-ui-sa | DocuMind UI (Streamlit on Cloud Run) | terraform/sa.tf | touche
 
 A lit store is one the account's roles or grants reach. A role held at project scope reaches every resource of its kind, including any added later: that is why the ingest worker lights all six buckets while the UI's account lights three, each granted by name. Try `documind-agent-sa` (Vertex AI and nothing else), `documind-outsider-sa` (no role at all) and `sa-documind-cicd` (no data, but it may act as eight accounts).
 
-It is what the kit's files grant, not a live read of your project's IAM. Google's own service agents (Pub/Sub's, IAP's, Dataplex's), roles your organization grants from above, and anything you add by hand are not in it. Two accounts appear that a default lane does not have: the Google Chat bridge's pair, declared only when `GCHAT_DOOR=true`. Step 8 checks the part that matters most on the live lane: the account each running service really uses.
+It is what the kit's files grant, not a live read of your project's IAM. Google's own service agents (Pub/Sub's, IAP's, Dataplex's), roles your organization grants from above, and anything you add by hand are not in it. Four accounts appear that a default lane does not have: the Google Chat bridge's pair, declared only when `GCHAT_DOOR=true`, and the casework worker's pair, declared only when `CASEWORK=true`. Step 8 checks the part that matters most on the live lane: the account each running service really uses.
 
 ### The words: state, plan, account, actAs, invoker, IAP, roster
 
@@ -172,7 +172,7 @@ The settings file shape and the redirect URI are Google's, from the IAP guide Co
 
 Who each account is, who may become it, and who may call what.
 
-The kit declares 19 service accounts on a default lane (21 with the Google Chat door on). Most live in `terraform/sa.tf`; the rest sit beside the resource that needs them, so the file that creates a thing also creates the identity it runs as. Read the table by its third column: seven accounts run the services `make up` deploys, two run a job or a machine, one is the pipeline, six are fixtures (identities that exist only so a test can call the lane as someone it must refuse or admit), two run services a later module deploys on request, and one is declared for a job no target deploys yet.
+The kit declares 19 service accounts on a default lane (21 with the Google Chat door on, 23 with the Case Room's casework worker on too). Most live in `terraform/sa.tf`; the rest sit beside the resource that needs them, so the file that creates a thing also creates the identity it runs as. Read the table by its third column: seven accounts run the services `make up` deploys, two run a job or a machine, one is the pipeline, six are fixtures (identities that exist only so a test can call the lane as someone it must refuse or admit), two run services a later module deploys on request, and one is declared for a job no target deploys yet.
 
 The file's own first comment still says three accounts, as the README's layout does (ui, api, admin). Most accounts added since carry a comment saying why they are not a reuse of an older one:
 
@@ -220,7 +220,7 @@ Counting every resource block, with each `count` and `for_each` worked out for t
 
 #### The switches: off now, and refused once they have been on
 
-Some of the kit's resources exist only while a Makefile variable says so: jobs that need an image to exist first, alerts that need data first, a door that needs Google Workspace. All six are off on a first lane. The trap is turning one off again: a later plan without it would delete what it declared, so the plan's guard refuses, and its refusal names these switches.
+Some of the kit's resources exist only while a Makefile variable says so: jobs that need an image to exist first, alerts that need data first, a door that needs Google Workspace, and the worker that runs the Case Room's cases (lesson 10.12), whose image must exist first too. All seven are off on a first lane. The trap is turning one off again: a later plan without it would delete what it declared, so the plan's guard refuses, and its refusal names these switches.
 
 Nothing on this page turns a switch on. When a later lesson does, the rule is the same for all of them: keep the switch on every later `make plan` and `make up`, and on the other job targets, or the next plan stops.
 

@@ -307,7 +307,12 @@ def res(rtype: str, rname: str):
 # ====================================================================== identities
 SA_ADDR = {}                 # terraform name -> [account ids] (a for_each makes several)
 SA_INFO = OrderedDict()      # account id -> {...}
-for f, rt, rn, n, keys, gate in census({**BASE_VARS, "gchat_door": True}):
+# the two switches that declare accounts, both on: the Google Chat bridge's pair (GCHAT_DOOR) and the casework
+# worker's pair (CASEWORK), so each account shows what it would hold; "on" is still the default lane's count
+DOOR_SWITCHES = ("GCHAT_DOOR", "CASEWORK")
+DOORS = {**BASE_VARS, **{tf: True for tf, mk in PASSES.items() if mk in DOOR_SWITCHES}}
+assert len(DOORS) - len(BASE_VARS) == 0 and sum(DOORS[tf] is True for tf, mk in PASSES.items() if mk in DOOR_SWITCHES) == 2
+for f, rt, rn, n, keys, gate in census(DOORS):
     if rt != "google_service_account":
         continue
     body = res(rt, rn)[1]
@@ -322,11 +327,15 @@ for f, rt, rn, n, keys, gate in census({**BASE_VARS, "gchat_door": True}):
         names.append((acc, disp.strip('"')))
     base_n = next(r[3] for r in BASE if (r[1], r[2]) == (rt, rn))
     SA_ADDR[rn] = [a for a, _ in names]
+    sw = PASSES[re.search(r"var\.(\w+)", gate).group(1)] if base_n == 0 else None
     for a, d in names:
         SA_INFO[a] = {"tf": rn, "file": f, "display": d, "gate": gate if base_n == 0 else None, "on": base_n > 0,
-                      "gate_expr": gate}
+                      "gate_expr": gate, "switch": sw}
 N_SA = sum(1 for a in SA_INFO.values() if a["on"])
 N_SA_ALL = len(SA_INFO)
+OFF_LANE = Counter(i["switch"] for i in SA_INFO.values() if not i["on"])
+assert OFF_LANE == {"GCHAT_DOOR": 2, "CASEWORK": 2}, OFF_LANE     # step 1's "What the explorer is not" names both pairs
+N_SA_GCHAT = N_SA + OFF_LANE["GCHAT_DOOR"]
 assert N_SA == count_of("google_service_account")
 
 
@@ -337,9 +346,10 @@ def sa_ref(text: str):
 
 
 # project roles: every google_project_iam_member, a literal role or each.value over toset(local.X_roles); the
-# Google Chat door's two (GCHAT_DOOR) are read with the door on, so its accounts show what they would hold
+# accounts a switch declares (GCHAT_DOOR's two, CASEWORK's two) are read with it on, so they show what they would hold
 PROJECT_ROLES = {a: [] for a in SA_INFO}
-for f, rt, rn, n, keys, gate in census({**BASE_VARS, "gchat_door": True}):
+COND_DB = {}      # an IAM condition's title -> the one Firestore database it admits (gchat.tf's, casework.tf's)
+for f, rt, rn, n, keys, gate in census(DOORS):
     if rt != "google_project_iam_member" or n == 0:
         continue
     body = res(rt, rn)[1]
@@ -349,6 +359,9 @@ for f, rt, rn, n, keys, gate in census({**BASE_VARS, "gchat_door": True}):
     role = expr_after(body, "role")
     roles = keys if role == "each.value" else [role.strip('"')]
     cond = re.search(r'condition \{\s*title\s*=\s*"([^"]+)"', body)
+    if cond:
+        COND_DB[cond.group(1)] = re.search(r'expression\s*=\s*"resource\.name == \\"projects/\$\{var\.project_id\}/databases/'
+                                           r'([^\\"]+)\\""', body).group(1)
     for r in roles:
         r = r + (f" (only where the condition {cond.group(1)} holds)" if cond else "")
         if r not in PROJECT_ROLES[who]:
@@ -532,6 +545,8 @@ N_METRICS, N_ALERTS = count_of("google_logging_metric"), count_of("google_monito
 # ====================================================================== the switches: off on a first lane, refused once applied and then left off
 SWITCHES = re.search(r"^SWITCHES = \(([^)]*)\)", kit("commands/infrastructure.py"), re.M).group(1)
 SWITCHES = re.findall(r'"(\w+)"', SWITCHES)
+# step 5's excerpt shows the comment and the whole tuple: three lines while it wraps once
+assert block("commands/infrastructure.py", "# The Makefile's switches that declare", n=3).endswith(")"), "SWITCHES wraps again"
 MK_TO_TF = {mk: tf for tf, mk in PASSES.items()}
 SWITCH_ROWS = []
 for sw in SWITCHES:
@@ -656,7 +671,7 @@ def instances_of(v) -> str:
 def who_list(names) -> str:
     out = []
     for n in names:
-        tag = " (skipped while it does not exist: GCHAT_DOOR)" if n in SA_INFO and not SA_INFO[n]["on"] else ""
+        tag = f" (skipped while it does not exist: {SA_INFO[n]['switch']})" if n in SA_INFO and not SA_INFO[n]["on"] else ""
         out.append(code(n) + tag if n.startswith("documind-") else esc(n))
     return ", ".join(out) or "nobody: no run.invoker binding in its script"
 
@@ -683,7 +698,7 @@ def group_of(a: str) -> str:
     if i.get("runs"):
         return "runs one of the services make up deploys"
     if not i["on"]:
-        return "declared only with GCHAT_DOOR=true"
+        return f"declared only with {i['switch']}=true"
     if "eval" in a or "outsider" in a:
         return "a fixture: an identity the tests call as"
     if "cicd" in a:
@@ -697,7 +712,7 @@ def group_of(a: str) -> str:
 
 GROUP_ORDER = ["runs one of the services make up deploys", "runs a job or a node", "the pipeline's identity",
                "a fixture: an identity the tests call as", "runs a service deployed on request",
-               "declared, and used by no target yet", "declared only with GCHAT_DOOR=true"]
+               "declared, and used by no target yet"] + [f"declared only with {sw}=true" for sw in DOOR_SWITCHES]
 ORDERED = sorted(SA_INFO, key=lambda a: (GROUP_ORDER.index(group_of(a)),
                                          list(SVC).index(SA_INFO[a]["runs"]) if SA_INFO[a].get("runs") else 0, a))
 assert all(group_of(a) in GROUP_ORDER for a in SA_INFO)
@@ -846,6 +861,11 @@ BUILT_TWICE = [s for s in SCRIPTS if "gcloud builds submit --config=cloudbuild.y
 
 # the switches
 SW_TARGET ={"DESK_JOB": "make desk-job", "RECONCILE_JOB": "make reconcile-job", "BATCH_JOB": "make batch-job"}
+# the casework worker's image is built first (mk/casework.mk's own comment says so), as DESK_JOB's chat image is
+CASEWORK_MK = kit("mk/casework.mk")
+assert "with CASEWORK_IMAGE built first by\n# make build SERVICES=casework" in CASEWORK_MK, "mk/casework.mk moved"
+SW_HOW = {"CASEWORK": f"{code('make build SERVICES=casework')}, then {code('make plan')} and {code('make up')} with "
+                      f"{code('CASEWORK=true')}"}
 KIND_NAMES = {   # a resource type as a sentence names it: (one, many)
     "google_cloud_run_v2_job": ("Cloud Run job", "Cloud Run jobs"), "google_cloud_run_v2_job_iam_member": ("grant to run the job", "grants to run the job"),
     "google_cloud_scheduler_job": ("schedule", "schedules"), "google_monitoring_alert_policy": ("alert policy", "alert policies"),
@@ -854,6 +874,9 @@ KIND_NAMES = {   # a resource type as a sentence names it: (one, many)
     "google_project_service": ("API turned on", "APIs turned on"), "google_pubsub_topic": ("Pub/Sub topic", "Pub/Sub topics"),
     "google_pubsub_topic_iam_member": ("grant to publish to it", "grants to publish"), "google_service_account_iam_member": ("token grant", "token grants"),
     "google_pubsub_subscription": ("push subscription", "push subscriptions"),
+    "google_secret_manager_secret_iam_member": ("grant to read a secret", "grants to read secrets"),
+    "google_cloud_run_v2_service": ("Cloud Run service", "Cloud Run services"),
+    "google_cloud_run_v2_service_iam_member": ("grant to call the service", "grants to call the service"),
 }
 SWITCH_TABLE_ROWS = []
 for sw, tfvar, dflt, added in SWITCH_ROWS:
@@ -862,7 +885,7 @@ for sw, tfvar, dflt, added in SWITCH_ROWS:
         kinds[rt] += d
     SWITCH_TABLE_ROWS.append([code(sw), code(f"var.{tfvar}"), code(dflt), str(sum(d for *_, d in added)),
                               esc(", ".join(f"{word(n)} {KIND_NAMES[k][n > 1]}" for k, n in kinds.items())),
-                              code(SW_TARGET[sw]) if sw in SW_TARGET else f"{code('make plan')} then {code('make up')} with {code(sw + '=true')}"])
+                              code(SW_TARGET[sw]) if sw in SW_TARGET else SW_HOW.get(sw, f"{code('make plan')} then {code('make up')} with {code(sw + '=true')}")])
 SWITCH_TABLE = table(["Switch", "Terraform variable", "Default", "Adds", "What", "How it is turned on"], SWITCH_TABLE_ROWS)
 N_SWITCHES = len(SWITCHES)
 
@@ -929,7 +952,10 @@ STORES = OrderedDict([("fs", "Firestore (default)")] + [("b-" + bk["name"].split
 def touches(a: str):
     t = set()
     for r in PROJECT_ROLES[a]:
-        if " (only where" in r:              # an IAM condition narrows it to something this map does not draw (gchat.tf: its own database)
+        if " (only where" in r:              # an IAM condition narrows it to one Firestore database: lit only if it is the default
+            title = re.search(r"the condition (\S+) holds", r).group(1)
+            if r.startswith("roles/datastore.") and COND_DB[title] == "(default)":
+                t.add("fs")
             continue
         r = r.split(" ")[0]
         if r.startswith("roles/datastore."):
@@ -978,7 +1004,7 @@ def summary(a: str) -> str:
     i = SA_INFO[a]
     head = f"{a}  |  {i['display']}  |  terraform/{i['file']}"
     if not i["on"]:
-        head += "  |  not on a default lane: GCHAT_DOOR=true declares it"
+        head += f"  |  not on a default lane: {i['switch']}=true declares it"
     return head + f"  |  touches {len(touches(a))} of {len(STORES)} stores"
 
 
@@ -993,7 +1019,7 @@ for a in ORDERED:
             opts.append("</optgroup>")
         opts.append(f'<optgroup label="{esc(g)}">')
         last = g
-    opts.append(f'<option value="{a}"{" selected" if a == DEFAULT else ""}>{a}{" (GCHAT_DOOR only)" if not SA_INFO[a]["on"] else ""}</option>')
+    opts.append(f'<option value="{a}"{" selected" if a == DEFAULT else ""}>{a}{f" ({SA_INFO[a]['switch']} only)" if not SA_INFO[a]["on"] else ""}</option>')
 opts.append("</optgroup>")
 RM_OPTIONS = "\n".join(opts)
 RM_CHIPS = "".join(f'<span class="rm-st{" on" if k in EXPLORER[DEFAULT]["touch"] else ""}" data-k="{k}">{esc(v)}</span>' for k, v in STORES.items())
@@ -1023,12 +1049,14 @@ EXCERPTS = {
     "network_conn": ("terraform/network.tf - the connector", block("terraform/network.tf", 'resource "google_vpc_access_connector" "conn" {', n=8)),
     "gke_readme": ("gke/README.md - the kit's own price table for the cluster fee", block("gke/README.md", "| Autopilot cluster fee (after the free-tier credit) | $0.10 |", n=1)),
     "readme_bills": ("README.md - the one shape, and what bills while it exists", block("README.md", "TENANT= RETRIEVAL_BACKEND=` moves one tenant by hand. It bills while it exists - the Vector Search", n=3)),
-    "infra_switches": ("commands/infrastructure.py - the switches a plan must keep", block("commands/infrastructure.py", "# The Makefile's switches that declare resources only while true", n=2)),
+    "infra_switches": ("commands/infrastructure.py - the switches a plan must keep", block("commands/infrastructure.py", "# The Makefile's switches that declare resources only while true", n=3)),
     "mk_extra_vars": ("the kit's Makefile - the Terraform variables make plan passes", block("Makefile", "TF_EXTRA_VARS = -var audit_lock=$(AUDIT_LOCK) \\", n=14) + "\n...\n"
                       + block("Makefile", "INFRA = $(PY) commands/infrastructure.py", n=3)),
     "agents_vars": ("mk/agents.mk - the four switches it appends to that list", "\n".join(
         block("mk/agents.mk", line, n=1) for line in ("TF_EXTRA_VARS += -var desk_job=$(DESK_JOB)", "TF_EXTRA_VARS += -var desk_router_alerts=",
                                                        "TF_EXTRA_VARS += -var desk_gate_alerts=", "TF_EXTRA_VARS += -var gchat_door="))),
+    "casework_vars": ("mk/casework.mk - the seventh switch, and the image its worker runs",
+                      block("mk/casework.mk", "CASEWORK ?= false", n=3)),
     "mk_plan": ("the kit's Makefile - the plan target", block("Makefile", "# Use the committed deploy files as-is.", n=6)),
     "infra_plan": ("commands/infrastructure.py - plan(): a unique saved plan, checked, then selected", block("commands/infrastructure.py", "    def plan(self):", end="    def check(self):")),
     "infra_inspect": ("commands/infrastructure.py - inspect_plan(): what the check refuses", block("commands/infrastructure.py", "def inspect_plan(plan, expected):")),
@@ -1075,7 +1103,7 @@ T = {
     "N_ROSTER": str(N_ROSTER), "N_SQL_WORD": word(N_SQL), "N_SECRETS": str(N_SECRETS), "N_METRICS": str(N_METRICS), "N_ALERTS": str(N_ALERTS),
     "N_SCRIPTS_WORD": word(len(SCRIPTS)), "N_UP": str(len(UP_TARGETS)), "N_UP_WORD": word(len(UP_TARGETS)),
     "N_STORES": str(len(STORES)), "N_FILES": str(sum(1 for n in BY_FILE.values() if n)), "N_TYPES": str(sum(1 for n in BY_TYPE.values() if n)),
-    "N_RES_SA_TF": str(BY_FILE["sa.tf"]), "N_SA_DOOR": str(N_SA_ALL), "N_PROJECT_IAM": str(count_of("google_project_iam_member")),
+    "N_RES_SA_TF": str(BY_FILE["sa.tf"]), "N_SA_DOOR": str(N_SA_GCHAT), "N_PROJECT_IAM": str(count_of("google_project_iam_member")),
     "GCHAT_ADDS": str(sum(d for *_, d in next(r for r in SWITCH_ROWS if r[0] == "GCHAT_DOOR")[3])),
     "SPANNER_PU": str(SPANNER_PU), "SPANNER_CONFIG": SPANNER_CONFIG, "VEC_DIMS": str(VEC_DIMS), "VEC_REPLICAS": str(VEC_REPLICAS),
     "GKE_MACHINE": GKE_MACHINE, "CONN_MIN": str(CONN_MIN), "CONN_MAX": str(CONN_MAX),

@@ -194,7 +194,7 @@ for _t, _docs in SYNTHETIC.items():                                       # ever
 SERVICE_DIRS = sorted(p.parent.name for p in (KIT / "services").glob("*/Dockerfile"))
 DEPLOYED_DIRS = {"ingest": "ingest", "api": "rag-api", "admin": "admin", "ui": "frontend", "chat": "chat", "mcp": "mcp", "agent": "agent"}
 EXTRA_DIRS = [d for d in SERVICE_DIRS if d not in DEPLOYED_DIRS.values()]
-assert set(DEPLOYED_DIRS) == set(SERVICES) and EXTRA_DIRS == ["gchat", "gemma-vllm", "litellm", "slm"], EXTRA_DIRS
+assert set(DEPLOYED_DIRS) == set(SERVICES) and EXTRA_DIRS == ["casework", "gchat", "gemma-vllm", "litellm", "slm"], EXTRA_DIRS
 N_TF = len(list((KIT / "terraform").glob("*.tf")))
 INV = kit("evals/corpus/acme/inv_2026_0412.md")
 assert "Synthetic document. PAN, GSTIN, mobile and Aadhaar below are invented." in INV

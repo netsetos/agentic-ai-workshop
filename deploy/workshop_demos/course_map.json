@@ -1,11 +1,11 @@
 {
   "modules": 14,
-  "lessons_expected": 96,
+  "lessons_expected": 97,
   "lessons": [
     {
       "lesson": "B.1",
       "title": "Run Python the way the kit does: venvs, JSON and HTTP calls",
-      "source_sha": "4c852e5d90652bfb191b5cfb76d484c4b62a2ef9",
+      "source_sha": "f4d2498c1d4f075abfc9aceae38fda1006ea0913",
       "source_kind": "main_html",
       "demos": 5
     },
@@ -47,14 +47,14 @@
     {
       "lesson": "0.2",
       "title": "Reproduce the local environment, read the master diagram and prove a first success",
-      "source_sha": "594d2c7c68d214d7e4283d448fdeef74fd783ae4",
+      "source_sha": "85e2202e72428915b7e756ed7b78580c0a2044a3",
       "source_kind": "main_html",
       "demos": 6
     },
     {
       "lesson": "0.3",
       "title": "Understand the project, identities and resource map, and deploy the lane",
-      "source_sha": "17f0725e414e34f01369f2c5e5156d893ad7cfdd",
+      "source_sha": "84a7071778d333aadbb1abca876e6f4fcaf15711",
       "source_kind": "main_html",
       "demos": 6
     },
@@ -586,9 +586,16 @@
     {
       "lesson": "10.11",
       "title": "System design: incident auto-remediation",
-      "source_sha": "05a7640fa25b236c78e6696879fc67de8b6e8121",
+      "source_sha": "a114cb7b548e6ac0a0cc380b8bea797699ceeb8e",
       "source_kind": "main_html",
       "demos": 11
+    },
+    {
+      "lesson": "10.12",
+      "title": "Assemble the Case Room",
+      "source_sha": "7e470d36537e122a172259d8a2ea6b1fd2d3d6e2",
+      "source_kind": "main_html",
+      "demos": 14
     },
     {
       "lesson": "11.1",

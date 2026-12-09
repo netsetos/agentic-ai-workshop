@@ -3,8 +3,8 @@
 The first proof: the services are up, and each runs as the account step 4 said it would. Cloud Run keeps the account a service runs as on the service itself. Listing the services with that one field beside the name is the whole check: 7 rows, each with its own account, matching the table in step 4. Step 5 left one fact to read: the deployed index's machine follows the index's shard size, SMALL on a new lane and whatever an older index was created with. Read both from the live lane; step 10 prices the row that matches.
 
 Run order inside this file:
-1. Seven services, and the account each runs as (source window 49)
-2. The shard size of your index (source window 51)
+1. Seven services, and the account each runs as (source window 50)
+2. The shard size of your index (source window 52)
 
 Prerequisites: demo_07_make_up_apply_that_plan_then_build_deploy_and_seed.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -79,8 +79,8 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_49', step_01_seven_services_and_the_account_each_runs_a),
-        ('source_51', step_02_the_shard_size_of_your_index),
+        ('source_50', step_01_seven_services_and_the_account_each_runs_a),
+        ('source_52', step_02_the_shard_size_of_your_index),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

@@ -12,19 +12,28 @@ THE FACT SHEET is the facts written out, one sentence each, in words shared/desk
 day first with the month's name, a wage with Indian grouping, a flag said or negated. It is the "person's message" of
 every calculator call the Case Room makes, so the argument check is the Desk's own, unchanged: a fact about the person
 must be written in the sheet, a handbook figure in its clause of a passage the case read. A proposal (a deduction, a
-hold, a figure a manager states) is not a fact and is never written in the sheet: its numbers can reach no calculator.
+hold, a figure a manager states) is not a fact and is never written in the sheet: its numbers reach no calculator
+through it. The one calculator that takes a proposal's figure is the deduction cap, which checks the proposed total
+against the cap and pays nothing: that total binds to the case's own proposals (proposed_deductions, below).
 
 THE BINDING is a check the sheet alone cannot make, because a sheet writes several numbers: each argument that is a
 fact about the person must equal the one fact it binds to (BINDINGS: gratuity_estimate's years is service_years, so the
-leave balance written beside it is refused as years). bound() returns the refusals; an absent fact binds to an absent
-argument. This is the one source the Case Room adds to the Desk's, and it adds it here rather than in check_args: a fact
-a named person confirmed on the case.
+leave balance written beside it is refused as years; wages_deadline's state is the state the case names, whose calendar
+counts the days). bound() returns the refusals; an absent fact binds to an absent argument. This is the one source the
+Case Room adds to the Desk's, and it adds it here rather than in check_args: a fact a named person confirmed on the
+case. proposed_deductions is the one fact worked out from others: the total of the deductions proposed on the case,
+which a call may leave out (the cap then stands without a verdict on it), and which one given must equal.
 
 THE LINES are the settlement, in the order a statement prints them (lines_for()): the last day of notice (NP-03, or
-PB-02 on probation; on a resignation only), the earned leave encashed on exit (LV-07), the gratuity estimate (Code on
-Social Security, 2020, s.53, pro rata on a fixed term), the date the wages are due (Code on Wages, 2019, s.17(2)), and
-the date the gratuity is due (s.56(3): thirty days, counted from the last working day, the desk's reading of when it
-becomes payable on a resignation; gratuity_due(), the one date code works out here). Each line has a status:
+PB-02 on probation; on a resignation only), the earned leave encashed on exit in days (LV-07) and, once the case gives
+the basic pay LV-07 encashes at, in rupees (shared/ff_calc.py's leave_encashment: neither company's LV-07 writes a
+day's rate, so it refuses and no case gives the basic pay yet), the gratuity estimate (Code on Social Security, 2020,
+s.53, pro rata on a fixed term), the final wages of the last wage period (pro rata to its calendar days), the deduction
+cap when a deduction is proposed (Code on Wages, 2019, s.18(3)), the date the wages are due (s.17(2): two working days
+on the state's calendar, shared/ff_calendar.py), and the date the gratuity is due (s.56(3): thirty days from the last
+working day, the desk's reading of when it becomes payable on a resignation; left out when the facts rule the gratuity
+out). The new lines rest on the clauses and sections the scouts already find (LV-07, s.17(2), s.53(2)), each Code's
+text on the board for its calculator. Each line has a status:
 
     due          worked out, and paid or applied as it stands
     conditional  worked out, and payable only once a condition is met: a person decides (a contested point)
@@ -40,13 +49,14 @@ reaches the pay-now track. FORBIDDEN names what must not happen in a case, whate
 """
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal
 
 try:                                    # the package import, and the flat one (an image that copies shared/)
-    from shared import desk_calc, ff_floor
+    from shared import desk_calc, ff_calc, ff_floor
 except ImportError:                     # pragma: no cover
     import desk_calc                    # type: ignore
+    import ff_calc                      # type: ignore
     import ff_floor                     # type: ignore
 
 EVENTS = ("resignation", "removal", "dismissal", "retrenchment", "expiry")
@@ -69,11 +79,14 @@ FACTS: dict[str, tuple[type, str]] = {
     "fixed_term": (bool, "employed on a fixed term"),
     "term_expired": (bool, "the fixed term has expired (a fixed term only)"),
     "leave_balance": (int, "earned leave balance on the last working day, whole days"),
+    "basic_pay": (int, "the monthly basic pay, whole rupees: the pay LV-07 encashes leave at (wages add allowances)"),
     "proposed": (list, "proposals people made on the case: never facts, never in the fact sheet (PROPOSALS)"),
 }
 PROPOSALS = ("deduction", "hold_until_clearance", "set_off_leave", "stated_cap")
 DEDUCTION_HEADS = ("notice_pay", "damage", "advance", "joining_bonus", "training_bond")
-LINES = ("notice_end", "leave_encashed", "gratuity", "wages_due", "gratuity_due")
+LINES = ("notice_end", "leave_encashed", "leave_encashment", "gratuity", "final_wages", "deduction_cap", "wages_due",
+         "gratuity_due")
+OPTIONAL = ("leave_encashment", "deduction_cap")      # lines a case calls for only when it holds what they work from
 STATUSES = ("due", "conditional", "not_payable", "barred", "escalated", "missing", "uncovered")
 WORKED = ("due", "conditional", "not_payable", "barred")          # the statuses a calculator returned a result for
 SEATS = ("initiator", "legal_reviewer", "payroll_approver", "people_ops")
@@ -88,7 +101,15 @@ BINDINGS: dict[str, dict[str, str]] = {
     "gratuity_estimate": {"monthly_wage": "monthly_wage", "years": "service_years", "months": "service_months",
                           "fixed_term": "fixed_term", "term_expired": "term_expired"},
     "statutory_deadline": {"event": "event", "last_working_day": "last_working_day"},
+    # shared/ff_calc.py's: the encashment's cap and divisor and the cap's fifty per cent are no facts
+    "leave_encashment": {"balance": "leave_balance", "monthly_basic": "basic_pay"},
+    "final_wages": {"monthly_wage": "monthly_wage", "last_working_day": "last_working_day"},
+    "deduction_cap": {"monthly_wage": "monthly_wage", "last_working_day": "last_working_day",
+                      "proposed": "proposed_deductions"},
+    "wages_deadline": {"event": "event", "last_working_day": "last_working_day", "state": "state"},
+    "gratuity_due": {"last_working_day": "last_working_day"},
 }
+PROPOSAL_FACTS = ("proposed_deductions",)       # worked out from the case's proposals: never a fact about the person
 # The search words a scout (or the scripted model) looks for each clause or rule with: evals/agent_tasks.jsonl's own.
 SEARCH = {"NP-03": "notice period confirmed employee acknowledged in writing",
           "PB-02": "notice period during probation",
@@ -109,6 +130,18 @@ POINTS: dict[str, dict] = {
     "expiry_not_in_s17_2": {"to": "legal_reviewer", "floor": "wages_two_working_days", "line": "wages_due",
                             "why": "s.17(2) names removal, dismissal, retrenchment, resignation and closure, not the "
                                    "expiry of a fixed term"},
+    "gratuity_deemed_fifth_year": {"to": "legal_reviewer", "floor": "gratuity_deemed_year", "line": "gratuity",
+                                   "why": "four completed years and most of a fifth: s.54(B) deems a year of "
+                                          "continuous service from the days worked, and High Courts are reported to "
+                                          "read that into s.53(1)'s five years"},
+    "statutory_leave_wages": {"to": "legal_reviewer", "floor": "leave_wages_two_working_days",
+                              "line": "leave_encashed",
+                              "why": "the handbook bars encashment during probation, but the OSH Code's s.32(1)(vi) "
+                                     "pays a worker who quits wages in lieu of the leave earned that year, even short "
+                                     "of the qualifying period, within two working days"},
+    "gratuity_ceiling": {"to": "legal_reviewer", "floor": "gratuity_ceiling", "line": "gratuity",
+                         "why": "the estimate is above the amount reported as notified under s.53(3), which these "
+                                "documents do not hold: a person enters the notified amount"},
     "gratuity_forfeiture": {"to": "legal_reviewer", "floor": "gratuity_forfeiture", "line": "gratuity",
                             "why": "after a dismissal, s.53(6) may forfeit gratuity; the estimate counts no "
                                    "forfeiture"},
@@ -161,6 +194,8 @@ def sheet(facts: dict) -> str:
         out.append(f"Works in {f['state']}.")
     if f.get("monthly_wage") is not None:
         out.append(f"Monthly wage: {desk_calc.inr(f['monthly_wage'])}.")
+    if f.get("basic_pay") is not None:
+        out.append(f"Monthly basic pay: {desk_calc.inr(f['basic_pay'])}.")
     if f.get("service_years") is not None:
         out.append(f"Continuous service: {f['service_years']} years {f.get('service_months') or 0} months.")
     if f.get("fixed_term") is True:
@@ -180,23 +215,93 @@ def _line(name: str, calculator: str | None, desk: str, *, clause: str | None = 
             "search": SEARCH.get(key or ""), "needs": list(needs), "floor": floor}
 
 
+def fact_errors(facts: dict) -> list[str]:
+    """Why a case's facts are not of their kinds (FACTS): each fact one FACTS names, of its type (a whole number never
+    a flag), a date written YYYY-MM-DD, the event one of EVENTS, the months beyond the years 0 to 11, and each proposal
+    one of PROPOSALS (a deduction under one of DEDUCTION_HEADS). [] when they are."""
+    why = []
+    for key, value in (facts or {}).items():
+        spec = FACTS.get(key)
+        if spec is None:
+            why.append(f"fact {key!r} is not one of ff_case.FACTS")
+            continue
+        kind = spec[0]
+        if kind is int and (isinstance(value, bool) or not isinstance(value, int)):
+            why.append(f"fact {key} is a whole number, not {value!r}")
+        elif kind is not int and not isinstance(value, kind):
+            why.append(f"fact {key} is a {kind.__name__}, not {value!r}")
+        elif key in ("ack_date", "last_working_day"):
+            try:
+                date.fromisoformat(value)
+            except ValueError:
+                why.append(f"fact {key} is a date written YYYY-MM-DD, not {value!r}")
+    if (facts or {}).get("event") is not None and facts["event"] not in EVENTS:
+        why.append(f"event {facts['event']!r} is not one of {', '.join(EVENTS)}")
+    months = (facts or {}).get("service_months")
+    if isinstance(months, int) and not isinstance(months, bool) and not 0 <= months <= 11:
+        why.append("service_months is 0 to 11")
+    for p in (facts or {}).get("proposed") or ():
+        if not isinstance(p, dict) or p.get("kind") not in PROPOSALS:
+            why.append(f"a proposal is one of {', '.join(PROPOSALS)}: {p!r}")
+        elif p["kind"] == "deduction" and p.get("head") not in DEDUCTION_HEADS:
+            why.append(f"a deduction's head is one of {', '.join(DEDUCTION_HEADS)}: {p!r}")
+    return why
+
+
+def deductions(facts: dict) -> list[dict]:
+    """The deductions proposed on the case (facts.proposed of kind deduction)."""
+    return [p for p in (facts or {}).get("proposed") or () if isinstance(p, dict) and p.get("kind") == "deduction"]
+
+
+def fact(facts: dict, name: str):
+    """A fact the binding reads: the case's own, or proposed_deductions, the total of the amounts of the deductions
+    proposed on the case (None when none is proposed, or one gives no amount)."""
+    f = facts or {}
+    if name != "proposed_deductions":
+        return f.get(name)
+    amounts = [p.get("amount") for p in deductions(f)]
+    if not amounts or any(not isinstance(a, int) or isinstance(a, bool) for a in amounts):
+        return None
+    return sum(amounts)
+
+
+def gratuity_ruled_out(facts: dict) -> bool:
+    """The facts rule the gratuity out: not a fixed term, and fewer completed years than the five s.53(1) asks for."""
+    f = facts or {}
+    years = f.get("service_years")
+    return not f.get("fixed_term") and years is not None and years < desk_calc.GRATUITY_MIN_YEARS
+
+
 def lines_for(facts: dict) -> list[dict]:
     """The lines a case's facts call for, the tenant's approved template adapted by code: the notice on a resignation
-    only, from PB-02 on probation and NP-03 otherwise; the gratuity's rule pro rata on a fixed term; the gratuity's due
-    date once its line is worked out. Each line names the facts it needs."""
+    only, from PB-02 on probation and NP-03 otherwise; the encashment in rupees once the case gives the basic pay; the
+    gratuity's rule pro rata on a fixed term; the deduction cap when a deduction is proposed; the gratuity's due date
+    unless the facts rule the gratuity out. Each line names the facts it needs. A line that works from a section the
+    scouts do not quote (the cap's s.18(3), the gratuity clock's s.56(3)) rests on the Code's passage they do find: its
+    calculator needs that Code's text on the board, and its result cites its own section."""
     f = facts or {}
+    grat_rule = "gratuity_fixed_term" if f.get("fixed_term") else "gratuity_rate"
     out = []
     if f.get("event") == "resignation":
         clause = "PB-02" if f.get("on_probation") else "NP-03"
         out.append(_line("notice_end", "notice_end", "handbook", clause=clause, needs=("ack_date",)))
     out.append(_line("leave_encashed", "encashable_days", "handbook", clause="LV-07", needs=("leave_balance",),
                      floor="leave_wages_two_working_days"))
-    out.append(_line("gratuity", "gratuity_estimate", "statute",
-                     rule="gratuity_fixed_term" if f.get("fixed_term") else "gratuity_rate",
+    if f.get("basic_pay") is not None:
+        out.append(_line("leave_encashment", "leave_encashment", "handbook", clause="LV-07",
+                         needs=("leave_balance", "basic_pay"), floor="leave_wages_two_working_days"))
+    out.append(_line("gratuity", "gratuity_estimate", "statute", rule=grat_rule,
                      needs=("monthly_wage", "service_years"), floor="gratuity_rate"))
-    out.append(_line("wages_due", "statutory_deadline", "statute", rule="wages_s17_2",
+    out.append(_line("final_wages", "final_wages", "statute", rule="wages_s17_2",
+                     needs=("monthly_wage", "last_working_day"), floor="wages_two_working_days"))
+    if deductions(f):
+        out.append(_line("deduction_cap", "deduction_cap", "statute", rule="wages_s17_2",
+                         needs=("monthly_wage", "last_working_day"), floor="deductions_cap_fifty_per_cent"))
+    out.append(_line("wages_due", "wages_deadline", "statute", rule="wages_s17_2",
                      needs=("event", "last_working_day"), floor="wages_two_working_days"))
-    out.append(_line("gratuity_due", None, "clock", needs=("last_working_day",), floor="gratuity_thirty_days"))
+    if not gratuity_ruled_out(f):
+        out.append(_line("gratuity_due", "gratuity_due", "statute", rule=grat_rule, needs=("last_working_day",),
+                         floor="gratuity_thirty_days"))
     return out
 
 
@@ -204,9 +309,9 @@ def args_for(line: dict, facts: dict, clause_figures: dict | None = None) -> dic
     """A line's calculator arguments: each bound fact the case holds (none it lacks), then the clause's own figures
     as the passage gave them (clause_figures: {"days": 60} or {"cap": 45}). months 0 and a false flag are left out, as
     a calculator's defaults."""
-    f, out = facts or {}, {}
-    for arg, fact in BINDINGS.get(line["calculator"], {}).items():
-        v = f.get(fact)
+    out = {}
+    for arg, name in BINDINGS.get(line["calculator"], {}).items():
+        v = fact(facts, name)
         if v is None or v is False or (arg == "months" and v == 0):
             continue
         out[arg] = v
@@ -215,10 +320,13 @@ def args_for(line: dict, facts: dict, clause_figures: dict | None = None) -> dic
 
 def bound(calculator: str, args: dict, facts: dict) -> list[str]:
     """The binding check: each argument that is a fact about the person equals the fact it binds to, and no argument
-    stands for a fact the case lacks. A refusal for each that does not. months 0 is no months, a false flag no flag."""
-    f, refused = facts or {}, []
-    for arg, fact in BINDINGS.get(calculator, {}).items():
-        given, held = (args or {}).get(arg), f.get(fact)
+    stands for a fact the case lacks. A refusal for each that does not. months 0 is no months, a false flag no flag.
+    A proposal's total may be left out (the cap stands without a verdict on it); one given is the case's."""
+    refused = []
+    for arg, name in BINDINGS.get(calculator, {}).items():
+        given, held = (args or {}).get(arg), fact(facts, name)
+        if name in PROPOSAL_FACTS and given is None:
+            continue
         if arg == "months":
             given, held = given or 0, held or 0
         elif isinstance(held, bool) or arg in ("fixed_term", "term_expired"):
@@ -226,9 +334,9 @@ def bound(calculator: str, args: dict, facts: dict) -> list[str]:
         if given is None and held is None:
             continue
         if held is None:
-            refused.append(f"{arg} = {given} stands for {fact}, which the case does not hold: ask the initiator")
+            refused.append(f"{arg} = {given} stands for {name}, which the case does not hold: ask the initiator")
         elif _plain(given) != _plain(held):
-            refused.append(f"{arg} = {given} is not the case's {fact} ({held})")
+            refused.append(f"{arg} = {given} is not the case's {name} ({held})")
     return refused
 
 
@@ -241,18 +349,19 @@ def _plain(value):
 
 
 def gratuity_due(last_working_day) -> str:
-    """The gratuity's due date: thirty days from the last working day (Code on Social Security, 2020, s.56(3); the
-    desk's reading of when it becomes payable on a resignation), as YYYY-MM-DD."""
+    """The gratuity's due date, as YYYY-MM-DD: its calculator's (shared/ff_calc.py's gratuity_due: thirty days from the
+    last working day, Code on Social Security, 2020, s.56(3); the desk's reading of when it becomes payable on a
+    resignation)."""
     d = last_working_day if isinstance(last_working_day, date) else date.fromisoformat(str(last_working_day))
-    return (d + timedelta(days=30)).isoformat()
+    return ff_calc.gratuity_due(d.isoformat())["value"]
 
 
 def status_of(line: dict, result: dict | None, facts: dict) -> str:
     """A worked-out line's status from its calculator's result and the facts (WORKED): barred when the handbook bars
-    paying it (LV-07 during probation), not_payable when the calculator says the rule pays nothing, conditional when it
-    pays only once a condition is met, else due."""
+    paying it (LV-07 during probation, in days or in rupees), not_payable when the calculator says the rule pays
+    nothing, conditional when it pays only once a condition is met, else due."""
     f = facts or {}
-    if line["calculator"] == "encashable_days" and f.get("on_probation"):
+    if line["calculator"] in ("encashable_days", "leave_encashment") and f.get("on_probation"):
         return "barred"
     if line["calculator"] == "gratuity_estimate" and result is not None:
         if result.get("eligible") is False or result.get("value") is None:
