@@ -5,7 +5,7 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_0.3_Deploy_Lane_WIX.html",
-  "source_sha": "84a7071778d333aadbb1abca876e6f4fcaf15711",
+  "source_sha": "93fe9b60d91f0740248dd04a9067a1e72435850a",
   "shared_setup_windows": [
     1
   ],
@@ -300,8 +300,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1003,
-        1011
+        1004,
+        1012
       ],
       "offline": false,
       "live_verified": false,
@@ -317,7 +317,7 @@
           "id": "source_35",
           "function": "step_01_make_plan_a_saved_plan_checked_before_you",
           "window": 35,
-          "source_line": 1003,
+          "source_line": 1004,
           "manual_checkpoint": null
         },
         {
@@ -330,7 +330,7 @@
           "id": "source_37",
           "function": "step_02_every_resource_counted_from_the_saved_plan",
           "window": 37,
-          "source_line": 1011,
+          "source_line": 1012,
           "manual_checkpoint": null
         }
       ],
@@ -356,7 +356,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1178
+        1179
       ],
       "offline": false,
       "live_verified": false,
@@ -372,7 +372,7 @@
           "id": "source_46",
           "function": "step_01_make_up_apply_that_plan_then_build_deploy",
           "window": 46,
-          "source_line": 1178,
+          "source_line": 1179,
           "manual_checkpoint": null
         }
       ],
@@ -396,7 +396,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1194
+        1195
       ],
       "offline": false,
       "live_verified": false,
@@ -412,7 +412,7 @@
           "id": "source_49",
           "function": "step_01_make_up_apply_that_plan_then_build_deploy",
           "window": 49,
-          "source_line": 1194,
+          "source_line": 1195,
           "manual_checkpoint": null
         }
       ],
@@ -439,8 +439,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1204,
-        1213
+        1205,
+        1214
       ],
       "offline": false,
       "live_verified": false,
@@ -456,7 +456,7 @@
           "id": "source_50",
           "function": "step_01_seven_services_and_the_account_each_runs_a",
           "window": 50,
-          "source_line": 1204,
+          "source_line": 1205,
           "manual_checkpoint": null
         },
         {
@@ -469,7 +469,7 @@
           "id": "source_52",
           "function": "step_02_the_shard_size_of_your_index",
           "window": 52,
-          "source_line": 1213,
+          "source_line": 1214,
           "manual_checkpoint": null
         }
       ],
@@ -497,9 +497,9 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1267,
-        1275,
-        1297
+        1268,
+        1276,
+        1298
       ],
       "offline": false,
       "live_verified": false,
@@ -515,7 +515,7 @@
           "id": "source_57",
           "function": "step_01_the_ui_behind_iap_and_the_roster_behind_th",
           "window": 57,
-          "source_line": 1267,
+          "source_line": 1268,
           "manual_checkpoint": null
         },
         {
@@ -528,7 +528,7 @@
           "id": "source_60",
           "function": "step_02_the_ui_behind_iap_and_the_roster_behind_th",
           "window": 60,
-          "source_line": 1275,
+          "source_line": 1276,
           "manual_checkpoint": null
         },
         {
@@ -541,7 +541,7 @@
           "id": "source_64",
           "function": "step_03_the_roster_make_up_wrote",
           "window": 64,
-          "source_line": 1297,
+          "source_line": 1298,
           "manual_checkpoint": null
         }
       ],
@@ -719,7 +719,7 @@
     },
     {
       "window": 32,
-      "label": "mk/casework.mk - the seventh switch, and the image its worker runs",
+      "label": "mk/casework.mk - the seventh switch, the image its worker runs and the model its roles call",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
       "line": 936
@@ -729,217 +729,217 @@
       "label": "commands/infrastructure.py - plan(): a unique saved plan, checked, then selected",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
-      "line": 942
+      "line": 943
     },
     {
       "window": 34,
       "label": "commands/infrastructure.py - inspect_plan(): what the check refuses",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
-      "line": 974
+      "line": 975
     },
     {
       "window": 36,
       "label": "output - make plan on a blank project, the summary lines (the author's run)",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
-      "line": 1006
+      "line": 1007
     },
     {
       "window": 38,
       "label": "output - the saved plan, counted by type (the author's run)",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
-      "line": 1024
+      "line": 1025
     },
     {
       "window": 39,
       "label": "text - the instances terraform/*.tf declares for a blank lane, by type (computed from the files at build time)",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
-      "line": 1026
+      "line": 1027
     },
     {
       "window": 40,
       "label": "the kit's Makefile - the up target",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1089
+      "line": 1090
     },
     {
       "window": 41,
       "label": "commands/infrastructure.py - apply(): check twice, then apply exactly that file",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1097
+      "line": 1098
     },
     {
       "window": 42,
       "label": "the kit's Makefile - the build target",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1123
+      "line": 1124
     },
     {
       "window": 43,
       "label": "cloudbuild.yaml - one config, a Dockerfile named per service",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1140
+      "line": 1141
     },
     {
       "window": 44,
       "label": "the kit's Makefile - the seven services and the scripts that deploy them",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1154
+      "line": 1155
     },
     {
       "window": 45,
       "label": "the kit's Makefile - deploy-services: the DEPLOY block of each script, run as it is",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1165
+      "line": 1166
     },
     {
       "window": 47,
       "label": "output - the last lines of make up from a blank project, and how long it took (the author's run)",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1181
+      "line": 1182
     },
     {
       "window": 48,
       "label": "the kit's Makefile - the bq-views target",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1186
+      "line": 1187
     },
     {
       "window": 51,
       "label": "output - the services, and the account each runs as (the author's run)",
       "heading": "Seven services, and the account each runs as",
       "anchor": "s8",
-      "line": 1207
+      "line": 1208
     },
     {
       "window": 53,
       "label": "output - the index's shard size, and the machine it deployed (the author's run)",
       "heading": "Seven services, and the account each runs as",
       "anchor": "s8",
-      "line": 1217
+      "line": 1218
     },
     {
       "window": 54,
       "label": "commands/lesson-12.4.sh - the UI: IAP on the service itself",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1224
+      "line": 1225
     },
     {
       "window": 55,
       "label": "commands/lesson-12.4.sh - who invokes it, and who may sign in",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1231
+      "line": 1232
     },
     {
       "window": 56,
       "label": "services/frontend/chat.py - what the UI shows a signed-in person",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1255
+      "line": 1256
     },
     {
       "window": 58,
       "label": "output - the UI without a sign-in (the author's run)",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1269
+      "line": 1270
     },
     {
       "window": 59,
       "label": "output - who may pass IAP on documind-ui (the author's run)",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1271
+      "line": 1272
     },
     {
       "window": 61,
       "label": "output - what each kind of visitor saw in the browser (the author's notes)",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1276
+      "line": 1277
     },
     {
       "window": 62,
       "label": "mk/ingestion.mk - the roster target",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1282
+      "line": 1283
     },
     {
       "window": 63,
       "label": "commands/lane.py - roster_plan(): the memberships and policies make roster writes",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1288
+      "line": 1289
     },
     {
       "window": 65,
       "label": "expected - the dry run, computed from commands/lane.py at build time",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1299
+      "line": 1300
     },
     {
       "window": 66,
       "label": "output - make roster on the new lane (the author's run)",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1314
+      "line": 1315
     },
     {
       "window": 67,
       "label": "README.md - the one shape, and what bills while it exists",
       "heading": "What bills by the hour, in rupees",
       "anchor": "s10",
-      "line": 1321
+      "line": 1322
     },
     {
       "window": 68,
       "label": "terraform/spanner.tf - the Spanner instance: provisioned, and billed by the hour",
       "heading": "What bills by the hour, in rupees",
       "anchor": "s10",
-      "line": 1325
+      "line": 1326
     },
     {
       "window": 69,
       "label": "terraform/cloudsql.tf - what the checkpointer's instance costs, by the kit's own account",
       "heading": "What bills by the hour, in rupees",
       "anchor": "s10",
-      "line": 1340
+      "line": 1341
     },
     {
       "window": 70,
       "label": "terraform/gke.tf - the one node",
       "heading": "What bills by the hour, in rupees",
       "anchor": "s10",
-      "line": 1346
+      "line": 1347
     },
     {
       "window": 71,
       "label": "terraform/network.tf - the connector",
       "heading": "What bills by the hour, in rupees",
       "anchor": "s10",
-      "line": 1366
+      "line": 1367
     },
     {
       "window": 72,
       "label": "gke/README.md - the kit's own price table for the cluster fee",
       "heading": "What bills by the hour, in rupees",
       "anchor": "s10",
-      "line": 1375
+      "line": 1376
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",
