@@ -33,7 +33,7 @@ class ServicesBehindTheStages(unittest.TestCase):
 
     def test_the_worker_steps_and_the_stores(self):
         ing, idx, idem = kit("services/ingest/main.py"), kit("services/ingest/indexer.py"), kit("services/ingest/idempotency.py")
-        self.assertIn("MAX_INLINE_PAGES = 250", ing)
+        self.assertIn('MAX_INLINE_PAGES = int(os.environ.get("MAX_INLINE_PAGES", "250"))', ing)   # 250 unless a lane sets it
         self.assertIn("over 250 pages: the batch job", PAGE)
         body = ing[ing.index("def index_document("):]
         self.assertLess(body.index("pii_inspect_many("), body.index("upsert(INDEX_NAME"))  # scanned before indexed
