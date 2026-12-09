@@ -782,6 +782,16 @@ class TheBuild(unittest.TestCase):
         validate.check_imports()
         self.assertEqual(validate.results[-1][:2], ("imports", "PASS"), validate.results[-1])
 
+    def test_the_image_holds_the_kit_file_a_live_case_reads(self):
+        # 9 December 2026: the first live case whose handbook clause the registrar checked failed with
+        # FileNotFoundError: case_room.handbook_stems() reads evals/manifest.json, and the image copied no evals/.
+        self.assertIn('(KIT / "evals" / "manifest.json")', read("commands", "case_room.py"))
+        self.assertIn("COPY --chown=app:app evals/manifest.json ./evals/manifest.json",
+                      read("services", "casework", "Dockerfile"))
+        self.assertTrue((KIT / "evals" / "manifest.json").is_file())
+        # The image lays commands/ beside evals/ as deploy/ does, so the KIT case_room.py computes is the image's root.
+        self.assertIn("WORKDIR /app\n", read("services", "casework", "Dockerfile"))
+
 
 # ================================================================== the chat image's pins
 def _second_process(db_path: str, case_id: str) -> None:
