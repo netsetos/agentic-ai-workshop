@@ -1055,8 +1055,8 @@ EXCERPTS = {
     "agents_vars": ("mk/agents.mk - the four switches it appends to that list", "\n".join(
         block("mk/agents.mk", line, n=1) for line in ("TF_EXTRA_VARS += -var desk_job=$(DESK_JOB)", "TF_EXTRA_VARS += -var desk_router_alerts=",
                                                        "TF_EXTRA_VARS += -var desk_gate_alerts=", "TF_EXTRA_VARS += -var gchat_door="))),
-    "casework_vars": ("mk/casework.mk - the seventh switch, and the image its worker runs",
-                      block("mk/casework.mk", "CASEWORK ?= false", n=3)),
+    "casework_vars": ("mk/casework.mk - the seventh switch, the image its worker runs and the model its roles call",
+                      block("mk/casework.mk", "CASEWORK ?= false", n=4)),
     "mk_plan": ("the kit's Makefile - the plan target", block("Makefile", "# Use the committed deploy files as-is.", n=6)),
     "infra_plan": ("commands/infrastructure.py - plan(): a unique saved plan, checked, then selected", block("commands/infrastructure.py", "    def plan(self):", end="    def check(self):")),
     "infra_inspect": ("commands/infrastructure.py - inspect_plan(): what the check refuses", block("commands/infrastructure.py", "def inspect_plan(plan, expected):")),

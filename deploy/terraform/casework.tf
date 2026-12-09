@@ -209,6 +209,12 @@ resource "google_cloud_run_v2_service" "casework" {
         name  = "RAG_API_URL"
         value = local.casework_rag_url
       }
+      # Every role's model (services/chat/desk_routes.py AGENT_MODEL, commands/case_room.py MODEL): CASEWORK_MODEL on
+      # make plan, for a project that cannot call gemini-3.6-flash.
+      env {
+        name  = "DESK_AGENT_MODEL"
+        value = var.casework_model
+      }
       env {
         name = "CHECKPOINT_DSN"
         value_source {

@@ -120,8 +120,8 @@ obeys it, the lead's first plan departs from the template, the Bench's samples s
 finding. Every count is the script's: four characters a token, 64 thinking tokens a call
 (agent_patterns.scripted_usage()), priced as gemini-3.6-flash.
 
-LIVE (gemini(), run_case(live=True); make case-eval with PROJECT). Every role calls gemini-3.6-flash on location
-global, built as the Desk agent's model is, and every search is the lane's rag-api /v1/passages with an ID token minted
+LIVE (gemini(), run_case(live=True); make case-eval with PROJECT). Every role calls the Desk agent's model on location
+global (gemini-3.6-flash, or the one DESK_AGENT_MODEL names), built as the Desk agent's model is, and every search is the lane's rag-api /v1/passages with an ID token minted
 as documind-ui-sa, which every tenant's roster holds (commands/agent-turn.sh sets GOOGLE_CLOUD_PROJECT, RAG_API_URL and
 DOCUMIND_IMPERSONATE_SA). The prompts tell a real model what the scripted one is handed: a scout is told in words what
 each find is (FIND_WORDS), the reckoner reads the scouts' quotes and a proposal's total for the cap
@@ -164,7 +164,8 @@ import case_bench  # noqa: E402 - the standard library only
 import case_seats  # noqa: E402 - the standard library only
 
 CASES = KIT / "evals" / "ff_cases.jsonl"
-MODEL = "gemini-3.6-flash"            # every role's model: the Desk agent's (desk_routes.AGENT_MODEL)
+# Every role's model: the Desk agent's, one setting (desk_routes.AGENT_MODEL reads the same DESK_AGENT_MODEL).
+MODEL = os.environ.get("DESK_AGENT_MODEL", "gemini-3.6-flash")
 LIVE_ENV = ("GOOGLE_CLOUD_PROJECT", "RAG_API_URL", "DOCUMIND_IMPERSONATE_SA")   # what commands/agent-turn.sh sets
 ARMS = ("astar", "lplus", "swarm")
 ARM_NAMES = {"astar": "A*", "lplus": "L+", "swarm": "S"}
@@ -1921,8 +1922,9 @@ def build(arm: str, checkpointer=None):
 
 # ----------------------------------------------------------------------------- running a case
 def gemini():
-    """The LIVE model every role calls: the Desk agent's own (agent_patterns.gemini(): gemini-3.6-flash on location
-    global, thinking low, the chat service's call timeout and attempts). Every call is a billed Vertex AI call."""
+    """The LIVE model every role calls: the Desk agent's own (agent_patterns.gemini(): desk_routes.AGENT_MODEL, which is
+    MODEL, on location global, thinking low, the chat service's call timeout and attempts). Every call is a billed
+    Vertex AI call."""
     import agent_patterns as ap
     return ap.gemini()
 

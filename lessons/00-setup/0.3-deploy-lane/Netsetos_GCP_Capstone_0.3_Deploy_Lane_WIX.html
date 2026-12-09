@@ -936,9 +936,10 @@ TF_EXTRA_VARS += -var desk_router_alerts=$(DESK_ROUTER_ALERTS)
 TF_EXTRA_VARS += -var desk_gate_alerts=$(DESK_GATE_ALERTS)
 TF_EXTRA_VARS += -var gchat_door=$(GCHAT_DOOR)</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>mk/casework.mk - the seventh switch, and the image its worker runs</span><span class="ro">read only</span></div><pre tabindex="0">CASEWORK ?= false
+<div class="cw"><div class="ch-bar"><span>mk/casework.mk - the seventh switch, the image its worker runs and the model its roles call</span><span class="ro">read only</span></div><pre tabindex="0">CASEWORK ?= false
 CASEWORK_IMAGE ?= $(IMAGE_REPO)/casework:$(GIT_SHA)
-TF_EXTRA_VARS += -var casework=$(CASEWORK) -var casework_image=$(CASEWORK_IMAGE)</pre></div>
+CASEWORK_MODEL ?= gemini-<span class="nu">3.6</span>-flash
+TF_EXTRA_VARS += -var casework=$(CASEWORK) -var casework_image=$(CASEWORK_IMAGE) -var casework_model=$(CASEWORK_MODEL)</pre></div>
 
 
 <p><code>plan()</code> does five things in order: it unselects any older plan, so a failed run can never leave yesterday's plan ready to apply; it reads the project, billing and trust again; it writes a new plan to a file with a unique name; it checks that file; and only then records it as the selected plan, with a hash of the file and the state's serial number, so that <code>make up</code> can tell whether anything moved in between.</p>

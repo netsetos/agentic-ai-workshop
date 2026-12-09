@@ -29,9 +29,15 @@ rows exist. The router's eval leaves the groups of these rows out of a live scor
 """
 from __future__ import annotations
 
+import os
+
 from shared.desk_calc import for_desk
 
-AGENT_MODEL = "gemini-3.6-flash"        # agent mode, on location global (Gemini 3.x generation is not regional)
+# Agent mode's model, on location global (Gemini 3.x generation is not regional): the Desk's agent mode and every role
+# of the Case Room (commands/case_room.py) call it. DESK_AGENT_MODEL names another for a project that cannot call the
+# default: a project created on 9 December 2026 answered gemini-3.6-flash with a 404 and gemini-3.1-flash-lite at once,
+# with the thinking level the agent sends (low). shared/prices.py prices both.
+AGENT_MODEL = os.environ.get("DESK_AGENT_MODEL", "gemini-3.6-flash")
 
 ROUTES = ("handbook", "statute", "case", "clarify", "out_of_scope")     # what the classifier may answer
 ANSWER_DESKS = ("handbook", "statute")                                  # the desks that retrieve

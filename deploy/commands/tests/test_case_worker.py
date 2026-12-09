@@ -670,6 +670,29 @@ class TheTerraform(unittest.TestCase):
         self.assertIn('"https://documind-casework-${data.google_project.current.number}.${var.region}.run.app"',
                       self.TF)
 
+    def test_every_role_calls_the_model_the_lane_names(self):
+        # One setting for the Desk agent and every Case Room role: DESK_AGENT_MODEL in the worker, CASEWORK_MODEL on
+        # make plan, gemini-3.6-flash unless named (a project that answers it with a 404 names gemini-3.1-flash-lite).
+        self.assertRegex(read("terraform", "variables.tf"),
+                         r'variable "casework_model" \{\n  type += string\n  default += "gemini-3\.6-flash"\n')
+        self.assertRegex(self.block("google_cloud_run_v2_service", "casework"),
+                         r'name  = "DESK_AGENT_MODEL"\n +value = var\.casework_model\n')
+        mk = read("mk", "casework.mk")
+        self.assertIn("\nCASEWORK_MODEL ?= gemini-3.6-flash\n", mk)
+        self.assertIn(" -var casework_model=$(CASEWORK_MODEL)\n", mk)
+        from shared import prices
+        paths = [str(KIT / "services" / "casework"), str(KIT / "commands"), str(KIT / "services" / "chat"), str(KIT)]
+        code = (f"import sys; sys.path[:0] = {paths!r}; import case_room, desk_routes; "
+                "print(case_room.MODEL, desk_routes.AGENT_MODEL)")
+        for named, expected in ((None, "gemini-3.6-flash"), ("gemini-3.1-flash-lite", "gemini-3.1-flash-lite")):
+            env = {k: v for k, v in os.environ.items() if k != "DESK_AGENT_MODEL"}
+            if named:
+                env["DESK_AGENT_MODEL"] = named
+            out = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=120)
+            self.assertEqual(out.returncode, 0, out.stderr[-2000:])
+            self.assertEqual(out.stdout.split(), [expected, expected])            # the Case Room and the Desk agree
+            self.assertIn(expected, prices.PRICES)                                  # and the treasurer can price it
+
     def test_the_clock_fits_the_ack_deadline(self):
         self.assertLess(worker.WORK_BUDGET_S + worker.STEP_MAX_S, worker.ACK_DEADLINE_S)
         self.assertGreater(leases.LEASE_S, worker.STEP_MAX_S)          # a live worker renews before it expires

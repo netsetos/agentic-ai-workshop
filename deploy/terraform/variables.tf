@@ -131,3 +131,9 @@ variable "casework_image" {
   default     = ""
   description = "the casework image the worker runs (REGION-docker.pkg.dev/PROJECT/documind/casework:SHA)"
 }
+
+variable "casework_model" {
+  type        = string
+  default     = "gemini-3.6-flash"
+  description = "the model every Case Room role calls on location global (DESK_AGENT_MODEL in the worker)"
+}
