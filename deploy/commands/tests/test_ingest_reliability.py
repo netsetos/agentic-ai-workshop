@@ -528,6 +528,18 @@ class LifecycleLineTests(unittest.TestCase):
         mk = read("mk", "lifecycle.mk")
         self.assertIn("batch: guard-project\n\tgcloud run jobs execute documind-ingest-batch", mk)  # the job must exist
 
+    def test_the_inline_page_ceiling_is_a_setting_that_keeps_250(self):
+        # 9 December 2026: on a new lane the corpus's 86-, 116- and 236-page Acts were cut at the push's 600 s while
+        # 56 pages finished inline, so the ceiling is MAX_INLINE_PAGES on the worker; unset, it is 250 as before.
+        tree = ast.parse(read("services", "ingest", "main.py"))
+        node = next(n for n in tree.body if isinstance(n, ast.Assign)
+                    and any(getattr(t, "id", None) == "MAX_INLINE_PAGES" for t in n.targets))
+        ceiling = compile(ast.Expression(node.value), "main.py", "eval")
+        for env, want in (({}, 250), ({"MAX_INLINE_PAGES": "60"}, 60)):
+            self.assertEqual(eval(ceiling, {"int": int, "os": types.SimpleNamespace(environ=env)}), want)  # noqa: S307
+        # Both of the push lane's checks read it, before Document AI and after the parser's own count.
+        self.assertEqual(read("services", "ingest", "main.py").count("pages > MAX_INLINE_PAGES"), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

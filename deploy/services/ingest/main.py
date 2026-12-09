@@ -96,9 +96,12 @@ if not os.environ.get("AUDIT_BUCKET"):
 # parser.py sends a PDF to Document AI in 15-page slices at roughly a second a page, and the
 # push subscription allows 600 seconds before it redelivers, so a document this size finishes
 # inline with room to spare. Bigger than this goes to the batch lane - a claim document the batch job consumes
-# (batch.py, batch.tf: no request deadline, the same pipeline as below, 13 September 2026); the largest file in
-# the kit's corpus is under two hundred pages, so the corpus never takes it.
-MAX_INLINE_PAGES = 250
+# (batch.py, batch.tf: no request deadline, the same pipeline as below, 13 September 2026). A lane measured
+# otherwise on 9 December 2026: the corpus's 86-, 116- and 236-page Acts were cut at the 600 s (gunicorn's WORKER
+# TIMEOUT, then a 503 and a redelivery that pays for Document AI again) while 56 pages finished inline. So the
+# ceiling is a setting: MAX_INLINE_PAGES=60 on the worker, with the batch job declared (BATCH_JOB=true), sends them
+# to the batch lane; unset, it is 250 as before.
+MAX_INLINE_PAGES = int(os.environ.get("MAX_INLINE_PAGES", "250"))
 
 # 4.1's chunker, the shape every lesson's corpus has: ~500 tokens per chunk, an
 # overlap so a sentence is never cut in half between two chunks.
