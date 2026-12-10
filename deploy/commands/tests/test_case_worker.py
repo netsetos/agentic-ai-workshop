@@ -87,6 +87,43 @@ def the_case(case_id: str = CASE, tenant: str = "acme") -> dict:
     return {**copy.deepcopy(BASE), "id": case_id, "tenant": tenant, "seats": {"sign_off": []}}
 
 
+# ================================================================== DocuMind's own interface, against the worker
+def _local_transactional(fn):
+    """google.cloud.firestore.transactional, over the stand-in store's transaction (store.py's commit_once)."""
+    def run(tx, *args, **kwargs):
+        return tx.commit_once(lambda t: fn(t, *args, **kwargs))
+    return run
+
+
+LOCAL_FS = type("LocalFirestore", (), {"transactional": staticmethod(_local_transactional), "DELETE_FIELD": None})
+ON = {"casework": "on"}
+PAY1, PAY2 = "payroll1@acme.example", "payroll2@acme.example"
+
+
+class Topic:
+    """The casework topic as services/chat/casework_desk.py publishes to it, and Pub/Sub's push of what it holds."""
+
+    def __init__(self):
+        self.data = []
+
+    def post(self, url, json=None, timeout=None):
+        self.data.append(json["messages"][0]["data"])
+        return type("Resp", (), {"status_code": 200, "json": lambda self: {"messageIds": ["1"]}})()
+
+    def push(self, deps) -> tuple[int, dict]:
+        """The last message, pushed to the worker as Pub/Sub pushes it, read by the worker's own parser."""
+        env = {"message": {"data": self.data[-1], "messageId": str(len(self.data))}, "subscription": SUB}
+        return worker.handle(json.dumps(env).encode(), deps, PROJECT)
+
+
+def desk_case(db, case_id: str = CASE) -> None:
+    """A leaver's exit-dues case in the payroll queue, raised and sent from the Desk (shared/cases.py's fields)."""
+    db.collection(worker.QUEUE).document(case_id).set({
+        "case_id": case_id, "tenant": "acme", "requester": "leaver@acme.example", "case_type": "exit_dues",
+        "queue": "payroll", "status": "open", "source": "button", "via": "direct", "created_at": T0, "opened_at": T0,
+        "summary": "My last working day was 4 December.", "last_working_day": "2026-12-04", "audit_pending": []})
+
+
 # ================================================================== a stand-in board
 class FakeTreasurer:
     def __init__(self):
@@ -107,12 +144,19 @@ class FakeBoard:
     payroll approver's pause; a resume runs sign_off (four eyes: the opener's own answer is refused and the pause
     stays) and hand_over. Each step's end calls on_step, and a reason it returns stops the run before the next step,
     as Board.run() drains. during(node), when set, runs at each step's end first: a message, a switch or the clock
-    moving while a delivery runs."""
+    moving while a delivery runs. plan_review: the lead's plan departs, so the initiator's seat waits after the lead's
+    step (only the opener's approval passes it); ruling: a contested point waits for the legal reviewer after the
+    hand-over, as the graph's legal seat does. Every decision names its seat, as case_room.seat_record() writes it."""
     STEPS = ("open_case", "lead", "scout", "reckon", "compose")
+    SIGN_OFF = {"seat": "payroll_approver", "asks": "the statement, for a second payroll person's sign-off",
+                "decisions": ["approve", "reject"], "due_by": "2026-12-08",
+                "statement": "Full and final settlement statement.", "findings": [], "points": [],
+                "blocking": [], "tracks": {"pay_now": ["leave_encashed", "wages_due"], "dispute": []}}
 
     def __init__(self):
         self.boards, self.runs, self.contexts, self.fail, self.during = {}, [], [], 0, None
         self.records = True                       # False: a resume that writes no decision (a seat built otherwise)
+        self.plan_review = self.ruling = False
 
     def state(self, tenant: str, case_id: str) -> dict:
         b = self.boards.get((tenant, case_id))
@@ -156,6 +200,10 @@ class FakeBoard:
                       "signed_by": signer["email"], "points": []}
             record["key"] = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()[:32]
             v.update(handover=record, status="handed_over", stop="achieved: signed by a second payroll person")
+            if self.ruling:
+                b["next"], b["waiting"] = ["legal"], [{"seat": "legal_reviewer", "case": case["id"],
+                                                       "point": "gratuity_deemed_fifth_year",
+                                                       "candidates": [{"id": "deemed"}, {"id": "five_completed"}]}]
 
     def run(self, case, context, how="start", value=None, on_step=None):
         self.runs.append(how)
@@ -170,17 +218,35 @@ class FakeBoard:
         if how == "resume":
             if not self.records:
                 return "ran", None
-            ok = value.get("email") != case["opened_by"]["email"] and value.get("decision") == "approve"
-            b["values"]["decisions"].append({"email": value.get("email"), "accepted": ok})
-            if not ok:
+            seat = b["waiting"][0]["seat"] if b["waiting"] else None
+            if seat == "legal_reviewer":                  # the ruling, after the hand-over: the case ends
+                b["values"]["decisions"].append({"seat": seat, "email": value.get("email"), "accepted": True})
+                b["waiting"], b["next"] = [], []
                 return "ran", None
-            b["waiting"], b["next"] = [], ["hand_over"]
-            b["values"]["status"] = "approved"
+            if seat == "initiator":                       # a departing plan: the opener approves it, or nobody does
+                ok = value.get("email") == case["opened_by"]["email"] and value.get("decision") == "approve"
+                b["values"]["decisions"].append({"seat": seat, "email": value.get("email"), "accepted": ok,
+                                                 "why": None if ok else "a departing plan is approved by the opener"})
+                if not ok:
+                    return "ran", None
+                b["waiting"] = []
+            else:
+                ok = value.get("email") != case["opened_by"]["email"] and value.get("decision") == "approve"
+                b["values"]["decisions"].append({"seat": "payroll_approver", "email": value.get("email"),
+                                                 "accepted": ok, "why": None if ok else
+                                                 "the person who opened the case cannot sign it: a second person signs"})
+                if not ok:
+                    return "ran", None
+                b["waiting"], b["next"] = [], ["hand_over"]
+                b["values"]["status"] = "approved"
         while b["next"]:
             node = b["next"].pop(0)
             self._apply(case, b, node, context)
             if not b["next"] and node == "compose":
-                b["next"], b["waiting"] = ["sign_off"], [{"seat": "payroll_approver", "case": case["id"]}]
+                b["next"], b["waiting"] = ["sign_off"], [{**self.SIGN_OFF, "case": case["id"]}]
+            if node == "lead" and self.plan_review and not any(d["seat"] == "initiator" and d["accepted"]
+                                                               for d in b["values"]["decisions"]):
+                b["waiting"] = [{"seat": "initiator", "case": case["id"], "departures": ["bench"]}]
             if self.during:
                 self.during(node)
             why = on_step(copy.deepcopy(b["values"]), [node]) if on_step else None
@@ -346,6 +412,17 @@ class TheWorker(unittest.TestCase):
     def answers(self, *emails):
         self.db.collection(worker.CASE_FILES).document(CASE).update({"seats": {"sign_off": [
             {"email": e, "roles": ["payroll"], "tenant": "acme", "decision": "approve"} for e in emails]}})
+
+    def seat(self, name: str, *answers):
+        """Answers in one seat's own list of the case file, beside the others."""
+        seats = dict(self.case_file().get("seats") or {})
+        self.db.collection(worker.CASE_FILES).document(CASE).update({"seats": {**seats, name: list(answers)}})
+
+    def case_file(self) -> dict:
+        return self.db.doc(f"{worker.CASE_FILES}/{CASE}") or {}
+
+    def decisions(self) -> list[dict]:
+        return self.board.state("acme", CASE)["values"].get("decisions") or []
 
     # the path
     def test_open_runs_to_the_seat_and_resume_hands_over_once(self):
@@ -551,6 +628,105 @@ class TheWorker(unittest.TestCase):
         self.db.collection(worker.CASE_FILES).document("1" * 32).set(the_case("1" * 32))
         self.assertEqual(self.deliver("resume", "1" * 32)[1]["outcome"], "not_open")   # only an open starts a case
 
+    def test_the_case_file_holds_what_the_seat_asks(self):
+        self.deliver("open")
+        asks = self.case_file()["asks"]
+        self.assertEqual(list(asks), ["sign_off"])                              # the seat's own list's name
+        self.assertEqual({k: asks["sign_off"][k] for k in ("seat", "used", "refused")},
+                         {"seat": "payroll_approver", "used": 0, "refused": None})
+        self.assertEqual(asks["sign_off"]["request"], {**FakeBoard.SIGN_OFF, "case": CASE})   # as the graph asked
+        for never in ("asks", "statement", "request"):                         # the projection carries none of it
+            self.assertNotIn(never, json.dumps(self.queue_view(), default=str))
+        before = len(self.db.writes)
+        self.assertEqual(self.deliver("open")[1]["outcome"], "skipped")
+        self.assertNotIn(("update", f"{worker.CASE_FILES}/{CASE}"), self.db.writes[before:])   # unchanged: not rewritten
+        self.answers("payroll1@acme.example")                     # the opener's own sign-off: the board refuses it
+        self.deliver("resume")
+        asked = self.case_file()["asks"]["sign_off"]
+        self.assertEqual((asked["used"], asked["refused"]),
+                         (1, "the person who opened the case cannot sign it: a second person signs"))
+        self.assertEqual([a["email"] for a in self.case_file()["seats"]["sign_off"]], ["payroll1@acme.example"])
+        self.answers("payroll1@acme.example", "payroll2@acme.example")
+        self.assertEqual(self.deliver("resume")[1]["outcome"], "handed_over")
+        self.assertEqual(self.case_file()["asks"], {})                           # no seat waits any more
+
+    def test_the_desk_starts_a_case_and_a_second_person_signs_it(self):
+        import casework_desk                                   # services/chat/casework_desk.py
+        self.db.docs.pop(f"{worker.CASE_FILES}/{CASE}")
+        desk_case(self.db)
+        topic, facts = Topic(), {**{k: v for k, v in BASE["facts"].items() if k != "proposed"}, "proposed": []}
+        with patch.object(cases, "_fs", lambda: LOCAL_FS), patch.object(cases, "_flush", lambda db, cid: None), \
+                patch.object(casework_desk.log, "info", lambda *a: None):
+            casework_desk.start(self.db, "acme", PAY1, ["payroll"], CASE, facts, ON, now=T0, session=topic)
+            self.assertEqual(self.queue_view()["stage"], "queued")
+            status, row = topic.push(self.deps)                     # the open, as the worker reads it
+            self.assertEqual((status, row["action"], row["outcome"], row["stage"]),
+                             (204, "open", "waiting", "awaiting_sign_off"))
+            self.assertEqual(self.board.state("acme", CASE)["values"]["case"]["opened_by"]["email"], PAY1)
+            mine = casework_desk.view(self.db, "acme", PAY1, ["payroll"], CASE, ON)
+            theirs = casework_desk.view(self.db, "acme", PAY2, ["payroll"], CASE, ON)
+            self.assertEqual((mine["opened_by_you"], mine["can_sign"], theirs["can_sign"]), (True, False, True))
+            self.assertEqual(theirs["seat"]["statement"], FakeBoard.SIGN_OFF["statement"])
+            with self.assertRaises(cases.CaseError) as refused:     # four eyes, before the board sees it
+                casework_desk.sign(self.db, "acme", PAY1, ["payroll"], CASE, "approve", "", [], ON, session=topic)
+            self.assertEqual(refused.exception.status, 403)
+            casework_desk.sign(self.db, "acme", PAY2, ["payroll"], CASE, "approve", "", [], ON, now=T0, session=topic)
+            status, row = topic.push(self.deps)                     # the resume
+            self.assertEqual((status, row["action"], row["outcome"]), (204, "resume", "handed_over"))
+        self.assertEqual(len(topic.data), 2)
+        [pay] = self.payroll()
+        self.assertEqual((pay["requester"], pay["settlement"]["signed_by"]), (PAY1, PAY2))
+        self.assertEqual(self.case_file()["asks"], {})
+
+    def test_each_seat_takes_its_own_answers(self):
+        # A departing plan waits for the opener first: the second payroll person's sign-off is not spent on it.
+        self.board.plan_review = True
+        self.answers("payroll2@acme.example")
+        status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "waiting", "awaiting_plan_review"))
+        self.assertEqual(self.deliver("resume")[1]["stage"], "awaiting_plan_review")    # nobody reviewed the plan
+        self.assertEqual(self.decisions(), [])
+        self.assertEqual(list(self.case_file()["asks"]), ["plan_review"])
+        self.assertEqual(self.queue_view()["stage"], "awaiting_plan_review")
+        self.seat("plan_review", {"email": "payroll1@acme.example", "roles": ["payroll"], "tenant": "acme",
+                                  "decision": "approve"})
+        status, row = self.deliver("resume")                     # the plan approved, then the sign-off: seat by seat
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "handed_over", "handed_over"))
+        self.assertEqual([(d["seat"], d["accepted"]) for d in self.decisions()],
+                         [("initiator", True), ("payroll_approver", True)])
+        self.assertEqual(self.case_file()["asks"], {})
+
+    def test_a_ruling_waits_after_the_hand_over_and_the_wages_do_not(self):
+        self.board.ruling = True
+        self.deliver("open")
+        self.answers("payroll2@acme.example")
+        status, row = self.deliver("resume")
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "handed_over", "awaiting_ruling"))
+        [pay] = self.payroll()                                    # the pay-now track is the payroll queue's already
+        self.assertEqual((self.lease()["state"], self.queue_view()["handover"]),
+                         ("idle", {"key": pay["case_id"], "written": True}))     # not done: a ruling waits
+        self.assertEqual(list(self.case_file()["asks"]), ["legal"])
+        status, row = self.deliver("resume")                     # nobody has ruled yet: written once, still waiting
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "handed_over_before", "awaiting_ruling"))
+        self.seat("legal", {"email": "grc@acme.example", "roles": ["grc_member"], "tenant": "acme",
+                            "decision": "decide", "reading": "deemed", "reason": "the fifth year is deemed"})
+        status, row = self.deliver("resume")
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "handed_over_before", "handed_over"))
+        self.assertEqual((len(self.payroll()), self.lease()["state"], self.case_file()["asks"]), (1, "done", {}))
+        # A switch turned off while a ruling waits holds a hand-over not yet written, as it holds an ended board's.
+        other = "6a2d1f8b0c4e5d3f9b7a1c2e4d6f8a0b"
+        self.db.collection(worker.CASE_FILES).document(other).set(
+            {**the_case(other), "seats": {"sign_off": [{"email": "payroll2@acme.example", "roles": ["payroll"],
+                                                        "tenant": "acme", "decision": "approve"}]}})
+        self.deliver("open", other)
+
+        def turned_off(node):
+            if node == "hand_over":
+                self.switch("off")
+        self.board.during = turned_off
+        self.assertEqual(self.deliver("resume", other)[1]["outcome"], "held_off")
+        self.assertEqual(len(self.payroll()), 1)
+
     def test_the_projection_writes_only_the_tenants_own_queue_record(self):
         self.db.docs.pop(f"{worker.QUEUE}/{CASE}")
         self.deliver("open")
@@ -650,7 +826,13 @@ class TheTerraform(unittest.TestCase):
         self.assertIn('expression  = "resource.name == \\"projects/${var.project_id}/databases/(default)\\""',
                       project["roles/datastore.user"])
         code = "\n".join(ln for ln in self.TF.splitlines() if not ln.lstrip().startswith("#"))
-        self.assertNotRegex(code, r"roles/pubsub\.")                                 # no publisher, editor or admin
+        # One Pub/Sub grant, on the topic: the chat service publishes the Desk's start and sign-off. The worker and the
+        # push account publish nothing, and nobody edits or administers the topic.
+        self.assertEqual(re.findall(r'"(roles/pubsub\.\w+)"', code), ["roles/pubsub.publisher"])
+        publisher = self.block("google_pubsub_topic_iam_member", "chat_publishes_casework")
+        for line in ("count  = var.casework ? 1 : 0", "topic  = google_pubsub_topic.casework[0].id",
+                     'member = "serviceAccount:${google_service_account.chat.email}"'):
+            self.assertIn(line, publisher)
         dsn = self.block("google_secret_manager_secret_iam_member", "casework_dsn")
         self.assertIn("secret_id = google_secret_manager_secret.checkpoint_dsn.id", dsn)
         self.assertIn('"roles/secretmanager.secretAccessor"', dsn)
@@ -723,6 +905,21 @@ class TheTerraform(unittest.TestCase):
         own = authz.minting_as(texts, "documind-casework-sa")
         self.assertEqual(len(own), 5, own)
         self.assertTrue(all(f.endswith("gives documind-casework-sa a project role") for f in own), own)
+        # The topic's one publisher is the chat service's account (the Desk's start and sign-off), and the gate says so
+        # when a second publisher, a script's grant or another invoker of the worker appears.
+        self.assertEqual(authz.casework_publish_problems(tf, texts), [])
+        extra = tf["terraform/casework.tf"] + ('\nresource "google_pubsub_topic_iam_member" "ui_publishes_casework" {\n'
+                                               '  count  = var.casework ? 1 : 0\n  topic  = google_pubsub_topic.casework[0].id\n'
+                                               '  role   = "roles/pubsub.publisher"\n'
+                                               '  member = "serviceAccount:${google_service_account.ui.email}"\n}\n')
+        self.assertEqual(len(authz.casework_publish_problems({**tf, "terraform/casework.tf": extra}, texts)), 1)
+        script = {**texts, "commands/x.sh": "gcloud pubsub topics add-iam-policy-binding documind-casework "
+                                             "--member=serviceAccount:documind-ui-sa@p.iam.gserviceaccount.com\n"}
+        self.assertEqual(len(authz.casework_publish_problems(tf, script)), 1)
+        gone = tf["terraform/casework.tf"].replace('resource "google_pubsub_topic_iam_member" "chat_publishes_casework"',
+                                                   'resource "google_pubsub_topic_iam_member" "x"').replace(
+            "google_service_account.chat.email", "google_service_account.casework[0].email")
+        self.assertEqual(len(authz.casework_publish_problems({**tf, "terraform/casework.tf": gone}, texts)), 1)
 
 
 class TheBuild(unittest.TestCase):
@@ -777,7 +974,11 @@ class TheBuild(unittest.TestCase):
                     self.assertIn(top, copied, f"commands/{m}.py imports {top}, which the image does not copy")
                     todo.append(top)
         self.assertIn("case_a2a", seen)
-        self.assertEqual(validate.copied_modules(KIT / "services" / "chat"), set())     # no other service changes
+        # The chat image copies the seats' contracts alone, so the Desk checks a sign-off by the board's own rule
+        # (services/chat/casework_desk.py); they import nothing else of commands/.
+        self.assertEqual(validate.copied_modules(KIT / "services" / "chat"), {"case_seats"})
+        self.assertFalse({top for top, _ in validate.top_imports(ast.parse(read("commands", "case_seats.py")))
+                          if (KIT / "commands" / f"{top}.py").is_file()})
         del validate.results[:]
         validate.check_imports()
         self.assertEqual(validate.results[-1][:2], ("imports", "PASS"), validate.results[-1])
@@ -908,6 +1109,54 @@ class TheWorkerOnTheGraph(_Pinned):
 
     def answer(self):
         self.db.collection(worker.CASE_FILES).document(CASE).update({"seats": BASE["seats"]})
+
+    def test_a_case_the_desk_starts_and_signs_on_the_case_room_itself(self):
+        import casework_desk
+        self.db.docs.pop(f"{worker.CASE_FILES}/{CASE}")
+        desk_case(self.db)
+        topic, facts = Topic(), {**{k: v for k, v in BASE["facts"].items() if k != "proposed"}, "proposed": []}
+        with patch.object(cases, "_fs", lambda: LOCAL_FS), patch.object(cases, "_flush", lambda db, cid: None), \
+                patch.object(casework_desk.log, "info", lambda *a: None):
+            casework_desk.start(self.db, "acme", PAY1, ["payroll"], CASE, facts, ON, now=T0, session=topic)
+            # The scripted model plays a case by its fixture's lines; the Case Room itself never reads them.
+            self.db.collection(worker.CASE_FILES).document(CASE).update({"lines": BASE["lines"]})
+            status, row = topic.push(self.deps)
+            self.assertEqual((status, row["outcome"], row["stage"]), (204, "waiting", "awaiting_sign_off"))
+            seat = casework_desk.view(self.db, "acme", PAY2, ["payroll"], CASE, ON)["seat"]
+            self.assertIn("Rs 2,40,000", seat["statement"])                     # the statement, for the signer alone
+            self.assertNotIn("2,40,000", json.dumps(self.queue_view(), default=str))
+            casework_desk.sign(self.db, "acme", PAY2, ["payroll"], CASE, "approve", "", [], ON, now=T0, session=topic)
+            status, row = topic.push(self.deps)
+            self.assertEqual((status, row["outcome"], row["stage"]), (204, "handed_over", "handed_over"))
+        [pay] = self.payroll()
+        self.assertEqual(pay["settlement"]["signed_by"], PAY2)
+        decided = self.board.state("acme", CASE)["values"]["decisions"]
+        self.assertEqual([(d["seat"], d["email"], d["accepted"]) for d in decided], [("payroll_approver", PAY2, True)])
+
+    def test_a_ruling_after_the_hand_over_holds_no_clock(self):
+        # 10 December 2026: a case with a contested point waited at the legal reviewer's seat after its sign-off,
+        # reported awaiting_sign_off and wrote no payroll case, so the wages waited on a ruling.
+        case = {**copy.deepcopy(cr.case_by_id("ff-acme-under-five-years")), "id": CASE}
+        files = self.db.collection(worker.CASE_FILES).document(CASE)
+        files.set({**case, "seats": {"sign_off": []}})
+        self.assertEqual(self.deliver("open")[1]["stage"], "awaiting_sign_off")
+        asked = self.db.doc(f"{worker.CASE_FILES}/{CASE}")["asks"]["sign_off"]
+        self.assertEqual((asked["seat"], asked["used"], asked["request"]["seat"]),
+                         ("payroll_approver", 0, "payroll_approver"))
+        self.assertTrue(asked["request"]["statement"].startswith("Full and final settlement statement."))
+        files.update({"seats": {"sign_off": case["seats"]["sign_off"]}})          # the sign-off, and no ruling yet
+        status, row = self.deliver("resume")
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "handed_over", "awaiting_ruling"))
+        [pay] = self.payroll()
+        self.assertEqual(pay["settlement"]["dispute"], ["gratuity_deemed_fifth_year"])
+        legal = self.db.doc(f"{worker.CASE_FILES}/{CASE}")["asks"]["legal"]
+        self.assertEqual((legal["seat"], legal["request"]["point"]), ("legal_reviewer", "gratuity_deemed_fifth_year"))
+        files.update({"seats": case["seats"]})                                     # the legal reviewer rules
+        status, row = self.deliver("resume")
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "handed_over_before", "handed_over"))
+        self.assertEqual((len(self.payroll()), self.db.doc(f"{worker.CASE_FILES}/{CASE}")["asks"]), (1, {}))
+        decided = self.board.state("acme", CASE)["values"]["interpretations"]
+        self.assertEqual([(e["point"], e["status"]) for e in decided], [("gratuity_deemed_fifth_year", "decided")])
 
     def test_open_then_resume_hands_over_once(self):
         self.db.collection(worker.CASE_FILES).document(CASE).update({"seats": {"sign_off": []}})

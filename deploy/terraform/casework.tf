@@ -25,8 +25,12 @@
 #     callers of documind-chat alone in sa.tf's caller graph (tools/check_authz.py), and an edge to this service for
 #     them is the author's decision. The Archivist is no caller of documind-agent either, so the worker sets no
 #     PEER_URL and a live case's Archivist query is refused, with the auditor's archivist_down finding to a person.
-#   - Nobody is granted a publisher role here. An operator publishes as the project's owner; a service that publishes
-#     later (the chat service's case routes) is granted roles/pubsub.publisher on this topic, never project-wide.
+#   - documind-chat-sa publishes, and nobody else is granted to (tools/check_authz.py): the Desk's two human steps
+#     (services/chat/casework_desk.py) send a case's open, when a payroll person starts the Case Room on it, and its
+#     resume, when a second payroll person signs. roles/pubsub.publisher on this topic only, never project-wide. It is
+#     the chat service's account because that service verifies the person (the IAP assertion the UI forwards), writes
+#     the case file, and holds the four-eyes rule; the UI's account renders pages and writes no case, and the worker
+#     never publishes its own work. An operator may still publish as the project's owner.
 # Nothing here bills while idle: the service scales to zero, and the topic holds a message for a day at most.
 #
 # Field names marked "from memory" below are checked by terraform validate and terraform plan; a lane proof (make plan
@@ -115,6 +119,15 @@ resource "google_pubsub_topic" "casework" {
   message_storage_policy {
     allowed_persistence_regions = [var.india_region]
   }
+}
+
+# The one publisher: the chat service, for the Desk's start and sign-off (see the header), on this topic alone, as
+# gchat.tf grants the Google Chat bridge its own topic.
+resource "google_pubsub_topic_iam_member" "chat_publishes_casework" {
+  count  = var.casework ? 1 : 0
+  topic  = google_pubsub_topic.casework[0].id
+  role   = "roles/pubsub.publisher"
+  member = "serviceAccount:${google_service_account.chat.email}"
 }
 
 # Pub/Sub mints the push token as documind-caseworkpush-sa, which takes this grant to Pub/Sub's own service agent, on

@@ -41,6 +41,10 @@ names the code change that would turn it red:
                             (workshop lesson 10.4) Only Pub/Sub's agent may mint as the push account,
                             documind-gchatpush-sa; only the bridge may publish to its work topic; no
                             Pub/Sub publisher, editor or admin role is granted at project scope.
+  the Case Room             (after Module 10) only the chat service's account publishes to the casework
+                            topic, the Desk's start and sign-off (services/chat/casework_desk.py): one
+                            binding in terraform/casework.tf, counting on var.casework, and no script grants
+                            one; the worker keeps its one invoker, Pub/Sub's push account.
 
 Exit 0 when nothing failed.
 """
@@ -112,6 +116,8 @@ DESK_EVAL = ("documind-evalacme-sa", "documind-evalzeta-sa", "documind-evalglobe
 GCHAT = "documind-gchat-sa"
 GCHAT_PUSH = "documind-gchatpush-sa"          # Pub/Sub's push identity for the bridge: not a delegate
 GCHAT_TOPIC = "documind-gchat-work"
+CASEWORK_TOPIC = "documind-casework"          # the Case Room's work topic (terraform/casework.tf)
+CASEWORK_PUSH = "documind-caseworkpush-sa"    # Pub/Sub's push identity for the casework worker
 PUBSUB_AGENT = "gcp-sa-pubsub"
 PUBSUB_WIDE = ("roles/pubsub.publisher", "roles/pubsub.editor", "roles/pubsub.admin")
 # The Google Chat bridge's only project roles (terraform/gchat.tf), each with the IAM condition it must carry: None for
@@ -285,6 +291,33 @@ def gchat_door_problems(tf_all: dict[str, str], texts: dict[str, str]) -> list[s
     sub = next((b for _, k, n, b in blocks if k == "google_pubsub_subscription" and n == "gchat_push"), "")
     if "google_service_account.gchatpush.email" not in sub or "dead_letter_policy" in sub:
         found.append("the push subscription mints as the push account, and dead-letters nothing")
+    return found
+
+
+def casework_publish_problems(tf_all: dict[str, str], texts: dict[str, str]) -> list[str]:
+    """What breaks the Case Room's queue rules (after Module 10), or []: the chat service's account the casework topic's
+    one publisher (the Desk's start and sign-off, services/chat/casework_desk.py), by one binding that counts on
+    var.casework; no script granting anything on the topic; the worker's one invoker, Pub/Sub's push account."""
+    found = []
+    blocks = [(path, kind, name, body) for path, t in sorted(tf_all.items()) for kind, name, body in _tf_blocks(t)]
+    publishers = [(kind, name, body) for _, kind, name, body in blocks if kind.startswith("google_pubsub_topic_iam_")
+                  and ("google_pubsub_topic.casework." in body or f'"{CASEWORK_TOPIC}"' in body)]
+    if not (len(publishers) == 1 and publishers[0][0] == "google_pubsub_topic_iam_member"
+            and '"roles/pubsub.publisher"' in publishers[0][2]
+            and "google_service_account.chat.email" in publishers[0][2]
+            and re.match(r"  count +=  ?var\.casework \? 1 : 0\n", publishers[0][2])):
+        found.append(f"{CASEWORK_TOPIC}: one binding, roles/pubsub.publisher for documind-chat-sa counting on "
+                     f"var.casework, expected; found {[n for _, n, _ in publishers]}")
+    for path, text in sorted(texts.items()):
+        for ln in text.replace("\\\n", " ").splitlines():
+            low = ln.lower()
+            if "add-iam-policy-binding" in low and "topics" in low and CASEWORK_TOPIC in ln:
+                found.append(f"{path}: a grant on {CASEWORK_TOPIC} outside terraform/casework.tf: {ln.strip()[:120]}")
+    invokers = [(kind, name, body) for _, kind, name, body in blocks
+                if kind.startswith("google_cloud_run_v2_service_iam_") and "google_cloud_run_v2_service.casework." in body]
+    if not (len(invokers) == 1 and '"roles/run.invoker"' in invokers[0][2]
+            and "google_service_account.caseworkpush.email" in invokers[0][2]):
+        found.append(f"documind-casework: one invoker, {CASEWORK_PUSH}, expected; found {[n for _, n, _ in invokers]}")
     return found
 
 
@@ -473,6 +506,12 @@ def main() -> int:
         and all(re.match(r"  count += var\.gchat_door \? 1 : 0\n", body) for _, _, body in door), \
         "the Google Chat door is opt-in: every resource of gchat.tf, and documind-gchat-sa, counts on var.gchat_door (default false)"
     ok(f"the Google Chat door: only Pub/Sub's agent may mint as {GCHAT_PUSH} (the push token; no project role), only {GCHAT} publishes to {GCHAT_TOPIC}, no Pub/Sub publisher, editor or admin role is granted project-wide, and the push subscription mints as the push account with no dead-letter topic; all {len(door)} of its resources count on var.gchat_door, false by default")
+
+    # ------------------------------------------------------------------ the Case Room's queue (after Module 10)
+    problems = casework_publish_problems(tf_all, texts)
+    assert not problems, "the Case Room's queue:\n  " + "\n  ".join(problems)
+    assert "documind-casework" not in graph, "documind-casework is invoked by Pub/Sub alone: no caller-graph edge"
+    ok(f"the Case Room: only documind-chat-sa publishes to {CASEWORK_TOPIC} (the Desk's start and sign-off), by one binding that counts on var.casework and no script; the worker's one invoker is {CASEWORK_PUSH}, and the caller graph has no edge to it")
 
     # ------------------------------------------------------------------ frontend/documents.py: the tenant once, a stop on None
     docs_src = read("deploy", "services", "frontend", "documents.py")

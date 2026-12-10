@@ -21,7 +21,10 @@ There are two kinds of file in `data/`.
 
 Recorded on 26 October 2026 on the authoring Windows machine, from `deploy/` on branch `claude/m10-page`; all three
 again the same day on `claude/module-10-complete` once the case set had grown to 60 (only the Examiner's changed); and
-the attack table once more when the reckoner's stall rule added its two rows. The lane was deleted that day, and the
+the attack table once more when the reckoner's stall rule added its two rows. `case_eval_baseline.txt` again on 10
+December 2026, once the reckoner's prompt named each line's calculator (commit `b0f675c`) and the script's count rose
+to Rs 3.3911; on Python 3.13.7 with the chat image's pins, the authoring machine's 3.12 being gone, which changes no
+count: the script counts the text of each message. The lane was deleted on 26 October, and the
 make targets need bash and a learner checkout, so each recording is the script its make target runs, run with the
 interpreter that target would use. Each script is the whole recipe: `commands/agent-turn.sh` and
 `commands/case-examiner.sh` only make their venv, `pip install -q` the pins (which prints nothing) and `exec` the script
@@ -91,16 +94,16 @@ Linux, prints the same as the scripts, since each recipe only execs its script.
 
 | # | Data file | Page step | Time (an estimate) | Cost |
 |---|---|---|---|---|
-| 1 | `case_eval_live_baseline.txt` | 3, the same case on Gemini | a minute or two | 16 calls by the script's count: about Rs 2.69 before thinking, plus Rs 10.20 for each 1,000 thinking tokens a call, plus rag-api's searches; the treasurer holds it to Rs 40, give or take a slice's last call |
-| 2 | `case_eval_live_dismissal.txt` | 3, a contested point on Gemini | a minute or two | 19 calls by the script's count, the Bench's samples among them: about Rs 2.72 before thinking, plus Rs 12.11 for each 1,000 thinking tokens a call, plus rag-api's searches; the treasurer holds it to Rs 40, give or take a slice's last call |
+| 1 | `case_eval_live_baseline.txt` | 3, the same case on Gemini | a minute or two | 16 calls by the script's count: about Rs 2.74 before thinking, plus Rs 10.20 for each 1,000 thinking tokens a call, plus rag-api's searches; the treasurer holds it to Rs 40, give or take a slice's last call |
+| 2 | `case_eval_live_dismissal.txt` | 3, a contested point on Gemini | a minute or two | 19 calls by the script's count, the Bench's samples among them: about Rs 2.76 before thinking, plus Rs 12.11 for each 1,000 thinking tokens a call, plus rag-api's searches; the treasurer holds it to Rs 40, give or take a slice's last call |
 
-**In all:** about Rs 5.41 before thinking for the two, plus Rs 22.31 for each 1,000 thinking tokens a call, and Rs 80
+**In all:** about Rs 5.49 before thinking for the two, plus Rs 22.31 for each 1,000 thinking tokens a call, and Rs 80
 at most, give or take each slice's last call.
 
 How the costs are computed (`build.py` checks every figure above against its own runs, and step 11's cell prints the
 first): the offline run of each case on S, every model call with the script's own counts (four characters a token for
 what each call is sent and writes, 64 thinking tokens a call), priced at `gemini-3.6-flash`'s USD 1.50 in and 7.50 out
-per million at Rs 85 to the dollar (`shared/prices.py`): Rs 3.3447 for the baseline's 16 calls, of which Rs 0.6528 is
+per million at Rs 85 to the dollar (`shared/prices.py`): Rs 3.3911 for the baseline's 16 calls, of which Rs 0.6528 is
 the script's thinking. A live model's thinking is its own, billed as output, Rs 0.6375 for every 1,000 tokens a call. The
 live prompts are the scripted ones' words (`commands/case_room.py` tells a real model what the scripted one is handed),
 but Gemini counts its own tokens and may call a tool more or fewer times, and a live Bench takes two to five samples. The

@@ -1265,7 +1265,7 @@ assert EXCERPTS["forfeiture"][1].rstrip().endswith('"code_reads": "not_forfeited
 assert EXCERPTS["legal"][1].rstrip().endswith('"decided": attempt["reading"], "reason": attempt["reason"]}]}')
 assert EXCERPTS["checks"][1].rstrip().endswith("    return found + (model_check(board, ask) if ask is not None else [])")
 assert EXCERPTS["hand_over"][1].rstrip().endswith('"events": [event("registrar", "handover", f"payroll case {record[\'key\']}", None)]}')
-assert EXCERPTS["delivery"][1].rstrip().endswith("    7. the lease is let go: idle while the case waits for a person, a fact or a message, done once it has ended")
+assert EXCERPTS["delivery"][1].rstrip().endswith("       seat it waits at, if any, is written into its case file first (THE SEATS)")
 assert EXCERPTS["casework_local"][1].rstrip().endswith("|| exit 1; done")
 assert EXCERPTS["stops_doc"][1].rstrip().endswith("the verification lock (a draft the auditor's or the Advocate's checks fail is\nnever signed).")
 assert EXCERPTS["stops_doc"][1].startswith("THE LOOPS AND THE STOP RULES. Three loops, one inside another.")

@@ -8,6 +8,9 @@ WORKDIR /app
 COPY services/chat/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY --chown=app:app shared/ ./shared/
+# The Case Room's seat contracts (standard library only): the Desk's sign-off is checked by the board's own rule
+# before it is kept (services/chat/casework_desk.py). Nothing else of commands/ is in this image.
+COPY --chown=app:app commands/case_seats.py ./
 COPY --chown=app:app services/chat/ ./
 USER app
 ENV PORT=8080 PYTHONUNBUFFERED=1

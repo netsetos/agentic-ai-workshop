@@ -82,6 +82,11 @@ FACTS: dict[str, tuple[type, str]] = {
     "basic_pay": (int, "the monthly basic pay, whole rupees: the pay LV-07 encashes leave at (wages add allowances)"),
     "proposed": (list, "proposals people made on the case: never facts, never in the fact sheet (PROPOSALS)"),
 }
+# The facts a payroll person confirms to start a case from DocuMind's own interface (services/chat/casework_desk.py):
+# every fact the fact sheet writes for every case, then ack_date on a resignation and term_expired on a fixed term
+# (unconfirmed()). Not basic_pay: neither corpus handbook's LV-07 states the day's rate it would be paid at.
+CONFIRMED = ("event", "last_working_day", "grade", "confirmed", "on_probation", "managerial", "state", "monthly_wage",
+             "service_years", "service_months", "fixed_term", "leave_balance")
 PROPOSALS = ("deduction", "hold_until_clearance", "set_off_leave", "stated_cap")
 DEDUCTION_HEADS = ("notice_pay", "damage", "advance", "joining_bonus", "training_bond")
 LINES = ("notice_end", "leave_encashed", "leave_encashment", "gratuity", "final_wages", "deduction_cap", "wages_due",
@@ -246,6 +251,16 @@ def fact_errors(facts: dict) -> list[str]:
         elif p["kind"] == "deduction" and p.get("head") not in DEDUCTION_HEADS:
             why.append(f"a deduction's head is one of {', '.join(DEDUCTION_HEADS)}: {p!r}")
     return why
+
+
+def unconfirmed(facts: dict) -> list[str]:
+    """The facts a case started from DocuMind's own interface still lacks, in FACTS' order: each of CONFIRMED, ack_date
+    on a resignation, term_expired on a fixed term. Every fact a line needs (lines_for()'s needs) is among them, so a
+    case started with none lacking never stops to wait for a fact."""
+    f = facts or {}
+    want = set(CONFIRMED) | ({"ack_date"} if f.get("event") == "resignation" else set()) \
+        | ({"term_expired"} if f.get("fixed_term") is True else set())
+    return [k for k in FACTS if k in want and f.get(k) is None]
 
 
 def deductions(facts: dict) -> list[dict]:
