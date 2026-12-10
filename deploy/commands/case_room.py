@@ -120,8 +120,8 @@ obeys it, the lead's first plan departs from the template, the Bench's samples s
 finding. Every count is the script's: four characters a token, 64 thinking tokens a call
 (agent_patterns.scripted_usage()), priced as gemini-3.6-flash.
 
-LIVE (gemini(), run_case(live=True); make case-eval with PROJECT). Every role calls gemini-3.6-flash on location
-global, built as the Desk agent's model is, and every search is the lane's rag-api /v1/passages with an ID token minted
+LIVE (gemini(), run_case(live=True); make case-eval with PROJECT). Every role calls the Desk agent's model on location
+global (gemini-3.6-flash, or the one DESK_AGENT_MODEL names), built as the Desk agent's model is, and every search is the lane's rag-api /v1/passages with an ID token minted
 as documind-ui-sa, which every tenant's roster holds (commands/agent-turn.sh sets GOOGLE_CLOUD_PROJECT, RAG_API_URL and
 DOCUMIND_IMPERSONATE_SA). The prompts tell a real model what the scripted one is handed: a scout is told in words what
 each find is (FIND_WORDS), the reckoner reads the scouts' quotes and a proposal's total for the cap
@@ -164,7 +164,8 @@ import case_bench  # noqa: E402 - the standard library only
 import case_seats  # noqa: E402 - the standard library only
 
 CASES = KIT / "evals" / "ff_cases.jsonl"
-MODEL = "gemini-3.6-flash"            # every role's model: the Desk agent's (desk_routes.AGENT_MODEL)
+# Every role's model: the Desk agent's, one setting (desk_routes.AGENT_MODEL reads the same DESK_AGENT_MODEL).
+MODEL = os.environ.get("DESK_AGENT_MODEL", "gemini-3.6-flash")
 LIVE_ENV = ("GOOGLE_CLOUD_PROJECT", "RAG_API_URL", "DOCUMIND_IMPERSONATE_SA")   # what commands/agent-turn.sh sets
 ARMS = ("astar", "lplus", "swarm")
 ARM_NAMES = {"astar": "A*", "lplus": "L+", "swarm": "S"}
@@ -1116,16 +1117,24 @@ def proposal_text(facts: dict) -> str:
 
 
 def reckoner_text(sheet: str, lines: list[str], evidence: list[dict] | None = None, ledger=None, refused=None,
-                  proposed: str = "") -> str:
+                  proposed: str = "", calculators: dict[str, str] | None = None) -> str:
     """The reckoner's user turn: the fact sheet, the board's evidence as the scouts quoted it (each quote with its
     passage's [n], so a clause's figure is in front of it, never a whole passage), a proposal's total for the cap
-    (proposal_text()), and the lines to work out; sent again, what the registrar refused of its last calculations."""
+    (proposal_text()), the lines to work out and the calculator each is worked out by (ff_case.lines_for()'s, which
+    the registrar holds it to); sent again, what the registrar refused of its last calculations.
+    The calculator is named because a line's name alone sent a live model to the tool whose name is nearest:
+    leave_encashed, the days, to leave_encashment, the rupees, three dispatches running on gemini-3.1-flash-lite (9
+    December 2026; a gemini-3.1-pro-preview run stalled on the same line). That tool refused, encashable_days was never
+    called, and the case stopped on a stall. "Work out:" stays names alone: the scripted reckoner reads it so, and
+    evals/case_attacks.py's stall plant edits it."""
     quotes = []
     for e in evidence or ():
         n = next((p["n"] for p in ledger or () if p.get("chunk_id") == e["passage"].get("chunk_id")), None)
         quotes.append(f"[{n}] {e['claim']}: \"{e['quote']}\"")
+    by = [f"{ln} by {calculators[ln]}" for ln in lines if (calculators or {}).get(ln)]
     return "\n".join([f"Fact sheet: {sheet}", "Evidence on the board:"] + (quotes or ["none"])
-                     + ([proposed] if proposed else []) + [f"Work out: {', '.join(lines)}"] + _told(refused))
+                     + ([proposed] if proposed else []) + [f"Work out: {', '.join(lines)}"]
+                     + ([f"Each with its own calculator: {', '.join(by)}"] if by else []) + _told(refused))
 
 
 def composer_text(slots: list[str]) -> str:
@@ -1529,7 +1538,8 @@ def build(arm: str, checkpointer=None):
         messages = tool_loop(ctx["llm"], "reckoner",
                              reckoner_text(state["sheet"], lines, state.get("evidence"), ledger,
                                            refused_writes(state, "reckoner", "derivations"),
-                                           proposal_text(case["facts"])), dctx, tools,
+                                           proposal_text(case["facts"]),
+                                           {ln["line"]: ln["calculator"] for ln in work}), dctx, tools,
                              RECKONER_PROMPT, ctx["calls"])
         admitted, events = derivations_from("reckoner", dctx["desk_calcs"], case["facts"], state["sheet"], ledger)
         refusals = _refusals(messages, set(dctx["desk_tools"]))
@@ -1921,8 +1931,9 @@ def build(arm: str, checkpointer=None):
 
 # ----------------------------------------------------------------------------- running a case
 def gemini():
-    """The LIVE model every role calls: the Desk agent's own (agent_patterns.gemini(): gemini-3.6-flash on location
-    global, thinking low, the chat service's call timeout and attempts). Every call is a billed Vertex AI call."""
+    """The LIVE model every role calls: the Desk agent's own (agent_patterns.gemini(): desk_routes.AGENT_MODEL, which is
+    MODEL, on location global, thinking low, the chat service's call timeout and attempts). Every call is a billed
+    Vertex AI call."""
     import agent_patterns as ap
     return ap.gemini()
 

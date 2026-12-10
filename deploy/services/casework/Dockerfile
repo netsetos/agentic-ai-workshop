@@ -16,6 +16,9 @@ COPY --chown=app:app services/chat/ ./services/chat/
 COPY --chown=app:app commands/case_room.py commands/case_board.py commands/agent_patterns.py ./commands/
 COPY --chown=app:app commands/case_seats.py commands/case_bench.py commands/case_tools.py ./commands/
 COPY --chown=app:app commands/case_archivist.py commands/case_a2a.py ./commands/
+# The tenant's handbook files: case_room.handbook_stems() reads evals/manifest.json when the registrar checks a handbook
+# clause's provenance. Without it, the first live case that admitted a clause failed with FileNotFoundError (9 Dec 2026).
+COPY --chown=app:app evals/manifest.json ./evals/manifest.json
 COPY --chown=app:app services/casework/ ./services/casework/
 USER app
 WORKDIR /app/services/casework

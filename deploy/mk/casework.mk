@@ -73,7 +73,10 @@ casework-local:
 
 # The casework worker on the lane (terraform/casework.tf: its accounts, its topic and push subscription, its Cloud Run
 # service) is off unless asked for: CASEWORK=true on make plan and make up, with CASEWORK_IMAGE built first by
-# make build SERVICES=casework, as DESK_JOB's chat image is; then CASEWORK=true on every later plan.
+# make build SERVICES=casework, as DESK_JOB's chat image is; then CASEWORK=true on every later plan. CASEWORK_MODEL is
+# the model every role calls (the worker's DESK_AGENT_MODEL): gemini-3.1-flash-lite on a project that answers
+# gemini-3.6-flash with a 404.
 CASEWORK ?= false
 CASEWORK_IMAGE ?= $(IMAGE_REPO)/casework:$(GIT_SHA)
-TF_EXTRA_VARS += -var casework=$(CASEWORK) -var casework_image=$(CASEWORK_IMAGE)
+CASEWORK_MODEL ?= gemini-3.6-flash
+TF_EXTRA_VARS += -var casework=$(CASEWORK) -var casework_image=$(CASEWORK_IMAGE) -var casework_model=$(CASEWORK_MODEL)

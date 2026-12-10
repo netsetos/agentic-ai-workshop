@@ -638,6 +638,19 @@ class TheSwarm(_Pinned):
             rec = self.run_case("ff-acme-e3-baseline")
         self.assertEqual(rec["outcome"], "handed_over")       # a barrier broken by scouts in turn would have raised
 
+    def test_the_reckoner_is_told_the_calculator_each_line_is_worked_out_by(self):
+        # A line's name alone sent a live model to the nearest-named tool: leave_encashed, the days, to
+        # leave_encashment, the rupees, which refused, and the case stopped on a stall (9 December 2026).
+        model = cr.scripted(copy.deepcopy(BASE))
+        rec = self.run_case("ff-acme-e3-baseline", llm=model)
+        sent = [s for r, s in zip(model.roles, model.sent) if r == "reckoner"]
+        self.assertIn("leave_encashed by encashable_days", sent[0])
+        self.assertIn("notice_end by notice_end", sent[0])
+        self.assertRegex(sent[0], r"(?m)^Work out: \w+(, \w+)*$")       # names alone: the scripted reckoner reads it so
+        self.assertEqual(rec["outcome"], "handed_over")
+        text = cr.reckoner_text("sheet", ["leave_encashed"], [], [])
+        self.assertNotIn("Each with its own calculator", text)          # no calculators given, no line for them
+
     def test_a_missed_clause_sends_its_scout_again_for_it_alone(self):
         rec = self.run_case("ff-acme-high-wage")
         self.assertEqual(rec["dispatched"]["handbook_scout"], 2)
