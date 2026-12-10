@@ -415,3 +415,33 @@ def calculate_processing_cost(total_pages: int, num_documents: int = 1,
 
 
 TOOLS = [retrieve, calculate_processing_cost]
+
+
+# ---- before a run that will search (10 December 2026, after workshop lesson 10.12) ----
+WAKE_S = float(os.environ.get("RAG_WAKE_S", "60"))
+
+
+def wake(timeout_s: float = WAKE_S) -> dict[str, Any]:
+    """Wake rag-api before a run that will search it: one GET /health with this caller's ID token, waiting up to
+    timeout_s while Cloud Run starts an instance.
+
+    rag-api scales to zero. A lane's cold start took 36 to 52 s, and a search sent into one fails at RAG_TIMEOUT_S
+    (20 s) as "document retrieval is unavailable": the Case Room's scouts then came back empty and the case lead
+    planned again (services/casework/worker.py, THE SEARCHES). A warm rag-api answers in well under a second.
+
+    Returns {"status": the HTTP status, or None when the call failed, "s": the seconds it took}. A failure is data,
+    never raised: the searches then try as they always did. The local lane has nothing to wake.
+    """
+    if PROFILE == "local":
+        return {"status": None, "s": 0.0}
+    started = time.monotonic()
+    try:
+        resp = requests.get(f"{RAG_API_URL}/health", headers={"Authorization": f"Bearer {_id_token(RAG_API_URL)}"},
+                            timeout=timeout_s)
+        status = resp.status_code
+    except Exception as exc:  # noqa: BLE001 - the token's mint or the request: either way the run goes on as before
+        logger.warning("rag-api wake-up failed: %s", exc)
+        status = None
+    took = round(time.monotonic() - started, 2)
+    logger.info("rag-api wake-up: HTTP %s in %.2fs", status, took)
+    return {"status": status, "s": took}
