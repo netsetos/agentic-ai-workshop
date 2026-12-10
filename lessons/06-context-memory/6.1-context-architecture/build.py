@@ -421,7 +421,8 @@ assert T1["sources"]["thread"] == T2["sources"]["thread"] > 0 and C3["earlier"][
 assert all(C3["totals"]["tokens"][s] == C1["totals"]["tokens"][s] for s in SRC6 if s != "thread")
 assert REC[("langchain", 3, 3)]["calls"][0]["sources"]["thread"] < T1["sources"]["thread"]   # TOP_K reaches the earlier turns
 # the printed runs are the records' own turns
-assert "model call 1 of 2 (gemini-3.6-flash): in 361, out 21" in TEXT_LG and "the turn                       0.5018" in TEXT_LG
+assert "model call 1 of 2 (gemini-3.6-flash): in 394, out 21" in TEXT_LG and "the turn                       0.5103" in TEXT_LG, \
+    [l for l in TEXT_LG.splitlines() if "model call 1 of 2" in l or l.lstrip().startswith("the turn ")]
 assert "turn 3 of one thread, after 2 earlier questions" in TEXT_T3
 
 

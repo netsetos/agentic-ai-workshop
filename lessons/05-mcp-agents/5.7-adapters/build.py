@@ -103,8 +103,8 @@ main_src = (KIT / "services/rag-api/main.py").read_text(encoding="utf-8")
 assert 'BRAINS = ("langchain", "langgraph", "adk", "direct")' in br_src and 'DEFAULT_BRAIN = os.environ.get("DOCUMIND_BRAIN", "langchain")' in br_src
 assert "TOOLS = [retrieve, calculate_processing_cost]" in ct_src and "def get_usage_stats" not in ct_src
 assert 'args["tenant_id"]' not in br_src and "def guard_tool(tool, args, tool_context):" in br_src                 # nothing the model writes is overwritten:
-assert "def retrieve(query: str, doc_type: str = \"all\", top_k: int = 5) -> dict:" in ct_src                    # it is never declared
-assert "    assertion = headers.get(ASSERTION_HEADER)\n    if assertion:\n        claims = verify(assertion)" in iap_src            # verified, never a fallback
+assert "def retrieve(query: str, doc_type: DocType = \"all\", top_k: int = 5) -> dict:" in ct_src                    # it is never declared
+assert "    assertion = assertion_of(headers)\n    if assertion:\n        claims = verify(assertion)" in iap_src            # verified, never a fallback
 assert "on_tool_error_callback=tool_failed" in br_src and "after_tool_callback=mark_error" in br_src              # errors become results, in ADK too
 assert "# Unreachable until a tool that needs approval is declared" in br_src                                    # the box: ADK's guard cannot fire yet
 assert 'thinking_level="low"' in (KIT / "shared/profile.py").read_text(encoding="utf-8")

@@ -120,7 +120,7 @@ Operation: bash — run in the operator shell, in the kit (what the model reads 
 Expected shape, not a promised result:
 
 ```text
-retrieve(query: str, doc_type: str = 'all', top_k: int = 5)    hidden: runtime
+retrieve(query: str, doc_type: Literal['all', 'policy', 'statute', 'guidance', 'report', 'transcript', 'contract', 'invoice'] = 'all', top_k: int = 5)    hidden: runtime
       Retrieve grounded passages from DocuMind's corpus.
   calculate_processing_cost(total_pages: int, num_documents: int = 1, processing_type: str = 'standard')
       Estimate document processing cost in USD and INR.
@@ -275,6 +275,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_5.1_Agent_Loop_WIX.html`. All 33 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `9abad409dcccc34daf6650ea28d882e0b674dc4a`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_5.1_Agent_Loop_WIX.html`. All 33 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `07d4f517848931c89651cb47d3180d103c5430af`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

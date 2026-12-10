@@ -65,12 +65,12 @@ def step_01_the_loop_call_by_call(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: langchain call 1: in   401 out   31   call 2: in   931 out   20   (thinking 0)
-                the Meter, as the chat row keeps it: 2 model calls, in 1,332, out 51, Rs 0.2023
-      langgraph call 1: in   401 out   31   call 2: in   931 out   20   (thinking 0)
-                the Meter, as the chat row keeps it: 2 model calls, in 1,332, out 51, Rs 0.2023
-      adk       call 1: in   501 out   21   call 2: in 1,058 out   20   (thinking 0)
-                the Meter, as the chat row keeps it: 2 model calls, in 1,559, out 41, Rs 0.2249
+    Observe: langchain call 1: in   426 out   31   call 2: in   957 out   20   (thinking 0)
+                the Meter, as the chat row keeps it: 2 model calls, in 1,383, out 51, Rs 0.2088
+      langgraph call 1: in   426 out   31   call 2: in   957 out   20   (thinking 0)
+                the Meter, as the chat row keeps it: 2 model calls, in 1,383, out 51, Rs 0.2088
+      adk       call 1: in   535 out   21   call 2: in 1,091 out   20   (thinking 0)
+                the Meter, as the chat row keeps it: 2 model calls, in 1,626, out 41, Rs 0.2335
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_01)

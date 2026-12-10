@@ -188,8 +188,8 @@ def step_02_side_by_side(session):
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
     Observe: 1. what each model is shown for retrieve (* = required); raw = FunctionTool over the shared retrieve(), unadapted
-       langchain query*, doc_type, top_k                                          481 characters
-       adk       query*, doc_type, top_k                                          635 characters
+       langchain query*, doc_type, top_k                                          599 characters
+       adk       query*, doc_type, top_k                                          769 characters
        raw       query*, tenant_id*, top_k, doc_type, assertion, brain, passages  3,420 characters
        langchain tools: retrieve, calculate_processing_cost
        adk tools:       retrieve, calculate_processing_cost   (tools.for_adk())

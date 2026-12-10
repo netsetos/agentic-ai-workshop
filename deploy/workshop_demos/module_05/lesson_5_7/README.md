@@ -83,8 +83,8 @@ Expected shape, not a promised result:
 
 ```text
 1. what each model is shown for retrieve (* = required); raw = FunctionTool over the shared retrieve(), unadapted
-   langchain query*, doc_type, top_k                                          481 characters
-   adk       query*, doc_type, top_k                                          635 characters
+   langchain query*, doc_type, top_k                                          599 characters
+   adk       query*, doc_type, top_k                                          769 characters
    raw       query*, tenant_id*, top_k, doc_type, assertion, brain, passages  3,420 characters
    langchain tools: retrieve, calculate_processing_cost
    adk tools:       retrieve, calculate_processing_cost   (tools.for_adk())
@@ -196,12 +196,12 @@ Operation: bash — run in the operator shell, in the kit (the kit's three agent
 Expected shape, not a promised result:
 
 ```text
-langchain call 1: in   401 out   31   call 2: in   931 out   20   (thinking 0)
-            the Meter, as the chat row keeps it: 2 model calls, in 1,332, out 51, Rs 0.2023
-  langgraph call 1: in   401 out   31   call 2: in   931 out   20   (thinking 0)
-            the Meter, as the chat row keeps it: 2 model calls, in 1,332, out 51, Rs 0.2023
-  adk       call 1: in   501 out   21   call 2: in 1,058 out   20   (thinking 0)
-            the Meter, as the chat row keeps it: 2 model calls, in 1,559, out 41, Rs 0.2249
+langchain call 1: in   426 out   31   call 2: in   957 out   20   (thinking 0)
+            the Meter, as the chat row keeps it: 2 model calls, in 1,383, out 51, Rs 0.2088
+  langgraph call 1: in   426 out   31   call 2: in   957 out   20   (thinking 0)
+            the Meter, as the chat row keeps it: 2 model calls, in 1,383, out 51, Rs 0.2088
+  adk       call 1: in   535 out   21   call 2: in 1,091 out   20   (thinking 0)
+            the Meter, as the chat row keeps it: 2 model calls, in 1,626, out 41, Rs 0.2335
 ```
 
 ### setup/restore_settings.py
@@ -222,6 +222,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_5.7_Adapters_WIX.html`. All 23 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `7b788e47fb381194f1e5727a02e66f3807706416`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_5.7_Adapters_WIX.html`. All 23 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `96afc51316940c518d409c2bd1f831bcad945bef`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

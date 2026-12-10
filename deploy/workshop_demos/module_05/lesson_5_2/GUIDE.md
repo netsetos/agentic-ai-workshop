@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_5.2_MCP_Tools_WIX.html`, reviewed at blob `c8d94db34e2bd24045e0c60768c637d37f426c68`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_5.2_MCP_Tools_WIX.html`, reviewed at blob `17d3e02c729804536469d6ab2fd2d8fa3c5df15c`. Learners read that page on the course site; this guide keeps its prose.
 
 The UI is how a person reaches your lane. MCP is how an agent does: Claude Desktop, Cursor, another team's ADK app, any agent you did not build. The kit's MCP server exposes four of the lane's own operations as tools. A client discovers them with one JSON-RPC method, `tools/list`, and invokes one with another, `tools/call`. You import the server and read what it declares. You start it on your machine with your lane behind it, send `tools/list` over plain HTTP, and call `retrieve` from fastmcp's client, the same client the smoke test and ADK use. Three calls that fail show where the server checks what.
 
@@ -170,7 +170,7 @@ Each point is checked in the kit's code, and the build asserts it, so this box c
 
 - A refused call leaves no audit line. The `mcp_call` line is written only after the checks pass. A call refused for its tenant, its token or its arguments leaves no row naming the caller and the tenant.
 
-- `retrieve` offers filters the corpus cannot honour. Its `doc_type` list names eight types, and six of them are classes of the kit's doc_type registry, which the box before step 3 gave your registered documents. `form` and `research_paper` are not classes, so no row carries them, and either one empties the pool. `transcript` is a class, but the list leaves it out, so the server refuses it. A class filter also skips every text upload still stamped `unknown`: an object the manifest does not name, and a new version nobody has re-pinned. The chat service's `retrieve`, which lesson 5.5 tests, still offers `form` and `research_paper` too.
+- `retrieve` offers filters the corpus cannot honour. Its `doc_type` list names eight types, and six of them are classes of the kit's doc_type registry, which the box before step 3 gave your registered documents. `form` and `research_paper` are not classes, so no row carries them, and either one empties the pool. `transcript` is a class, but the list leaves it out, so the server refuses it. A class filter also skips every text upload still stamped `unknown`: an object the manifest does not name, and a new version nobody has re-pinned. The chat service's `retrieve`, which lesson 5.5 tests, no longer offers `form` or `research_paper`: its list is the registry's classes and `all`, and it refuses a class none of the tenant's documents is registered as. This server's list is unchanged.
 
 ### Verify it yourself: the checklist
 

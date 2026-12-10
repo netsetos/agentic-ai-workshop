@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_5.5_Tool_Failures_WIX.html`, reviewed at blob `231353ae70fcc3a72fa7234c1a540311a4f88b3e`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_5.5_Tool_Failures_WIX.html`, reviewed at blob `e63cf68e7430c7183ce59542048f4c468d18b083`. Learners read that page on the course site; this guide keeps its prose.
 
 A tool call can fail in more places than it can succeed. Some failures stop a request at the door, and some reach the model as an error. Some reach it as ordinary data that happens to say something went wrong. And some are not failures of a tool at all: a turn that never ends, because the model keeps asking. You force five failures through the kit's own LangChain brain: a blocked name, a wrong argument, a tool that does not exist, a retrieval that times out, and a retrieval cut at its budget. You stop a model that never stops asking, and see the next turn answer. Then you meet three identities at the chat service's door, and a filter argument the corpus cannot honour. For each one you find where it surfaced and who was told.
 
@@ -154,11 +154,13 @@ One question with and without a `doc_type` filter, then what rag-api's rows say 
 
 #### Definition
 
-The chat service's `retrieve` tool tells the model it may filter by `doc_type`: policy, contract, invoice, form or research_paper. The worker stamps every text upload `unknown`, as lesson 2.1 found, so each of those values filters out every text document. The filter is a valid argument, so nothing refuses it. The pool simply comes back empty, and rag-api answers with its fixed empty-pool text, at no model cost. The cell asks about the April invoice with no filter, then with `doc_type` `invoice`, through the one `retrieve()`. It then reads rag-api's rows for both calls.
+The chat service's `retrieve` tool lets the model filter by `doc_type`: one of the classes in `shared/doc_types.py` (policy, statute, guidance, report, transcript, contract, invoice), or `all`. The worker stamps every text upload `unknown`, as lesson 2.1 found, and a row keeps that label until the doc_type registry gives its object a class and the rows are relabelled. The one `retrieve()` takes any class as a valid argument and refuses nothing: on rows that do not carry it, the pool simply comes back empty, and rag-api answers with its fixed empty-pool text, at no model cost. The cell asks about the April invoice with no filter, then with `doc_type` `invoice`, through the one `retrieve()`. It then reads rag-api's rows for both calls.
 
 #### Do it
 
-Without the filter, five citations and the invoice's total. With `doc_type` `invoice`, nothing: no citations, `answerable` false, and the empty-pool text, which reads exactly like a corpus that holds no invoice. Asked by a model, this turn ends with `tool_calls ['retrieve']` and `refusals []`. The only trace of the bad argument is rag-api's row: `pool 0`, beside a question the corpus can answer. The filter itself appears on no row and in no log.
+Without the filter, five citations and the invoice's total. With `doc_type` `invoice`, nothing: no citations, `answerable` false, and the empty-pool text, which reads exactly like a corpus that holds no invoice. The only trace of the bad argument is rag-api's row: `pool 0`, beside a question the corpus can answer. The filter itself appears on no row and in no log.
+
+Asked by a model, the chat tool checks the class first, against the tenant's doc_type registry. A class no document of the tenant is registered as never reaches rag-api: the model gets an error result that names the classes the tenant's documents are registered as and says to search with `doc_type` `all`, the turn lists `refusals ['retrieve']`, and the model can search again without the filter. The registry is approximate: a class that is registered, on rows not yet relabelled, still reaches rag-api and comes back exactly as this cell's second call did.
 
 ### Reading a failure on the lane
 
@@ -200,9 +202,7 @@ Each point is checked in the kit's code, and the build asserts it, so this box c
 
 - `refusals` mixes policy and mistakes. A blocked name, a bad argument, an unknown tool and an unknown tier all land in the same list, and nothing in the four keys says which is which.
 
-- The arguments are logged nowhere. The guard logs names and times. The chat row keeps names. rag-api's row has no filters. A bad `doc_type` shows only as `pool 0`.
-
-- The tool invites filters the corpus cannot honour. `retrieve`'s docstring offers policy, contract, invoice, form and research_paper, and the worker stamps every text upload `unknown`.
+- The arguments are logged nowhere. The guard logs names and times. The chat row keeps names. rag-api's row has no filters. A class the rows do not carry yet shows only as `pool 0`.
 
 - The token is minted outside the `try`. In the one `retrieve()`, a failure to mint the ID token raises instead of returning data. No brain catches it, by design: an error result is for a call the model got wrong, and a mint failure is the service's own. So the whole turn fails, in all four brains: a 500, with no answer.
 

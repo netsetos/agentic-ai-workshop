@@ -48,8 +48,7 @@
 <li><strong>The limits are the service's, not the tenant's.</strong> One setting on the chat service holds every tenant and every caller to the same %%MAX_CALLS%% calls, Rs %%BUDGET_INR%% and %%DEADLINE_S%% seconds.</li>
 <li><strong>The A2A peer counts model calls only.</strong> Its <code>/health</code> names its own cap, %%PEER_CAP%% model calls a task (<code>ADK_MAX_LLM_CALLS</code> on its service), and it has no rupee budget and no task deadline of its own.</li>
 <li><strong><code>refusals</code> mixes policy and mistakes.</strong> A blocked name, a bad argument, an unknown tool and an unknown tier all land in the same list, and nothing in the four keys says which is which.</li>
-<li><strong>The arguments are logged nowhere.</strong> The guard logs names and times. The chat row keeps names. rag-api's row has no filters. A bad <code>doc_type</code> shows only as <code>pool 0</code>.</li>
-<li><strong>The tool invites filters the corpus cannot honour.</strong> <code>retrieve</code>'s docstring offers policy, contract, invoice, form and research_paper, and the worker stamps every text upload <code>unknown</code>.</li>
+<li><strong>The arguments are logged nowhere.</strong> The guard logs names and times. The chat row keeps names. rag-api's row has no filters. A class the rows do not carry yet shows only as <code>pool 0</code>.</li>
 <li><strong>The token is minted outside the <code>try</code>.</strong> In the one <code>retrieve()</code>, a failure to mint the ID token raises instead of returning data. No brain catches it, by design: an error result is for a call the model got wrong, and a mint failure is the service's own. So the whole turn fails, in all four brains: a 500, with no answer.</li>
 </ul></div>
 

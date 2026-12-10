@@ -5,7 +5,7 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_5.1_Agent_Loop_WIX.html",
-  "source_sha": "9abad409dcccc34daf6650ea28d882e0b674dc4a",
+  "source_sha": "07d4f517848931c89651cb47d3180d103c5430af",
   "shared_setup_windows": [
     1
   ],
@@ -299,7 +299,7 @@
           "subheading": "Do it",
           "purpose": "Do it",
           "label": "bash — run in the operator shell, in the kit (what the model reads of each tool; reads the source, installs nothing)",
-          "expected": "retrieve(query: str, doc_type: str = 'all', top_k: int = 5)    hidden: runtime\n      Retrieve grounded passages from DocuMind's corpus.\n  calculate_processing_cost(total_pages: int, num_documents: int = 1, processing_type: str = 'standard')\n      Estimate document processing cost in USD and INR.\n  'express' refused: unknown tier 'express'; expected one of ['bulk', 'priority', 'standard']",
+          "expected": "retrieve(query: str, doc_type: Literal['all', 'policy', 'statute', 'guidance', 'report', 'transcript', 'contract', 'invoice'] = 'all', top_k: int = 5)    hidden: runtime\n      Retrieve grounded passages from DocuMind's corpus.\n  calculate_processing_cost(total_pages: int, num_documents: int = 1, processing_type: str = 'standard')\n      Estimate document processing cost in USD and INR.\n  'express' refused: unknown tier 'express'; expected one of ['bulk', 'priority', 'standard']",
           "adaptations": [],
           "id": "source_12",
           "function": "step_01_the_contract_what_the_model_reads_of_each",
@@ -330,7 +330,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
       "source_lines": [
-        550
+        553
       ],
       "offline": false,
       "live_verified": false,
@@ -346,7 +346,7 @@
           "id": "source_15",
           "function": "step_01_the_one_retrieve_from_your_shell",
           "window": 15,
-          "source_line": 550,
+          "source_line": 553,
           "manual_checkpoint": null
         }
       ],
@@ -372,7 +372,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
       "source_lines": [
-        606
+        609
       ],
       "offline": false,
       "live_verified": false,
@@ -388,7 +388,7 @@
           "id": "source_19",
           "function": "step_01_the_direct_brain_one_retrieve_no_loop",
           "window": 19,
-          "source_line": 606,
+          "source_line": 609,
           "manual_checkpoint": null
         }
       ],
@@ -416,9 +416,9 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
       "source_lines": [
-        675,
-        722,
-        729
+        678,
+        725,
+        732
       ],
       "offline": false,
       "live_verified": false,
@@ -434,7 +434,7 @@
           "id": "source_22",
           "function": "step_01_the_loop_the_model_chooses_its_tools",
           "window": 22,
-          "source_line": 675,
+          "source_line": 678,
           "manual_checkpoint": null
         },
         {
@@ -447,7 +447,7 @@
           "id": "source_26",
           "function": "step_02_two_searches_at_once_offline",
           "window": 26,
-          "source_line": 722,
+          "source_line": 725,
           "manual_checkpoint": null
         },
         {
@@ -460,7 +460,7 @@
           "id": "source_28",
           "function": "step_03_two_searches_at_once_offline",
           "window": 28,
-          "source_line": 729,
+          "source_line": 732,
           "manual_checkpoint": null
         }
       ],
@@ -486,7 +486,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
       "source_lines": [
-        809
+        812
       ],
       "offline": false,
       "live_verified": false,
@@ -502,7 +502,7 @@
           "id": "source_30",
           "function": "step_01_optional_does_gemini_ask_for_two_at_once",
           "window": 30,
-          "source_line": 809,
+          "source_line": 812,
           "manual_checkpoint": null
         }
       ],
@@ -528,7 +528,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
       "source_lines": [
-        835
+        838
       ],
       "offline": false,
       "live_verified": false,
@@ -544,7 +544,7 @@
           "id": "source_32",
           "function": "step_01_the_rows_what_each_brain_cost_and_which_ro",
           "window": 32,
-          "source_line": 835,
+          "source_line": 838,
           "manual_checkpoint": null
         }
       ],
@@ -661,98 +661,98 @@
       "label": "expected (this cell run on the kit's own tools.py; the build checks it against LangChain's own schema)",
       "heading": "The contract: what the model reads of each tool",
       "anchor": "s4",
-      "line": 503
+      "line": 506
     },
     {
       "window": 14,
       "label": "shared/documind_tools.py - retrieve(): THE single retrieval entry point, and failures returned as data",
       "heading": "The one retrieve(), from your shell",
       "anchor": "s5",
-      "line": 520
+      "line": 523
     },
     {
       "window": 16,
       "label": "expected (the kit's retrieve() against a local stub of rag-api; your citations and time differ)",
       "heading": "The one retrieve(), from your shell",
       "anchor": "s5",
-      "line": 562
+      "line": 565
     },
     {
       "window": 17,
       "label": "services/chat/agent.py - the tenant looked up, then carried in the runtime context",
       "heading": "The direct brain: one retrieve(), no loop",
       "anchor": "s6",
-      "line": 576
+      "line": 579
     },
     {
       "window": 18,
       "label": "services/chat/brains.py - DirectBrain: no loop, one retrieve(), rag-api's own answer",
       "heading": "The direct brain: one retrieve(), no loop",
       "anchor": "s6",
-      "line": 584
+      "line": 587
     },
     {
       "window": 20,
       "label": "expected (against a local stub of the chat service; your words and times differ)",
       "heading": "The direct brain: one retrieve(), no loop",
       "anchor": "s6",
-      "line": 627
+      "line": 630
     },
     {
       "window": 21,
       "label": "services/chat/brains.py - _summary() and _turn(): the same four keys from every brain, for this turn",
       "heading": "The loop: the model chooses its tools",
       "anchor": "s7",
-      "line": 641
+      "line": 644
     },
     {
       "window": 23,
       "label": "expected (against a local stub; the model decides which tools it calls, and your lists are the truth)",
       "heading": "The loop: the model chooses its tools",
       "anchor": "s7",
-      "line": 679
+      "line": 682
     },
     {
       "window": 24,
       "label": "services/chat/tools.py - _number(): one ledger for the turn, under a lock, so a chunk two searches find keeps one number",
       "heading": "The loop: the model chooses its tools",
       "anchor": "s7",
-      "line": 692
+      "line": 695
     },
     {
       "window": 25,
       "label": "services/chat/limits.py - the pool every tool call runs in, sized for calls side by side, and each call waited on for its budget",
       "heading": "The loop: the model chooses its tools",
       "anchor": "s7",
-      "line": 707
+      "line": 710
     },
     {
       "window": 27,
       "label": "expected",
       "heading": "The loop: the model chooses its tools",
       "anchor": "s7",
-      "line": 727
+      "line": 730
     },
     {
       "window": 29,
       "label": "expected (this cell, run on the kit's own brains.py, tools.py and limits.py with the chat image's pins; your times differ by a few hundredths)",
       "heading": "The loop: the model chooses its tools",
       "anchor": "s7",
-      "line": 793
+      "line": 796
     },
     {
       "window": 31,
       "label": "expected (the author's run; the model decides how many calls it asks for, and your tokens differ)",
       "heading": "The loop: the model chooses its tools",
       "anchor": "s7",
-      "line": 827
+      "line": 830
     },
     {
       "window": 33,
       "label": "expected (against a fake gcloud, priced by the kit's own price(); your numbers differ)",
       "heading": "The rows: what each brain cost, and which row records it",
       "anchor": "s8",
-      "line": 851
+      "line": 854
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

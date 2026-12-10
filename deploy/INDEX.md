@@ -6,7 +6,7 @@ tree on every pull request. **Named in**: a lesson page names the file (a comman
 Lesson numbers are the Agents Workshop's (course-manifest.json). A file with neither is not yet explained
 by a lesson; its own docstring, README.md and UNOWNED.md are where it is described.
 
-1718 files; 244 quoted by a lesson, 371 shown or named by one.
+1719 files; 244 quoted by a lesson, 371 shown or named by one.
 
 | File | Kind | Quoted in | Named in |
 |---|---|---|---|
@@ -134,6 +134,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `commands/tests/test_desk.py` | code | 10.5 | - |
 | `commands/tests/test_desk_operations.py` | code | - | - |
 | `commands/tests/test_desk_rules.py` | code | - | 5.6, 5.8 |
+| `commands/tests/test_doc_type_contract.py` | code | - | - |
 | `commands/tests/test_doc_types.py` | code | - | - |
 | `commands/tests/test_document_embeddings.py` | code | - | 0.5, 1.3 |
 | `commands/tests/test_ff_calc.py` | code | - | - |
@@ -475,7 +476,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `shared/desk_law.py` | code | 5.6, 10.4 | - |
 | `shared/desk_recall.py` | code | - | 5.6, 10.11 |
 | `shared/desk_rules.py` | code | 3.9, 5.6 | - |
-| `shared/doc_types.py` | code | 10.4, 10.8 | - |
+| `shared/doc_types.py` | code | 10.4, 10.8 | 5.5 |
 | `shared/documind_corpus.py` | code | B.3, 1.2, 1.3, 1.6, 8.2, 8.3 | 0.2, 3.2, 3.3, 3.4, 8.4, 12.1 |
 | `shared/documind_graph.py` | code | 7.2 | 0.5 |
 | `shared/documind_schemas.py` | code | B.5, 2.3, 3.2, 3.5, 3.6, 3.9, 6.1, 7.5 | 0.5, 3.1, 3.3, 6.2, 12.1 |
