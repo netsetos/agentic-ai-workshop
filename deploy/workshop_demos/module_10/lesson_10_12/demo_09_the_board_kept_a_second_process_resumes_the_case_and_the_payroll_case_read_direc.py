@@ -44,10 +44,10 @@ def step_01_three_deliveries_of_one_case(session):
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
     Observe: ff-acme-e3-baseline (acme), open: 204 waiting, stage awaiting_sign_off (switch on)
       finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 0, refused writes 0
-      16 model calls so far, Rs 3.3447 (the script's tokens at list price: nothing is billed); the lease idle, deliveries 1
+      16 model calls so far, Rs 3.3911 (the script's tokens at list price: nothing is billed); the lease idle, deliveries 1
     ff-acme-e3-baseline (acme), resume: 204 handed_over, stage handed_over (switch on)
       finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 1, refused writes 0
-      16 model calls so far, Rs 3.3447 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2
+      16 model calls so far, Rs 3.3911 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2
       handed over to payroll as cases/85a4646f1ba4e0e6688cbd970bb0a7a8, due by the end of 8 December 2026 in India, signed by 
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
@@ -73,10 +73,10 @@ def step_02_directly_the_board_and_the_payroll_case(session):
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
     Observe: ff-acme-e3-baseline (acme), open: 204 waiting, stage awaiting_sign_off (switch on)
       finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 0, refused writes 0
-      16 model calls so far, Rs 3.3447 (the script's tokens at list price: nothing is billed); the lease idle, deliveries 1
+      16 model calls so far, Rs 3.3911 (the script's tokens at list price: nothing is billed); the lease idle, deliveries 1
     ff-acme-e3-baseline (acme), resume: 204 handed_over, stage handed_over (switch on)
       finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 1, refused writes 0
-      16 model calls so far, Rs 3.3447 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2
+      16 model calls so far, Rs 3.3911 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2
       handed over to payroll as cases/85a4646f1ba4e0e6688cbd970bb0a7a8, due by the end of 8 December 2026 in India, signed by 
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
@@ -96,7 +96,7 @@ def step_03_directly_the_board_and_the_payroll_case(session):
     Observe: checkpoints: 13 rows on the thread case:c78ab6f9...
     writes: 62 rows on the thread case:c78ab6f9...
     threads on the board: ['case:c78ab6f9...']
-    the lease: done after 2 deliveries; spent 16 calls, Rs 3.3447
+    the lease: done after 2 deliveries; spent 16 calls, Rs 3.3911
     cases/85a4646f1ba4e0e6688cbd970bb0a7a8: exit_dues in the payroll queue, due 2026-12-08T23:59:59+05:30
       signed by payroll2@acme.example; pay now ['leave_encashed', 'wages_due']; dispute []; from ff-acme-e3-baseline
     """

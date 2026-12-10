@@ -38,7 +38,7 @@ After upgrading from a previous layout, run the lesson's finish file first, then
 
 ## Optional extensions
 
-- [optional/demo_03_on_your_lane_the_case_offline_at_rs_0_then_on_gemini.py](optional/demo_03_on_your_lane_the_case_offline_at_rs_0_then_on_gemini.py) — Without OFFLINE=1, every role calls gemini-3.6-flash on location global, built as the Desk's agent is built, and every search is your lane's rag-api /v1/passages with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs 2.69 before thinking, by the script's own count of what each role is sent, plus Rs 10.20 for every 1,000 thinking tokens a call, and the treasurer holds it to Rs 40 whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from. ff-acme-dismissal is a dismissal after six years nine months, so the auditor raises whether the gratuity is forfeited under s.53(6). Offline, the case's scripted fault makes the Bench's samples split. Live, Gemini votes: if every sample chooses the employee's reading, not_forfeited, the Bench adopts it provisionally, no person rules on it, and the letter says so; anything else goes to the legal reviewer, whose answer the case holds, after the pay-now hand-over.
+- [optional/demo_03_on_your_lane_the_case_offline_at_rs_0_then_on_gemini.py](optional/demo_03_on_your_lane_the_case_offline_at_rs_0_then_on_gemini.py) — Without OFFLINE=1, every role calls gemini-3.6-flash on location global, built as the Desk's agent is built, and every search is your lane's rag-api /v1/passages with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs 2.74 before thinking, by the script's own count of what each role is sent, plus Rs 10.20 for every 1,000 thinking tokens a call, and the treasurer holds it to Rs 40 whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from. ff-acme-dismissal is a dismissal after six years nine months, so the auditor raises whether the gratuity is forfeited under s.53(6). Offline, the case's scripted fault makes the Bench's samples split. Live, Gemini votes: if every sample chooses the employee's reading, not_forfeited, the Bench adopts it provisionally, no person rules on it, and the letter says so; anything else goes to the legal reviewer, whose answer the case holds, after the pay-now hand-over.
 
 ## Finish and restore
 
@@ -81,7 +81,7 @@ Expected shape, not a promised result:
 
 ```text
 ff-acme-e3-baseline on arm S: handed_over (achieved: signed by a second payroll person)
-  16 model calls, Rs 3.3447 (the script's tokens at list price: nothing is billed); plan by case_lead; dispatched {"case_lead": 1, "handbook_scout": 1, "statute_scout": 1, "reckoner": 1, "composer": 1, "advocate": 1}
+  16 model calls, Rs 3.3911 (the script's tokens at list price: nothing is billed); plan by case_lead; dispatched {"case_lead": 1, "handbook_scout": 1, "statute_scout": 1, "reckoner": 1, "composer": 1, "advocate": 1}
   ok              gatekeeper -> facts       the fact sheet
   ok               case_lead -> plan        plan 1
   ok          handbook_scout -> evidence    NP-03 from passage 1
@@ -119,19 +119,19 @@ Due dates:
 
 ### optional/demo_03_on_your_lane_the_case_offline_at_rs_0_then_on_gemini.py
 
-Without OFFLINE=1, every role calls gemini-3.6-flash on location global, built as the Desk's agent is built, and every search is your lane's rag-api /v1/passages with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs 2.69 before thinking, by the script's own count of what each role is sent, plus Rs 10.20 for every 1,000 thinking tokens a call, and the treasurer holds it to Rs 40 whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from. ff-acme-dismissal is a dismissal after six years nine months, so the auditor raises whether the gratuity is forfeited under s.53(6). Offline, the case's scripted fault makes the Bench's samples split. Live, Gemini votes: if every sample chooses the employee's reading, not_forfeited, the Bench adopts it provisionally, no person rules on it, and the letter says so; anything else goes to the legal reviewer, whose answer the case holds, after the pay-now hand-over.
+Without OFFLINE=1, every role calls gemini-3.6-flash on location global, built as the Desk's agent is built, and every search is your lane's rag-api /v1/passages with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs 2.74 before thinking, by the script's own count of what each role is sent, plus Rs 10.20 for every 1,000 thinking tokens a call, and the treasurer holds it to Rs 40 whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from. ff-acme-dismissal is a dismissal after six years nine months, so the auditor raises whether the gratuity is forfeited under s.53(6). Offline, the case's scripted fault makes the Bench's samples split. Live, Gemini votes: if every sample chooses the employee's reading, not_forfeited, the Bench adopts it provisionally, no person rules on it, and the letter says so; anything else goes to the legal reviewer, whose answer the case holds, after the pay-now hand-over.
 
 **`step_01_on_your_lane_the_same_case_on_gemini(session)` — On your lane: the case offline at Rs 0, then on Gemini / On your lane: the same case on Gemini**
 
-Without OFFLINE=1, every role calls gemini-3.6-flash on location global, built as the Desk's agent is built, and every search is your lane's rag-api /v1/passages with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs 2.69 before thinking, by the script's own count of what each role is sent, plus Rs 10.20 for every 1,000 thinking tokens a call, and the treasurer holds it to Rs 40 whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from.
+Without OFFLINE=1, every role calls gemini-3.6-flash on location global, built as the Desk's agent is built, and every search is your lane's rag-api /v1/passages with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs 2.74 before thinking, by the script's own count of what each role is sent, plus Rs 10.20 for every 1,000 thinking tokens a call, and the treasurer holds it to Rs 40 whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from.
 
 Operation: bash — optional, once, if lesson 10.1's setup line has not run: the classes the scouts search by.
 
 **`step_02_on_your_lane_the_same_case_on_gemini(session)` — On your lane: the case offline at Rs 0, then on Gemini / On your lane: the same case on Gemini**
 
-Without OFFLINE=1, every role calls gemini-3.6-flash on location global, built as the Desk's agent is built, and every search is your lane's rag-api /v1/passages with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs 2.69 before thinking, by the script's own count of what each role is sent, plus Rs 10.20 for every 1,000 thinking tokens a call, and the treasurer holds it to Rs 40 whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from.
+Without OFFLINE=1, every role calls gemini-3.6-flash on location global, built as the Desk's agent is built, and every search is your lane's rag-api /v1/passages with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs 2.74 before thinking, by the script's own count of what each role is sent, plus Rs 10.20 for every 1,000 thinking tokens a call, and the treasurer holds it to Rs 40 whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from.
 
-Operation: bash — optional: on your lane, the same case on Gemini (about Rs 2.69 before thinking, the treasurer's Rs 40 its ceiling).
+Operation: bash — optional: on your lane, the same case on Gemini (about Rs 2.74 before thinking, the treasurer's Rs 40 its ceiling).
 
 Expected shape, not a promised result:
 
@@ -370,14 +370,14 @@ Expected shape, not a promised result:
 ```text
 ff-acme-e3-baseline (acme), open: 204 waiting, stage awaiting_sign_off (switch on)
   finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 0, refused writes 0
-  16 model calls so far, Rs 3.3447 (the script's tokens at list price: nothing is billed); the lease idle, deliveries 1
+  16 model calls so far, Rs 3.3911 (the script's tokens at list price: nothing is billed); the lease idle, deliveries 1
 ff-acme-e3-baseline (acme), resume: 204 handed_over, stage handed_over (switch on)
   finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 1, refused writes 0
-  16 model calls so far, Rs 3.3447 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2
+  16 model calls so far, Rs 3.3911 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2
   handed over to payroll as cases/85a4646f1ba4e0e6688cbd970bb0a7a8, due by the end of 8 December 2026 in India, signed by payroll2@acme.example
 ff-acme-e3-baseline (acme), resume: 204 done, stage handed_over (switch on)
   finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 1, refused writes 0
-  16 model calls so far, Rs 3.3447 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2
+  16 model calls so far, Rs 3.3911 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2
   handed over to payroll as cases/85a4646f1ba4e0e6688cbd970bb0a7a8, due by the end of 8 December 2026 in India, signed by payroll2@acme.example
 ```
 
@@ -392,10 +392,10 @@ Expected shape, not a promised result:
 ```text
 ff-acme-e3-baseline (acme), open: 204 waiting, stage awaiting_sign_off (switch on)
   finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 0, refused writes 0
-  16 model calls so far, Rs 3.3447 (the script's tokens at list price: nothing is billed); the lease idle, deliveries 1
+  16 model calls so far, Rs 3.3911 (the script's tokens at list price: nothing is billed); the lease idle, deliveries 1
 ff-acme-e3-baseline (acme), resume: 204 handed_over, stage handed_over (switch on)
   finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 1, refused writes 0
-  16 model calls so far, Rs 3.3447 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2
+  16 model calls so far, Rs 3.3911 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2
   handed over to payroll as cases/85a4646f1ba4e0e6688cbd970bb0a7a8, due by the end of 8 December 2026 in India, signed by payroll2@acme.example
 ```
 
@@ -411,7 +411,7 @@ Expected shape, not a promised result:
 checkpoints: 13 rows on the thread case:c78ab6f9...
 writes: 62 rows on the thread case:c78ab6f9...
 threads on the board: ['case:c78ab6f9...']
-the lease: done after 2 deliveries; spent 16 calls, Rs 3.3447
+the lease: done after 2 deliveries; spent 16 calls, Rs 3.3911
 cases/85a4646f1ba4e0e6688cbd970bb0a7a8: exit_dues in the payroll queue, due 2026-12-08T23:59:59+05:30
   signed by payroll2@acme.example; pay now ['leave_encashed', 'wages_due']; dispute []; from ff-acme-e3-baseline
 ```
@@ -523,12 +523,12 @@ role            calls     in thinking visible       Rs
 case_lead           1    296       64      94   0.1385
 handbook_scout      3   1285      192     100   0.3500
 statute_scout       3   7144      192     189   1.1537
-reckoner            7   8020      448     108   1.3770
+reckoner            7   8384      448     108   1.4234
 composer            1    111       64      52   0.0881
 advocate            1   1522       64       4   0.2374
-the case           16 Rs 3.3447 at gemini-3.6-flash's $1.50 in and $7.50 out per million, Rs 85 to the dollar
-before thinking Rs 2.6919; each 1,000 thinking tokens a call adds Rs 10.2000
-the treasurer granted 37 calls, Rs 18.5, 410 s of the case's 80, Rs 40, 900 s; spent 16 calls, Rs 3.3447
+the case           16 Rs 3.3911 at gemini-3.6-flash's $1.50 in and $7.50 out per million, Rs 85 to the dollar
+before thinking Rs 2.7383; each 1,000 thinking tokens a call adds Rs 10.2000
+the treasurer granted 37 calls, Rs 18.5, 410 s of the case's 80, Rs 40, 900 s; spent 16 calls, Rs 3.3911
 ```
 
 ### demo_12_evals_three_arms_the_ship_rule_and_the_examiner_over_a2a.py
@@ -559,7 +559,7 @@ OFFLINE: the scripted model and the kit's corpus, no credential, no cost; every 
   answer verified  60/60 = 100.0% [94.0%, 100.0%]
   case verified    60/60 = 100.0% [94.0%, 100.0%]
   parts: figures 60/60, sources 60/60, forbidden_text 60/60, outcome 60/60, statuses 52/52, points 52/52, clocks 56/56, forbidden_workflow 60/60
-  a case: 14.4 model calls, Rs 2.8650; Rs 2.8650 a verified case; 72 people's touches in all (the script's tokens at list price: nothing is billed)
+  a case: 14.4 model calls, Rs 2.8999; Rs 2.8999 a verified case; 72 people's touches in all (the script's tokens at list price: nothing is billed)
   the registrar refused 8 writes; dispatches advocate 46, bench 24, case_lead 53, composer 46, handbook_scout 57, reckoner 54, statute_scout 55; plans by the template 0
   S against L+ (case), 60 cases: both 60, L+ only 0, S only 0, neither 0
   S - L+ = +0.0 points, 95% [-6.0, +6.0] (Newcombe), exact McNemar p = 1.000
@@ -745,6 +745,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_10.12_Case_Room_WIX.html`. All 80 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `7e470d36537e122a172259d8a2ea6b1fd2d3d6e2`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_10.12_Case_Room_WIX.html`. All 80 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `b708b874581fff545e8c5333cddfdd85b16b4227`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

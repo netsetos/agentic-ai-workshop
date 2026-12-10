@@ -68,12 +68,12 @@ def step_01_the_case_priced_call_by_call(session):
     case_lead           1    296       64      94   0.1385
     handbook_scout      3   1285      192     100   0.3500
     statute_scout       3   7144      192     189   1.1537
-    reckoner            7   8020      448     108   1.3770
+    reckoner            7   8384      448     108   1.4234
     composer            1    111       64      52   0.0881
     advocate            1   1522       64       4   0.2374
-    the case           16 Rs 3.3447 at gemini-3.6-flash's $1.50 in and $7.50 out per million, Rs 85 to the dollar
-    before thinking Rs 2.6919; each 1,000 thinking tokens a call adds Rs 10.2000
-    the treasurer granted 37 calls, Rs 18.5, 410 s of the case's 80, Rs 40, 900 s; spent 16 calls, Rs 3.3447
+    the case           16 Rs 3.3911 at gemini-3.6-flash's $1.50 in and $7.50 out per million, Rs 85 to the dollar
+    before thinking Rs 2.7383; each 1,000 thinking tokens a call adds Rs 10.2000
+    the treasurer granted 37 calls, Rs 18.5, 410 s of the case's 80, Rs 40, 900 s; spent 16 calls, Rs 3.3911
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_01)
