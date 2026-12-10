@@ -413,6 +413,15 @@ class WhatUpStages(unittest.TestCase):
         self.assertEqual(mp.question_for("zeta", mp.QUESTION), f"For tenant zeta: {mp.QUESTION}")
         self.assertIn("(" + ", ".join(f'"{w}"' for w in mp.REFUSAL_WORDS) + ")", smoke)   # check 4's own words
 
+    def test_a_roster_refusal_in_the_models_own_words(self):
+        """10 December 2026: a lane's peer on gemini-3.1-flash-lite called retrieve for zeta, the server answered
+        `... is not on tenant 'zeta''s roster`, and the model relayed it in its own words. make smoke-agent's check 4,
+        which reads the reply alone, failed on "not authorized" until the words held it."""
+        said = "I am sorry, but I am not authorized to access documents for tenant 'zeta'."
+        self.assertTrue(mp.refused_by_roster({"answer": said, "tool_results": []}))
+        self.assertTrue(mp.refused_by_roster({"answer": "My account is not authorised for zeta.", "tool_results": []}))
+        self.assertFalse(mp.refused_by_roster({"answer": ANSWER, "tool_results": []}))
+
     def test_the_wrapper(self):
         src = read("commands", "managed_peer_agent.py")
         compile(src, "managed_peer_agent.py", "exec")
