@@ -97,7 +97,7 @@ def _local_transactional(fn):
 
 LOCAL_FS = type("LocalFirestore", (), {"transactional": staticmethod(_local_transactional), "DELETE_FIELD": None})
 ON = {"casework": "on"}
-PAY1, PAY2 = "payroll1@acme.example", "payroll2@acme.example"
+PAY1, PAY2, GRC = "payroll1@acme.example", "payroll2@acme.example", "grc1@acme.example"
 
 
 class Topic:
@@ -678,6 +678,45 @@ class TheWorker(unittest.TestCase):
         self.assertEqual((pay["requester"], pay["settlement"]["signed_by"]), (PAY1, PAY2))
         self.assertEqual(self.case_file()["asks"], {})
 
+    def test_the_desk_answers_every_seat_the_worker_asks(self):
+        # The lead's plan departs and a contested point follows the hand-over: the opener reviews the plan, a second
+        # payroll person signs, a legal reviewer rules, each from the Desk, and the worker takes each from its own list.
+        import casework_desk
+        self.db.docs.pop(f"{worker.CASE_FILES}/{CASE}")
+        desk_case(self.db)
+        self.board.plan_review = self.board.ruling = True
+        topic, facts = Topic(), {**{k: v for k, v in BASE["facts"].items() if k != "proposed"}, "proposed": []}
+        with patch.object(cases, "_fs", lambda: LOCAL_FS), patch.object(cases, "_flush", lambda db, cid: None), \
+                patch.object(casework_desk.log, "info", lambda *a: None):
+            casework_desk.start(self.db, "acme", PAY1, ["payroll"], CASE, facts, ON, now=T0, session=topic)
+            status, row = topic.push(self.deps)
+            self.assertEqual((status, row["outcome"], row["stage"]), (204, "waiting", "awaiting_plan_review"))
+            plan = casework_desk.view(self.db, "acme", PAY1, ["payroll"], CASE, ON)
+            self.assertEqual((plan["plan"]["departures"], plan["can_review"], plan["seat"]), (["bench"], True, None))
+            with self.assertRaises(cases.CaseError) as refused:     # the opener's alone, before the board sees it
+                casework_desk.review(self.db, "acme", PAY2, ["payroll"], CASE, "approve", "", ON, session=topic)
+            self.assertEqual(refused.exception.status, 403)
+            casework_desk.review(self.db, "acme", PAY1, ["payroll"], CASE, "approve", "", ON, now=T0, session=topic)
+            status, row = topic.push(self.deps)                     # the plan approved: the board runs to the sign-off
+            self.assertEqual((status, row["outcome"], row["stage"]), (204, "waiting", "awaiting_sign_off"))
+            casework_desk.sign(self.db, "acme", PAY2, ["payroll"], CASE, "approve", "", [], ON, now=T0, session=topic)
+            status, row = topic.push(self.deps)                     # signed and handed over; the point waits
+            self.assertEqual((status, row["outcome"], row["stage"]), (204, "handed_over", "awaiting_ruling"))
+            self.assertEqual(self.case_file()["asks"]["legal"]["request"]["point"], "gratuity_deemed_fifth_year")
+            with self.assertRaises(cases.CaseError) as refused:     # a payroll person does not rule
+                casework_desk.rule(self.db, "acme", PAY2, ["payroll"], CASE, "gratuity_deemed_fifth_year", "deemed",
+                                   "a reason", ON, session=topic)
+            self.assertEqual(refused.exception.status, 403)
+            casework_desk.rule(self.db, "acme", GRC, ["grc_member"], CASE, "gratuity_deemed_fifth_year", "deemed",
+                               "the fifth year is deemed", ON, now=T0, session=topic)
+            status, row = topic.push(self.deps)
+            self.assertEqual((status, row["outcome"], row["stage"]), (204, "handed_over_before", "handed_over"))
+        self.assertEqual(len(topic.data), 4)                           # open, then one resume an answer
+        self.assertEqual([(d["seat"], d["email"], d["accepted"]) for d in self.decisions()],
+                         [("initiator", PAY1, True), ("payroll_approver", PAY2, True), ("legal_reviewer", GRC, True)])
+        self.assertEqual(sorted(self.case_file()["seats"]), ["legal", "plan_review", "sign_off"])
+        self.assertEqual((self.case_file()["asks"], self.lease()["state"], len(self.payroll())), ({}, "done", 1))
+
     def test_each_seat_takes_its_own_answers(self):
         # A departing plan waits for the opener first: the second payroll person's sign-off is not spent on it.
         self.board.plan_review = True
@@ -1157,6 +1196,37 @@ class TheWorkerOnTheGraph(_Pinned):
         self.assertEqual((len(self.payroll()), self.db.doc(f"{worker.CASE_FILES}/{CASE}")["asks"]), (1, {}))
         decided = self.board.state("acme", CASE)["values"]["interpretations"]
         self.assertEqual([(e["point"], e["status"]) for e in decided], [("gratuity_deemed_fifth_year", "decided")])
+
+    def test_a_ruling_from_the_desk_on_the_case_room_itself(self):
+        # The legal reviewer's answer from the Desk, checked by the chat service and then by the board itself: the
+        # ruling replaces the Bench's proposal, its decider named.
+        import casework_desk
+        case = {**copy.deepcopy(cr.case_by_id("ff-acme-under-five-years")), "id": CASE}
+        desk_case(self.db)
+        self.db.collection(worker.CASE_FILES).document(CASE).set({**case, "seats": {"sign_off": case["seats"]["sign_off"]}})
+        self.deliver("open")
+        status, row = self.deliver("resume")                          # the fixture's sign-off: handed over
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "handed_over", "awaiting_ruling"))
+        asked = self.db.doc(f"{worker.CASE_FILES}/{CASE}")["asks"]["legal"]["request"]
+        self.assertEqual([c["id"] for c in asked["candidates"]], ["deemed", "five_completed"])
+        topic = Topic()
+        with patch.object(cases, "_fs", lambda: LOCAL_FS), patch.object(cases, "_flush", lambda db, cid: None), \
+                patch.object(casework_desk.log, "info", lambda *a: None):
+            with self.assertRaises(cases.CaseError) as refused:     # no reason: refused here, by the board's own rule
+                casework_desk.rule(self.db, "acme", GRC, ["grc_member"], CASE, asked["point"], "deemed", " ", ON,
+                                   session=topic)
+            self.assertEqual((refused.exception.status, refused.exception.detail),
+                             (422, "a legal decision gives its reason"))
+            casework_desk.rule(self.db, "acme", GRC, ["grc_member"], CASE, asked["point"], "deemed",
+                               "the fifth year is deemed from the days worked", ON, now=T0, session=topic)
+            status, row = topic.push(self.deps)
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "handed_over_before", "handed_over"))
+        values = self.board.state("acme", CASE)["values"]
+        self.assertEqual([(e["point"], e["status"], e["decider"], e["decided"]) for e in values["interpretations"]],
+                         [("gratuity_deemed_fifth_year", "decided", GRC, "deemed")])
+        self.assertEqual([(d["seat"], d["email"], d["accepted"]) for d in values["decisions"]][-1:],
+                         [("legal_reviewer", GRC, True)])
+        self.assertEqual((len(self.payroll()), self.db.doc(f"{worker.CASE_FILES}/{CASE}")["asks"]), (1, {}))
 
     def test_open_then_resume_hands_over_once(self):
         self.db.collection(worker.CASE_FILES).document(CASE).update({"seats": {"sign_off": []}})

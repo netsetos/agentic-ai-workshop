@@ -680,15 +680,16 @@ Lesson 10.12's page quotes `commands/case_archivist.py`, so its row moved to IND
 | `evals/sweep_key.jsonl` | **after 10.12** | The sweep's answer key: each clause's finding against the floor, with its corpus lines, checked at Rs 0. |
 | `commands/tests/test_case_attacks.py` | **10.12** | Stdlib: the suite's shape, the answer key, the table's verdicts, the targets and these rows. Pinned: every row on every arm and the sweep's two arms. |
 
-## The Case Room's two human steps on the Desk (lesson 10.12; 10 December 2026)
+## The Case Room's human steps on the Desk (lesson 10.12; 10 December 2026)
 
-Until 10 December 2026 both people a case waits for were played by operator scripts: the case file written from a case
-of `evals/ff_cases.jsonl` and its ready-made sign-off, and each message published by hand. They now act in DocuMind's
-own interface, the Desk page's payroll inbox. Lesson 10.12 names the flow in its worker section and quotes none of it
-yet.
+Until 10 December 2026 every person a case waits for was played by operator scripts: the case file written from a case
+of `evals/ff_cases.jsonl` and its ready-made answers, and each message published by hand. They now act in DocuMind's
+own interface: the start, the opener's plan review and the sign-off in the Desk page's payroll inbox, and the legal
+reviewer's ruling in a list of its own, since a grc_member reads no payroll case. Lesson 10.12 names the flow in its
+worker section and quotes none of it yet.
 
 | File | Owning lesson | Notes for whoever adopts it |
 |---|---|---|
-| `services/chat/casework_desk.py` | **10.12** | The three routes' rules (`services/chat/desk.py` mounts them): a payroll person who is not the leaver starts the Case Room on the tenant's open exit-dues case while the switch is on, every fact a line needs asked (`ff_case.unconfirmed()`), the opener the verified person; the case file and the case's audit event in one transaction, then `open` published as documind-chat-sa. The sign-off checked by `commands/case_seats.refuse()` against what the worker copied into the case file, stamped with India's time, appended, then `resume` published. One row a step, with no fact, figure, reason or name. |
+| `services/chat/casework_desk.py` | **10.12** | The six routes' rules (`services/chat/desk.py` mounts them): a payroll person who is not the leaver starts the Case Room on the tenant's open exit-dues case while the switch is on, every fact a line needs asked (`ff_case.unconfirmed()`), the opener the verified person; the case file and the case's audit event in one transaction, then `open` published as documind-chat-sa. Each answer (the opener's plan review, a second payroll person's sign-off, a grc_member's ruling on the point the board asks about now) checked by `commands/case_seats.refuse()` against what the worker copied into the case file, stamped with India's time, appended to its seat's own list with the case's audit event, then `resume` published. The rulings list reads the tenant's case files that wait at `asks.legal` and shows each point by its case reference alone; the queue record is read to check the case, never returned. One row a step, with no fact, figure, reading, reason or name. |
 | `services/casework/worker.py` (THE SEATS) | **10.12** | Each seat answered from its own list of the case file (`sign_off`, `plan_review`, `legal`), the waiting seat's request copied to `asks.<list>`, and a hand-over written before the legal reviewer's ruling (the stage `awaiting_ruling`), so the wages never wait for a ruling. |
 | `terraform/casework.tf` (`chat_publishes_casework`) | **10.12** | `roles/pubsub.publisher` on the casework topic alone, for documind-chat-sa, behind `CASEWORK=true`; `tools/check_authz.py` holds it the topic's one publisher. |

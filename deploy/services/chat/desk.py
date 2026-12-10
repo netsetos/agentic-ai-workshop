@@ -58,8 +58,12 @@ THE CASE ROUTES (shared/cases.py, shared/roles.py):
                                     configured, and the POSH card's offices, members and Local Committee contacts
     GET  /v1/cases/{id}/casework    the Case Room's side of an exit-dues case, for the payroll queue's readers
     POST /v1/cases/{id}/casework    a payroll person starts the Case Room on it, with the facts they confirm
+    POST /v1/cases/{id}/casework/review  the person who started it approves a plan that departs from the template,
+                                    or rejects it with a reason
     POST /v1/cases/{id}/casework/sign  a second payroll person signs the statement it drafts, or sends it back
-                                    (the last three: services/chat/casework_desk.py, after Module 10)
+    GET  /v1/casework/rulings       the contested points waiting for a ruling, for the company's legal reviewers
+    POST /v1/cases/{id}/casework/rule  a legal reviewer chooses one reading of the point, with a reason
+                                    (the last six: services/chat/casework_desk.py, after Module 10)
 
 Every one takes the person from _principal(request, caller), and only from there: caller(request), unless the Google
 Chat bridge names a person (services/chat/delegation.py). {id} matches a case id only (32 hex digits), so a later
@@ -432,6 +436,25 @@ class CaseworkSign(BaseModel):
     acknowledged: list[str] = Field(default_factory=list, max_length=50)
 
 
+class CaseworkReview(BaseModel):
+    """A plan review: approve the plan that departs from the template, or reject it with a reason, and the template
+    runs unchanged. Who answers is the verified person, never a field."""
+    model_config = ConfigDict(extra="forbid")
+
+    decision: Literal["approve", "reject"]
+    reason: str = Field(default="", max_length=1000)
+
+
+class CaseworkRule(BaseModel):
+    """A ruling: the contested point it answers (the one the page showed), the reading chosen by its id, and the
+    reason. Who rules is the verified person, never a field."""
+    model_config = ConfigDict(extra="forbid")
+
+    point: str = Field(pattern=r"^[a-z][a-z0-9_]{0,63}$")
+    reading: str = Field(pattern=r"^[a-z][a-z0-9_]{0,63}$")
+    reason: str = Field(default="", max_length=1000)
+
+
 def _principal(request: Request, caller) -> dict:
     """Who is asking, for every Desk and case route. The chat door calls caller() itself."""
     return delegation.principal(request, caller, _hooks["tenant_for"], settings)
@@ -600,6 +623,35 @@ def casework_sign(case_id: str, body: CaseworkSign, request: Request) -> dict:
     _call(casework_desk.sign, db, who["tenant"], who["email"], held, case_id, body.decision, body.reason,
           body.acknowledged, doc)
     return _call(casework_desk.view, db, who["tenant"], who["email"], held, case_id, doc)
+
+
+@router.post("/v1/cases/{case_id:case_id}/casework/review")
+def casework_review(case_id: str, body: CaseworkReview, request: Request) -> dict:
+    who = _who(request)
+    db = _db()
+    held = roles.roles_for(db, who["tenant"], who["email"])
+    doc = _settings_doc(who["tenant"])
+    _call(casework_desk.review, db, who["tenant"], who["email"], held, case_id, body.decision, body.reason, doc)
+    return _call(casework_desk.view, db, who["tenant"], who["email"], held, case_id, doc)
+
+
+@router.get("/v1/casework/rulings")
+def casework_rulings(request: Request) -> dict:
+    who = _who(request)
+    db = _db()
+    held = roles.roles_for(db, who["tenant"], who["email"])
+    return _call(casework_desk.rulings, db, who["tenant"], who["email"], held, _settings_doc(who["tenant"]))
+
+
+@router.post("/v1/cases/{case_id:case_id}/casework/rule")
+def casework_rule(case_id: str, body: CaseworkRule, request: Request) -> dict:
+    who = _who(request)
+    db = _db()
+    held = roles.roles_for(db, who["tenant"], who["email"])
+    doc = _settings_doc(who["tenant"])
+    _call(casework_desk.rule, db, who["tenant"], who["email"], held, case_id, body.point, body.reading, body.reason,
+          doc)
+    return _call(casework_desk.rulings, db, who["tenant"], who["email"], held, doc)
 
 
 # ---------------------------------------------------------------- the routed Desk (workshop lesson 10.4)

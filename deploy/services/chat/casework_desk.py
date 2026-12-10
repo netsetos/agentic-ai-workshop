@@ -1,18 +1,23 @@
-"""The Case Room's two human steps in DocuMind's own interface (after Module 10): a payroll person starts the Case Room
-on a leaver's exit-dues case from the facts they confirm, and a second payroll person signs the statement it drafts, or
-sends it back with a reason. The case routes call it (services/chat/desk.py), and the Desk page shows it
-(services/frontend/desk.py):
+"""The Case Room's human steps in DocuMind's own interface (after Module 10): a payroll person starts the Case Room on a
+leaver's exit-dues case from the facts they confirm, the person who started it reviews a plan that departs from the
+approved template, a second payroll person signs the statement it drafts or sends it back with a reason, and a legal
+reviewer of the company rules on each contested point the Bench escalates. The case routes call it
+(services/chat/desk.py), and the Desk page shows it (services/frontend/desk.py):
 
-    GET  /v1/cases/{id}/casework        view(): the Case Room's side of one exit-dues case, for the payroll queue's
-                                        readers (payroll, people_ops): the switch, who started it and with which facts,
-                                        and, while the sign-off waits, what it asks - the statement, the findings, each
-                                        blocking finding by its id, the date it is due by
-    POST /v1/cases/{id}/casework        start(): a payroll person starts it with the facts they confirm
-    POST /v1/cases/{id}/casework/sign   sign(): a second payroll person approves or rejects the statement
+    GET  /v1/cases/{id}/casework          view(): the Case Room's side of one exit-dues case, for the payroll queue's
+                                          readers (payroll, people_ops): the switch, who started it and with which
+                                          facts, and what the seat it waits at asks - the plan's departures, or the
+                                          statement, the findings, each blocking finding by its id - with its due date
+    POST /v1/cases/{id}/casework          start(): a payroll person starts it with the facts they confirm
+    POST /v1/cases/{id}/casework/review   review(): the person who started it approves the departing plan, or rejects it
+    POST /v1/cases/{id}/casework/sign     sign(): a second payroll person approves or rejects the statement
+    GET  /v1/casework/rulings             rulings(): the contested points waiting for a ruling, for the company's legal
+                                          reviewers (grc_member) alone
+    POST /v1/cases/{id}/casework/rule     rule(): a legal reviewer chooses one reading of the point, with a reason
 
-THE PERSON is the one the route verified (the IAP assertion the UI forwards: desk._who()); the opener and the signer
-are never a field of a request, and their roles are the roster's (shared/roles.roles_for) when they act. The person a
-case is about neither starts nor signs it.
+THE PERSON is the one the route verified (the IAP assertion the UI forwards: desk._who()); the opener, the reviewer,
+the signer and the legal reviewer are never a field of a request, and their roles are the roster's
+(shared/roles.roles_for) when they act. The person a case is about neither starts, reviews, signs nor rules on it.
 
 START. The case is the tenant's exit_dues case in the payroll queue, open, acknowledged or in progress, and not the
 Case Room's own hand-over; the person holds payroll; the tenant's casework switch is on (tenant_settings.casework, read
@@ -30,21 +35,37 @@ any model does (shared/desk_rules.gate): a POSH or grievance disclosure pauses t
 case: a second press with the same facts by the same person publishes the open again while the worker has not taken the
 case up (a publish that failed is retried that way); any other is 409, because a correction is a new case.
 
-SIGN. The board waits at the payroll approver's seat (the case file's asks.sign_off, which the worker writes), no answer
-waits for it already, and the switch is not off. The answer, {email, tenant, roles, decision, reason, acknowledged,
-answered_at}, is stamped here (answered_at in India's time, as the seat's due_by is an Indian date) and checked here by
-the board's own rule, commands/case_seats.refuse(), against the request the board asked with: a payroll person of the
-case's company, never the person who opened it, who approves only with every blocking finding acknowledged by its id,
-and gives a reason with every rejection. One transaction appends it to seats.sign_off with the case's audit event, then
-{tenant, case_id, action: resume} is published; the board checks the answer again when it resumes. The same answer
-pressed again publishes the resume again; another answer while one waits is 409, and the resume is sent again.
+THE SEATS. The board waits at one seat at a time, and the casework worker copies what that seat asks into the case
+file beside its answers, asks.<the seat's list> (services/casework/worker.py's ask()). An answer is taken while the
+board waits there and the switch is not off. It is stamped here (answered_at in India's time, as a seat's due_by is an
+Indian date) and checked here by the board's own rule, commands/case_seats.refuse(), against the request the board
+asked with. One transaction appends it to the seat's list with the case's audit event, then {tenant, case_id, action:
+resume} is published; the board checks the answer again when it resumes. The same answer pressed again, while the board
+has not taken it, publishes the resume again; another answer then is 409, and the resume is sent again.
+
+    REVIEW  plan_review: {email, tenant, roles, decision, reason, answered_at}. Only the person who opened the case
+            approves the plan that departs from the template, or rejects it with a reason: the template then runs
+            unchanged.
+    SIGN    sign_off: {email, tenant, roles, decision, reason, acknowledged, answered_at}. A payroll person of the
+            case's company, never the person who opened it, approves only with every blocking finding acknowledged by
+            its id, and gives a reason with every rejection.
+    RULE    legal: {email, tenant, roles, decision: decide, point, reading, reason, answered_at}. A grc_member of the
+            case's company chooses one of the point's candidate readings, with a reason, for the point the board asks
+            about now: an answer for another point is 409.
+
+THE RULINGS. A legal reviewer does not read the payroll queue (shared/desk_law.QUEUES), and nothing here makes them
+one. rulings() lists the company's case files whose board waits at the legal reviewer's seat, each by its case id with
+what the seat asks and nothing more - the question, the candidate readings with their basis, the reading more
+favourable to the employee, the Bench's votes and evidence, the due date - never the statement, a fact, the opener or
+the leaver. A case file is listed, and rule() takes an answer for it, only when its id is the company's exit-dues case
+in the payroll queue (the queue record is read here, never returned), and never to the person that case is about.
 
 THE MESSAGE goes to the documind-casework topic over REST (Pub/Sub's topics.publish, as services/gchat/post.py
 publishes), as documind-chat-sa, the one account terraform/casework.tf lets publish there. It holds the tenant, the case
 and the action, nothing else. A publish that fails is a 503, and what was written stays: the next press sends it.
 
-THE ROWS. One "casework_desk" row a start or sign-off: the tenant, the case, the action, the outcome and, for a
-sign-off, the decision. Never a fact, a figure, a reason or a name.
+THE ROWS. One "casework_desk" row a start or an answer: the tenant, the case, the action (start, review, sign, rule),
+the outcome and, for an answer, its decision. Never a fact, a figure, a reading, a reason or a name.
 """
 from __future__ import annotations
 
@@ -66,11 +87,25 @@ PUBSUB_SCOPE = "https://www.googleapis.com/auth/pubsub"
 PUBLISH_TIMEOUT_S = 5
 CASE_FILES = "casework"                        # services/casework/worker.CASE_FILES
 SWITCH, MODES = "casework", ("off", "shadow", "on")     # commands/case_board.SWITCH and MODES
-SIGN_OFF, SEAT = "sign_off", "payroll_approver"         # the seat's list of answers (commands/case_seats.FIXTURE)
+# Each seat's list of answers in the case file, and the seat that list answers (commands/case_seats.FIXTURE).
+SIGN_OFF, SEAT = "sign_off", "payroll_approver"
+PLAN_REVIEW, INITIATOR = "plan_review", "initiator"
+LEGAL, RULER = "legal", "legal_reviewer"
 PAYROLL = "payroll"                            # who starts a case here and who signs it (case_seats.SEATS)
+GRC = "grc_member"                             # who rules on a contested point (case_seats.SEATS)
 READERS = desk_law.QUEUES["payroll"]["read"]   # payroll and people_ops: the payroll queue's readers
-SAME = ("email", "decision", "reason", "acknowledged")  # what makes a press the same answer again
+# What makes a press the same answer again, at each seat.
+SAME = {SIGN_OFF: ("email", "decision", "reason", "acknowledged"), PLAN_REVIEW: ("email", "decision", "reason"),
+        LEGAL: ("email", "point", "reading", "reason")}
+WAITS = {SIGN_OFF: "a sign-off", PLAN_REVIEW: "a plan review", LEGAL: "a ruling"}
+# What a seat's request shows: the sign-off's and the plan review's to the payroll queue's readers, a ruling's to the
+# legal reviewers. Each with why the board refused the last answer, if it did.
 SHOWN = ("asks", "decisions", "due_by", "statement", "findings", "points", "tracks", "advocacy", "blocking")
+PLAN_SHOWN = ("asks", "decisions", "due_by", "departures")
+RULING_SHOWN = ("asks", "decisions", "due_by", "point", "question", "candidates", "favourable", "votes", "evidence",
+                "basis")
+RULINGS_MAX = 50                               # the case files one rulings list reads
+OFF = "casework is off for this company: the Case Room takes no answer while it is off"
 _SESSION: dict = {}
 
 
@@ -93,12 +128,30 @@ def _seats():
     return case_seats
 
 
-def _ours(rec: dict) -> None:
-    """A case the Case Room carries: an exit-dues case of the payroll queue, and not its own hand-over."""
+def _not_ours(rec: dict) -> str | None:
+    """Why the Case Room does not carry this case, or None: it carries an exit-dues case of the payroll queue, and not
+    its own hand-over."""
     if rec.get("case_type") != "exit_dues" or rec.get("queue") != "payroll":
-        raise cases.CaseError(409, "the Case Room carries exit-dues cases of the payroll queue only")
+        return "the Case Room carries exit-dues cases of the payroll queue only"
     if rec.get("source") == "casework":
-        raise cases.CaseError(409, "this case is the Case Room's own hand-over: it carries the signed settlement")
+        return "this case is the Case Room's own hand-over: it carries the signed settlement"
+    return None
+
+
+def _ours(rec: dict) -> None:
+    why = _not_ours(rec)
+    if why:
+        raise cases.CaseError(409, why)
+
+
+def _record(db, case_id: str, tenant: str) -> dict | None:
+    """The case's queue record when it is this tenant's, read here for a legal reviewer, who does not read the payroll
+    queue: never returned to them."""
+    if not cases.ID.match(case_id or ""):
+        return None
+    snap = cases._ref(db, case_id).get()
+    rec = (snap.to_dict() or {}) if snap.exists else None
+    return rec if rec and rec.get("tenant") == tenant else None
 
 
 def _file(db, case_id: str, tenant: str, tx=None) -> dict | None:
@@ -112,13 +165,22 @@ def _opener(file: dict | None) -> str:
     return str(((file or {}).get("opened_by") or {}).get("email") or "").lower()
 
 
-def _waiting(file: dict | None) -> tuple[dict | None, list]:
-    """(what the sign-off asks, or None when the board does not wait there; the answers it has not taken yet)."""
-    asked = ((file or {}).get("asks") or {}).get(SIGN_OFF)
+def _waiting(file: dict | None, name: str = SIGN_OFF) -> tuple[dict | None, list]:
+    """(what the seat whose list is `name` asks, or None when the board does not wait there; the answers it has not
+    taken yet)."""
+    asked = ((file or {}).get("asks") or {}).get(name)
     if not isinstance(asked, dict):
         return None, []
-    answers = list(((file or {}).get("seats") or {}).get(SIGN_OFF) or [])
+    answers = list(((file or {}).get("seats") or {}).get(name) or [])
     return asked, answers[int(asked.get("used") or 0):]
+
+
+def _shown(asked: dict | None, keys) -> dict | None:
+    """A seat's request as its reader sees it: the fields `keys` names, and why the board refused the last answer."""
+    if asked is None:
+        return None
+    request = asked.get("request") or {}
+    return {**{k: request.get(k) for k in keys}, "refused": asked.get("refused")}
 
 
 def facts_of(given: dict) -> dict:
@@ -149,10 +211,15 @@ def _refusals(facts: dict) -> list[str]:
     return why
 
 
-def _event(rec: dict, done: str) -> list[dict]:
+def _event(rec: dict, done: str, by: str = "queue") -> list[dict]:
     """The case's audit_pending with its case.update for a Case Room step (shared/cases.py: the actor is the case's
-    reference, never an email)."""
-    return cases._pending(rec, "case.update", {"status": rec.get("status"), "by": "queue", "casework": done})
+    reference, never an email). by: the queue, or the seat that answered when it is not the queue's."""
+    return cases._pending(rec, "case.update", {"status": rec.get("status"), "by": by, "casework": done})
+
+
+def _stamp(now: datetime) -> str:
+    """An answer's answered_at: India's time, as a seat's due_by is an Indian date."""
+    return now.astimezone(cases.IST).isoformat(timespec="seconds")
 
 
 def _row(action: str, tenant: str, case_id: str, outcome: str, decision: str | None = None) -> None:
@@ -171,9 +238,9 @@ def _session():
     return _SESSION["s"]
 
 
-def publish(tenant: str, case_id: str, action: str, session=None) -> str:
+def publish(tenant: str, case_id: str, action: str, session=None, step: str | None = None) -> str:
     """One case message, {tenant, case_id, action}, to the casework topic: its message id. A publish that does not go
-    through is a 503, which the next press retries."""
+    through is a 503, which the next press retries; its row names the step that sent it (start, or the answer)."""
     project = os.environ.get("GOOGLE_CLOUD_PROJECT", "")
     data = base64.b64encode(json.dumps({"tenant": tenant, "case_id": case_id, "action": action},
                                        separators=(",", ":")).encode("utf-8")).decode("ascii")
@@ -183,7 +250,7 @@ def publish(tenant: str, case_id: str, action: str, session=None) -> str:
     except Exception:  # noqa: BLE001 - not sent: the case file or the answer stays, and the next press sends it
         resp = None
     if resp is None or not 200 <= resp.status_code < 300:
-        _row({"open": "start", "resume": "sign"}.get(action, action), tenant, case_id, "publish_failed")
+        _row(step or action, tenant, case_id, "publish_failed")
         raise cases.CaseError(503, "the Case Room could not be reached just now: what you sent is kept, press again "
                                    "in a minute to send it")
     try:
@@ -207,10 +274,55 @@ def _queued(db, case_id: str, tenant: str, switch: str, now: datetime) -> None:
     _tx(db.transaction())
 
 
-# ---------------------------------------------------------------- the three routes
+# ---------------------------------------------------------------- an answer at a seat
+def _answer(db, tenant: str, case_id: str, name: str, attempt: dict, check, done: str,
+            by: str = "queue") -> tuple[dict, str]:
+    """One person's answer at the seat whose list is `name` (THE SEATS), in one transaction: the case file read, the
+    answer checked against the seat's request (check(file, request) raises the refusal), then appended to the seat's
+    list with the case's audit event. (the answer, "kept"); or, while an answer the board has not taken waits, (that
+    answer, "again") when this one is the same and (that answer, "another") when it is not."""
+    fs, ref, case_ref = cases._fs(), db.collection(CASE_FILES).document(case_id), cases._ref(db, case_id)
+
+    @fs.transactional
+    def _tx(tx):
+        file = _file(db, case_id, tenant, tx)
+        snap = case_ref.get(transaction=tx)
+        now_rec = (snap.to_dict() or {}) if snap.exists else {}
+        if file is None:
+            raise cases.CaseError(409, "the Case Room has not started this case")
+        asked, waiting = _waiting(file, name)
+        if asked is None:
+            raise cases.CaseError(409, f"the case is not waiting for {WAITS[name]}")
+        check({**file, "id": case_id}, asked.get("request") or {})
+        if waiting:                                   # an answer the board has not taken yet
+            same = {k: waiting[-1].get(k) for k in SAME[name]} == {k: attempt.get(k) for k in SAME[name]}
+            return waiting[-1], "again" if same else "another"
+        answers = list((file.get("seats") or {}).get(name) or [])
+        tx.update(ref, {"seats": {**(file.get("seats") or {}), name: answers + [attempt]}})
+        tx.update(case_ref, {"audit_pending": _event(now_rec, done, by)})
+        return attempt, "kept"
+
+    return _tx(db.transaction())
+
+
+def _sent(db, tenant: str, case_id: str, step: str, kept: dict, outcome: str, decision: str, session,
+          another: str) -> dict:
+    """After an answer's transaction: the case's audit event written, the resume published (again too: a resume that
+    never went out is sent now), the row, and 409 when another answer already waits."""
+    cases._flush(db, case_id)                        # the event, or one a failed write left behind on the case
+    publish(tenant, case_id, "resume", session, step)
+    done = {"review": "reviewed", "sign": "signed", "rule": "ruled"}[step]
+    _row(step, tenant, case_id, done if outcome == "kept" else outcome, decision if outcome != "another" else None)
+    if outcome == "another":
+        raise cases.CaseError(409, another)
+    return kept
+
+
+# ---------------------------------------------------------------- the routes
 def view(db, tenant: str, email: str, held, case_id: str, doc) -> dict:
     """The Case Room's side of one case for the payroll queue's readers: the switch, who started it, the facts they
-    confirmed, and the sign-off's request while the board waits for it, with what this reader may do."""
+    confirmed, and the request of the seat it waits at - the plan review's or the sign-off's - with what this reader
+    may do."""
     email, held = (email or "").lower(), set(held or ())
     rec = cases.read(db, case_id, tenant, email, held)           # 404 unless the reader may read the case
     if not held & set(READERS):
@@ -218,20 +330,19 @@ def view(db, tenant: str, email: str, held, case_id: str, doc) -> dict:
     _ours(rec)
     switch, file = mode(doc), _file(db, case_id, tenant)
     asked, waiting = _waiting(file)
-    opener, request = _opener(file), (asked or {}).get("request") or {}
+    plan, planned = _waiting(file, PLAN_REVIEW)
+    opener = _opener(file)
     leaver = rec.get("requester") == email
-    seat = None
-    if asked is not None:
-        seat = {k: request.get(k) for k in SHOWN}
-        seat["refused"] = asked.get("refused")
     return {"case_id": case_id, "email": email, "tenant": tenant, "switch": switch, "started": file is not None,
             "opened_by": opener or None, "opened_by_you": bool(opener) and opener == email,
             "facts": {k: v for k, v in (file.get("facts") or {}).items() if k != "proposed"} if file else None,
             "can_start": (file is None and PAYROLL in held and switch == "on" and not leaver
                           and rec.get("status") in cases.ACTIVE),
-            "seat": seat, "pending": bool(waiting),
+            "seat": _shown(asked, SHOWN), "plan": _shown(plan, PLAN_SHOWN), "pending": bool(waiting or planned),
             "can_sign": (asked is not None and PAYROLL in held and bool(opener) and opener != email and not leaver
-                         and not waiting and switch != "off")}
+                         and not waiting and switch != "off"),
+            "can_review": (plan is not None and bool(opener) and opener == email and not leaver and not planned
+                           and switch != "off")}
 
 
 def start(db, tenant: str, email: str, held, case_id: str, facts: dict, doc, now: datetime | None = None,
@@ -282,15 +393,41 @@ def start(db, tenant: str, email: str, held, case_id: str, facts: dict, doc, now
     got, outcome, send = _tx(db.transaction())
     cases._flush(db, case_id)                        # the event, or one a failed write left behind on the case
     if send:
-        publish(tenant, case_id, "open", session)
+        publish(tenant, case_id, "open", session, "start")
         _queued(db, case_id, tenant, switch, now)
     _row("start", tenant, case_id, outcome if send else "already_taken_up")
     return got
 
 
+def review(db, tenant: str, email: str, held, case_id: str, decision: str, reason: str, doc,
+           now: datetime | None = None, session=None) -> dict:
+    """The answer of the person who opened the case to a plan that departs from the template (THE SEATS: REVIEW).
+    Returns the answer kept."""
+    email, held, now = (email or "").lower(), sorted(set(held or ())), now or datetime.now(timezone.utc)
+    rec = cases.read(db, case_id, tenant, email, held)
+    _ours(rec)
+    if rec.get("requester") == email:
+        raise cases.CaseError(403, "the person a case is about does not review its plan")
+    if mode(doc) == "off":
+        raise cases.CaseError(409, OFF)
+    seats = _seats()
+    attempt = {"email": email, "tenant": tenant, "roles": held, "decision": decision,
+               "reason": str(reason or "").strip(), "answered_at": _stamp(now)}
+
+    def check(file: dict, request: dict) -> None:
+        why = seats.refuse(INITIATOR, attempt, file, request)
+        if why:
+            raise cases.CaseError(403 if _opener(file) != email else 422, why)
+
+    kept, outcome = _answer(db, tenant, case_id, PLAN_REVIEW, attempt, check,
+                            "plan_approved" if decision == "approve" else "plan_rejected")
+    return _sent(db, tenant, case_id, "review", kept, outcome, decision, session,
+                 "another answer to this plan already waits for the Case Room: it has been sent again")
+
+
 def sign(db, tenant: str, email: str, held, case_id: str, decision: str, reason: str, acknowledged, doc,
          now: datetime | None = None, session=None) -> dict:
-    """A second payroll person's answer at the sign-off (SIGN, above). Returns the answer kept."""
+    """A second payroll person's answer at the sign-off (THE SEATS: SIGN). Returns the answer kept."""
     email, held, now = (email or "").lower(), sorted(set(held or ())), now or datetime.now(timezone.utc)
     rec = cases.read(db, case_id, tenant, email, held)
     _ours(rec)
@@ -299,44 +436,74 @@ def sign(db, tenant: str, email: str, held, case_id: str, decision: str, reason:
     if rec.get("requester") == email:
         raise cases.CaseError(403, "the person a case is about does not sign its settlement")
     if mode(doc) == "off":
-        raise cases.CaseError(409, "casework is off for this company: the Case Room takes no answer while it is off")
+        raise cases.CaseError(409, OFF)
     seats = _seats()
     attempt = {"email": email, "tenant": tenant, "roles": held, "decision": decision,
                "reason": str(reason or "").strip(), "acknowledged": list(dict.fromkeys(str(a) for a in acknowledged or ())),
-               "answered_at": now.astimezone(cases.IST).isoformat(timespec="seconds")}
-    fs, ref, case_ref = cases._fs(), db.collection(CASE_FILES).document(case_id), cases._ref(db, case_id)
+               "answered_at": _stamp(now)}
 
-    @fs.transactional
-    def _tx(tx):
-        file = _file(db, case_id, tenant, tx)
-        snap = case_ref.get(transaction=tx)
-        now_rec = (snap.to_dict() or {}) if snap.exists else {}
-        if file is None:
-            raise cases.CaseError(409, "the Case Room has not started this case")
-        asked, waiting = _waiting(file)
-        if asked is None:
-            raise cases.CaseError(409, "the case is not waiting for a sign-off")
-        if waiting:                                   # an answer the board has not taken yet
-            same = {k: waiting[-1].get(k) for k in SAME} == {k: attempt[k] for k in SAME}
-            return waiting[-1], "again" if same else "another"
-        request = asked.get("request") or {}
+    def check(file: dict, request: dict) -> None:
         blocking = {str(f.get("id")) for f in request.get("blocking") or () if isinstance(f, dict)}
         stray = [a for a in attempt["acknowledged"] if a not in blocking]
         if stray:
             raise cases.CaseError(422, "not a blocking finding of this sign-off: " + ", ".join(stray))
-        why = seats.refuse(SEAT, attempt, {**file, "id": case_id}, request)
+        why = seats.refuse(SEAT, attempt, file, request)
         if why:
             raise cases.CaseError(403 if _opener(file) == email else 422, why)
-        answers = list((file.get("seats") or {}).get(SIGN_OFF) or [])
-        tx.update(ref, {"seats": {**(file.get("seats") or {}), SIGN_OFF: answers + [attempt]}})
-        tx.update(case_ref, {"audit_pending": _event(now_rec, "approved" if decision == "approve" else "rejected")})
-        return attempt, "signed"
 
-    kept, outcome = _tx(db.transaction())
-    cases._flush(db, case_id)                        # the event, or one a failed write left behind on the case
-    publish(tenant, case_id, "resume", session)       # again too: a resume that never went out is sent now
-    _row("sign", tenant, case_id, outcome, decision if outcome != "another" else None)
-    if outcome == "another":
-        raise cases.CaseError(409, "another payroll person's answer already waits for the Case Room: it has been "
-                                   "sent again")
-    return kept
+    kept, outcome = _answer(db, tenant, case_id, SIGN_OFF, attempt, check,
+                            "approved" if decision == "approve" else "rejected")
+    return _sent(db, tenant, case_id, "sign", kept, outcome, decision, session,
+                 "another payroll person's answer already waits for the Case Room: it has been sent again")
+
+
+def rulings(db, tenant: str, email: str, held, doc) -> dict:
+    """The contested points waiting for a ruling in the reader's company, for its legal reviewers (THE RULINGS): each
+    by its case id, with what the legal reviewer's seat asks and what this reader may do, the earliest due first."""
+    email, held = (email or "").lower(), set(held or ())
+    if GRC not in held:
+        raise cases.CaseError(403, "the Case Room's rulings are its legal reviewers', the company's grc_members")
+    switch, out = mode(doc), []
+    files = list(db.collection(CASE_FILES).where("tenant", "==", tenant).where(f"asks.{LEGAL}.seat", "==", RULER)
+                 .limit(RULINGS_MAX).stream())
+    for snap in files:
+        file = snap.to_dict() or {}
+        rec = _record(db, snap.id, tenant)
+        asked, waiting = _waiting(file, LEGAL)
+        if (file.get("tenant") != tenant or rec is None or _not_ours(rec) or rec.get("requester") == email
+                or asked is None):
+            continue
+        out.append({"case_id": snap.id, **_shown(asked, RULING_SHOWN), "pending": bool(waiting),
+                    "can_rule": not waiting and switch != "off"})
+    out.sort(key=lambda r: (not r.get("due_by"), str(r.get("due_by") or ""), r["case_id"]))
+    return {"email": email, "tenant": tenant, "switch": switch, "rulings": out, "more": len(files) >= RULINGS_MAX}
+
+
+def rule(db, tenant: str, email: str, held, case_id: str, point: str, reading: str, reason: str, doc,
+         now: datetime | None = None, session=None) -> dict:
+    """A legal reviewer's ruling on the contested point the board asks about now (THE SEATS: RULE). Returns the answer
+    kept."""
+    email, held, now = (email or "").lower(), sorted(set(held or ())), now or datetime.now(timezone.utc)
+    if GRC not in held:
+        raise cases.CaseError(403, "a legal decision is a grc_member's")
+    rec = _record(db, case_id, tenant)
+    if rec is None or _not_ours(rec):              # a legal reviewer reads no other case: none of its kind is told
+        raise cases.CaseError(404, "no such case")
+    if rec.get("requester") == email:
+        raise cases.CaseError(403, "the person a case is about does not rule on it")
+    if mode(doc) == "off":
+        raise cases.CaseError(409, OFF)
+    seats = _seats()
+    attempt = {"email": email, "tenant": tenant, "roles": held, "decision": "decide", "point": str(point or ""),
+               "reading": str(reading or ""), "reason": str(reason or "").strip(), "answered_at": _stamp(now)}
+
+    def check(file: dict, request: dict) -> None:
+        if request.get("point") != attempt["point"]:
+            raise cases.CaseError(409, "the point waiting for a ruling has changed since the page was loaded")
+        why = seats.refuse(RULER, attempt, file, request)
+        if why:
+            raise cases.CaseError(422, why)
+
+    kept, outcome = _answer(db, tenant, case_id, LEGAL, attempt, check, "ruled", by=RULER)
+    return _sent(db, tenant, case_id, "rule", kept, outcome, "decide", session,
+                 "another legal reviewer's ruling already waits for the Case Room: it has been sent again")

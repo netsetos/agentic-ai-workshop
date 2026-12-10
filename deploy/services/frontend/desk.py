@@ -35,15 +35,21 @@ has it: its stage, how far it has come in counts, why it stopped, and the payrol
 (shared/cases.py's "casework" view). The payroll case it hands over shows the signed settlement: who signed it, what is
 paid now and what waits for a ruling, its clocks and the statement. Both come from the service, shown as text.
 
-The Case Room's two human steps (services/chat/casework_desk.py) are in the payroll inbox, on a leaver's exit-dues
-case. While the company's casework switch is on (GET /v1/cases names it to the payroll queue's readers), a payroll
-person who is not the leaver gets Start the Case Room: every fact the Case Room works from, asked in plain words, with
-the last working day the leaver gave filled in, sent to POST /v1/cases/{id}/casework. Who starts it is the signed-in
-person, never a field. While the Case Room waits for the sign-off, the payroll queue's readers see what it asks (GET
-/v1/cases/{id}/casework): the facts confirmed, the statement, its findings and each blocking finding. A payroll person
-who did not start the case ticks each blocking finding, and Approve stays disabled until every one is ticked, or sends
-the statement back with a reason (POST /v1/cases/{id}/casework/sign). The person who started it is told a second person
-signs; People Ops reads it and does not sign; the leaver sees the progress lines alone.
+The Case Room's human steps (services/chat/casework_desk.py) are in the payroll inbox, on a leaver's exit-dues case,
+and in a list of their own for a legal reviewer. While the company's casework switch is on (GET /v1/cases names it to
+the payroll queue's readers), a payroll person who is not the leaver gets Start the Case Room: every fact the Case Room
+works from, asked in plain words, with the last working day the leaver gave filled in, sent to POST
+/v1/cases/{id}/casework. Who starts it, reviews, signs or rules is the signed-in person, never a field. While the Case
+Room waits at a seat, the payroll queue's readers see what it asks (GET /v1/cases/{id}/casework). At the plan review,
+the steps its plan adds to the approved template: the person who started the case approves the plan, or sends it back
+with a reason and the template runs unchanged (POST /v1/cases/{id}/casework/review). At the sign-off, the facts
+confirmed, the statement, its findings and each blocking finding: a payroll person who did not start the case ticks
+each blocking finding, and Approve stays disabled until every one is ticked, or sends the statement back with a reason
+(POST /v1/cases/{id}/casework/sign). The person who started it is told a second person signs; People Ops reads it and
+does not sign; the leaver sees the progress lines alone. A legal reviewer (grc_member) does not read the payroll queue:
+Rulings the Case Room asks for lists the company's contested points waiting for a ruling (GET /v1/casework/rulings),
+each with its question, the readings with their basis, the Bench's votes and evidence and the due date, and nothing of
+the case but its reference. They choose one reading and give their reason (POST /v1/cases/{id}/casework/rule).
 
 Every call goes to the chat service with chat.py's _headers(CHAT_URL): the UI's own ID token for Cloud Run, and the
 person's IAP assertion forwarded, so the service decides who is asking and for which company, never this page. The page
@@ -138,6 +144,7 @@ FACTS = {"event": "What ended the employment", "last_working_day": "Last working
 FLAGS = ("confirmed", "on_probation", "managerial", "fixed_term", "term_expired")
 YES_NO = ("Yes", "No")
 PAYROLL = "payroll"                                          # who starts the Case Room on a case, and who signs
+GRC = "grc_member"                                           # who rules on a contested point (commands/case_seats.py)
 # shared/cases.NEXT: the moves a queue may make from each status.
 NEXT = {"open": ("acknowledged", "in_progress", "resolved", "closed"),
         "acknowledged": ("in_progress", "resolved", "closed"),
@@ -191,6 +198,15 @@ IN_PLACE = {
     ("sign", 403): "You cannot sign this settlement: a second payroll person, who did not start the case, signs it.",
     ("sign", 409): "This sign-off has changed since the page was loaded. Please reload the page.",
     ("sign", 422): "To approve, acknowledge every blocking finding; to send it back, give your reason.",
+    ("review", 403): "Only the person who started this case reviews the Case Room's plan.",
+    ("review", 409): "This plan review has changed since the page was loaded. Please reload the page.",
+    ("review", 422): "To send the plan back, give your reason.",
+    ("rule", 403): "You cannot rule on this point: a legal reviewer of your company rules, never on a case about "
+                   "themselves.",
+    ("rule", 404): "This point could not be found any more. Please reload the page.",
+    ("rule", 409): "This point has changed since the page was loaded, or a ruling on it already waits. Please reload "
+                   "the page.",
+    ("rule", 422): "Choose one of the readings and give your reason.",
 }
 ASK_PROBLEM = {409: "That choice is no longer on offer. Please ask your question again."}
 GONE = {404: "This request was not sent: it could not be found any more.",
@@ -736,8 +752,9 @@ def _move(path: str, to: str) -> None:
 # ---------------------------------------------------------------- the Case Room's two human steps
 def case_room_steps(case: dict, email: str, roles, tenant_id, switch) -> None:
     """On a leaver's exit-dues case in the payroll queue: Start the Case Room for a payroll person who is not the leaver,
-    while the switch is on and the Case Room does not have the case yet; and, while it waits for the sign-off, what it
-    asks, to the payroll queue's readers. Nothing for anyone else, nor on the Case Room's own hand-over."""
+    while the switch is on and the Case Room does not have the case yet; and, while it waits for the plan review or the
+    sign-off, what it asks, to the payroll queue's readers. Nothing for anyone else, nor on the Case Room's own
+    hand-over. A ruling is not asked here: a legal reviewer reads it under Rulings the Case Room asks for."""
     path = _case_path(case.get("case_id"), "/casework")
     if (path is None or case.get("case_type") != "exit_dues" or case.get("queue") != "payroll"
             or case.get("source") == "casework"):
@@ -751,6 +768,8 @@ def case_room_steps(case: dict, email: str, roles, tenant_id, switch) -> None:
         return
     if cw.get("stage") == "awaiting_sign_off" and held & set(QUEUES["payroll"]["read"]):
         sign_off_card(case, email, tenant_id)
+    elif cw.get("stage") == "awaiting_plan_review" and held & set(QUEUES["payroll"]["read"]):
+        plan_review_card(case, email, tenant_id)
 
 
 def start_form(case: dict) -> None:
@@ -922,6 +941,152 @@ def _sign(cid: str, decision: str, reason, acked: list) -> None:
         st.error(_problem(status, "sign"))
 
 
+def plan_review_card(case: dict, email: str, tenant_id) -> None:
+    """What the Case Room asks the person who started the case: the steps its plan adds to the approved template.
+    Approve runs the plan; sending it back, with a reason, runs the template unchanged. The payroll queue's other
+    readers read it and do not answer it."""
+    view = _casework_view(case, email, tenant_id)
+    plan = view.get("plan") if isinstance(view, dict) and isinstance(view.get("plan"), dict) else None
+    if plan is None:
+        return
+    cid = case["case_id"]
+    with st.container(border=True):
+        st.markdown("**The Case Room's plan departs from the approved template**")
+        lines = [f"**Started by:** {_md(view.get('opened_by'))}" + (" (you)" if view.get("opened_by_you") else "")]
+        if _word(plan.get("due_by")):
+            lines.append(f"**Review by:** {_md(plan['due_by'])}, the first working day after the acknowledgement")
+        added = [_md(d) for d in _list(plan.get("departures")) if isinstance(d, str)]
+        if added:
+            lines.append("**What it adds:**  \n" + "  \n".join(added))
+        st.markdown("  \n".join(lines))
+        st.caption("Approve, and the Case Room runs its plan. Send it back with your reason, and it runs the approved "
+                   "template unchanged.")
+        if _word(plan.get("refused")):
+            st.warning("The last answer given here was not taken: " + _md(plan["refused"]))
+        if view.get("pending"):
+            st.info("An answer was sent. The Case Room is taking it up.")
+            return
+        if not view.get("can_review"):
+            st.caption("The person who started this case reviews its plan.")
+            return
+        reason = st.text_area("Your reason (needed to send the plan back)", max_chars=1000,
+                              key=f"desk_cw_plan_reason_{cid}")
+        approve = st.button("Approve the plan", type="primary", key=f"desk_cw_plan_ok_{cid}")
+        reject = st.button("Send it back: run the template", key=f"desk_cw_plan_no_{cid}")
+    if approve:
+        _review(cid, "approve", reason)
+    elif reject:
+        if str(reason or "").strip():
+            _review(cid, "reject", reason)
+        else:
+            st.error("Please give your reason for sending the plan back.")
+
+
+def _review(cid: str, decision: str, reason) -> None:
+    status, out = _api("POST", _case_path(cid, "/casework/review"),
+                       {"decision": decision, "reason": str(reason or "").strip()})
+    st.session_state.setdefault("desk_cw_views", {}).pop(cid, None)
+    if status == 200:
+        st.session_state.desk_flash = ("ok", "Approved. The Case Room runs its plan now." if decision == "approve"
+                                       else "Sent back with your reason. The Case Room runs the approved template.")
+        st.rerun()
+    else:
+        st.error(_problem(status, "review"))
+
+
+# ---------------------------------------------------------------- a legal reviewer's rulings
+def rulings_section(email: str, tenant_id) -> None:
+    """For a legal reviewer (grc_member): the company's contested points waiting for a ruling, each with what the
+    seat asks and nothing of the case but its reference."""
+    st.subheader("Rulings the Case Room asks for")
+    st.caption("Points of law the Case Room's Bench could not settle on a leaver's exit-dues case. Choose one reading "
+               "of each, with your reason; everything else about the case stays with payroll.")
+    status, got = _api("GET", "/v1/casework/rulings")
+    if status != 200 or not isinstance(got, dict):
+        st.caption("The rulings could not be loaded just now. Please try again in a minute.")
+        return
+    if not _seen_as(got, email, tenant_id):
+        st.warning(SIGN_IN)
+        return
+    items = [r for r in _list(got.get("rulings")) if isinstance(r, dict) and _case_path(r.get("case_id"))]
+    if not items:
+        st.caption("No point waits for a ruling.")
+    for r in items:
+        ruling_card(r, _word(got.get("switch")))
+    if got.get("more") is True:
+        st.caption("Only the first rulings are shown here. Some others are not.")
+
+
+def _reading_lines(c: dict, votes: dict, favourable) -> list[str]:
+    """One candidate reading: what it says, its basis, who reads it so, its quotes, the Bench's samples for it, and
+    whether it is the reading more favourable to the employee."""
+    out = [f"**Reading {_md(c['id'].replace('_', ' '))}:** {_md(c.get('says'))}"]
+    if _word(c.get("basis")):
+        out.append(f"Basis: {_md(c['basis'])}")
+    by = [_md(b) for b in _list(c.get("by")) if isinstance(b, str) and b.strip()]
+    if by:
+        out.append("Read so by: " + "; ".join(by))
+    out += [f"Quoted: {_md(q)}" for q in _list(c.get("quotes")) if isinstance(q, str) and q.strip()]
+    n = votes.get(c["id"])
+    if isinstance(n, int) and not isinstance(n, bool):
+        out.append(f"The Bench's samples that chose it: {n}")
+    if c["id"] == favourable:
+        out.append("This is the reading more favourable to the employee.")
+    return out
+
+
+def ruling_card(r: dict, switch) -> None:
+    """One contested point: the question, each reading with its basis, the Bench's votes and the evidence, and the date
+    to rule by; then one reading chosen, with a reason. The case is shown by its reference alone."""
+    cid, point = r["case_id"], _word(r.get("point")) or ""
+    readings = [c for c in _list(r.get("candidates")) if isinstance(c, dict) and _word(c.get("id"))]
+    votes = r.get("votes") if isinstance(r.get("votes"), dict) else {}
+    with st.container(border=True):
+        lines = [f"**Case reference:** {_ref(r)}", f"**The point:** {_md(point.replace('_', ' '))}",
+                 f"**Rule by:** {_md(r['due_by'])}, the day the gratuity is due" if _word(r.get("due_by"))
+                 else "**Rule by:** no statutory clock waits for this ruling"]
+        if _word(r.get("question")):
+            lines.append(f"**The question:** {_md(r['question'])}")
+        if _word(r.get("basis")):
+            lines.append(f"**It rests on:** {_md(r['basis'])}")
+        st.markdown("  \n".join(lines))
+        for c in readings:
+            st.markdown("  \n".join(_reading_lines(c, votes, r.get("favourable"))))
+        evidence = [e for e in _list(r.get("evidence")) if isinstance(e, dict) and _word(e.get("quote"))]
+        if evidence:
+            st.markdown("**The evidence on the board:**  \n" + "  \n".join(
+                f"{_md(str(e.get('claim') or '').replace('_', ' '))}: {_md(e['quote'])}" for e in evidence))
+        if _word(r.get("refused")):
+            st.warning("The last ruling given here was not taken: " + _md(r["refused"]))
+        if r.get("pending"):
+            st.info("A ruling was sent. The Case Room is taking it up.")
+            return
+        if not r.get("can_rule"):
+            st.caption("Casework is off for your company, so the Case Room takes no ruling now." if switch == "off"
+                       else "This point cannot be ruled on here just now.")
+            return
+        with st.form(f"desk_cw_rule_{cid}"):
+            chosen = st.radio("Your ruling", [c["id"] for c in readings], index=None,
+                              format_func=lambda i: i.replace("_", " "), key=f"desk_cw_reading_{cid}")
+            reason = st.text_area("Your reason", max_chars=1000, key=f"desk_cw_rule_reason_{cid}")
+            go = st.form_submit_button("Rule on this point", type="primary")
+    if go:
+        _rule(cid, point, chosen, reason)
+
+
+def _rule(cid: str, point: str, reading, reason) -> None:
+    reading, reason = _word(reading), str(reason or "").strip()
+    if not reading or not reason:
+        st.error("Please choose one reading and give your reason.")
+        return
+    status, out = _api("POST", _case_path(cid, "/casework/rule"), {"point": point, "reading": reading, "reason": reason})
+    if status == 200:
+        st.session_state.desk_flash = ("ok", "Ruled. The Case Room takes your ruling up now.")
+        st.rerun()
+    else:
+        st.error(_problem(status, "rule"))
+
+
 def routed_half(tenant_id: str, offer: dict) -> None:
     """The routed Desk (workshop lesson 10.4), for an employee while the tenant's desk_route is on or single, in place
     of Tell the Desk. desk_page() draws it before Raise a case, so a reply can open the POSH card or show its draft
@@ -1090,3 +1255,5 @@ def desk_page(user):
         inbox_section(got.get("inbox"), email, roles, tenant_id, _word(got.get("casework")))
     if got.get("more") is True:
         st.caption("Only the latest cases are shown here. Some older ones are not.")
+    if GRC in roles:
+        rulings_section(email, tenant_id)          # a legal reviewer's own list: the payroll queue is not theirs
