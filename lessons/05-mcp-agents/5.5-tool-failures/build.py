@@ -75,10 +75,11 @@ EXCERPTS = {
     "asdata": ("shared/documind_tools.py - a failed request comes back as data; the token is minted before the try",
                block(DT, '    headers = {"Authorization": f"Bearer {_id_token(RAG_API_URL)}"}', n=1) + "\n...\n"
                + block(DT, "    started = time.monotonic()", n=9)),
-    "adapter": ("services/chat/tools.py - the chat adapter: a class checked against the registry, then passed through; a failure reshaped for the model",
+    "adapter": ("services/chat/tools.py - the chat adapter: a class checked against the registry, then passed through; a failure reshaped for the model; a filter that found nothing, told to search again",
                 block(CT, "    check_class(doc_type, tenant_id)", n=1) + "\n...\n"
                 + block(CT, "            doc_type=None if doc_type == \"all\" else doc_type,", n=1) + "\n...\n"
-                + block(CT, "    if \"error\" in answer:", n=6)),
+                + block(CT, "    if \"error\" in answer:", n=6) + "\n...\n"
+                + block(CT, "    if doc_type != \"all\" and not out[\"citations\"]:", n=4)),
     "door": ("services/chat/agent.py - who is asking (401) and whether they may (403)",
              block(AG, "    except iap.IapError as e:", n=4) + "\n...\n" + block(AG, "    if tenant_id is None:", n=2)),
 }
@@ -116,6 +117,7 @@ assert '"pool"' in usage and "filters" not in usage                             
 assert 'doc_type: The class of document to search (policy, statute, guidance, report, transcript, contract, invoice), or all' in ct_src
 assert 'DocType = Literal["all", "policy", "statute", "guidance", "report", "transcript", "contract", "invoice"]' in ct_src
 assert "    check_class(doc_type, tenant_id)" in ct_src and "retrieve.handle_tool_error = True" in ct_src   # step 6: refused before rag-api
+assert '    if doc_type != "all" and not out["citations"]:' in ct_src and '"Search again with doc_type all.")' in ct_src   # step 6: the note
 assert 'doc_type: str = "unknown"' in (KIT / "services/ingest/contracts.py").read_text(encoding="utf-8")
 assert "gcs_uri=msg.gcs_uri, pages=0)" in (KIT / "services/ingest/main.py").read_text(encoding="utf-8")                # a text upload keeps "unknown"
 NO_EMAIL = re.search(r'raise IapError\("(the bearer token carries no verified email)"\)', (KIT / IAP).read_text(encoding="utf-8")).group(1)
@@ -518,8 +520,10 @@ W = {
              "find": "stopped_by turn_deadline on the answer and the row"},
     "doctype": {"label": "the model filters by a class the rows do not carry yet",
                 "layer": "rag-api's retrieval: the filter empties the pool (a class no document is registered as is refused earlier, by the chat tool)",
-                "caller": "HTTP 200, and an answer that the corpus holds nothing", "model": "citations [], answerable false: a normal, empty result",
-                "lists": "tool_calls ['retrieve'], refusals []", "logs": "rag-api's row: pool 0, answerable false; the filter itself is logged nowhere",
+                "caller": "HTTP 200: a cited answer if the model searches again with all, else an answer that the corpus holds nothing",
+                "model": "citations [], answerable false, and the chat tool's note: search again with doc_type all",
+                "lists": "tool_calls ['retrieve', 'retrieve'] when the model searches again, refusals []",
+                "logs": "rag-api's row: pool 0, answerable false; the filter itself is logged nowhere",
                 "waits": "no", "find": "pool 0 on the row beside a question the corpus can answer"},
 }
 UI_JS = r"""var root = document.getElementById('fs'); if (!root) return;
