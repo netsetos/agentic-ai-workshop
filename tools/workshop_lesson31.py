@@ -5,7 +5,7 @@ Function bodies remain authored Python; the common renderer supplies the index.
 """
 import ast
 
-REVIEWED_SOURCE = '77b8143fc03414b24b415247dcdb9fa88ec56b1b'   # the Cohort 2 renumbering: prose, and Module 0 in window 1's two comments
+REVIEWED_SOURCE = '7277054b97dddc272a1b324797d585f81fb07401'   # the demo file's real hash and preamble chunk_hash in windows 22, 35 and 36; section 1's lesson ranges
 
 
 def build_mapping(builder, folder, specification, path, sha, headings, windows):

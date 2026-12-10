@@ -1434,8 +1434,12 @@ class TheWorkerOnTheGraph(_Pinned):
         self.assertEqual((roots[0].attributes["casework.action"], roots[0].attributes["case_room.model_calls"]),
                          ("open", 16))
         allowed = {"case_room.arm", "case_room.step", "case_room.role", "case_room.model_calls", "case_room.inr",
-                   "casework.action"}
+                   "casework.action", "case_room.paused"}
         self.assertTrue(all(set(s.attributes) <= allowed for s in spans))       # no fact, note, figure or name
+        # the delivery ends waiting at the sign-off: the pause is no error, and no span holds an exception (10 December
+        # 2026: a lane's sign-off span was an ERROR whose exception held the statement and its figures)
+        self.assertEqual([s.attributes.get("case_room.paused") for s in spans if s.name == "case_room.sign_off"], [True])
+        self.assertEqual([s.name for s in spans if s.events or s.status.status_code == trace.StatusCode.ERROR], [])
 
     def test_the_tracer_sends_to_cloud_trace_or_is_a_missing_span(self):
         import types

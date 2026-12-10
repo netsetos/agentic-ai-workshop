@@ -147,7 +147,7 @@ import re
 import sys
 import threading
 import warnings
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
@@ -1317,14 +1317,44 @@ def casework_mode(ctx: dict) -> str:
 def span(name: str, arm: str, role: str | None = None):
     """A trace span for one step of a run, or for the whole case (OpenTelemetry's, when installed; nothing otherwise).
     Its attributes are the arm, the step and the role, and later the step's calls and rupees: never a passage, a note,
-    a question or a figure (the report: trace content capture stays off)."""
+    a question or a figure (the report: trace content capture stays off).
+
+    A seat's pause is no error. interrupt() raises LangGraph's GraphInterrupt, whose message is the seat's request:
+    the statement and its figures at the sign-off, the plan at its review, the point and its readings at a ruling.
+    OpenTelemetry would record that exception, message and stack, and mark the span an error (10 December 2026: a
+    lane's sign-off span held the statement). So the span only says case_room.paused; any other exception is recorded
+    as OpenTelemetry records it."""
     try:
         from opentelemetry import trace
     except ImportError:
         return nullcontext(None)
-    return trace.get_tracer("documind.case_room").start_as_current_span(
-        f"case_room.{name}", attributes={"case_room.arm": arm, "case_room.step": name,
-                                         "case_room.role": role or name})
+    return _traced(trace, name, arm, role)
+
+
+@contextmanager
+def _traced(trace, name: str, arm: str, role: str | None):
+    with trace.get_tracer("documind.case_room").start_as_current_span(
+            f"case_room.{name}", attributes={"case_room.arm": arm, "case_room.step": name,
+                                             "case_room.role": role or name},
+            record_exception=False, set_status_on_exception=False) as sp:
+        try:
+            yield sp
+        except BaseException as e:
+            if paused(e):
+                sp.set_attribute("case_room.paused", True)
+            else:
+                sp.record_exception(e)
+                sp.set_status(trace.Status(trace.StatusCode.ERROR, f"{type(e).__name__}: {e}"))
+            raise
+
+
+def paused(e: BaseException) -> bool:
+    """A seat's pause, not a failure: LangGraph's GraphInterrupt, which interrupt() raises."""
+    try:
+        from langgraph.errors import GraphInterrupt
+    except ImportError:
+        return False
+    return isinstance(e, GraphInterrupt)
 
 
 def build(arm: str, checkpointer=None):
