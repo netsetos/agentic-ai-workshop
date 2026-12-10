@@ -38,6 +38,8 @@ Then one model check in a clean context (the draft, the fact sheet and the clock
 findings, never a blocking one. It names a slot of the draft and a floor entry, labelled below_floor, or unverified for
 a claim it cannot check from what it holds; it never labels a claim refuted, and code reads any other label as
 unverified. Code writes every finding's words; the model writes only names.
+The words name the floor entry by its own sentence and its section (ff_floor.FLOOR's "what", then basis()), so a signer
+reads which rule is at stake.
 
 OFFLINE. bench_reply() and advocate_reply() are the scripted model's replies, deterministic per case: a Bench sample
 votes the reading the kit's code acts on, and the Advocate's model check finds nothing. A case's faults
@@ -675,10 +677,12 @@ def model_check(board: dict, ask) -> list[dict]:
             continue
         seen.add((slot, floor, label))
         where = "the statement" if slot == "statement" else f"{slot} of the draft"
-        cite = f" ({ff_floor.basis(floor)})" if floor else ""
-        text = (f"the Advocate's model check reads {where} as below the floor{cite}: a person checks it before signing"
+        # The rule by its own words, not its section alone (10 December 2026): a signer read "could not check ...
+        # (Code on Wages, 2019, s.18(1))" as a check that failed, not as the employee's side asking about a deduction.
+        rule = f' under "{ff_floor.FLOOR[floor]["what"].rstrip(".")}" ({ff_floor.basis(floor)})' if floor else ""
+        text = (f"the Advocate's model check reads {where} as below the floor{rule}: a person checks it before signing"
                 if label == "below_floor" else
-                f"the Advocate's model check could not check {where} against the facts and the clocks{cite}: "
+                f"the Advocate's model check could not check {where} against the facts and the clocks{rule}: "
                 f"unverified, not refuted")
         out.append(_advisory(len(out) + 1, label, slot, floor, text))
     return out

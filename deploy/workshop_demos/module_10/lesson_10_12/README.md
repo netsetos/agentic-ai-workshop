@@ -312,7 +312,7 @@ Expected shape, not a promised result:
 
 ```text
 blocking  advocate:deductions_cap_fifty_per_cent -> payroll_approver: the proposed deductions (deduction for damage) come to more than half of the final wages (Rs 36,387): s.18(3) allows at most Rs 18,193 of deductions in a wage period
-advisory  advocate:model:1 -> payroll_approver: the Advocate's model check could not check clock:wages_due of the draft against the facts and the clocks (Code on Wages, 2019, s.17(2)): unverified, not refuted
+advisory  advocate:model:1 -> payroll_approver: the Advocate's model check could not check clock:wages_due of the draft against the facts and the clocks under "The wages of an employee who resigns, or is removed, dismissed or retrenched, are paid within two working days of the resignation, removal, dismissal or retrenchment" (Code on Wages, 2019, s.17(2)): unverified, not refuted
 sign-off: approve by payroll2@acme.example, acknowledging ['advocate:deductions_cap_fifty_per_cent']: accepted
 unacknowledged: awaiting_sign_off: approve stays disabled until every blocking finding is acknowledged: advocate:deductions_cap_fifty_per_cent
 four eyes: approve by payroll1@acme.example: the person who opened the case cannot sign it: a second person signs
@@ -745,6 +745,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_10.12_Case_Room_WIX.html`. All 80 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `f03a727fbf080e636710065a54c63558e976dc9d`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_10.12_Case_Room_WIX.html`. All 80 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `2f025565d8cd7d4b458ffb54e78fe501e44457cb`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.
