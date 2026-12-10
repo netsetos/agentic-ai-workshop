@@ -25,6 +25,7 @@ by the route's own rules). No network, no Streamlit, no credential.
       fakes answer with the routes' own fields.
 """
 import ast
+import importlib.util
 import json
 import re
 import secrets
@@ -256,7 +257,7 @@ class Service:
 
     def __init__(self, roles=("employee",), inbox=(), mine=(), list_status=200, offer_status=200, gate=None,
                  more=False, tenant="acme", queues=QCFG, desk_gate="on", desk_route="off", seen_as=ME, gate_model="none",
-                 casework=None, cw_view=None):
+                 casework=None, cw_view=None, rulings=(), ruling_switch="on"):
         self.roles, self.inbox, self.mine, self.gate, self.more = list(roles), list(inbox), list(mine), gate, more
         self.gate_model = gate_model            # "none" for a rule's reply; the model check's model when it found it
         self.list_status, self.offer_status, self.tenant, self.queues = list_status, offer_status, tenant, queues
@@ -265,8 +266,15 @@ class Service:
         self.opened_by_then, self.ic_roles, self.chat_reply = False, None, None
         self.desk_replies = []
         # The Case Room's routes (services/chat/casework_desk.py): the switch GET /v1/cases names, the view GET
-        # /v1/cases/{id}/casework answers, and the statuses its two POSTs answer, in turn.
+        # /v1/cases/{id}/casework answers, the rulings GET /v1/casework/rulings lists for a legal reviewer, and the
+        # statuses its POSTs answer, in turn.
         self.casework, self.cw_view, self.cw_status, self.cw_posted = casework, cw_view, [], []
+        self.rulings, self.ruling_switch, self.rulings_status = list(rulings), ruling_switch, 200
+
+    def rulings_list(self) -> dict:
+        """services/chat/casework_desk.rulings()'s answer, in its fields."""
+        return {"email": self.seen_as, "tenant": self.tenant, "switch": self.ruling_switch, "rulings": self.rulings,
+                "more": False}
 
     def desk_answer(self, body, **kw) -> dict:
         """services/chat/desk.desk_turn's answer, in its fields: by default a handbook section with one citation."""
@@ -306,13 +314,22 @@ class Service:
                 return self.list_status, ({"detail": "the company's case queues could not be read"} if self.list_status else None)
             return 200, {"email": self.seen_as, "tenant": self.tenant, "roles": self.roles, "inbox": self.inbox,
                          "mine": self.mine, "more": self.more, "casework": self.casework}
-        cw = re.fullmatch(r"/v1/cases/([0-9a-f]{32})/casework(/sign)?", path)
+        if (method, path) == ("GET", "/v1/casework/rulings"):
+            if "grc_member" not in self.roles:
+                return 403, {"detail": "the Case Room's rulings are its legal reviewers', the company's grc_members"}
+            if self.rulings_status != 200:
+                return self.rulings_status, None
+            return 200, self.rulings_list()
+        cw = re.fullmatch(r"/v1/cases/([0-9a-f]{32})/casework(/sign|/review|/rule)?", path)
         if cw and method == "GET":
             return (200, self.cw_view) if self.cw_view is not None else (404, {"detail": "no such case"})
         if cw:
-            self.cw_posted.append(("sign" if cw.group(2) else "start", cw.group(1), body))
+            step = (cw.group(2) or "/start")[1:]
+            self.cw_posted.append((step, cw.group(1), body))
             status = self.cw_status.pop(0) if self.cw_status else 200
-            return status, ({"detail": "the Case Room already carries this case"} if status != 200 else self.cw_view)
+            if status != 200:
+                return status, {"detail": "the Case Room already carries this case"}
+            return status, self.rulings_list() if step == "rule" else self.cw_view
         if (method, path) == ("POST", "/v1/chat"):
             if self.chat_reply:
                 return self.chat_reply
@@ -434,12 +451,34 @@ CW_FACTS = {"event": "resignation", "ack_date": "2026-10-05", "last_working_day"
             "monthly_wage": 52000, "service_years": 7, "service_months": 8, "fixed_term": False, "leave_balance": 50}
 
 
-def cw_view(email=ME, opened_by=OPENER, seat=SEAT, pending=False, can_sign=True, **kw) -> dict:
+def cw_view(email=ME, opened_by=OPENER, seat=SEAT, pending=False, can_sign=True, plan=None, can_review=False,
+            **kw) -> dict:
     out = {"case_id": "c" * 32, "email": email, "tenant": "acme", "switch": "on", "started": True,
            "opened_by": opened_by, "opened_by_you": opened_by == email, "facts": CW_FACTS, "can_start": False,
-           "seat": seat, "pending": pending, "can_sign": can_sign}
+           "seat": seat, "plan": plan, "pending": pending, "can_sign": can_sign, "can_review": can_review}
     out.update(kw)
     return out
+
+
+# The plan review, as view() shows it, and a contested point, as rulings() lists it (commands/case_room.py's shapes).
+PLAN = {"asks": "a plan that departs from the approved template", "decisions": ["approve", "reject"],
+        "due_by": "2026-10-06",
+        "departures": ["an Archivist query: which handbook version was in force on 2026-10-05 [see](https://evil.example)"],
+        "refused": None}
+GRC = "grc1@example.com"
+RULING = {"case_id": "d" * 32, "asks": "a contested point the Bench escalated", "decisions": ["decide"],
+          "due_by": "2027-01-03", "point": "gratuity_deemed_fifth_year",
+          "question": "With four completed years and most of a fifth, is gratuity payable on this resignation?",
+          "candidates": [{"id": "deemed", "says": "Payable: s.54(B) deems the fifth year. ![x](https://evil.example/i.png)",
+                          "floor": ["gratuity_deemed_year"], "basis": "Code on Social Security, 2020, s.54(B)(a)",
+                          "by": ["Kerala High Court, as secondary sources report it"], "quotes": []},
+                         {"id": "five_completed", "says": "Not payable: s.53(1) asks five years of continuous service.",
+                          "floor": ["gratuity_five_years"], "basis": "Code on Social Security, 2020, s.53(1)", "by": [],
+                          "quotes": ["Gratuity shall be payable to an employee on the termination of his employment"]}],
+          "favourable": "deemed", "votes": {"deemed": 0, "five_completed": 2},
+          "evidence": [{"claim": "gratuity_rate", "quote": "For every completed year of service or part thereof"}],
+          "basis": "Code on Social Security, 2020, s.54(B)(a), with s.53(1)", "refused": None, "pending": False,
+          "can_rule": True}
 
 
 # ---------------------------------------------------------------- the tests
@@ -499,6 +538,12 @@ class CopiesOfTheKit(unittest.TestCase):
         self.assertEqual(set(self.ns["FACTS"]), set(ff_case.CONFIRMED) | {"ack_date", "term_expired"})
         self.assertEqual(set(self.ns["FLAGS"]), {k for k, (kind, _) in ff_case.FACTS.items() if kind is bool})
         self.assertIn(self.ns["PAYROLL"], desk_law.QUEUES["payroll"]["status"])
+        # Who rules on a contested point: the legal reviewer's role in the seats' contracts, which reads no payroll case.
+        spec = importlib.util.spec_from_file_location("case_seats_under_test", KIT / "commands" / "case_seats.py")
+        seats = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(seats)
+        self.assertEqual((self.ns["GRC"],), seats.SEATS["legal_reviewer"]["roles"])
+        self.assertNotIn(self.ns["GRC"], desk_law.QUEUES["payroll"]["read"] + desk_law.QUEUES["payroll"]["status"])
         door = ROUTES.read_text(encoding="utf-8")
         self.assertIn(f"QUESTION_MAX = {self.ns['QUESTION_MAX']}", door)
         self.assertIn('"brain": "desk_gate", "model": meter.model', door, "the reply the page recognises as the door's")
@@ -527,6 +572,19 @@ class CopiesOfTheKit(unittest.TestCase):
         facts = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "CaseworkFacts")
         taken = {n.target.id for n in facts.body if isinstance(n, ast.AnnAssign)}
         self.assertEqual(taken, set(load(FakeSt(), Http(Service()))["FACTS"]))       # the page asks what the route takes
+        # The plan review as view() shows it, the rulings list and each ruling as rulings() returns them, and the
+        # bodies the review and the ruling take.
+        def constant(name):
+            node = next(n for n in cw.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == name)
+            return ast.literal_eval(node.value)
+        self.assertEqual(set(constant("PLAN_SHOWN")) | {"refused"}, set(PLAN))
+        self.assertEqual({"case_id", *constant("RULING_SHOWN"), "refused", "pending", "can_rule"}, set(RULING))
+        node = next(n for n in cw.body if isinstance(n, ast.FunctionDef) and n.name == "rulings")
+        ret = [n for n in ast.walk(node) if isinstance(n, ast.Return) and isinstance(n.value, ast.Dict)][-1]
+        self.assertEqual([k.value for k in ret.value.keys], list(Service(roles=["grc_member"]).rulings_list()))
+        for model, sent in (("CaseworkReview", {"decision", "reason"}), ("CaseworkRule", {"point", "reading", "reason"})):
+            body = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == model)
+            self.assertEqual({n.target.id for n in body.body if isinstance(n, ast.AnnAssign)}, sent, model)
 
 
 class Identity(unittest.TestCase):
@@ -812,6 +870,138 @@ class TheCaseRoomsSteps(unittest.TestCase):
         self.assertIn("**The Case Room:** Waiting for a second payroll person to sign", st.text())
         self.assertEqual([c for c in http.calls if "/casework" in c[1]], [])
         self.assertNotIn("Full and final settlement statement", st.text())
+
+    def plan_case(self):
+        return self.exit_case(casework={**TheCaseRoom.VIEW, "stage": "awaiting_plan_review", "step": "plan_review"})
+
+    def test_the_plan_review_for_the_person_who_started_it(self):
+        case = self.plan_case()
+        cid = case["case_id"]
+        svc = Service(roles=["payroll"], inbox=[case], casework="on",
+                      cw_view=cw_view(opened_by=ME, seat=None, can_sign=False, plan=PLAN, can_review=True))
+        st, http, ns, _ = page(svc)
+        text = st.text()
+        for shown in ("**The Case Room's plan departs from the approved template**", f"**Started by:** {ME} (you)",
+                      "**Review by:** 2026-10-06, the first working day after the acknowledgement",
+                      "**What it adds:**", PLAN["departures"][0]):
+            self.assertIn(shown, text)
+        self.assertNotIn("](", "\n".join(st.kinds("markdown")))                # the plan's words stay text
+        self.assertNotIn("Approve and sign", st.kinds("button"))               # not the sign-off's card
+        self.assertEqual([c[:2] for c in http.calls if "/casework" in c[1]], [("GET", f"/v1/cases/{cid}/casework")])
+        approve, reject = (f"desk_cw_plan_ok_{cid}", "Approve the plan"), (f"desk_cw_plan_no_{cid}",
+                                                                          "Send it back: run the template")
+        st, *_ = page(svc, pressed={approve})
+        self.assertEqual(svc.cw_posted, [("review", cid, {"decision": "approve", "reason": ""})])
+        self.assertIn("Approved. The Case Room runs its plan now.", st.text(everything=True))
+        svc.cw_posted.clear()
+        st, *_ = page(svc, pressed={reject})                                    # no reason: told, nothing sent
+        self.assertEqual((st.kinds("error"), svc.cw_posted), (["Please give your reason for sending the plan back."], []))
+        st, *_ = page(svc, answers={"Your reason (needed to send the plan back)": " the template will do "},
+                      pressed={reject})
+        self.assertEqual(svc.cw_posted, [("review", cid, {"decision": "reject", "reason": "the template will do"})])
+        self.assertIn("Sent back with your reason. The Case Room runs the approved template.", st.text(everything=True))
+        svc.cw_posted.clear()
+        svc.cw_status = [403]
+        st, _, ns, _ = page(svc, pressed={approve})
+        self.assertEqual(st.kinds("error"), [ns["IN_PLACE"][("review", 403)]])
+
+    def test_who_sees_what_at_the_plan_review(self):
+        case = self.plan_case()
+        reads = "The person who started this case reviews its plan."
+        for held, view, said, kind in (
+                (["payroll"], cw_view(seat=None, can_sign=False, plan=PLAN), reads, "caption"),
+                (["people_ops"], cw_view(seat=None, can_sign=False, plan=PLAN), reads, "caption"),
+                (["payroll"], cw_view(opened_by=ME, seat=None, can_sign=False, plan=PLAN, pending=True),
+                 "An answer was sent. The Case Room is taking it up.", "info")):
+            st, *_ = page(Service(roles=held, inbox=[case], casework="on", cw_view=view))
+            self.assertIn(said, st.kinds(kind), held)
+            self.assertNotIn("Approve the plan", st.kinds("button"))
+            self.assertIn("**Started by:** payroll1@example.com" if view["opened_by"] == OPENER else "(you)", st.text())
+        refused = cw_view(opened_by=ME, seat=None, can_sign=False, plan={**PLAN, "refused": "a rejection gives its reason"},
+                          can_review=True)
+        st, *_ = page(Service(roles=["payroll"], inbox=[case], casework="on", cw_view=refused))
+        self.assertIn("The last answer given here was not taken: a rejection gives its reason", st.text())
+        # The leaver sees the stage line alone: no call for the plan.
+        st, http, *_ = page(Service(roles=["employee"], mine=[{**case, "requester": ME}], cw_view=refused))
+        self.assertIn("**The Case Room:** Waiting for the person who opened it to review the Case Room's plan", st.text())
+        self.assertEqual([c for c in http.calls if "/casework" in c[1]], [])
+        self.assertNotIn("Archivist", st.text())
+
+
+class TheRulings(unittest.TestCase):
+    """A legal reviewer's own list (services/chat/casework_desk.rulings()): the contested points waiting for a ruling,
+    each with what the legal reviewer's seat asks and the case by its reference alone; one reading and a reason, sent
+    as the signed-in person. The payroll queue stays the payroll queue's."""
+    FORM = (f"desk_cw_rule_{RULING['case_id']}", "Rule on this point")
+
+    def test_a_legal_reviewer_reads_the_points_waiting_for_a_ruling(self):
+        st, http, ns, _ = page(Service(roles=["employee", "grc_member"], rulings=[RULING]))
+        self.assertIn("Rulings the Case Room asks for", st.kinds("subheader"))
+        self.assertEqual([c[:2] for c in http.calls],
+                         [("GET", "/v1/cases/offer"), ("GET", "/v1/cases"), ("GET", "/v1/casework/rulings")])
+        text = st.text()
+        for shown in ("**Case reference:** DDDDDDDD", "**The point:** gratuity deemed fifth year",
+                      "**Rule by:** 2027-01-03, the day the gratuity is due", f"**The question:** {RULING['question']}",
+                      f"**It rests on:** {RULING['basis']}", "**Reading deemed:** Payable: s.54(B) deems the fifth year.",
+                      "Basis: Code on Social Security, 2020, s.53(1)", "Read so by: Kerala High Court",
+                      "Quoted: Gratuity shall be payable to an employee", "The Bench's samples that chose it: 2",
+                      "This is the reading more favourable to the employee.",
+                      "gratuity rate: For every completed year of service"):
+            self.assertIn(shown, text)
+        self.assertNotIn("](", "\n".join(st.kinds("markdown")))        # a reading's words stay text: no image, no link
+        self.assertIn(self.FORM[0], st.kinds("form"))
+        self.assertEqual(st.options["Your ruling"], ["deemed", "five completed"])
+        self.assertIsNone(st.values["Your ruling"])                     # no reading is chosen for them
+
+    def test_a_ruling_sends_the_point_the_reading_and_the_reason_never_who(self):
+        svc = Service(roles=["grc_member"], rulings=[RULING])
+        st, *_ = page(svc, answers={"Your ruling": "deemed", "Your reason": " the fifth year is deemed "},
+                      pressed={self.FORM})
+        self.assertEqual(svc.cw_posted, [("rule", RULING["case_id"], {"point": "gratuity_deemed_fifth_year",
+                                                                     "reading": "deemed",
+                                                                     "reason": "the fifth year is deemed"})])
+        self.assertIn("Ruled. The Case Room takes your ruling up now.", st.text(everything=True))
+        for answers in ({"Your reason": "a reason"}, {"Your ruling": "deemed", "Your reason": "  "}):
+            svc = Service(roles=["grc_member"], rulings=[RULING])       # no reading, or no reason: told, nothing sent
+            st, *_ = page(svc, answers=answers, pressed={self.FORM})
+            self.assertEqual((st.kinds("error"), svc.cw_posted), (["Please choose one reading and give your reason."], []))
+        for status in (403, 404, 409, 422):                            # the service refuses: the page's own sentence
+            svc = Service(roles=["grc_member"], rulings=[RULING])
+            svc.cw_status = [status]
+            st, _, ns, _ = page(svc, answers={"Your ruling": "deemed", "Your reason": "a reason"}, pressed={self.FORM})
+            self.assertEqual(st.kinds("error"), [ns["IN_PLACE"][("rule", status)]])
+
+    def test_when_a_point_cannot_be_ruled_on_here(self):
+        for ruling, switch, said, kind in (
+                ({**RULING, "pending": True, "can_rule": False}, "on", "A ruling was sent. The Case Room is taking it up.",
+                 "info"),
+                ({**RULING, "can_rule": False}, "off", "Casework is off for your company, so the Case Room takes no "
+                                                       "ruling now.", "caption")):
+            st, *_ = page(Service(roles=["grc_member"], rulings=[ruling], ruling_switch=switch))
+            self.assertIn(said, st.kinds(kind))
+            self.assertNotIn(self.FORM[0], st.kinds("form"))
+        st, *_ = page(Service(roles=["grc_member"], rulings=[{**RULING, "refused": "a legal decision gives its reason"}]))
+        self.assertIn("The last ruling given here was not taken: a legal decision gives its reason", st.text())
+        st, *_ = page(Service(roles=["grc_member"], rulings=[{**RULING, "due_by": None}]))
+        self.assertIn("**Rule by:** no statutory clock waits for this ruling", st.text())
+        st, *_ = page(Service(roles=["grc_member"]))
+        self.assertIn("No point waits for a ruling.", st.kinds("caption"))
+        svc = Service(roles=["grc_member"])
+        svc.rulings_status = 503
+        st, *_ = page(svc)
+        self.assertIn("The rulings could not be loaded just now. Please try again in a minute.", st.kinds("caption"))
+
+    def test_only_a_legal_reviewer_and_only_their_own(self):
+        svc = Service(roles=["grc_member"], rulings=[RULING])          # a list the service gave for someone else
+        svc.rulings_list = lambda: {"email": "ui-sa@x.example", "tenant": "acme", "switch": "on", "rulings": [RULING],
+                                    "more": False}
+        st, *_ = page(svc)
+        self.assertIn("sign-in (IAP)", st.kinds("warning")[0])
+        self.assertNotIn(RULING["question"], st.text())
+        for held in (["payroll"], ["people_ops"], ["employee"], ["payroll", "people_ops"]):
+            st, http, *_ = page(Service(roles=held, rulings=[RULING]))
+            self.assertNotIn("Rulings the Case Room asks for", st.kinds("subheader"), held)
+            self.assertEqual([c for c in http.calls if "rulings" in c[1]], [])
 
 
 class Moves(unittest.TestCase):
