@@ -39,6 +39,15 @@ shared/spotlight.py's RULE first in the result. It fences after the numbering st
 ledger, and fences a copy: the ledger, which the answer's citations and the UI's pills come from, keeps the clean
 quote.
 
+THE CLASSES (10 December 2026, the uplift plan's B15). retrieve's doc_type is one of DocType: all, or a class of
+shared/doc_types.CLASSES, never a free string. A class no document of the tenant is registered as (the doc_type
+registry, tenants/{tenant}/doc_types, read at most once a minute) is refused before rag-api is asked, as an error
+result that names the classes the tenant's documents are registered as and says to search with doc_type all. Before,
+the filter went to rag-api, which emptied the pool and answered like a corpus that holds nothing (workshop lesson
+5.5). The registry is approximate: an object takes its class at ingest only when its pin matches, so a registered
+class can still find rows labelled unknown until they are relabelled. The local profile has no registry and refuses
+nothing; shared/documind_tools.retrieve stays permissive for its own callers.
+
 Verified 2026-09-04 against langchain 1.4.0 / langchain-google-genai 4.4.0; the ToolRuntime
 wiring against langgraph 1.2.11 / langchain-core 1.5.6 on 2026-09-05.
 """
@@ -48,6 +57,7 @@ import contextvars
 import logging
 import threading
 import time
+from typing import Literal
 
 from langchain_core.tools import ToolException, tool
 
@@ -60,10 +70,15 @@ except ImportError:                                   # a bare langgraph install
 # shared/ lands beside this service - see the Dockerfile. Lesson 8.7 is the argument for why
 # this import exists at all: one retrieval implementation, adapted per brain, never re-written.
 from shared import documind_tools, spotlight
+from shared import doc_types                          # the classes a document may be registered as (THE CLASSES)
 
 import limits                                         # services/chat/limits.py: the turn's Meter and its timed calls
 
 logger = logging.getLogger("documind.chat.tools")
+
+# The doc_type a model may pass (THE CLASSES, above): all, or a class of shared/doc_types.CLASSES, written out so that
+# LangChain and ADK both declare it as an enum. commands/tests/test_doc_type_contract.py holds the two equal.
+DocType = Literal["all", "policy", "statute", "guidance", "report", "transcript", "contract", "invoice"]
 
 # Tools that must never be reachable from a model turn. GuardMiddleware in agent.py imports this
 # set and refuses these names before dispatch; keeping it beside the tools makes an omission
@@ -104,13 +119,13 @@ def _number(citations: list, ledger: list) -> None:
 
 
 @tool
-def retrieve(query: str, doc_type: str = "all", top_k: int = 5,
+def retrieve(query: str, doc_type: DocType = "all", top_k: int = 5,
              runtime: ToolRuntime = None) -> dict:
     """Retrieve grounded passages from DocuMind's corpus.
 
     Args:
         query: The question, in natural language
-        doc_type: Filter by type (policy, contract, invoice, form, research_paper, all)
+        doc_type: The class of document to search (policy, statute, guidance, report, transcript, contract, invoice), or all
         top_k: How many passages to return
     """
     # runtime is INJECTED by the framework and absent from the schema the model reads (see the
@@ -134,6 +149,7 @@ def search(query: str, doc_type: str = "all", top_k: int = 5, *, tenant_id: str 
     # filter and reshapes the response for the chat API's contract. What it does NOT do is talk
     # to rag-api itself - that is documind_tools.retrieve's job, and there is exactly one of it
     # (and it is also where DOCUMIND_PROFILE=local turns into a Chroma read, gap G3).
+    check_class(doc_type, tenant_id)        # a class the tenant's documents are not registered as: an error result
     started = time.monotonic()
     try:
         answer = documind_tools.retrieve(
@@ -195,6 +211,7 @@ def calculate_processing_cost(total_pages: int, num_documents: int = 1,
 
 
 calculate_processing_cost.handle_tool_error = True
+retrieve.handle_tool_error = True                   # check_class()'s refusal: an error result the model reads
 TOOLS = [retrieve, calculate_processing_cost]
 
 
@@ -214,7 +231,7 @@ def for_adk() -> list:
     """The same two tools for ADK, as plain functions (workshop lesson 5.7). FunctionTool declares a
     function's own signature, so these name only what the model may choose; the tenant, the assertion,
     the brain and the ledger arrive through REQUEST, and an argument the model invents is dropped."""
-    def retrieve(query: str, doc_type: str = "all", top_k: int = 5) -> dict:
+    def retrieve(query: str, doc_type: DocType = "all", top_k: int = 5) -> dict:
         ctx = REQUEST.get()
         return search(**_checked(TOOLS[0], query=query, doc_type=doc_type, top_k=top_k),
                       tenant_id=ctx.get("tenant_id", ""), assertion=ctx.get("assertion", ""),
@@ -229,3 +246,56 @@ def for_adk() -> list:
     for fn, twin in zip(fns, TOOLS):
         fn.__doc__ = twin.func.__doc__          # one docstring per tool, whichever framework reads it
     return fns
+
+
+# ---------------------------------------------------------------------------- THE CLASSES: the registry check (B15)
+REGISTRY_TTL_S = 60.0           # a tenant's registered classes, read at most once a minute per process
+_REGISTERED: dict[str, tuple[float, frozenset]] = {}
+_REGISTRY_LOCK = threading.Lock()
+_DB = None
+
+
+def _read_classes(tenant_id: str) -> frozenset:
+    """One read of the tenant's doc_type registry (shared/doc_types.read_registry): the classes its entries hold."""
+    global _DB
+    if _DB is None:
+        from google.cloud import firestore      # lazily: the local profile and the offline tests never read it
+        _DB = firestore.Client()
+    return frozenset(row.get("doc_type") for row in doc_types.read_registry(_DB, tenant_id).values()
+                     if row.get("doc_type") in doc_types.CLASSES)
+
+
+def registered_classes(tenant_id: str) -> frozenset | None:
+    """The classes the tenant's documents are registered as, cached for REGISTRY_TTL_S. None when there is nothing to
+    read (the local profile) or the read failed: the filter then goes to rag-api as it did before."""
+    if documind_tools.PROFILE == "local":
+        return None
+    now = time.monotonic()
+    with _REGISTRY_LOCK:
+        hit = _REGISTERED.get(tenant_id)
+        if hit is not None and now - hit[0] < REGISTRY_TTL_S:
+            return hit[1]
+    try:
+        held = _read_classes(tenant_id)
+    except Exception as exc:  # noqa: BLE001 - a registry that cannot be read refuses nothing
+        logger.warning("the doc_type registry of %s could not be read: %s", tenant_id, exc)
+        return None
+    with _REGISTRY_LOCK:
+        _REGISTERED[tenant_id] = (now, held)
+    return held
+
+
+def check_class(doc_type: str, tenant_id: str) -> None:
+    """A class no document of the tenant is registered as is refused before rag-api is asked: a ToolException, which
+    every brain hands the model as an error result, naming the classes the tenant's documents are registered as and
+    the way on, doc_type all. all reads nothing."""
+    if doc_type == "all":
+        return
+    held = registered_classes(tenant_id)
+    if held is None or doc_type in held:
+        return
+    named = ", ".join(c for c in doc_types.CLASSES if c in held)
+    raise ToolException(f"doc_type {doc_type!r}: none of your organisation's documents is registered as {doc_type}. "
+                        + (f"The classes your organisation's documents are registered as: {named}. " if held
+                           else "Your organisation's documents are not registered as any class yet. ")
+                        + "Search with doc_type all.")

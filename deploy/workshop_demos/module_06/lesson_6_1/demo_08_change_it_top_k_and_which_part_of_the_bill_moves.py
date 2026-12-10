@@ -62,15 +62,15 @@ def step_02_offline_the_two_records_side_by_side(session):
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
     Observe: TOP_K unset   TOP_K=3
     system prompt                212       212
-    tool declarations            480       480
+    tool declarations            546       546
     thread so far                  0         0
     question                      30        30
     the model's calls             21        21
     tool results                 761       435   moved
     rag-api, inside            1,957     1,095   moved: 5 chunks packed, then 3
-    the model calls, Rs       0.2370    0.1955
+    the model calls, Rs       0.2454    0.2039
     rag-api, Rs               0.2648    0.1549
-    the turn, Rs              0.5018    0.3504
+    the turn, Rs              0.5103    0.3588
     """
     import json, os, warnings
     warnings.filterwarnings("ignore", category=UserWarning)

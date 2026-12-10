@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_5.7_Adapters_WIX.html`, reviewed at blob `7b788e47fb381194f1e5727a02e66f3807706416`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_5.7_Adapters_WIX.html`, reviewed at blob `96afc51316940c518d409c2bd1f831bcad945bef`. Learners read that page on the course site; this guide keeps its prose.
 
 The chat service can answer with four brains, and all four reach the same `retrieve()`. What differs is the adapter between each framework and that one tool. It decides what the model is shown, what is filled in behind its back, what the model reads back and what happens when a call fails. It also decides where the conversation is kept and what gets counted. You put the LangChain adapter beside the ADK adapter offline, on the kit's own code. You also see the turn's limits from lesson 5.5 wired into each harness its own way. Then you ask one question through all four brains on your lane and read the four cost lines that rag-api's rows and the chat rows give together. Last, you take each agent's loop apart, call by call.
 
@@ -112,7 +112,7 @@ The LangGraph brain uses the same `tools.py` as the LangChain brain, so its sche
 
 #### Do it: side by side
 
-Both models were shown the same three arguments: LangChain's declaration in 481 characters, ADK's in 635, because each framework writes declarations its own way. The `raw` line is what `for_adk()` replaces: seven arguments, two of them required, in 3,420 characters, carried by every model call. Both requests reached rag-api for acme, with no assertion header. The ADK model's globex and "anything" went nowhere: `for_adk()`'s `retrieve` has no argument for them, so ADK dropped them, and the tenant came from `REQUEST`. Both models read the same three keys, and the one citation carried `n` 1, the number the answer cites it by.
+Both models were shown the same three arguments: LangChain's declaration in 599 characters, ADK's in 769, because each framework writes declarations its own way. The `raw` line is what `for_adk()` replaces: seven arguments, two of them required, in 3,420 characters, carried by every model call. Both requests reached rag-api for acme, with no assertion header. The ADK model's globex and "anything" went nowhere: `for_adk()`'s `retrieve` has no argument for them, so ADK dropped them, and the tenant came from `REQUEST`. Both models read the same three keys, and the one citation carried `n` 1, the number the answer cites it by.
 
 Then the four failures. Both brains turned all four into error results, which the model read, and `refusals` named each one. In ADK, `for_adk()` checked the arguments with the `@tool`'s own schema, so the wrong type was refused by the rule LangChain applies. `tool_failed` turned that refusal, the unknown tier and the unknown name into error results, and `mark_error` marked ADK's own answer to the missing argument, which comes with no status. The words differ, because each framework writes its own; the contract is the same. Anything else still ends the turn in every brain, the token mint from lesson 5.5 among it: `tool_failed` passes on only a name ADK does not hold and a `ToolException`.
 
@@ -158,7 +158,7 @@ The chat row adds up a turn's model calls. The cell takes one turn apart. It bui
 
 #### Do it
 
-Each agent brain made two model calls: one to ask for `retrieve`, one to answer from what came back. The second call carries everything the first did, plus the tool result, so it is the larger. The ADK brain's calls are still larger than LangChain's, though both show the same arguments and read the same result. ADK declares the same tools in more characters, 635 against 481 for `retrieve`, and adds a line of its own to the system instruction. Your run can show a third reason: the ADK brain sets no thinking level, and the LangChain brains set it to low.
+Each agent brain made two model calls: one to ask for `retrieve`, one to answer from what came back. The second call carries everything the first did, plus the tool result, so it is the larger. The ADK brain's calls are still larger than LangChain's, though both show the same arguments and read the same result. ADK declares the same tools in more characters, 769 against 599 for `retrieve`, and adds a line of its own to the system instruction. Your run can show a third reason: the ADK brain sets no thinking level, and the LangChain brains set it to low.
 
 The Meter's totals are the calls added up, in each brain, whichever seam it was charged at. Each agent brain costs its retrieval plus its own loop, and the direct brain costs its retrieval alone. The loop is the price of the harness, and it is paid on every turn.
 

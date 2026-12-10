@@ -299,14 +299,14 @@
     {
       "lesson": "5.1",
       "title": "Understand tool contracts and the direct agent loop",
-      "source_sha": "9abad409dcccc34daf6650ea28d882e0b674dc4a",
+      "source_sha": "07d4f517848931c89651cb47d3180d103c5430af",
       "source_kind": "main_html",
       "demos": 10
     },
     {
       "lesson": "5.2",
       "title": "Expose, discover and invoke MCP tools",
-      "source_sha": "c8d94db34e2bd24045e0c60768c637d37f426c68",
+      "source_sha": "17d3e02c729804536469d6ab2fd2d8fa3c5df15c",
       "source_kind": "main_html",
       "demos": 8
     },
@@ -327,7 +327,7 @@
     {
       "lesson": "5.5",
       "title": "Diagnose tool arguments, access failures and timeouts",
-      "source_sha": "231353ae70fcc3a72fa7234c1a540311a4f88b3e",
+      "source_sha": "e63cf68e7430c7183ce59542048f4c468d18b083",
       "source_kind": "main_html",
       "demos": 7
     },
@@ -341,7 +341,7 @@
     {
       "lesson": "5.7",
       "title": "Compare the LangChain and ADK adapters",
-      "source_sha": "7b788e47fb381194f1e5727a02e66f3807706416",
+      "source_sha": "96afc51316940c518d409c2bd1f831bcad945bef",
       "source_kind": "main_html",
       "demos": 7
     },
@@ -355,7 +355,7 @@
     {
       "lesson": "6.1",
       "title": "Assemble the context: what rides every model call",
-      "source_sha": "272457217222d6e81f3450e0a57382c64f84b1d3",
+      "source_sha": "a8612d35695e6a98b39e2c555cbbe0a4aa341706",
       "source_kind": "main_html",
       "demos": 8
     },

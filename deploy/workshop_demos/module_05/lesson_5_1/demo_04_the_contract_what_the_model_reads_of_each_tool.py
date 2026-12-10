@@ -35,7 +35,7 @@ def step_01_the_contract_what_the_model_reads_of_each(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: retrieve(query: str, doc_type: str = 'all', top_k: int = 5)    hidden: runtime
+    Observe: retrieve(query: str, doc_type: Literal['all', 'policy', 'statute', 'guidance', 'report', 'transcript', 'contract', 'invoice'] = 'all', top_k: int = 5)    hidden: runtime
           Retrieve grounded passages from DocuMind's corpus.
       calculate_processing_cost(total_pages: int, num_documents: int = 1, processing_type: str = 'standard')
           Estimate document processing cost in USD and INR.
@@ -43,11 +43,14 @@ def step_01_the_contract_what_the_model_reads_of_each(session):
     """
     import ast
     src = open("services/chat/tools.py", encoding="utf-8").read()
+    alias = {n.targets[0].id: ast.unparse(n.value) for n in ast.parse(src).body
+             if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and "Literal[" in ast.unparse(n.value)}
     for fn in ast.parse(src).body:
         if isinstance(fn, ast.FunctionDef) and any(getattr(d, "id", "") == "tool" for d in fn.decorator_list):
             a = fn.args.args
             dflt = [None] * (len(a) - len(fn.args.defaults)) + fn.args.defaults
-            shown = [f"{x.arg}: {ast.unparse(x.annotation)}" + (f" = {ast.unparse(v)}" if v is not None else "") for x, v in zip(a, dflt) if x.arg != "runtime"]
+            shown = [f"{x.arg}: {alias.get(ast.unparse(x.annotation), ast.unparse(x.annotation))}" + (f" = {ast.unparse(v)}" if v is not None else "")
+                     for x, v in zip(a, dflt) if x.arg != "runtime"]
             hidden = [x.arg for x in a if x.arg == "runtime"]
             print(f"  {fn.name}({', '.join(shown)})" + (f"    hidden: {hidden[0]}" if hidden else ""))
             print(f"      {ast.get_docstring(fn).splitlines()[0]}")

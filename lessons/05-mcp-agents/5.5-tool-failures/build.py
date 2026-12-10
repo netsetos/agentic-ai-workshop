@@ -75,8 +75,9 @@ EXCERPTS = {
     "asdata": ("shared/documind_tools.py - a failed request comes back as data; the token is minted before the try",
                block(DT, '    headers = {"Authorization": f"Bearer {_id_token(RAG_API_URL)}"}', n=1) + "\n...\n"
                + block(DT, "    started = time.monotonic()", n=9)),
-    "adapter": ("services/chat/tools.py - the chat adapter: doc_type passed through, a failure reshaped for the model",
-                block(CT, "            doc_type=None if doc_type == \"all\" else doc_type,", n=1) + "\n...\n"
+    "adapter": ("services/chat/tools.py - the chat adapter: a class checked against the registry, then passed through; a failure reshaped for the model",
+                block(CT, "    check_class(doc_type, tenant_id)", n=1) + "\n...\n"
+                + block(CT, "            doc_type=None if doc_type == \"all\" else doc_type,", n=1) + "\n...\n"
                 + block(CT, "    if \"error\" in answer:", n=6)),
     "door": ("services/chat/agent.py - who is asking (401) and whether they may (403)",
              block(AG, "    except iap.IapError as e:", n=4) + "\n...\n" + block(AG, "    if tenant_id is None:", n=2)),
@@ -112,7 +113,9 @@ assert "rag-api still bills it" in lim_src and '"max_llm_calls": MAX_LLM_CALLS' 
 assert PEER_CAP == 12 and not re.search(r"budget|deadline|_INR\b", peer_src, re.I), PEER_CAP                      # model calls only
 usage = re.search(r"def usage_row\(.*?\n    return \{(.*?)\n\n\n", main_src, re.S).group(1)
 assert '"pool"' in usage and "filters" not in usage                                                                  # the row keeps no filter
-assert 'doc_type: Filter by type (policy, contract, invoice, form, research_paper, all)' in ct_src
+assert 'doc_type: The class of document to search (policy, statute, guidance, report, transcript, contract, invoice), or all' in ct_src
+assert 'DocType = Literal["all", "policy", "statute", "guidance", "report", "transcript", "contract", "invoice"]' in ct_src
+assert "    check_class(doc_type, tenant_id)" in ct_src and "retrieve.handle_tool_error = True" in ct_src   # step 6: refused before rag-api
 assert 'doc_type: str = "unknown"' in (KIT / "services/ingest/contracts.py").read_text(encoding="utf-8")
 assert "gcs_uri=msg.gcs_uri, pages=0)" in (KIT / "services/ingest/main.py").read_text(encoding="utf-8")                # a text upload keeps "unknown"
 NO_EMAIL = re.search(r'raise IapError\("(the bearer token carries no verified email)"\)', (KIT / IAP).read_text(encoding="utf-8")).group(1)
@@ -513,7 +516,8 @@ W = {
              "lists": "stopped_by turn_deadline", "logs": "the chat row: stopped_by turn_deadline",
              "waits": f"up to min({LIMS['model_timeout_s']:g} s, time left / {LIMS['model_attempts']}) an attempt, {LIMS['model_attempts']} attempts",
              "find": "stopped_by turn_deadline on the answer and the row"},
-    "doctype": {"label": "the model filters by a doc_type the corpus does not stamp", "layer": "rag-api's retrieval: the filter empties the pool",
+    "doctype": {"label": "the model filters by a class the rows do not carry yet",
+                "layer": "rag-api's retrieval: the filter empties the pool (a class no document is registered as is refused earlier, by the chat tool)",
                 "caller": "HTTP 200, and an answer that the corpus holds nothing", "model": "citations [], answerable false: a normal, empty result",
                 "lists": "tool_calls ['retrieve'], refusals []", "logs": "rag-api's row: pool 0, answerable false; the filter itself is logged nowhere",
                 "waits": "no", "find": "pool 0 on the row beside a question the corpus can answer"},

@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_6.1_Context_Architecture_WIX.html`, reviewed at blob `272457217222d6e81f3450e0a57382c64f84b1d3`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_6.1_Context_Architecture_WIX.html`, reviewed at blob `a8612d35695e6a98b39e2c555cbbe0a4aa341706`. Learners read that page on the course site; this guide keeps its prose.
 
 A model keeps nothing between calls. Each time a chat brain calls Gemini it sends the whole context again: the system prompt, the tool declarations, the thread so far and the question, and from the second call on the model's own calls and what the tools gave back. This lesson takes one turn apart, source by source, on each of DocuMind's five brains, and prices every source in rupees. Then it moves one setting, TOP_K, to see which part of the bill moves with it. You run it offline first, for Rs 0, then on your lane, where the model's own counter counts each source.
 
@@ -56,9 +56,9 @@ Pick a brain, a TOP_K and a turn. Each bar is one model call, split by source an
 
 Computed when this page was built: the kit's own command, `context_sources.py --offline --json`, run 16 times on the kit you clone, once for each brain, TOP_K and turn the buttons offer. The brain, its adapter, its tools and its limits ran as they run on your lane. A script answered at the google-genai boundary in the model's place, and the search was the Rs 0 lane's, over the kit's own corpus. Every count is an estimate, a quarter of the characters each part carries (rag-api's own estimator), so the sources add up exactly; on your lane the model's own counter counts them (step 6). The rupees are list price on those estimates. Offline, nothing is billed.
 
-The fixed price of asking. On a fresh turn, the LangGraph brain's first call is 361 tokens, and 346 of them (96%) are the system prompt and the tool declarations; the question is 15. The second call carries all of that again, plus the model's own call (21 tokens) and the search's result: 1,143 tokens, 67% of them tool results. Over the turn the declarations cost Rs 0.0612, 16 times what the question costs, because they are longer and ride both calls. On the statute desk, the prompt and its 4 declarations are 98% of call 1.
+The fixed price of asking. On a fresh turn, the LangGraph brain's first call is 394 tokens, and 379 of them (96%) are the system prompt and the tool declarations; the question is 15. The second call carries all of that again, plus the model's own call (21 tokens) and the search's result: 1,176 tokens, 65% of them tool results. Over the turn the declarations cost Rs 0.0696, 18 times what the question costs, because they are longer and ride both calls. On the statute desk, the prompt and its 4 declarations are 98% of call 1.
 
-The search holds the biggest call. Inside the search, rag-api's own prompt is 1,957 tokens: its system prompt 105, the 5 chunks it packed 1,834, the question 18. That is more than both of the chat model's calls together, 1,504. The turn costs Rs 0.5018: Rs 0.2370 for the chat model's two calls and Rs 0.2648 for rag-api's answer. The direct brain pays the second alone, Rs 0.2648. The Desk pays no rag-api call at all, but its tool results are whole passages: 1,939 tokens, and Rs 0.5147 for the turn.
+The search holds the biggest call. Inside the search, rag-api's own prompt is 1,957 tokens: its system prompt 105, the 5 chunks it packed 1,834, the question 18. That is more than both of the chat model's calls together, 1,570. The turn costs Rs 0.5103: Rs 0.2454 for the chat model's two calls and Rs 0.2648 for rag-api's answer. The direct brain pays the second alone, Rs 0.2648. The Desk pays no rag-api call at all, but its tool results are whole passages: 1,939 tokens, and Rs 0.5147 for the turn.
 
 TOP_K, offline. Set TOP_K to 3 and two things shrink. rag-api packs three chunks instead of five, 1,095 tokens in. The tool results drop from 761 to 435 tokens. The system prompt, the declarations and the question do not move. Offline, the search returns all of the top_k passages, as if rag-api had cited every one. On your lane it returns only the citations rag-api's answer chose, so there TOP_K mostly moves the grey bar, not the orange one. Step 8 measures the difference. The Desk's passages move on both.
 
@@ -144,9 +144,9 @@ The kit's command reads each call where the adapter hands it to google-genai, sp
 
 The same without make: `bash commands/graph-venv.sh commands/context_sources.py --offline --brain langgraph`. The first run makes `~/graph-venv` if it is missing and installs the chat image's pins into it; pip's notices may print before the output.
 
-The header names what rides every call: a system prompt of 426 characters, the brain's own, and two declarations, each with its `parameters`. Model call 1 is 361 tokens: the system prompt 106, the declarations 240 and the question 15, and nothing else yet. It asked for `retrieve`. Under it is the search: top_k 5, 5 citations back in 2,004 characters, and inside it rag-api's own call, 1,957 tokens in.
+The header names what rides every call: a system prompt of 426 characters, the brain's own, and two declarations, each with its `parameters`. Model call 1 is 394 tokens: the system prompt 106, the declarations 273 and the question 15, and nothing else yet. It asked for `retrieve`. Under it is the search: top_k 5, 5 citations back in 2,004 characters, and inside it rag-api's own call, 1,957 tokens in.
 
-Model call 2 is 1,143 tokens: the same three sources again, the model's call (21) and the tool results (761). The residual is 0 on both calls, because offline the script's input is the sum of its parts. Then comes the turn by source: each source's tokens over both calls, its rupees, and how it rode, `106 in each of 2 calls` for the system prompt and `from call 2 on` for the results. The model calls cost Rs 0.2370, and the line says the turn's Meter charged the same: the command prices each call as `limits.py` does. rag-api's answer adds Rs 0.2648, estimated. The turn is Rs 0.5018 at list price, and offline nothing is billed.
+Model call 2 is 1,176 tokens: the same three sources again, the model's call (21) and the tool results (761). The residual is 0 on both calls, because offline the script's input is the sum of its parts. Then comes the turn by source: each source's tokens over both calls, its rupees, and how it rode, `106 in each of 2 calls` for the system prompt and `from call 2 on` for the results. The model calls cost Rs 0.2454, and the line says the turn's Meter charged the same: the command prices each call as `limits.py` does. rag-api's answer adds Rs 0.2648, estimated. The turn is Rs 0.5103 at list price, and offline nothing is billed.
 
 The kit holds this for every brain. Its test reads every captured call and checks that each content has one source and that the sources add up to what the call was sent. CI's chat-pins step runs the file on every push, and the file has 25 tests in all.
 
@@ -184,7 +184,7 @@ The Desk searches the classes `statute` and `guidance`, and a row on your lane i
 
 Read the five outputs side by side, a source at a time.
 
-The fixed parts. The system prompt and the declarations count the same on every call of a turn, and the same for langchain and langgraph. ADK's are larger: its system prompt carries the framework's line, and its declarations are JSON Schema with titles and defaults. Offline the estimate put ADK's at 120 and 341 tokens to LangChain's 106 and 240. Your counts are the model's own.
+The fixed parts. The system prompt and the declarations count the same on every call of a turn, and the same for langchain and langgraph. ADK's are larger: its system prompt carries the framework's line, and its declarations are JSON Schema with titles and defaults. Offline the estimate put ADK's at 120 and 375 tokens to LangChain's 106 and 273. Your counts are the model's own.
 
 The tool results. On the chat brains they are the clauses rag-api's answer cited, a short quote each unless the answer cited a source only in its prose, so they usually weigh less than offline, where every passage came back with up to 500 characters. On the Desk, when its search finds passages, they come back whole, and they are the largest source of any call that carries them.
 
@@ -210,7 +210,7 @@ On your lane, a chat brain's search is rag-api's `/v1/query`. rag-api packs top_
 
 `make context-sources` prints its breakdown; with `JSON=1` it prints the turn as one record instead, the command's `--json`. Write one record with TOP_K unset and one with TOP_K 3, then compare them source by source.
 
-Offline, exactly the two lines the kit's test pins moved: the tool results, from 761 tokens to 435, and rag-api's own prompt. The search's citations went from 2,004 characters to 1,087. The turn went from Rs 0.5018 to Rs 0.3504: Rs 0.2370 to Rs 0.1955 for the model calls, and Rs 0.2648 to Rs 0.1549 for rag-api.
+Offline, exactly the two lines the kit's test pins moved: the tool results, from 761 tokens to 435, and rag-api's own prompt. The search's citations went from 2,004 characters to 1,087. The turn went from Rs 0.5103 to Rs 0.3588: Rs 0.2454 to Rs 0.2039 for the model calls, and Rs 0.2648 to Rs 0.1549 for rag-api.
 
 #### Do it: on your lane, a chat brain and the Desk
 
@@ -234,7 +234,7 @@ Three turns on one local thread, the third one measured: the earlier turns ride 
 
 #### Do it: offline
 
-The thread is 1,451 tokens on each call, 80% of call 1's 1,812. Over the turn it is 2,902 tokens and Rs 0.3700, more than everything else the two calls carried together. Every other source is the fresh turn's, token for token. The two earlier turns cost Rs 1.0857 on their own (4 model calls and 2 searches), and this one Rs 0.8718. TOP_K reaches the earlier turns' searches too: with TOP_K 3 the same thread is 909 tokens, as the widget in step 1 shows.
+The thread is 1,451 tokens on each call, 79% of call 1's 1,845. Over the turn it is 2,902 tokens and Rs 0.3700, more than everything else the two calls carried together. Every other source is the fresh turn's, token for token. The two earlier turns cost Rs 1.1025 on their own (4 model calls and 2 searches), and this one Rs 0.8803. TOP_K reaches the earlier turns' searches too: with TOP_K 3 the same thread is 909 tokens, as the widget in step 1 shows.
 
 #### Do it: on your lane
 

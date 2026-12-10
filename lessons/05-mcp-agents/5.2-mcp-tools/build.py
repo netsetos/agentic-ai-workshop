@@ -114,7 +114,10 @@ NO_CLASS = [t for t in LISTED if t not in doc_types.CLASSES]
 UNLISTED = [c for c in doc_types.CLASSES if c not in LISTED]
 assert NO_CLASS == ["form", "research_paper"] and UNLISTED == ["transcript"], (NO_CLASS, UNLISTED)   # the page names all three
 assert not HELD & set(NO_CLASS), HELD                         # no seeded, relabelled or worker-written row can carry either
-assert "doc_type: Filter by type (policy, contract, invoice, form, research_paper, all)" in (KIT / "services/chat/tools.py").read_text(encoding="utf-8")
+CT_SRC = (KIT / "services/chat/tools.py").read_text(encoding="utf-8")   # the chat service's retrieve: the registry's classes (B15)
+assert 'DocType = Literal["all", "policy", "statute", "guidance", "report", "transcript", "contract", "invoice"]' in CT_SRC
+assert ast.literal_eval(re.search(r"^DocType = Literal\[(.*)\]$", CT_SRC, re.M).group(1)) == ("all", *doc_types.CLASSES)
+assert "    check_class(doc_type, tenant_id)" in CT_SRC                       # a class no document is registered as: refused
 WORDS = {6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
 # step 1's Invoke paragraph: one tools/call runs one tool, and the server numbers no citation (the chat service's ledger,
 # tools._number, is not in it)

@@ -159,7 +159,8 @@ from shared import documind_tools as shared_tools  # noqa: E402
 SCHEMAS = {}
 for t in chat_tools.TOOLS:
     s = t.tool_call_schema.model_json_schema()
-    SCHEMAS[t.name] = {"params": [[k, v.get("type"), v.get("default", None), k in s.get("required", [])] for k, v in s["properties"].items()],
+    SCHEMAS[t.name] = {"params": [[k, v.get("type"), v.get("default", None), k in s.get("required", []), v.get("enum")]
+                                  for k, v in s["properties"].items()],
                        "doc": t.description.strip().splitlines()[0]}
 assert "runtime" not in json.dumps(SCHEMAS) and "tenant" not in json.dumps(SCHEMAS)
 COST = chat_tools.calculate_processing_cost.invoke({"total_pages": 283, "processing_type": "priority"})
@@ -210,11 +211,14 @@ assert d["tool_calls"] == ["retrieve"] and seen["tenant_id"] == "acme" and seen[
 # ------------------------------------------------------------------ the cells
 CONTRACT_PY = """import ast
 src = open("services/chat/tools.py", encoding="utf-8").read()
+alias = {n.targets[0].id: ast.unparse(n.value) for n in ast.parse(src).body
+         if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and "Literal[" in ast.unparse(n.value)}
 for fn in ast.parse(src).body:
     if isinstance(fn, ast.FunctionDef) and any(getattr(d, "id", "") == "tool" for d in fn.decorator_list):
         a = fn.args.args
         dflt = [None] * (len(a) - len(fn.args.defaults)) + fn.args.defaults
-        shown = [f"{x.arg}: {ast.unparse(x.annotation)}" + (f" = {ast.unparse(v)}" if v is not None else "") for x, v in zip(a, dflt) if x.arg != "runtime"]
+        shown = [f"{x.arg}: {alias.get(ast.unparse(x.annotation), ast.unparse(x.annotation))}" + (f" = {ast.unparse(v)}" if v is not None else "")
+                 for x, v in zip(a, dflt) if x.arg != "runtime"]
         hidden = [x.arg for x in a if x.arg == "runtime"]
         print(f"  {fn.name}({', '.join(shown)})" + (f"    hidden: {hidden[0]}" if hidden else ""))
         print(f"      {ast.get_docstring(fn).splitlines()[0]}")
@@ -434,7 +438,8 @@ PYT = {"string": "str", "integer": "int"}
 for name, sch in SCHEMAS.items():                    # the printed contract equals LangChain's own model-facing schema
     line = next(l for l in OUT["contract"].splitlines() if l.strip().startswith(name + "("))
     shown = line.split("(", 1)[1].split(")", 1)[0]
-    assert shown == ", ".join(f"{p}: {PYT[typ]}" + ("" if req else f" = {default!r}") for p, typ, default, req in sch["params"]), (name, shown, sch)
+    assert shown == ", ".join(f"{p}: " + (f"Literal[{', '.join(map(repr, enum))}]" if enum else PYT[typ]) + ("" if req else f" = {default!r}")
+                              for p, typ, default, req, enum in sch["params"]), (name, shown, sch)
 assert OUT["contract"].count("hidden: runtime") == 1
 assert OUT["contract"].rstrip("\n").endswith(f"  'express' refused: {TIER}"), OUT["contract"]     # as the chat tool refuses it
 
@@ -695,7 +700,7 @@ UI_JS = r"""var root = document.getElementById('turn'); if (!root) return;
   function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]; }); }
   function schema(){
     return Object.keys(D.schemas).map(function(n){ var s = D.schemas[n];
-      return n + '(' + s.params.map(function(p){ return p[0] + ': ' + p[1] + (p[3] ? '' : ' = ' + JSON.stringify(p[2])); }).join(', ') + ')\n    ' + s.doc; }).join('\n'); }
+      return n + '(' + s.params.map(function(p){ return p[0] + ': ' + (p[4] ? p[4].join(' | ') : p[1]) + (p[3] ? '' : ' = ' + JSON.stringify(p[2])); }).join(', ') + ')\n    ' + s.doc; }).join('\n'); }
   function render(){
     var k = $('tu-b').value + '|' + $('tu-q').value, st = D.steps[k], a = D.answers[k], agent = $('tu-b').value !== 'direct';
     $('tu-schema').textContent = agent ? schema() : 'the direct brain shows the model no tools: it calls retrieve() itself, once';

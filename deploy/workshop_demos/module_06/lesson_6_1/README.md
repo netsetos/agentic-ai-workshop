@@ -80,42 +80,42 @@ question: After how many years of continuous service is gratuity payable?
   sent with every call: a system prompt of 426 characters, the brain's own
   and 2 tool declarations (retrieve, calculate_processing_cost), each with its parameters
 
-model call 1 of 2 (gemini-3.6-flash): in 361, out 21: Rs 0.0594
-  system prompt           106   29.4%
-  tool declarations       240   66.5%
+model call 1 of 2 (gemini-3.6-flash): in 394, out 21: Rs 0.0636
+  system prompt           106   26.9%
+  tool declarations       273   69.3%
   thread so far             0  
-  question                 15    4.2%
+  question                 15    3.8%
   the model's calls         0  
   tool results              0  
   residual                  0           offline the script's input is the sum of its parts
   -> retrieve(query="After how many years of continuous service is gratuity payable?")
      search: top_k 5; 5 citations back, 2,004 characters
      inside it, rag-api's own call (estimated: generator.py's prompt): system 105, 5 chunks 1,834, question 18; in 1,957, out 24: Rs 0.2648
-model call 2 of 2 (gemini-3.6-flash): in 1,143, out 50: Rs 0.1776
-  system prompt           106    9.3%
-  tool declarations       240   21.0%
+model call 2 of 2 (gemini-3.6-flash): in 1,176, out 50: Rs 0.1818
+  system prompt           106    9.0%
+  tool declarations       273   23.2%
   thread so far             0  
   question                 15    1.3%
   the model's calls        21    1.8%
-  tool results            761   66.6%
+  tool results            761   64.7%
   residual                  0           offline the script's input is the sum of its parts
   -> no tool: the answer
 
 the turn by source: 2 model calls; the system prompt, the declarations, the thread and the question go with every one
                        tokens        Rs
   system prompt           212    0.0270  106 in each of 2 calls
-  tool declarations       480    0.0612  240 in each of 2 calls
+  tool declarations       546    0.0696  273 in each of 2 calls
   thread so far             0    0.0000
   question                 30    0.0038  15 in each of 2 calls
   the model's calls        21    0.0027  from call 2 on
   tool results            761    0.0970  from call 2 on
   residual                  0    0.0000
-  input                 1,504    0.1918
+  input                 1,570    0.2002
   cached                    0    0.0000  a cached token bills at a tenth of the input price
   output                   71    0.0453  thinking included
-  the model calls                0.2370  the turn's Meter (limits.py) charged Rs 0.2370 for 2 calls
+  the model calls                0.2454  the turn's Meter (limits.py) charged Rs 0.2454 for 2 calls
   rag-api, inside                0.2648  1 answer of its own, estimated; the Meter charged Rs 0.2648
-  the turn                       0.5018  at list price (shared/prices.py, USD_INR 85); offline, nothing is billed
+  the turn                       0.5103  at list price (shared/prices.py, USD_INR 85); offline, nothing is billed
 
 answer: (offline, scripted) The first passage says: "Payment of Gratuity.- (1) Gratuity shall be payable to an employee on the termination of his employmen...
 ```
@@ -176,15 +176,15 @@ Expected shape, not a promised result:
 ```text
 TOP_K unset   TOP_K=3
 system prompt                212       212
-tool declarations            480       480
+tool declarations            546       546
 thread so far                  0         0
 question                      30        30
 the model's calls             21        21
 tool results                 761       435   moved
 rag-api, inside            1,957     1,095   moved: 5 chunks packed, then 3
-the model calls, Rs       0.2370    0.1955
+the model calls, Rs       0.2454    0.2039
 rag-api, Rs               0.2648    0.1549
-the turn, Rs              0.5018    0.3504
+the turn, Rs              0.5103    0.3588
 ```
 
 **`step_03_on_your_lane_a_chat_brain_and_the_desk(session)` — Change it: TOP_K, and which part of the bill moves / Do it: on your lane, a chat brain and the Desk**
@@ -232,12 +232,12 @@ context sources: one turn on brain langchain, tenant acme, turn 3 of one thread,
 question: After how many years of continuous service is gratuity payable?
   sent with every call: a system prompt of 426 characters, the brain's own
   and 2 tool declarations (retrieve, calculate_processing_cost), each with its parameters
-  the 2 earlier turns, not measured: 4 model calls and 2 searches, Rs 1.0857
+  the 2 earlier turns, not measured: 4 model calls and 2 searches, Rs 1.1025
 
-model call 1 of 2 (gemini-3.6-flash): in 1,812, out 21: Rs 0.2444
-  system prompt           106    5.8%
-  tool declarations       240   13.2%
-  thread so far         1,451   80.1%
+model call 1 of 2 (gemini-3.6-flash): in 1,845, out 21: Rs 0.2486
+  system prompt           106    5.7%
+  tool declarations       273   14.8%
+  thread so far         1,451   78.6%
   question                 15    0.8%
   the model's calls         0  
   tool results              0  
@@ -245,31 +245,31 @@ model call 1 of 2 (gemini-3.6-flash): in 1,812, out 21: Rs 0.2444
   -> retrieve(query="After how many years of continuous service is gratuity payable?")
      search: top_k 5; 5 citations back, 2,004 characters
      inside it, rag-api's own call (estimated: generator.py's prompt): system 105, 5 chunks 1,834, question 18; in 1,957, out 24: Rs 0.2648
-model call 2 of 2 (gemini-3.6-flash): in 2,594, out 50: Rs 0.3626
-  system prompt           106    4.1%
-  tool declarations       240    9.3%
-  thread so far         1,451   55.9%
+model call 2 of 2 (gemini-3.6-flash): in 2,627, out 50: Rs 0.3668
+  system prompt           106    4.0%
+  tool declarations       273   10.4%
+  thread so far         1,451   55.2%
   question                 15    0.6%
   the model's calls        21    0.8%
-  tool results            761   29.3%
+  tool results            761   29.0%
   residual                  0           offline the script's input is the sum of its parts
   -> no tool: the answer
 
 the turn by source: 2 model calls; the system prompt, the declarations, the thread and the question go with every one
                        tokens        Rs
   system prompt           212    0.0270  106 in each of 2 calls
-  tool declarations       480    0.0612  240 in each of 2 calls
+  tool declarations       546    0.0696  273 in each of 2 calls
   thread so far         2,902    0.3700  1,451 in each of 2 calls
   question                 30    0.0038  15 in each of 2 calls
   the model's calls        21    0.0027  from call 2 on
   tool results            761    0.0970  from call 2 on
   residual                  0    0.0000
-  input                 4,406    0.5618
+  input                 4,472    0.5702
   cached                    0    0.0000  a cached token bills at a tenth of the input price
   output                   71    0.0453  thinking included
-  the model calls                0.6070  the turn's Meter (limits.py) charged Rs 0.6070 for 2 calls
+  the model calls                0.6154  the turn's Meter (limits.py) charged Rs 0.6154 for 2 calls
   rag-api, inside                0.2648  1 answer of its own, estimated; the Meter charged Rs 0.2648
-  the turn                       0.8718  at list price (shared/prices.py, USD_INR 85); offline, nothing is billed
+  the turn                       0.8803  at list price (shared/prices.py, USD_INR 85); offline, nothing is billed
 
 answer: (offline, scripted) The first passage says: "Payment of Gratuity.- (1) Gratuity shall be payable to an employee on the termination of his employmen...
 ```
@@ -304,6 +304,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_6.1_Context_Architecture_WIX.html`. All 49 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `272457217222d6e81f3450e0a57382c64f84b1d3`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_6.1_Context_Architecture_WIX.html`. All 49 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `a8612d35695e6a98b39e2c555cbbe0a4aa341706`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

@@ -2,9 +2,10 @@
 
 Each turn reports its own tool calls, refusals and numbered citations; the three agent brains bind one tool list,
 and no declaration a model reads names the tenant, the assertion or the brain; one error contract holds in all three
-(an unknown or blocked name, a bad, wrong-typed or missing argument and an unknown tier are error results and count
-as refusals, a failed search is data, anything else fails the turn); the UI draws an agent's citations and escapes
-its text.
+(an unknown or blocked name, a bad, wrong-typed or missing argument, an unknown tier and a doc_type the tenant's
+documents are not registered as are error results and count as refusals, a failed search is data, anything else fails
+the turn); the UI draws an agent's citations and escapes its text. TheDocTypeContract holds retrieve's doc_type to
+shared/doc_types.CLASSES and its registry check (the uplift plan's B15).
 
     python -m unittest commands/tests/test_chat_brains.py -v          # from deploy/
 
@@ -27,6 +28,7 @@ import types
 import unittest
 import warnings
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from unittest.mock import patch
 
 KIT = Path(__file__).resolve().parents[2]
 BRAINS_SRC = (KIT / "services/chat/brains.py").read_text(encoding="utf-8")
@@ -162,6 +164,7 @@ class BrainsAgree(unittest.TestCase):
         cls.dt, cls.brains, cls.tools = dt, brains, tools
         cls.seen = seen = []
         cls.down = down = []                    # non-empty: the stand-in rag-api answers 500
+        cls.filters = filters = []              # each request's filters, as rag-api received them
 
         class Api(BaseHTTPRequestHandler):
             def log_message(self, *a):
@@ -170,6 +173,7 @@ class BrainsAgree(unittest.TestCase):
             def do_POST(self):
                 req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 seen.append((req["tenant_id"], req.get("brain"), self.headers.get(dt.ASSERTION_HEADER)))
+                filters.append(req.get("filters"))
                 q = req["query"]
                 body = {"answer": "rag-api's own answer", "answerable": True, "confidence": "high",
                         "citations": [{"chunk_id": f"acme:{q}#{k}", "source_uri": "gs://b/acme/x.pdf", "page": k + 1,
@@ -306,6 +310,24 @@ class BrainsAgree(unittest.TestCase):
                 self.assertEqual(out["refusals"], [tool] if refused else [], (key, name))
                 self.assertEqual(out["tool_calls"], [tool], (key, name))
 
+    def test_a_class_the_tenant_does_not_hold_is_an_error_result_in_every_brain(self):
+        """The uplift plan's B15 (10 December 2026): the refusal reaches the model as an error result, and rag-api is
+        never asked; a held class reaches rag-api as its filter; a value that is no class at all the schema refuses."""
+        self.tools._REGISTERED.clear()
+        with patch.object(self.tools, "_read_classes", lambda tenant: frozenset({"policy"})), \
+                patch.object(self.dt, "PROFILE", "gcp"):
+            for name in AGENTS:
+                asked = len(self.seen)
+                (out,) = self.run_turns(name, [[("retrieve", {"query": "g", "doc_type": "invoice"})]], "unheld-" + name)
+                self.assertEqual((out["tool_calls"], out["refusals"], out["citations"]),
+                                 (["retrieve"], ["retrieve"], []), name)
+                self.assertEqual(len(self.seen), asked, name)                  # refused before rag-api was asked
+                (out,) = self.run_turns(name, [[("retrieve", {"query": "g", "doc_type": "policy"})]], "held-" + name)
+                self.assertEqual((out["refusals"], self.filters[-1]), ([], {"doc_type": "policy"}), name)
+                (out,) = self.run_turns(name, [[("retrieve", {"query": "g", "doc_type": "form"})]], "noclass-" + name)
+                self.assertEqual(out["refusals"], ["retrieve"], name)
+        self.tools._REGISTERED.clear()
+
     def test_a_missing_argument_is_an_error_result_in_every_brain(self):
         for tool in ("calculate_processing_cost", "retrieve"):
             for name in AGENTS:
@@ -340,6 +362,85 @@ class BrainsAgree(unittest.TestCase):
         read = [p.function_response.response for c in m.sent[-1].contents for p in c.parts or [] if p.function_response]
         self.assertEqual(sorted(read[0]), ["answerable", "citations", "confidence"])          # no rag-api answer
         self.assertEqual([c["n"] for c in read[0]["citations"]], [1, 2, 3])                   # the n to cite by
+
+
+@unittest.skipUnless(FRAMEWORKS or REQUIRE, "needs the chat image's pins: pip install -r services/chat/requirements.txt")
+class TheDocTypeContract(unittest.TestCase):
+    """retrieve's doc_type (the uplift plan's B15, 10 December 2026): all or a class of shared/doc_types.CLASSES, and
+    a class no document of the tenant is registered as refused before rag-api is asked."""
+
+    @classmethod
+    def setUpClass(cls):
+        warnings.filterwarnings("ignore")
+        sys.path[:0] = [str(KIT), str(KIT / "services/chat")]
+        import tools
+        from shared import doc_types
+        cls.tools = tools
+        cls.contract = ["all", *doc_types.CLASSES]
+
+    def setUp(self):
+        self.tools._REGISTERED.clear()
+        self.reads = []
+        self.held = frozenset({"policy", "statute"})
+
+        def read(tenant_id):
+            self.reads.append(tenant_id)
+            if isinstance(self.held, Exception):
+                raise self.held
+            return self.held
+        for p in (patch.object(self.tools, "_read_classes", read),
+                  patch.object(self.tools.documind_tools, "PROFILE", "gcp"),
+                  patch.object(self.tools.logger, "warning", lambda *a: None)):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_langchain_and_adk_declare_the_same_enum(self):
+        from google.adk.tools import FunctionTool
+        from langchain_core.utils.function_calling import convert_to_openai_tool
+        lc = convert_to_openai_tool(self.tools.retrieve)["function"]["parameters"]["properties"]["doc_type"]
+        self.assertEqual((lc["enum"], lc.get("default")), (self.contract, "all"))
+        adk = FunctionTool(self.tools.for_adk()[0])._get_declaration().model_dump(mode="json", exclude_none=True)
+        props = (adk.get("parameters") or adk["parameters_json_schema"])["properties"]
+        self.assertEqual(props["doc_type"]["enum"], self.contract)
+
+    def test_an_unheld_class_is_refused_with_the_tenants_classes_named(self):
+        from langchain_core.tools import ToolException
+        with self.assertRaises(ToolException) as e:
+            self.tools.check_class("invoice", "acme")
+        self.assertEqual(str(e.exception),
+                         "doc_type 'invoice': none of your organisation's documents is registered as invoice. The "
+                         "classes your organisation's documents are registered as: policy, statute. Search with "
+                         "doc_type all.")
+        self.tools.check_class("policy", "acme")                   # a held class goes on to rag-api
+        self.assertEqual(self.reads, ["acme"])                      # once a minute: the second check used the cache
+
+    def test_a_tenant_with_no_class_registered_is_told_so(self):
+        from langchain_core.tools import ToolException
+        self.held = frozenset()
+        with self.assertRaises(ToolException) as e:
+            self.tools.check_class("policy", "acme")
+        self.assertIn("not registered as any class yet. Search with doc_type all.", str(e.exception))
+
+    def test_all_the_local_profile_and_an_unreadable_registry_refuse_nothing(self):
+        self.tools.check_class("all", "acme")
+        self.assertEqual(self.reads, [])                            # all reads nothing
+        with patch.object(self.tools.documind_tools, "PROFILE", "local"):
+            self.tools.check_class("invoice", "acme")
+        self.assertEqual(self.reads, [])                            # the local lane has no registry
+        self.held = RuntimeError("Firestore is unavailable")
+        self.tools.check_class("invoice", "acme")                  # the filter goes to rag-api as before
+        self.assertEqual(self.reads, ["acme"])
+
+    def test_the_cache_holds_a_minute_per_tenant(self):
+        clock = [1000.0]
+        with patch.object(self.tools.time, "monotonic", lambda: clock[0]):
+            self.tools.check_class("policy", "acme")
+            clock[0] += self.tools.REGISTRY_TTL_S - 1
+            self.tools.check_class("statute", "acme")
+            self.tools.check_class("policy", "zeta")
+            clock[0] += 2
+            self.tools.check_class("policy", "acme")
+        self.assertEqual(self.reads, ["acme", "zeta", "acme"])
 
 
 if __name__ == "__main__":
