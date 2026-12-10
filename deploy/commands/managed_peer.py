@@ -95,7 +95,7 @@ MIN_INSTANCES, MAX_INSTANCES = 0, 1         # facts 3 and 4: no instance kept wa
 PEER_MAX_LLM_CALLS = 12                     # the peer's cap (the lesson plan's decision 14: on, at 12)
 QUESTION = smoke_agent.DEFAULT_QUESTION     # make smoke-agent's question, with its expected answer pattern
 OTHER_TENANT = "For tenant {tenant}: {question}"        # make smoke-agent's check 4 asks zeta this way
-REFUSAL_WORDS = ("roster", "not on", "refus", "cannot", "not a member", "no access")   # the same check's words
+REFUSAL_WORDS = ("roster", "not on", "refus", "cannot", "not a member", "no access", "not authori")   # the same check's words
 OTHER_USER = "another-user"                 # the user id sessions reads a session as, which ADK must refuse
 RESERVED_ENV = frozenset({"GOOGLE_CLOUD_PROJECT", "GOOGLE_CLOUD_QUOTA_PROJECT", "GOOGLE_CLOUD_LOCATION", "PORT",
                           "K_SERVICE", "K_REVISION", "K_CONFIGURATION", "GOOGLE_APPLICATION_CREDENTIALS"})

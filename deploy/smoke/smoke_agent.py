@@ -181,9 +181,10 @@ def main() -> int:
             f"text={text[:300]!r} err={(j.get('error') if isinstance(j, dict) else j)}")
 
     # 4. the roster refusal, relayed: the peer's account is on acme only
+    #    The model relays it in its own words; "not authori" takes "not authorized" (flash-lite, 10 December 2026).
     status, j, text = send(member, f"For tenant zeta: {QUESTION}")
     low = text.lower()
-    (ok if status == 200 and any(w in low for w in ("roster", "not on", "refus", "cannot", "not a member", "no access")) else bad)(
+    (ok if status == 200 and any(w in low for w in ("roster", "not on", "refus", "cannot", "not a member", "no access", "not authori")) else bad)(
         "zeta refused by the roster", f"{text[:110]!r}")
 
     # 5. the outsider WITH a token: refused at the door. Every other surface lets this account knock and
