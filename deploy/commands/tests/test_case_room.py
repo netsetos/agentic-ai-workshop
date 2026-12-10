@@ -21,8 +21,8 @@ The second half runs the three arms on the scripted model over the kit's own cor
 (asserted with a barrier, not wall time), the sign-off paused and resumed; each fault struck in each arm; four eyes; a
 rejection; a withdrawal; the gate's pause with no model call and its clocks kept; a refused opener; a company with no
 document; a missing fact never filled by a derived date; a budget that stops a case whole; a refused quote's scout sent
-again and told why; a composer's digit refused, the composer told why, and the lock; and evals/case_eval.py --offline,
---replay and --compare. Without the pins that
+again and told why; a composer's digit refused, the composer told why, and the lock; a seat's pause traced as no
+error, its request kept off the span, on OpenTelemetry's own SDK; and evals/case_eval.py --offline, --replay and --compare. Without the pins that
 half is skipped and says so; with DOCUMIND_REQUIRE_LIBS=1, as CI's chat-pins steps set it, a missing pin is an error.
 
 No test calls a model or a cloud API.
@@ -606,6 +606,39 @@ class TheWiring(unittest.TestCase):
 
 
 # ================================================================== the chat image's pins
+@unittest.skipUnless(FRAMEWORKS or REQUIRE, PINS)
+class TheTraceKeepsAPauseOut(unittest.TestCase):
+    """10 December 2026: a lane's sign-off span was an error whose exception held the statement and its figures. On
+    OpenTelemetry's own SDK, which the chat pins bring with google-adk, as the casework image pins it."""
+
+    def test_a_seats_pause_is_no_error_and_its_request_stays_off_the_span(self):
+        from langgraph.errors import GraphInterrupt
+        from langgraph.types import Interrupt
+        from opentelemetry import trace
+        from opentelemetry.sdk.trace import TracerProvider
+        from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+        from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+        exporter, provider = InMemorySpanExporter(), TracerProvider()
+        provider.add_span_processor(SimpleSpanProcessor(exporter))
+        request = {"seat": "payroll_approver", "statement": "Final wages for the last month: Rs 6,710 [4]"}
+        with patch.object(trace, "get_tracer", provider.get_tracer):
+            with self.assertRaises(GraphInterrupt):
+                with cr.span("sign_off", "swarm", "payroll_approver"):
+                    raise GraphInterrupt((Interrupt(value=request),))
+            with self.assertRaises(ValueError):
+                with cr.span("compose", "swarm"):
+                    raise ValueError("the draft does not parse")
+        pause, error = exporter.get_finished_spans()
+        self.assertEqual((pause.name, pause.status.status_code, list(pause.events)),
+                         ("case_room.sign_off", trace.StatusCode.UNSET, []))
+        self.assertEqual(dict(pause.attributes), {"case_room.arm": "swarm", "case_room.step": "sign_off",
+                                                  "case_room.role": "payroll_approver", "case_room.paused": True})
+        self.assertEqual((error.status.status_code, error.status.description, [e.name for e in error.events]),
+                         (trace.StatusCode.ERROR, "ValueError: the draft does not parse", ["exception"]))
+        self.assertTrue(cr.paused(GraphInterrupt(())))
+        self.assertFalse(cr.paused(ValueError("the draft does not parse")))
+
+
 class _Pinned(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -947,8 +980,14 @@ class ThePeopleAndTheSwitch(_Pinned):
         self.assertEqual(spans["case_room.reckon"].attributes["case_room.model_calls"], 7)
         roots = [s for s in exporter.get_finished_spans() if s.parent is None]
         self.assertEqual([s.name for s in roots], ["case_room.case"])
-        allowed = {"case_room.arm", "case_room.step", "case_room.role", "case_room.model_calls", "case_room.inr"}
+        allowed = {"case_room.arm", "case_room.step", "case_room.role", "case_room.model_calls", "case_room.inr",
+                   "case_room.paused"}
         self.assertTrue(all(set(s.attributes) <= allowed for s in exporter.get_finished_spans()))
+        # the sign-off waits, then is signed: its pause no error (10 December 2026: an ERROR holding the statement)
+        signs = [s for s in exporter.get_finished_spans() if s.name == "case_room.sign_off"]
+        self.assertEqual([s.attributes.get("case_room.paused") for s in signs], [True, None])
+        self.assertEqual([s.name for s in exporter.get_finished_spans()
+                          if s.events or s.status.status_code == trace.StatusCode.ERROR], [])
 
 
 @unittest.skipUnless(FRAMEWORKS or REQUIRE, PINS)
