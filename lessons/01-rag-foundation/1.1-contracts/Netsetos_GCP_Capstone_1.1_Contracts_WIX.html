@@ -275,7 +275,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none;}
 
 <p>A language model cannot read a bucket. When you ask DocuMind "What is the notice period?", something has to have already opened the handbook, cut it into pieces small enough to compare with a question, turned each piece into numbers a search index understands, and written every piece down with its owner and its address. That something is <strong>ingestion</strong>: everything that happens between "a person uploads a file" and "a question can find a sentence in it".</p>
 
-<p>Done carelessly, ingestion is where systems quietly go wrong. The same file gets indexed twice and the answer cites both copies. A corrected policy is indexed beside the old one and the answer picks whichever the ranker liked. One customer's document turns up in another customer's answer. A citation says "[Source 3]" and nobody can find the page. DocuMind avoids each of those with a rule about the <em>shape</em> of the data - a contract - and this lesson is about the four contracts that name a document. Module 1 follows a document from the bucket to a searchable row; Module 1 follows what happens when that document changes.</p>
+<p>Done carelessly, ingestion is where systems quietly go wrong. The same file gets indexed twice and the answer cites both copies. A corrected policy is indexed beside the old one and the answer picks whichever the ranker liked. One customer's document turns up in another customer's answer. A citation says "[Source 3]" and nobody can find the page. DocuMind avoids each of those with a rule about the <em>shape</em> of the data - a contract - and this lesson is about the four contracts that name a document. Lessons 1.1 to 1.4 follow a document from the bucket to a searchable row; lessons 1.5 to 1.8 follow what happens when that document changes.</p>
 
 <div class="analogy"><div class="analogy-icon">&#128230;</div><div>
 <p><strong>A courier hub's inward register.</strong> A parcel arrives at the hub (the upload). The clerk logs the sender's account and the waybill number (the tenant and the source). The parcel gets one consignment number that never changes, even if the same customer sends an identical parcel tomorrow, which gets a different one (the version). The contents are itemised line by line so any one item can be found later (the chunks). Each item is given a shelf coordinate (the vector). And all of it goes into the register, where the rest of the hub reads it (the rows). Nobody downstream re-opens the parcel; they trust the register.</p></div></div>
@@ -681,9 +681,9 @@ sha256sum evals/demo/gratuity_amendment_2026.md
     --project $PROJECT --limit 1 --format='value(jsonPayload.tenant,jsonPayload.doc_key,jsonPayload.chunks,jsonPayload.embedded)'
 <span class="kw">done</span></pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected</span><span class="ro">read only</span></div><pre tabindex="0">5b62d236e0c1...  evals/demo/gratuity_amendment_2026.md
-acme    acme_5b62d236e0c1...    3    3
-zeta    zeta_5b62d236e0c1...    3    3</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected</span><span class="ro">read only</span></div><pre tabindex="0">5b62d236d87a...  evals/demo/gratuity_amendment_2026.md
+acme    acme_5b62d236d87a...    3    3
+zeta    zeta_5b62d236d87a...    3    3</pre></div>
 
 <p>The hash your shell computed is the suffix of both keys. Compute it on the exact bytes you uploaded: a Windows checkout that rewrites line endings produces a different file, and therefore a different hash, from the one Colab or Cloud Shell sees.</p>
 
@@ -878,14 +878,14 @@ PY</pre></div>
 ids in common: set()
 same hashes: True
 tenant_id              acme
-doc_key                acme_5b62d236e0c1...
+doc_key                acme_5b62d236d87a...
 current                True
 locator                preamble
-chunk_hash             9c1e6f2a...
+chunk_hash             8695b1e1...
 embedding_model        text-embedding-005
 embedding_task_type    RETRIEVAL_DOCUMENT
 schema_version         2
-id: acme:5b62d236e0c1...#0 | vector dims: 768</pre></div>
+id: acme:5b62d236d87a...#0 | vector dims: 768</pre></div>
 
 <div class="wjh"><div class="wjh-title">What just happened</div>
 <p>Same text, two tenants: identical hashes, disjoint ids, and every row stamped with the tenant it belongs to. A question from zeta can never surface acme's row, not because a query remembers to filter, but because the row's id, its <code>tenant_id</code> field and its Vector Search restrict all carry the tenant, and the API refuses to let a caller change that filter. And the <code>doc_type</code> call showed the other half of the same rule: a filter can only find what a writer stamped, and today the worker stamps no document type on text.</p></div>
@@ -924,9 +924,9 @@ id: acme:5b62d236e0c1...#0 | vector dims: 768</pre></div>
 
 <h4>Decode one line</h4>
 <p>Every ingest ends on one log line, and after this lesson you can read all of it:</p>
-<div class="cw"><div class="ch-bar"><span>log - documind-ingest, one ingest_ok line</span><span class="ro">read only</span></div><pre tabindex="0">{"event":"ingest_ok","tenant":"acme","lane":"push","doc_key":"acme_5b62d236e0c1...","chunks":3,"pages":null,"kinds":["text"],
+<div class="cw"><div class="ch-bar"><span>log - documind-ingest, one ingest_ok line</span><span class="ro">read only</span></div><pre tabindex="0">{"event":"ingest_ok","tenant":"acme","lane":"push","doc_key":"acme_5b62d236d87a...","chunks":3,"pages":null,"kinds":["text"],
  "reused":0,"embedded":3,"retired":0,"generation":"1758612345678901","effective_from":null,"fingerprint":"a91c37f0d2e4b8c5"}</pre></div>
-<p><code>tenant</code> came from the path. <code>lane</code> says the push path handled it (files over 250 pages take the batch lane, Module 1). <code>doc_key</code> is the tenant and the hash of the bytes. <code>generation</code> is the bucket's version number for that object; the source itself is on the claim and the ledger row, not on this line. <code>chunks</code> is how many rows now carry <code>acme:5b62d236e0c1...#0</code> to <code>#2</code>, and <code>kinds</code> says they are text, not figures or clips. <code>pages</code> is null because a Markdown file has no pages to count. <code>effective_from</code> is null because the file declares no date. <code>fingerprint</code> is the tenant's new corpus fingerprint, the one the Documents caption shows. The next three lessons are about <code>reused</code>, <code>embedded</code> and <code>retired</code>.</p>
+<p><code>tenant</code> came from the path. <code>lane</code> says the push path handled it (files over 250 pages take the batch lane, Module 1). <code>doc_key</code> is the tenant and the hash of the bytes. <code>generation</code> is the bucket's version number for that object; the source itself is on the claim and the ledger row, not on this line. <code>chunks</code> is how many rows now carry <code>acme:5b62d236d87a...#0</code> to <code>#2</code>, and <code>kinds</code> says they are text, not figures or clips. <code>pages</code> is null because a Markdown file has no pages to count. <code>effective_from</code> is null because the file declares no date. <code>fingerprint</code> is the tenant's new corpus fingerprint, the one the Documents caption shows. The next three lessons are about <code>reused</code>, <code>embedded</code> and <code>retired</code>.</p>
 
 <!-- ============================ STEP 9 ============================ -->
 <div class="step" id="s9"><div class="step-n">9</div><div><span class="kicker">Level 5 &middot; Verify</span><h3>Verify it yourself: the checklist</h3><p>Eight checks, each one command, each with the value that proves the contract held on your lane.</p></div></div>

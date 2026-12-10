@@ -203,9 +203,9 @@ IDE adaptation: Retain the authored contract assertions and exact-generation che
 Expected shape, not a promised result:
 
 ```text
-5b62d236e0c1...  evals/demo/gratuity_amendment_2026.md
-acme    acme_5b62d236e0c1...    3    3
-zeta    zeta_5b62d236e0c1...    3    3
+5b62d236d87a...  evals/demo/gratuity_amendment_2026.md
+acme    acme_5b62d236d87a...    3    3
+zeta    zeta_5b62d236d87a...    3    3
 ```
 
 **`inspect_indexed_versions(session)` — Version: the bytes decide, and the same file in two tenants proves it / Read it in Firestore**
@@ -321,14 +321,14 @@ rows: 3 3
 ids in common: set()
 same hashes: True
 tenant_id              acme
-doc_key                acme_5b62d236e0c1...
+doc_key                acme_5b62d236d87a...
 current                True
 locator                preamble
-chunk_hash             9c1e6f2a...
+chunk_hash             8695b1e1...
 embedding_model        text-embedding-005
 embedding_task_type    RETRIEVAL_DOCUMENT
 schema_version         2
-id: acme:5b62d236e0c1...#0 | vector dims: 768
+id: acme:5b62d236d87a...#0 | vector dims: 768
 ```
 
 ### demo_08_why_it_is_built_this_way_the_failures_behind_each_rule.py
@@ -374,6 +374,6 @@ IDE adaptation: Retain the authored contract assertions and exact-generation che
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_1.1_Contracts_WIX.html`. All 36 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `77b8143fc03414b24b415247dcdb9fa88ec56b1b`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_1.1_Contracts_WIX.html`. All 36 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `7277054b97dddc272a1b324797d585f81fb07401`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

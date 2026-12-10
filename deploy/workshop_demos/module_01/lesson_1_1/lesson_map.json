@@ -7,7 +7,7 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_1.1_Contracts_WIX.html",
-  "source_sha": "77b8143fc03414b24b415247dcdb9fa88ec56b1b",
+  "source_sha": "7277054b97dddc272a1b324797d585f81fb07401",
   "shared_setup_windows": [
     1
   ],
@@ -391,7 +391,7 @@
           "subheading": "Do it: one file, two tenants",
           "purpose": "Check ACME first so a missing UI step cannot leave an unexplained Zeta-only run.\n\nExample: upload_same_bytes(cloud) runs after the preceding function in demonstrate().\nFailures propagate; compare the saved/printed evidence with this section.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT",
-          "expected": "5b62d236e0c1...  evals/demo/gratuity_amendment_2026.md\nacme    acme_5b62d236e0c1...    3    3\nzeta    zeta_5b62d236e0c1...    3    3",
+          "expected": "5b62d236d87a...  evals/demo/gratuity_amendment_2026.md\nacme    acme_5b62d236d87a...    3    3\nzeta    zeta_5b62d236d87a...    3    3",
           "adaptations": [
             "Retain the authored contract assertions and exact-generation checks."
           ],
@@ -528,7 +528,7 @@
           "subheading": "Read it in Firestore: the twin rows from step 5",
           "purpose": "HTML 7: use section 5's exact keys, then compare IDs and the multiset of text hashes.\n\nExample: compare_tenant_chunks(cloud) runs after the preceding function in demonstrate().\nFailures propagate; compare the saved/printed evidence with this section.",
           "label": "bash — run in the operator shell (a Python cell, wrapped so it pastes straight into bash)",
-          "expected": "rows: 3 3\nids in common: set()\nsame hashes: True\ntenant_id              acme\ndoc_key                acme_5b62d236e0c1...\ncurrent                True\nlocator                preamble\nchunk_hash             9c1e6f2a...\nembedding_model        text-embedding-005\nembedding_task_type    RETRIEVAL_DOCUMENT\nschema_version         2\nid: acme:5b62d236e0c1...#0 | vector dims: 768",
+          "expected": "rows: 3 3\nids in common: set()\nsame hashes: True\ntenant_id              acme\ndoc_key                acme_5b62d236d87a...\ncurrent                True\nlocator                preamble\nchunk_hash             8695b1e1...\nembedding_model        text-embedding-005\nembedding_task_type    RETRIEVAL_DOCUMENT\nschema_version         2\nid: acme:5b62d236d87a...#0 | vector dims: 768",
           "adaptations": [
             "Retain the authored contract assertions and exact-generation checks."
           ],

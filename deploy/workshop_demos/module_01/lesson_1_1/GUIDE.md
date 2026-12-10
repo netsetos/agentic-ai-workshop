@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_1.1_Contracts_WIX.html`, reviewed at blob `77b8143fc03414b24b415247dcdb9fa88ec56b1b`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_1.1_Contracts_WIX.html`, reviewed at blob `7277054b97dddc272a1b324797d585f81fb07401`. Learners read that page on the course site; this guide keeps its prose.
 
 Your DocuMind is deployed. The sidebar says Tenant: acme, the Documents page lists your documents with a chunk count each, and an answer in Chat cites a page. Each of those is a contract: an agreed shape of data that the ingest worker writes and every other part of the system trusts. This lesson starts with what ingestion is, names the four contracts, and then proves each one on your own lane - in the UI, in the function that enforces it, in a REST call you make, and in the Firestore row you read.
 
@@ -36,7 +36,7 @@ The part of DocuMind that turns a file someone uploads into rows a question can 
 
 A language model cannot read a bucket. When you ask DocuMind "What is the notice period?", something has to have already opened the handbook, cut it into pieces small enough to compare with a question, turned each piece into numbers a search index understands, and written every piece down with its owner and its address. That something is ingestion: everything that happens between "a person uploads a file" and "a question can find a sentence in it".
 
-Done carelessly, ingestion is where systems quietly go wrong. The same file gets indexed twice and the answer cites both copies. A corrected policy is indexed beside the old one and the answer picks whichever the ranker liked. One customer's document turns up in another customer's answer. A citation says "[Source 3]" and nobody can find the page. DocuMind avoids each of those with a rule about the shape of the data - a contract - and this lesson is about the four contracts that name a document. Module 1 follows a document from the bucket to a searchable row; Module 1 follows what happens when that document changes.
+Done carelessly, ingestion is where systems quietly go wrong. The same file gets indexed twice and the answer cites both copies. A corrected policy is indexed beside the old one and the answer picks whichever the ranker liked. One customer's document turns up in another customer's answer. A citation says "[Source 3]" and nobody can find the page. DocuMind avoids each of those with a rule about the shape of the data - a contract - and this lesson is about the four contracts that name a document. Lessons 1.1 to 1.4 follow a document from the bucket to a searchable row; lessons 1.5 to 1.8 follow what happens when that document changes.
 
 A courier hub's inward register. A parcel arrives at the hub (the upload). The clerk logs the sender's account and the waybill number (the tenant and the source). The parcel gets one consignment number that never changes, even if the same customer sends an identical parcel tomorrow, which gets a different one (the version). The contents are itemised line by line so any one item can be found later (the chunks). Each item is given a shelf coordinate (the vector). And all of it goes into the register, where the rest of the hub reads it (the rows). Nobody downstream re-opens the parcel; they trust the register.
 
@@ -244,7 +244,7 @@ A document can say when it applies from, and the pipeline never guesses it. Eith
 
 Every ingest ends on one log line, and after this lesson you can read all of it:
 
-`tenant` came from the path. `lane` says the push path handled it (files over 250 pages take the batch lane, Module 1). `doc_key` is the tenant and the hash of the bytes. `generation` is the bucket's version number for that object; the source itself is on the claim and the ledger row, not on this line. `chunks` is how many rows now carry `acme:5b62d236e0c1...#0` to `#2`, and `kinds` says they are text, not figures or clips. `pages` is null because a Markdown file has no pages to count. `effective_from` is null because the file declares no date. `fingerprint` is the tenant's new corpus fingerprint, the one the Documents caption shows. The next three lessons are about `reused`, `embedded` and `retired`.
+`tenant` came from the path. `lane` says the push path handled it (files over 250 pages take the batch lane, Module 1). `doc_key` is the tenant and the hash of the bytes. `generation` is the bucket's version number for that object; the source itself is on the claim and the ledger row, not on this line. `chunks` is how many rows now carry `acme:5b62d236d87a...#0` to `#2`, and `kinds` says they are text, not figures or clips. `pages` is null because a Markdown file has no pages to count. `effective_from` is null because the file declares no date. `fingerprint` is the tenant's new corpus fingerprint, the one the Documents caption shows. The next three lessons are about `reused`, `embedded` and `retired`.
 
 ### Verify it yourself: the checklist
 
