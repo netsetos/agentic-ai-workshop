@@ -9,8 +9,10 @@ once it expires, renewed and let go only by its holder, done); and the worker on
 Firestore (services/casework/store.py): a duplicate delivery skipped, an expired lease taken over, a drain (asked for
 at rest and mid-run, by the switch, at the open), a delivery out of time answering 503 and the next going on, shadow's
 no hand-over, an idempotent hand-over, the projection written into the tenant's own queue record and no other, a case
-file of another tenant never run, an unread switch, failures acknowledged after five, the budget across deliveries;
-the payroll case's fields; casework.tf's resources behind var.casework and their grants; the image's build files.
+file of another tenant never run, an unread switch, failures acknowledged after five, the budget across deliveries,
+rag-api woken before a live run that may send scouts and never otherwise (shared/documind_tools.wake(): one GET
+/health, a failure as data); the payroll case's fields; casework.tf's resources behind var.casework and their grants;
+the image's build files.
 
 The second half runs the Case Room's graph itself on the scripted model over the kit's corpus, with the chat image's
 pins and the local lane's langgraph-checkpoint-sqlite (services/chat/requirements-local.txt): the saver for each kind of
@@ -51,7 +53,7 @@ import case_room as cr  # noqa: E402
 import leases  # noqa: E402
 import store  # noqa: E402
 import worker  # noqa: E402
-from shared import cases, ff_case  # noqa: E402
+from shared import cases, documind_tools, ff_case  # noqa: E402
 
 
 def _found(name: str) -> bool:
@@ -159,6 +161,7 @@ class FakeBoard:
         self.boards, self.runs, self.contexts, self.fail, self.during = {}, [], [], 0, None
         self.records = True                       # False: a resume that writes no decision (a seat built otherwise)
         self.plan_review = self.ruling = False
+        self.live = False                         # True: a live board, whose runs may search rag-api
 
     def state(self, tenant: str, case_id: str) -> dict:
         b = self.boards.get((tenant, case_id))
@@ -167,7 +170,8 @@ class FakeBoard:
         return copy.deepcopy({"values": b["values"], "next": b["next"], "waiting": b["waiting"]})
 
     def context(self, case: dict, granted=None, **extra) -> dict:
-        ctx = {"llm": None, "treasurer": FakeTreasurer(), "calls": [], "granted_before": dict(granted or {}), **extra}
+        ctx = {"llm": None, "treasurer": FakeTreasurer(), "calls": [], "granted_before": dict(granted or {}),
+               "live": self.live, **extra}
         self.contexts.append(ctx)
         return ctx
 
@@ -772,6 +776,49 @@ class TheWorker(unittest.TestCase):
                          [("initiator", True), ("payroll_approver", True)])
         self.assertEqual(self.case_file()["asks"], {})
 
+    # THE SEARCHES: rag-api woken before a live run that may send scouts
+    def woken(self) -> list:
+        """documind_tools.wake() stood in for: each call records the board's runs so far, so a test sees it came
+        before the run."""
+        calls = []
+
+        def wake(timeout_s=None):
+            calls.append(list(self.board.runs))
+            return {"status": 200, "s": 0.4}
+        p = patch.object(documind_tools, "wake", wake)
+        p.start()
+        self.addCleanup(p.stop)
+        return calls
+
+    def test_a_live_open_wakes_rag_api_before_the_board_runs(self):
+        self.board.live, woke, lines = True, self.woken(), []
+        with patch.object(worker.log, "info", lambda m, *a: lines.append(m)):
+            status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "waiting", "awaiting_sign_off"))
+        self.assertEqual(woke, [[]])                              # once, before the board's first run
+        self.assertEqual([json.loads(m) for m in lines if '"casework_woke"' in str(m)],
+                         [{"event": "casework_woke", "tenant": "acme", "case": CASE, "status": 200, "s": 0.4}])
+        self.answers("payroll2@acme.example")
+        self.assertEqual(self.deliver("resume")[1]["stage"], "handed_over")
+        self.assertEqual(woke, [[]])                              # a resume at the sign-off searches nothing
+
+    def test_a_resume_at_the_plan_review_wakes_it_and_an_offline_board_never_does(self):
+        self.board.plan_review, woke = True, self.woken()
+        self.assertEqual(self.deliver("open")[1]["stage"], "awaiting_plan_review")
+        self.assertEqual(woke, [])                                # an offline board: nothing to wake
+        self.board.live = True
+        self.seat("plan_review", {"email": "payroll1@acme.example", "roles": ["payroll"], "tenant": "acme",
+                                  "decision": "approve"})
+        self.assertEqual(self.deliver("resume")[1]["stage"], "awaiting_sign_off")
+        self.assertEqual(woke, [["start"]])                       # the approved plan sends the scouts: woken first
+
+    def test_a_failed_wake_up_changes_nothing(self):
+        self.board.live = True
+        with patch.object(documind_tools, "wake", lambda timeout_s=None: {"status": None, "s": 60.0}):
+            status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "waiting", "awaiting_sign_off"))
+        self.assertEqual(self.board.runs, ["start"])
+
     def test_a_ruling_waits_after_the_hand_over_and_the_wages_do_not(self):
         self.board.ruling = True
         self.deliver("open")
@@ -848,6 +895,51 @@ class TheWorker(unittest.TestCase):
         self.assertEqual(cases.view(rec)["case_id"], "c" * 32)
         late = worker.payroll_case(the_case(), record, datetime(2026, 12, 10, 5, 0, tzinfo=timezone.utc))
         self.assertEqual(late["statutory_flags"], [cases.EXIT_LATE])        # past s.17(2)'s two working days
+
+
+class TheWakeUp(unittest.TestCase):
+    """shared/documind_tools.wake(): one GET /health with the caller's ID token, a failure as data, nothing on the local
+    lane, and a wait the delivery's own budget holds (worker.py, THE SEARCHES)."""
+
+    def setUp(self):
+        for name in ("info", "warning"):
+            p = patch.object(documind_tools.logger, name, lambda *a: None)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_one_get_to_health_and_a_failure_as_data(self):
+        seen = []
+
+        class Answer:
+            status_code = 200
+
+        def get(url, headers=None, timeout=None):
+            seen.append((url, headers, timeout))
+            return Answer()
+
+        def cold(*a, **k):
+            raise documind_tools.requests.ConnectionError("the instance is starting")
+
+        def no_token(audience):
+            raise RuntimeError("no metadata server")
+        lane = (patch.object(documind_tools, "PROFILE", "gcp"),
+                patch.object(documind_tools, "_id_token", lambda audience: "token"))
+        with lane[0], lane[1], patch.object(documind_tools.requests, "get", get):
+            self.assertEqual(documind_tools.wake(5)["status"], 200)
+        self.assertEqual(seen, [(f"{documind_tools.RAG_API_URL}/health", {"Authorization": "Bearer token"}, 5)])
+        with lane[0], lane[1], patch.object(documind_tools.requests, "get", cold):
+            self.assertIsNone(documind_tools.wake(5)["status"])
+        with lane[0], patch.object(documind_tools, "_id_token", no_token):
+            self.assertIsNone(documind_tools.wake(5)["status"])
+        with patch.object(documind_tools, "PROFILE", "local"), patch.object(documind_tools.requests, "get", get):
+            self.assertEqual(documind_tools.wake(5), {"status": None, "s": 0.0})
+        self.assertEqual(len(seen), 1)                            # the local lane sent nothing
+
+    def test_the_wait_fits_inside_a_delivery(self):
+        self.assertEqual(documind_tools.WAKE_S, 60.0)              # the default: a cold start took 36 to 52 s
+        self.assertLess(documind_tools.WAKE_S, worker.WORK_BUDGET_S)
+        self.assertLessEqual(worker.WORK_BUDGET_S + worker.STEP_MAX_S, worker.ACK_DEADLINE_S)
+        self.assertNotIn(documind_tools.wake, documind_tools.TOOLS)          # a worker's call: no model is offered it
 
 
 class TheTerraform(unittest.TestCase):

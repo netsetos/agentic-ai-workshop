@@ -36,6 +36,13 @@ next one goes on from the board. The lease (leases.LEASE_S) is renewed at every 
 THE BUDGET holds across deliveries: each delivery's treasurer is granted what the case has left
 (case_board.budget_left()), and the lease keeps what was granted and spent.
 
+THE SEARCHES. The scouts search rag-api, which scales to zero: a lane's cold start took 36 to 52 s (10 December 2026),
+and a search sent into one fails at RAG_TIMEOUT_S (20 s) as "document retrieval is unavailable", so the scouts came
+back empty and the case lead planned again. A live run that may send scouts (a start, a run going on from a step, a
+resume at the plan review; SEARCHES) first wakes it: shared/documind_tools.wake(), one GET /health that waits up to
+its WAKE_S, inside the delivery's WORK_BUDGET_S. A casework_woke line says what it took. A failed wake-up changes
+nothing: the searches try as they always did. A resume at the sign-off or a ruling searches nothing and wakes nothing.
+
 THE SEATS. A case file keeps each seat's answers in a list of its own, named as a case of evals/ff_cases.jsonl names
 it (case_seats.FIXTURE): sign_off for the payroll approver, plan_review for the initiator, legal for the legal
 reviewer. Every answer the board takes at a seat, accepted or refused, is one of its decisions there, so the next
@@ -115,6 +122,7 @@ STEP_MAX_S = 110                       # the longest step: a role's slice and th
 WORK_BUDGET_S = 400                    # a delivery asks for a drain after this; it ends within STEP_MAX_S more
 MAX_FAILURES = 5                       # deliveries in a row that raised: then the case is acknowledged as failed
 MAX_ANSWERS = 8                        # answers one delivery hands the board, seat after seat: a guard, never reached
+SEARCHES = ("start", "continue")       # the runs that may send scouts, with a resume at the plan review: THE SEARCHES
 SETTINGS_TTL_S = 60                    # tenant_settings, read at most once a minute per tenant (services/chat/desk.py)
 TENANT = re.compile(r"[a-z0-9][a-z0-9_-]{0,62}")
 CASE_ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
@@ -410,6 +418,14 @@ def work(msg: dict, deps: Deps) -> tuple[int, dict]:
     return answer(status, outcome, stage)
 
 
+def wake_api(tenant: str, case_id: str) -> dict:
+    """THE SEARCHES: rag-api woken before a run that may send scouts, and a casework_woke line with what it took."""
+    from shared import documind_tools                        # the image's shared/, which the scouts' retrieve_desk calls
+    woke = documind_tools.wake()
+    log.info(json.dumps({"event": "casework_woke", "tenant": tenant, "case": case_id, **woke}))
+    return woke
+
+
 def _carry(action: str, case: dict, mode: str, rec: dict, key: str, owner: str, deps: Deps, t0: float,
            row: dict) -> tuple[int, str, str]:
     """Steps 5 to 7 of a delivery holding the lease: (status, outcome, stage)."""
@@ -471,6 +487,8 @@ def _carry(action: str, case: dict, mode: str, rec: dict, key: str, owner: str, 
         how, value = "continue", None
 
     ctx = deps.board.context(case, rec.get("granted"), settings=deps.settings)
+    if ctx.get("live") and (how in SEARCHES or (how == "resume" and seat == "initiator")):
+        wake_api(tenant, case_id)                            # THE SEARCHES: rag-api awake before a scout searches it
 
     def on_step(board: dict, nodes: list) -> str | None:
         """A step's end: the lease renewed with the running totals, the projection, then the reasons to drain."""
