@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_10.12_Case_Room_WIX.html`, reviewed at blob `f03a727fbf080e636710065a54c63558e976dc9d`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_10.12_Case_Room_WIX.html`, reviewed at blob `2f025565d8cd7d4b458ffb54e78fe501e44457cb`. Learners read that page on the course site; this guide keeps its prose.
 
 A full and final settlement is one employee's last pay: the notice, the leave encashed, the gratuity, the final wages, any deduction someone proposes, and the dates the Labour Codes set for each. The Case Room is the kit's design for carrying one such settlement as a case worked by a team. A Case Lead plans from the company's approved template, two scouts find and quote the clauses and sections side by side, a Reckoner works out every figure with the calculators, a Bench samples a contested point, an Advocate reads the draft from the absent employee's side, and five code agents keep the door, the clocks, the audit, the board and the budget. People hold three seats: the person who opened the case, a legal reviewer and a second payroll person. This page follows one case from its facts to a signed hand-over, offline at Rs 0, and shows the kit's rule at each step, excerpted from its code. It is a read-ahead design page: every number on it is computed from the kit when the page is built or recorded from the kit's own offline runs, and the two live runs are the author's to record.
 

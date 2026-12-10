@@ -521,9 +521,19 @@ class TheAdvocatesModelCheck(unittest.TestCase):
                           ("advocate:model:4", "statement", None, "unverified")])
         self.assertEqual({f["kind"] for f in found}, {"advisory"})                # a model never blocks
         self.assertEqual(found[0]["text"], "the Advocate's model check reads clock:wages_due of the draft as below "
-                                           "the floor (Code on Wages, 2019, s.17(2)): a person checks it before "
-                                           "signing")
-        self.assertTrue(found[2]["text"].endswith("unverified, not refuted"))
+                                           "the floor under \"The wages of an employee who resigns, or is removed, "
+                                           "dismissed or retrenched, are paid within two working days of the "
+                                           "resignation, removal, dismissal or retrenchment\" (Code on Wages, 2019, "
+                                           "s.17(2)): a person checks it before signing")
+        # the rule by its own words (10 December 2026): the note a signer read as a failed check names its rule now
+        self.assertEqual(found[2]["text"], "the Advocate's model check could not check line:leave_encashed of the "
+                                           "draft against the facts and the clocks under \"A worker who quits, or is "
+                                           "discharged or dismissed, is paid wages in lieu of unused leave before the "
+                                           "expiry of the second working day from the date of quitting, discharge or "
+                                           "dismissal\" (Occupational Safety, Health and Working Conditions Code, "
+                                           "2020, s.32(1)(vi)(a)): unverified, not refuted")
+        self.assertEqual(found[3]["text"], "the Advocate's model check could not check the statement against the "
+                                           "facts and the clocks: unverified, not refuted")      # no floor: no rule
         self.assertIsNone(found[3]["basis"])
         self.assertNotIn("refuted", {f["label"] for f in found})
 

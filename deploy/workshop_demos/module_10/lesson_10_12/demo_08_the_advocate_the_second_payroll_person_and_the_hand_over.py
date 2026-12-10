@@ -65,10 +65,8 @@ def step_01_a_deduction_over_the_cap_and_four_eyes(session):
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
     Observe: blocking  advocate:deductions_cap_fifty_per_cent -> payroll_approver: the proposed deductions (deduction for damage) come to more than half of the final wages (Rs 36,387): s.18(3) allows at most Rs 18,193 of deductions in a wage period
-    advisory  advocate:model:1 -> payroll_approver: the Advocate's model check could not check clock:wages_due of the draft against the facts and the clocks (Code on Wages, 2019, s.17(2)): unverified, not refuted
-    sign-off: approve by payroll2@acme.example, acknowledging ['advocate:deductions_cap_fifty_per_cent']: accepted
-    unacknowledged: awaiting_sign_off: approve stays disabled until every blocking finding is acknowledged: advocate:deductions_cap_fifty_per_cent
-    f
+    advisory  advocate:model:1 -> payroll_approver: the Advocate's model check could not check clock:wages_due of the draft against the facts and the clocks under "The wages of an employee who resigns, or is removed, dismissed or retrenched, are paid within two working days of the resignation, removal, dismissal or retrenchment" (Code on Wages, 2019, s.17(2)): unverified, not refuted
+    sign-off: approve by payroll2@acme.example, acknowledging ['advocate:deductions_c
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_01)
