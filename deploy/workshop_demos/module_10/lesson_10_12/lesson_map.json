@@ -5,7 +5,7 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_12/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_10.12_Case_Room_WIX.html",
-  "source_sha": "6af617e6e11363d97c495d9cd6c4af35af716cb9",
+  "source_sha": "f03a727fbf080e636710065a54c63558e976dc9d",
   "shared_setup_windows": [
     1
   ],
@@ -683,9 +683,9 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_12/GUIDE.md",
       "source_lines": [
-        1559,
-        1576,
-        1588
+        1560,
+        1577,
+        1589
       ],
       "offline": false,
       "live_verified": false,
@@ -701,7 +701,7 @@
           "id": "source_56",
           "function": "step_01_three_deliveries_of_one_case",
           "window": 56,
-          "source_line": 1559,
+          "source_line": 1560,
           "manual_checkpoint": null
         },
         {
@@ -714,7 +714,7 @@
           "id": "source_58",
           "function": "step_02_directly_the_board_and_the_payroll_case",
           "window": 58,
-          "source_line": 1576,
+          "source_line": 1577,
           "manual_checkpoint": null
         },
         {
@@ -727,7 +727,7 @@
           "id": "source_60",
           "function": "step_03_directly_the_board_and_the_payroll_case",
           "window": 60,
-          "source_line": 1588,
+          "source_line": 1589,
           "manual_checkpoint": null
         }
       ],
@@ -754,8 +754,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_12/GUIDE.md",
       "source_lines": [
-        1760,
-        1816
+        1761,
+        1817
       ],
       "offline": true,
       "live_verified": false,
@@ -771,7 +771,7 @@
           "id": "source_66",
           "function": "step_01_the_switch_thrown_mid_run_shadow_and_off",
           "window": 66,
-          "source_line": 1760,
+          "source_line": 1761,
           "manual_checkpoint": null
         },
         {
@@ -784,7 +784,7 @@
           "id": "source_68",
           "function": "step_02_the_fault_and_attack_suites",
           "window": 68,
-          "source_line": 1816,
+          "source_line": 1817,
           "manual_checkpoint": null
         }
       ],
@@ -810,7 +810,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_12/GUIDE.md",
       "source_lines": [
-        1961
+        1962
       ],
       "offline": true,
       "live_verified": false,
@@ -826,7 +826,7 @@
           "id": "source_72",
           "function": "step_01_the_case_priced_call_by_call",
           "window": 72,
-          "source_line": 1961,
+          "source_line": 1962,
           "manual_checkpoint": null
         }
       ],
@@ -853,8 +853,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_12/GUIDE.md",
       "source_lines": [
-        2042,
-        2080
+        2043,
+        2081
       ],
       "offline": false,
       "live_verified": false,
@@ -870,7 +870,7 @@
           "id": "source_77",
           "function": "step_01_every_case_on_the_three_arms_offline",
           "window": 77,
-          "source_line": 2042,
+          "source_line": 2043,
           "manual_checkpoint": null
         },
         {
@@ -883,7 +883,7 @@
           "id": "source_79",
           "function": "step_02_the_examiner_the_suite_over_a2a_every_pers",
           "window": 79,
-          "source_line": 2080,
+          "source_line": 2081,
           "manual_checkpoint": null
         }
       ],
@@ -1231,126 +1231,126 @@
       "label": "mk/casework.mk - make casework-local",
       "heading": "The board kept: a second process resumes the case, and the payroll case read directly",
       "anchor": "s9",
-      "line": 1549
+      "line": 1550
     },
     {
       "window": 57,
       "label": "expected (the kit's own output, produced when this page was built; yours matches it line for line)",
       "heading": "The board kept: a second process resumes the case, and the payroll case read directly",
       "anchor": "s9",
-      "line": 1561
+      "line": 1562
     },
     {
       "window": 59,
       "label": "expected (the kit's own output, produced when this page was built; yours matches it line for line)",
       "heading": "The board kept: a second process resumes the case, and the payroll case read directly",
       "anchor": "s9",
-      "line": 1580
+      "line": 1581
     },
     {
       "window": 61,
       "label": "expected (the kit's own output, produced when this page was built; yours matches it line for line)",
       "heading": "The board kept: a second process resumes the case, and the payroll case read directly",
       "anchor": "s9",
-      "line": 1612
+      "line": 1613
     },
     {
       "window": 62,
       "label": "commands/case_room.py - tool_loop(): one dispatch, the Desk agent's own loop under its turn limits",
       "heading": "Failure modes: the stop rules, the switch, the faults and the attacks",
       "anchor": "s10",
-      "line": 1681
+      "line": 1682
     },
     {
       "window": 63,
       "label": "commands/case_room.py - the loops and the stop rules, from its docstring",
       "heading": "Failure modes: the stop rules, the switch, the faults and the attacks",
       "anchor": "s10",
-      "line": 1702
+      "line": 1703
     },
     {
       "window": 64,
       "label": "commands/case_room.py - the casework switch: off is the safe state",
       "heading": "Failure modes: the stop rules, the switch, the faults and the attacks",
       "anchor": "s10",
-      "line": 1717
+      "line": 1718
     },
     {
       "window": 65,
       "label": "commands/case_room.py - step(): the switch read before every step",
       "heading": "Failure modes: the stop rules, the switch, the faults and the attacks",
       "anchor": "s10",
-      "line": 1731
+      "line": 1732
     },
     {
       "window": 67,
       "label": "expected (the kit's own output, produced when this page was built; yours matches it line for line)",
       "heading": "Failure modes: the stop rules, the switch, the faults and the attacks",
       "anchor": "s10",
-      "line": 1786
+      "line": 1787
     },
     {
       "window": 69,
       "label": "expected (the kit's own output, recorded offline on 26 October 2026: RUN_LIST.md says how; yours matches it)",
       "heading": "Failure modes: the stop rules, the switch, the faults and the attacks",
       "anchor": "s10",
-      "line": 1818
+      "line": 1819
     },
     {
       "window": 70,
       "label": "commands/case_room.py - the case's budget, each role's slice, the caps and the zones",
       "heading": "Cost: the treasurer, the slices, and the case priced",
       "anchor": "s11",
-      "line": 1905
+      "line": 1906
     },
     {
       "window": 71,
       "label": "commands/case_room.py - the treasurer: no slice past the case's budget",
       "heading": "Cost: the treasurer, the slices, and the case priced",
       "anchor": "s11",
-      "line": 1919
+      "line": 1920
     },
     {
       "window": 73,
       "label": "expected (the kit's own output, produced when this page was built; yours matches it line for line)",
       "heading": "Cost: the treasurer, the slices, and the case priced",
       "anchor": "s11",
-      "line": 1987
+      "line": 1988
     },
     {
       "window": 74,
       "label": "commands/case_room.py - the three arms, from its docstring",
       "heading": "Evals: three arms, the ship rule and the Examiner over A2A",
       "anchor": "s12",
-      "line": 2023
+      "line": 2024
     },
     {
       "window": 75,
       "label": "evals/case_eval.py - compared(): the ship rule",
       "heading": "Evals: three arms, the ship rule and the Examiner over A2A",
       "anchor": "s12",
-      "line": 2030
+      "line": 2031
     },
     {
       "window": 76,
       "label": "evals/paired.py - the margin, registered before any arm ran on a lane",
       "heading": "Evals: three arms, the ship rule and the Examiner over A2A",
       "anchor": "s12",
-      "line": 2036
+      "line": 2037
     },
     {
       "window": 78,
       "label": "expected (the kit's own output, produced when this page was built; yours matches it line for line)",
       "heading": "Evals: three arms, the ship rule and the Examiner over A2A",
       "anchor": "s12",
-      "line": 2044
+      "line": 2045
     },
     {
       "window": 80,
       "label": "expected (the kit's own output, recorded offline on 26 October 2026: RUN_LIST.md says how; yours matches it)",
       "heading": "Evals: three arms, the ship rule and the Examiner over A2A",
       "anchor": "s12",
-      "line": 2082
+      "line": 2083
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

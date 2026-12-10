@@ -6,7 +6,8 @@ Standard library only. evals/case_eval.py checks the case set (evals/ff_cases.js
 THE FACTS are typed: a date is YYYY-MM-DD, a wage whole rupees, service whole years and months, a flag true or false.
 The person who opens the case confirms them (a payroll or People Ops operator: shared/roles.py; a leaver opens the case
 desk only). A fact the case lacks is absent, never guessed: a line that needs it is not worked out, and the case waits
-for the person (outcome needs_fact).
+for the person (outcome needs_fact). missing_facts() names what it waits for, and facts_supplied() what a later case
+file may add to it: the casework worker and DocuMind's own interface hold a fact supplied to that one rule.
 
 THE FACT SHEET is the facts written out, one sentence each, in words shared/desk_calc.py's check_args reads: a date
 day first with the month's name, a wage with Indian grouping, a flag said or negated. It is the "person's message" of
@@ -87,7 +88,11 @@ FACTS: dict[str, tuple[type, str]] = {
 # (unconfirmed()). Not basic_pay: neither corpus handbook's LV-07 states the day's rate it would be paid at.
 CONFIRMED = ("event", "last_working_day", "grade", "confirmed", "on_probation", "managerial", "state", "monthly_wage",
              "service_years", "service_months", "fixed_term", "leave_balance")
-PROPOSALS = ("deduction", "hold_until_clearance", "set_off_leave", "stated_cap")
+# A fact a case waiting on another is asked for with it, when it lacks both (missing_facts()): the months beyond the
+# completed years are the rest of the service, and the gratuity counts a part of a year over six months as a year
+# (s.53(2)), so a case is never worked out on whole years for want of them (7 years 8 months is 8 years, not 7).
+ASKED_WITH = {"service_years": ("service_months",)}
+PROPOSALS =("deduction", "hold_until_clearance", "set_off_leave", "stated_cap")
 DEDUCTION_HEADS = ("notice_pay", "damage", "advance", "joining_bonus", "training_bond")
 LINES = ("notice_end", "leave_encashed", "leave_encashment", "gratuity", "final_wages", "deduction_cap", "wages_due",
          "gratuity_due")
@@ -261,6 +266,42 @@ def unconfirmed(facts: dict) -> list[str]:
     want = set(CONFIRMED) | ({"ack_date"} if f.get("event") == "resignation" else set()) \
         | ({"term_expired"} if f.get("fixed_term") is True else set())
     return [k for k in FACTS if k in want and f.get(k) is None]
+
+
+def missing_facts(facts: dict) -> list[str]:
+    """The facts a case's lines need that it does not hold, and each fact asked with one of them (ASKED_WITH), sorted:
+    what the auditor's missing:<line> findings ask the initiator for."""
+    f = facts or {}
+    need = {k for ln in lines_for(f) if ln["calculator"] for k in ln["needs"] if f.get(k) is None}
+    return sorted(need | {w for k in need for w in ASKED_WITH.get(k, ()) if f.get(w) is None})
+
+
+def facts_supplied(held: dict, case: dict) -> tuple[dict, str | None]:
+    """What a case file now gives that a board waiting on a fact asked for (held: the board's case): ({fact: value}
+    for each missing fact the case file now holds, None); ({}, None) while it holds none of them; ({}, why) when it
+    changes anything else - the company, the case, the opener, a note, a fact the board holds - or adds a fact no line
+    asked for, which is a new case and not a fact supplied, gives one fact of ASKED_WITH's without the other, or gives
+    one that is not of its kind (fact_errors). The casework worker holds a resume to it (services/casework/worker.py),
+    and DocuMind's own interface a fact the opener gives, before it is written (services/chat/casework_desk.py)."""
+    for key in ("tenant", "id", "opened_by", "said"):
+        if (case or {}).get(key) != (held or {}).get(key):
+            return {}, f"the case file changed its {key.replace('_', ' ')}: that is a new case"
+    was, now = (held or {}).get("facts") or {}, (case or {}).get("facts") or {}
+    changed = sorted(k for k, v in was.items() if v is not None and now.get(k) != v)
+    if changed:
+        return {}, f"the case file changed {', '.join(changed)}, which the board holds: a correction is a new case"
+    asked = set(missing_facts(was))
+    extra = sorted(k for k, v in now.items() if v is not None and was.get(k) is None and k not in asked)
+    if extra:
+        return {}, f"the case file adds {', '.join(extra)}, which no line asked for: that is a new case"
+    supplied = {k: now[k] for k in sorted(asked) if now.get(k) is not None}
+    for key, withs in ASKED_WITH.items():
+        pair = sorted({key, *withs} & asked)
+        given = [k for k in pair if k in supplied]
+        if given and given != pair:
+            return {}, f"{' and '.join(pair)} are given together, and the case file gives {', '.join(given)} alone"
+    errors = fact_errors({**was, **supplied}) if supplied else []
+    return ({}, "; ".join(errors)) if errors else (supplied, None)
 
 
 def deductions(facts: dict) -> list[dict]:
