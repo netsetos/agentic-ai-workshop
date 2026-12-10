@@ -51,7 +51,7 @@ import case_room as cr  # noqa: E402
 import leases  # noqa: E402
 import store  # noqa: E402
 import worker  # noqa: E402
-from shared import cases  # noqa: E402
+from shared import cases, ff_case  # noqa: E402
 
 
 def _found(name: str) -> bool:
@@ -146,7 +146,9 @@ class FakeBoard:
     as Board.run() drains. during(node), when set, runs at each step's end first: a message, a switch or the clock
     moving while a delivery runs. plan_review: the lead's plan departs, so the initiator's seat waits after the lead's
     step (only the opener's approval passes it); ruling: a contested point waits for the legal reviewer after the
-    hand-over, as the graph's legal seat does. Every decision names its seat, as case_room.seat_record() writes it."""
+    hand-over, as the graph's legal seat does. A case lacking a fact its lines need ends needs_fact at the reckoner,
+    and a supply goes on from there with the case the worker hands it. Every decision names its seat, as
+    case_room.seat_record() writes it."""
     STEPS = ("open_case", "lead", "scout", "reckon", "compose")
     SIGN_OFF = {"seat": "payroll_approver", "asks": "the statement, for a second payroll person's sign-off",
                 "decisions": ["approve", "reject"], "due_by": "2026-12-08",
@@ -182,6 +184,10 @@ class FakeBoard:
                              for s in plan["steps"] if s["step"] == "scout" for f in s["find"]]
             ctx["treasurer"].step()
         elif node == "reckon":
+            if ff_case.missing_facts(case["facts"]):    # a fact missing: the board ends here and waits for it
+                v.update(status="needs_fact", stop="a fact the case lacks: the initiator is asked")
+                b["next"] = []
+                return
             lines = next(s["lines"] for s in plan["steps"] if s["step"] == "reckon")
             v["derivations"] = [{"line": ln} for ln in lines]
             ctx["treasurer"].step()
@@ -215,6 +221,9 @@ class FakeBoard:
             self.boards[key] = {"values": {"case": case, "decisions": [], "events": []}, "next": list(self.STEPS),
                                 "waiting": []}
         b = self.boards[key]
+        if how == "supply":                               # the facts given: the run goes on with the case as it is
+            b["values"].update(case=case, status="open", stop=None, supplied=b["values"].get("supplied", 0) + 1)
+            b["next"] = ["reckon", "compose"]
         if how == "resume":
             if not self.records:
                 return "ran", None
@@ -717,6 +726,34 @@ class TheWorker(unittest.TestCase):
         self.assertEqual(sorted(self.case_file()["seats"]), ["legal", "plan_review", "sign_off"])
         self.assertEqual((self.case_file()["asks"], self.lease()["state"], len(self.payroll())), ({}, "done", 1))
 
+    def test_the_desk_gives_the_fact_a_case_waits_for(self):
+        import casework_desk
+        desk_case(self.db)                                        # the leaver's case, sent from the Desk
+        lacking = {k: v for k, v in BASE["facts"].items() if k != "monthly_wage"}
+        self.db.collection(worker.CASE_FILES).document(CASE).set({**the_case(), "facts": lacking})   # by an operator
+        status, row = self.deliver("open")
+        self.assertEqual((status, row["outcome"], row["stage"]), (204, "needs_fact", "needs_fact"))
+        topic = Topic()
+        with patch.object(cases, "_fs", lambda: LOCAL_FS), patch.object(cases, "_flush", lambda db, cid: None), \
+                patch.object(casework_desk.log, "info", lambda *a: None):
+            seen = casework_desk.view(self.db, "acme", PAY1, ["payroll"], CASE, ON)
+            self.assertEqual((seen["asked"], seen["can_supply"], seen["pending"]), (["monthly_wage"], True, False))
+            with self.assertRaises(cases.CaseError) as refused:      # the opener gives it, and nobody else
+                casework_desk.supply(self.db, "acme", PAY2, ["payroll"], CASE, {"monthly_wage": 52000}, ON,
+                                     session=topic)
+            self.assertEqual(refused.exception.status, 403)
+            casework_desk.supply(self.db, "acme", PAY1, ["payroll"], CASE, {"monthly_wage": 52000}, ON, now=T0,
+                                 session=topic)
+            self.assertTrue(casework_desk.view(self.db, "acme", PAY1, ["payroll"], CASE, ON)["pending"])
+            status, row = topic.push(self.deps)                     # the resume, as the worker reads it
+            self.assertEqual((status, row["action"], row["outcome"], row["stage"]),
+                             (204, "resume", "waiting", "awaiting_sign_off"))
+            after = casework_desk.view(self.db, "acme", PAY1, ["payroll"], CASE, ON)
+            self.assertEqual((after["asked"], after["pending"]), ([], False))
+        self.assertEqual(self.board.runs, ["start", "supply"])
+        self.assertEqual(self.board.state("acme", CASE)["values"]["case"]["facts"]["monthly_wage"], 52000)
+        self.assertEqual(list(self.case_file()["asks"]), ["sign_off"])
+
     def test_each_seat_takes_its_own_answers(self):
         # A departing plan waits for the opener first: the second payroll person's sign-off is not spent on it.
         self.board.plan_review = True
@@ -1171,6 +1208,58 @@ class TheWorkerOnTheGraph(_Pinned):
         self.assertEqual(pay["settlement"]["signed_by"], PAY2)
         decided = self.board.state("acme", CASE)["values"]["decisions"]
         self.assertEqual([(d["seat"], d["email"], d["accepted"]) for d in decided], [("payroll_approver", PAY2, True)])
+
+    def test_a_proposal_from_the_desk_goes_to_the_person_who_decides_it(self):
+        import casework_desk
+        recovery = cr.case_by_id("ff-acme-notice-pay-recovery")
+        self.db.docs.pop(f"{worker.CASE_FILES}/{CASE}")
+        desk_case(self.db)
+        facts = casework_desk.facts_of({k: v for k, v in recovery["facts"].items() if k != "proposed"},
+                                       [{"kind": "deduction", "head": "notice_pay", "amount": 24000}])
+        self.assertEqual(facts, recovery["facts"])                # the case set's own case, as the Desk records it
+        topic, blocking = Topic(), "advocate:deductions_cap_fifty_per_cent"
+        with patch.object(cases, "_fs", lambda: LOCAL_FS), patch.object(cases, "_flush", lambda db, cid: None), \
+                patch.object(casework_desk.log, "info", lambda *a: None):
+            casework_desk.start(self.db, "acme", PAY1, ["payroll"], CASE, facts, ON, now=T0, session=topic)
+            self.db.collection(worker.CASE_FILES).document(CASE).update({"lines": recovery["lines"]})   # the script's
+            status, row = topic.push(self.deps)
+            self.assertEqual((status, row["outcome"], row["stage"]), (204, "waiting", "awaiting_sign_off"))
+            seat = casework_desk.view(self.db, "acme", PAY2, ["payroll"], CASE, ON)["seat"]
+            self.assertEqual(([b["id"] for b in seat["blocking"]], seat["tracks"]["dispute"]),
+                             ([blocking], ["notice_pay_recovery"]))   # the cap blocks; the recovery is a person's
+            self.assertNotIn("24,000", seat["statement"])           # a proposal's amount is never written in it
+            with self.assertRaises(cases.CaseError) as unacknowledged:
+                casework_desk.sign(self.db, "acme", PAY2, ["payroll"], CASE, "approve", "", [], ON, session=topic)
+            self.assertEqual(unacknowledged.exception.status, 422)
+            casework_desk.sign(self.db, "acme", PAY2, ["payroll"], CASE, "approve", "", [blocking], ON, now=T0,
+                               session=topic)
+            status, row = topic.push(self.deps)
+            self.assertEqual((status, row["outcome"], row["stage"]), (204, "handed_over", "handed_over"))
+        [pay] = self.payroll()
+        self.assertEqual((pay["settlement"]["pay_now"], pay["settlement"]["dispute"]),
+                         (["leave_encashed", "wages_due"], ["notice_pay_recovery"]))   # the wages paid, nothing taken
+
+    def test_a_fact_the_desk_gives_lets_the_case_go_on(self):
+        import casework_desk
+        self.db.docs.pop(f"{worker.CASE_FILES}/{CASE}")
+        desk_case(self.db)
+        missing = {**copy.deepcopy(cr.case_by_id("ff-acme-missing-wage")), "id": CASE, "seats": {"sign_off": []}}
+        self.db.collection(worker.CASE_FILES).document(CASE).set(missing)          # an operator opened it so
+        self.assertEqual(self.deliver("open")[1]["stage"], "needs_fact")
+        topic = Topic()
+        with patch.object(cases, "_fs", lambda: LOCAL_FS), patch.object(cases, "_flush", lambda db, cid: None), \
+                patch.object(casework_desk.log, "info", lambda *a: None):
+            self.assertEqual(casework_desk.view(self.db, "acme", PAY1, ["payroll"], CASE, ON)["asked"],
+                             ["monthly_wage"])
+            casework_desk.supply(self.db, "acme", PAY1, ["payroll"], CASE, {"monthly_wage": 52000}, ON, now=T0,
+                                 session=topic)
+            self.db.collection(worker.CASE_FILES).document(CASE).update({"lines": BASE["lines"]})   # the script's
+            status, row = topic.push(self.deps)
+            self.assertEqual((status, row["outcome"], row["stage"]), (204, "waiting", "awaiting_sign_off"))
+            seat = casework_desk.view(self.db, "acme", PAY2, ["payroll"], CASE, ON)["seat"]
+            self.assertIn("Rs 2,40,000", seat["statement"])                       # the gratuity, on the wage given
+        v = self.board.state("acme", CASE)["values"]
+        self.assertEqual((v["supplied"], v["case"]["facts"]["monthly_wage"]), (1, 52000))
 
     def test_a_ruling_after_the_hand_over_holds_no_clock(self):
         # 10 December 2026: a case with a contested point waited at the legal reviewer's seat after its sign-off,

@@ -17,10 +17,11 @@ ONE DELIVERY, in order (work()):
     5. the board (commands/case_board.Board): a case never run starts (open only); one stopped between steps goes on
        from there; one paused at a seat is resumed with the next answer its case file holds for that seat (THE SEATS,
        below; resume only: an open that finds the pause is a duplicate, and does nothing); one that ended waiting for
-       a fact goes on, on a resume, once its case file gives the facts the case asked for (case_room.facts_supplied():
-       a file that changed anything else is refused, as a new case). At each step's end the lease is
-       renewed with the case's running cost, the case's stage, progress and cost are projected into its queue record,
-       and the drain flag, the switch and the delivery's time are read: any of them drains the run there
+       a fact goes on, on a resume, once its case file gives the facts the case asked for (shared/ff_case.py's
+       facts_supplied(), the rule DocuMind's own interface holds a fact to before it writes one: a file that changed
+       anything else is refused, as a new case). At each step's end the lease is renewed with the case's running
+       cost, the case's stage, progress and cost are projected into its queue record, and the drain flag, the switch
+       and the delivery's time are read: any of them drains the run there
     6. a board that handed over writes the payroll case once (hand_over(), keyed by the hand-over's own key) while the
        switch is on, whether it has ended or waits for the legal reviewer's ruling on its dispute track, so the wages
        never wait for a ruling; in shadow it writes nothing; off, the write waits for the switch
@@ -97,7 +98,7 @@ for _p in (str(KIT / "commands"), str(KIT / "services" / "chat"), str(KIT)):
 import case_board  # noqa: E402 - commands/case_board.py, which the Dockerfile copies in; the standard library at import
 import case_seats  # noqa: E402 - commands/case_seats.py, the seats' contracts: the standard library only
 import leases  # noqa: E402
-from shared import cases  # noqa: E402
+from shared import cases, ff_case  # noqa: E402
 
 log = logging.getLogger("documind.casework")
 
@@ -445,7 +446,7 @@ def _carry(action: str, case: dict, mode: str, rec: dict, key: str, owner: str, 
     seat = seat_waiting(st)
     answers, used = answers_for(case, seat), used_at(values, seat)      # the seat's own answers, and those it took
     if ended:                                                # a fact missing: the board waits, at rest, for it
-        supplied, why = case_room.facts_supplied(values.get("case") or {}, case)
+        supplied, why = ff_case.facts_supplied(values.get("case") or {}, case)
         if why:
             log.warning(json.dumps({"event": "casework_refused", "tenant": tenant, "case": case_id,
                                     "reason": "facts_changed"}))

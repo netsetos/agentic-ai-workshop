@@ -320,11 +320,11 @@ class Service:
             if self.rulings_status != 200:
                 return self.rulings_status, None
             return 200, self.rulings_list()
-        cw = re.fullmatch(r"/v1/cases/([0-9a-f]{32})/casework(/sign|/review|/rule)?", path)
+        cw = re.fullmatch(r"/v1/cases/([0-9a-f]{32})/casework(/sign|/review|/rule|/facts)?", path)
         if cw and method == "GET":
             return (200, self.cw_view) if self.cw_view is not None else (404, {"detail": "no such case"})
         if cw:
-            step = (cw.group(2) or "/start")[1:]
+            step = {"/facts": "supply"}.get(cw.group(2)) or (cw.group(2) or "/start")[1:]
             self.cw_posted.append((step, cw.group(1), body))
             status = self.cw_status.pop(0) if self.cw_status else 200
             if status != 200:
@@ -451,11 +451,17 @@ CW_FACTS = {"event": "resignation", "ack_date": "2026-10-05", "last_working_day"
             "monthly_wage": 52000, "service_years": 7, "service_months": 8, "fixed_term": False, "leave_balance": 50}
 
 
+CW_PROPOSED = [{"kind": "deduction", "head": "damage", "amount": 7000, "by": "initiator"},
+               {"kind": "set_off_leave", "days": 20, "by": "employee"},
+               {"kind": "stated_cap", "value": 100, "clause": "LV-07", "arg": "cap", "by": "manager"}]
+
+
 def cw_view(email=ME, opened_by=OPENER, seat=SEAT, pending=False, can_sign=True, plan=None, can_review=False,
             **kw) -> dict:
     out = {"case_id": "c" * 32, "email": email, "tenant": "acme", "switch": "on", "started": True,
-           "opened_by": opened_by, "opened_by_you": opened_by == email, "facts": CW_FACTS, "can_start": False,
-           "seat": seat, "plan": plan, "pending": pending, "can_sign": can_sign, "can_review": can_review}
+           "opened_by": opened_by, "opened_by_you": opened_by == email, "facts": CW_FACTS, "proposed": CW_PROPOSED,
+           "can_start": False, "asked": [], "can_supply": False, "seat": seat, "plan": plan, "pending": pending,
+           "can_sign": can_sign, "can_review": can_review}
     out.update(kw)
     return out
 
@@ -571,7 +577,8 @@ class CopiesOfTheKit(unittest.TestCase):
         self.assertEqual(set(ast.literal_eval(shown.value)) | {"refused"}, set(SEAT))
         facts = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "CaseworkFacts")
         taken = {n.target.id for n in facts.body if isinstance(n, ast.AnnAssign)}
-        self.assertEqual(taken, set(load(FakeSt(), Http(Service()))["FACTS"]))       # the page asks what the route takes
+        ns = load(FakeSt(), Http(Service()))
+        self.assertEqual(taken, set(ns["FACTS"]))                                    # the page asks what the route takes
         # The plan review as view() shows it, the rulings list and each ruling as rulings() returns them, and the
         # bodies the review and the ruling take.
         def constant(name):
@@ -585,6 +592,25 @@ class CopiesOfTheKit(unittest.TestCase):
         for model, sent in (("CaseworkReview", {"decision", "reason"}), ("CaseworkRule", {"point", "reading", "reason"})):
             body = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == model)
             self.assertEqual({n.target.id for n in body.body if isinstance(n, ast.AnnAssign)}, sent, model)
+        supplied = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "CaseworkSupplied")
+        given = {n.target.id for n in supplied.body if isinstance(n, ast.AnnAssign)}
+        self.assertLessEqual(given, set(ns["FACTS"]))                                # and words each fact it may ask
+        self.assertTrue(set(ns["TOPS"]) <= given <= set(ns["FACTS"]))
+        # What may be proposed: the heads and the kinds the route's models take (shared/ff_case.PROPOSALS).
+        from shared import ff_case
+        kinds = {}
+        for model in ("Deduction", "Hold", "SetOff", "StatedCap"):
+            node = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == model)
+            fields = {n.target.id: n.annotation for n in node.body if isinstance(n, ast.AnnAssign)}
+            kinds[ast.literal_eval(fields["kind"].slice)] = set(fields) - {"kind"}
+            if "head" in fields:
+                self.assertEqual(ast.literal_eval(fields["head"].slice), ff_case.DEDUCTION_HEADS)
+        self.assertEqual(set(kinds), set(ff_case.PROPOSALS))
+        self.assertEqual(set(ns["PROPOSED"]), set(ff_case.PROPOSALS))
+        self.assertEqual(list(ns["DEDUCTION_HEADS"]), list(ff_case.DEDUCTION_HEADS))
+        sent, _ = ns["proposals_body"]({"head_1": "advance", "amount_1": 5000, "hold": True, "set_off": 3, "cap": 9},
+                                       "resignation")
+        self.assertEqual({p["kind"]: set(p) - {"kind"} for p in sent}, kinds)       # each kind with its own fields
 
 
 class Identity(unittest.TestCase):
@@ -789,7 +815,7 @@ class TheCaseRoomsSteps(unittest.TestCase):
         self.assertEqual(svc.cw_posted, [("start", cid, {"facts": {
             "event": "resignation", "last_working_day": "2026-12-04", "ack_date": "2026-10-05", "grade": "E3",
             "state": "Karnataka", "monthly_wage": 52000, "service_years": 7, "service_months": 8, "leave_balance": 50,
-            "confirmed": True, "on_probation": False, "managerial": False, "fixed_term": False}})])
+            "confirmed": True, "on_probation": False, "managerial": False, "fixed_term": False}, "proposed": []})])
         self.assertIn("Started. The Case Room is working out the settlement", st.text(everything=True))
         # A fact left out: nothing is sent, and the person is told which, in the page's words.
         svc = Service(roles=["payroll"], inbox=[case], casework="on")
@@ -811,6 +837,71 @@ class TheCaseRoomsSteps(unittest.TestCase):
         st, _, ns, _ = page(svc, answers=self.answers(), pressed=press)
         self.assertEqual(st.kinds("error"), [ns["IN_PLACE"][("casework_start", 409)]])
 
+    def test_a_start_sends_what_is_proposed_and_never_who_proposed_it(self):
+        case = self.exit_case()
+        cid, press = case["case_id"], {(f"desk_cw_start_{case['case_id']}", "Start the Case Room")}
+        P = load(FakeSt(), Http(Service()))["PROPOSE"]
+        head, amount = "Deduction {} you propose: what it recovers", "Deduction {}: the amount, in whole rupees"
+        given = {**self.answers(), head.format(1): "notice_pay", amount.format(1): 24000, head.format(2): "advance",
+                 amount.format(2): 5000, P["hold"]: True, P["set_off"]: 20, P["cap"]: 100}
+        svc = Service(roles=["payroll"], inbox=[case], casework="on")
+        st, http, ns, _ = page(svc, answers=given, pressed=press)
+        sent = svc.cw_posted[0][2]["proposed"]
+        self.assertEqual(sent, [{"kind": "deduction", "head": "notice_pay", "amount": 24000},
+                                {"kind": "deduction", "head": "advance", "amount": 5000},
+                                {"kind": "hold_until_clearance"}, {"kind": "set_off_leave", "days": 20},
+                                {"kind": "stated_cap", "value": 100}])
+        self.assertEqual(st.options[head.format(1)], list(ns["DEDUCTION_HEADS"].values()))   # in plain words
+        self.assertEqual([w for k, w in st.seen if k == "widget"].count(head.format(3)), 1)   # three rows offered
+        # What stops it: nothing is sent, and the person is told in the page's words.
+        dismissed = {**self.answers(event="dismissal"), P["set_off"]: 20}
+        for answers, said in (({**given, amount.format(1): None}, "deduction 1 needs both what it recovers and an "
+                                                                  "amount above 0"),
+                              ({**given, head.format(2): "notice_pay"}, "Pay for the notice not served is chosen "
+                                                                        "twice: one deduction for each"),
+                              (dismissed, "leave is set off against the notice of a resignation only")):
+            svc = Service(roles=["payroll"], inbox=[case], casework="on")
+            st, *_ = page(svc, answers=answers, pressed=press)
+            self.assertEqual(svc.cw_posted, [])
+            [error] = st.kinds("error")
+            self.assertEqual(error, f"Please check what you propose: {said}.")
+
+    def test_the_facts_a_case_waits_for_are_given_by_its_opener(self):
+        waiting = {**TheCaseRoom.VIEW, "stage": "needs_fact", "status": "needs_fact",
+                   "stop": "a fact the case lacks: the initiator is asked"}
+        case, asked = self.exit_case(casework=waiting), ["service_months", "service_years"]
+        cid, L = case["case_id"], self.labels()
+        mine = cw_view(opened_by=ME, seat=None, proposed=[], asked=asked, can_supply=True, can_sign=False)
+        svc = Service(roles=["payroll"], inbox=[case], casework="on", cw_view=mine)
+        st, http, ns, _ = page(svc)
+        self.assertIn(f"**It asks for:** {L['service_months']}; {L['service_years']}", st.text())
+        self.assertIn(f"desk_cw_facts_{cid}", st.kinds("form"))
+        form = st.out.index(("form", f"desk_cw_facts_{cid}"))
+        self.assertEqual([t for k, t in st.out[form:] if k == "widget"], [L["service_months"], L["service_years"]])
+        press = {(f"desk_cw_facts_{cid}", "Give these facts")}
+        st, *_ = page(svc, answers={L["service_years"]: 7}, pressed=press)            # the months left out
+        self.assertEqual(svc.cw_posted, [])
+        self.assertEqual(st.kinds("error"), [f"Please give every fact the Case Room asks for: {L['service_months']}."])
+        st, *_ = page(svc, answers={L["service_years"]: 7, L["service_months"]: 0}, pressed=press)
+        self.assertEqual(svc.cw_posted, [("supply", cid, {"facts": {"service_months": 0, "service_years": 7}})])
+        self.assertIn("Sent. The Case Room goes on from where it stopped", st.text(everything=True))
+        svc.cw_posted.clear()
+        svc.cw_status = [409]
+        st, *_ = page(svc, answers={L["service_years"]: 7, L["service_months"]: 0}, pressed=press)
+        self.assertEqual(st.kinds("error"), [ns["IN_PLACE"][("supply", 409)]])
+        # Anyone else of the payroll queue sees what it waits for; once given, that it is being taken up.
+        for view, kind, said in ((cw_view(seat=None, asked=asked, can_supply=False, can_sign=False), "caption",
+                                  "The person who opened this case gives the facts it asks for."),
+                                 (cw_view(opened_by=ME, seat=None, asked=[], pending=True, can_sign=False), "info",
+                                  "The facts were sent. The Case Room is taking them up.")):
+            st, *_ = page(Service(roles=["people_ops"], inbox=[case], casework="on", cw_view=view))
+            self.assertIn(said, st.kinds(kind))
+            self.assertNotIn(f"desk_cw_facts_{cid}", st.kinds("form"))
+        # The leaver sees the progress lines alone: no call for what the case waits for.
+        st, http, *_ = page(Service(roles=["employee"], mine=[{**case, "requester": ME}], casework=None, cw_view=mine))
+        self.assertIn("**The Case Room:** Waiting for a fact from the person who opened it", st.text())
+        self.assertEqual([c for c in http.calls if "/casework" in c[1]], [])
+
     def test_the_sign_off_for_a_second_payroll_person(self):
         case = self.exit_case(casework={**TheCaseRoom.VIEW})
         cid = case["case_id"]
@@ -819,6 +910,9 @@ class TheCaseRoomsSteps(unittest.TestCase):
         text = st.text()
         for shown in ("**Started by:** payroll1@example.com", "**Sign by:** 2026-12-08",
                       "Monthly wage last drawn, in whole rupees: 52000", "What ended the employment: Resignation",
+                      "A deduction proposed by the person who started the case: Damage to or loss of goods in their "
+                      "care, 7000 rupees", "Leave the employee asks to set off against the notice: 20 days",
+                      "An encashment cap a manager stated: 100 days, for the handbook's LV-07",
                       "**Paid now:** leave encashed, wages due", "**Waits for a ruling:** damage deduction",
                       f"**Blocking finding {BLOCK['finding']}:** {BLOCK['why']}", "the model could not check a date",
                       SEAT["statement"]):

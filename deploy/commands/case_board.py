@@ -146,8 +146,8 @@ class Board:
                                      budget the case has left, and the list of model calls; extra keys go in beside
         run(case, context, how=...)  start ("start", with the case), go on from where it stopped ("continue"), answer
                                      a pause ("resume", with the value), or go on with the facts a board waiting on
-                                     one was supplied ("supply", with case_room.facts_supplied()'s facts: written as
-                                     the gatekeeper's, case_room.supplied_update()). on_step(values, nodes) is called
+                                     one was supplied ("supply", with shared/ff_case.facts_supplied()'s facts: written
+                                     as the gatekeeper's, case_room.supplied_update()). on_step(values, nodes) is called
                                      at each step's end with the board and the nodes that ran; a reason it returns
                                      drains the run before the next step. ("ran", None) or ("drained", the reason)
 

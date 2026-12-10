@@ -1267,7 +1267,7 @@ assert EXCERPTS["checks"][1].rstrip().endswith("    return found + (model_check(
 assert EXCERPTS["hand_over"][1].rstrip().endswith('"events": [event("registrar", "handover", f"payroll case {record[\'key\']}", None)]}')
 assert EXCERPTS["delivery"][1].rstrip().endswith("       seat it waits at, if any, is written into its case file first (THE SEATS)")
 assert EXCERPTS["casework_local"][1].rstrip().endswith("|| exit 1; done")
-assert EXCERPTS["stops_doc"][1].rstrip().endswith("the verification lock (a draft the auditor's or the Advocate's checks fail is\nnever signed).")
+assert EXCERPTS["stops_doc"][1].rstrip().endswith("the verification lock (a draft the auditor's or the\nAdvocate's checks fail is never signed).")
 assert EXCERPTS["stops_doc"][1].startswith("THE LOOPS AND THE STOP RULES. Three loops, one inside another.")
 assert EXCERPTS["tool_loop"][1].rstrip().endswith("    return messages") and "desk_agent.DeskTurnLimits()" in EXCERPTS["tool_loop"][1]
 assert 'config={"recursion_limit": limits.recursion_limit()}' in EXCERPTS["tool_loop"][1]
@@ -1422,7 +1422,7 @@ LOOP_ROWS = [
     ("The plan", "the lead's plan, then a fresh round of dispatches",
      f"<code>MAX_REPLANS</code>: {cr.MAX_REPLANS} replan after a stall, then <code>stop_stall</code>; one more round "
      "for each fact supplied later",
-     "<code>replan</code> &#8634; <code>lead</code>; <code>facts_supplied()</code>"),
+     "<code>replan</code> &#8634; <code>lead</code>; <code>ff_case.facts_supplied()</code>"),
 ]
 LOOP_TABLE = "\n".join(f'<tr><td><strong>{a}</strong></td>{td("What repeats", b)}{td("What bounds it", c)}'
                        f'{td("In the code", d)}</tr>' for a, b, c, d in LOOP_ROWS)
@@ -1494,7 +1494,7 @@ STOP_ROWS = [
      "<code>open_case</code>: paused_gate before any model, the clocks worked out in code"),
     ("A fact missing", "a line needs a fact the case does not give",
      "the auditor: needs_fact, the board kept at rest; once the case file gives the fact, a resume goes on from the "
-     "gatekeeper on the same board (<code>facts_supplied()</code>)"),
+     "gatekeeper on the same board (<code>ff_case.facts_supplied()</code>)"),
     ("Unachievable", "a line no document of the company covers", "the auditor: unachievable, with the finding"),
     ("A stall", "two dispatches in a row with nothing new, for a find code's own search can reach or a line the "
      "Reckoner was sent to work out from the board",
