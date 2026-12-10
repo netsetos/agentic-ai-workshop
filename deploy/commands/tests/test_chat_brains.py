@@ -5,7 +5,8 @@ and no declaration a model reads names the tenant, the assertion or the brain; o
 (an unknown or blocked name, a bad, wrong-typed or missing argument, an unknown tier and a doc_type the tenant's
 documents are not registered as are error results and count as refusals, a failed search is data, anything else fails
 the turn); the UI draws an agent's citations and escapes its text. TheDocTypeContract holds retrieve's doc_type to
-shared/doc_types.CLASSES and its registry check (the uplift plan's B15).
+shared/doc_types.CLASSES and its registry check (the uplift plan's B15), and a filtered search that finds no passage
+to its note: search again with doc_type all.
 
     python -m unittest commands/tests/test_chat_brains.py -v          # from deploy/
 
@@ -165,6 +166,7 @@ class BrainsAgree(unittest.TestCase):
         cls.seen = seen = []
         cls.down = down = []                    # non-empty: the stand-in rag-api answers 500
         cls.filters = filters = []              # each request's filters, as rag-api received them
+        cls.empty = empty = []                  # non-empty: a search with a doc_type filter finds no passage
 
         class Api(BaseHTTPRequestHandler):
             def log_message(self, *a):
@@ -180,6 +182,9 @@ class BrainsAgree(unittest.TestCase):
                                        "quote": f"{q} {k}", "score": 0.9} for k in range(2)]
                         + [{"chunk_id": "acme:shared#0", "source_uri": "gs://b/acme/s.pdf", "page": 1,
                             "quote": "shared", "score": 0.5}]}
+                if empty and (req.get("filters") or {}).get("doc_type"):
+                    body = {"answer": "not in these documents", "answerable": False, "confidence": "high",
+                            "citations": []}
                 data = json.dumps({"detail": "down"} if down else body).encode()
                 self.send_response(500 if down else 200)
                 self.send_header("Content-Length", str(len(data)))
@@ -229,8 +234,9 @@ class BrainsAgree(unittest.TestCase):
         cls.dt.RAG_API_URL, cls.dt._id_token = cls.saved
         logging.disable(logging.NOTSET)         # the suites after this one in the same run log again
 
-    def run_turns(self, name, turns, thread, adk_model=None, ctx=None):
-        """Each item of `turns` is one user turn: the (tool, args) calls the model asks for, in one model message."""
+    def run_turns(self, name, turns, thread, adk_model=None, ctx=None, lc_model=None):
+        """Each item of `turns` is one user turn: the (tool, args) calls the model asks for, in one model message.
+        adk_model and lc_model replace the scripted model the turns make, for a script of their own."""
         from langgraph.checkpoint.memory import InMemorySaver
         cfg = {"configurable": {"thread_id": f"acme:you:{thread}"}}
         context = {**(ctx or self.ctx), "brain": name}
@@ -242,7 +248,7 @@ class BrainsAgree(unittest.TestCase):
                 outs.append(b.answer("q", config=cfg, context=context))
             return outs
         script = [m for calls in turns for m in self.lc_turn(calls)]
-        b = self.brains.build(name, InMemorySaver(), llm=self.Script(responses=script))
+        b = self.brains.build(name, InMemorySaver(), llm=lc_model or self.Script(responses=script))
         for _ in turns:
             outs.append(b.answer("q", config=cfg, context=context))
         return outs
@@ -327,6 +333,52 @@ class BrainsAgree(unittest.TestCase):
                 (out,) = self.run_turns(name, [[("retrieve", {"query": "g", "doc_type": "form"})]], "noclass-" + name)
                 self.assertEqual(out["refusals"], ["retrieve"], name)
         self.tools._REGISTERED.clear()
+
+    def test_a_filter_that_finds_nothing_tells_the_model_to_search_again_in_every_brain(self):
+        """The lane, 10 December 2026: a gratuity question filtered by a held class, policy, found no passage and the
+        model answered that it could not find one. Now the result the model reads says to search again with doc_type
+        all; a model that does is answered by the second search, the one the answer cites."""
+        from google.adk.models.llm_response import LlmResponse
+        from google.genai import types as gt
+        from langchain_core.messages import AIMessage, ToolMessage as Read
+        note = ("doc_type 'policy': no passage in your organisation's policy documents answers this. "
+                "Search again with doc_type all.")
+        filtered, again = {"query": "g", "doc_type": "policy"}, {"query": "g"}
+
+        class Reading(self.Script):
+            read: list = []
+
+            def _generate(self, messages, stop=None, run_manager=None, **kw):
+                self.read.append(list(messages))
+                return super()._generate(messages, stop=stop, run_manager=run_manager, **kw)
+
+        self.tools._REGISTERED.clear()
+        self.empty.append(True)
+        try:
+            with patch.object(self.tools, "_read_classes", lambda tenant: frozenset({"policy"})), \
+                    patch.object(self.dt, "PROFILE", "gcp"):
+                for name in AGENTS:
+                    asked = len(self.filters)
+                    if name == "adk":
+                        said = [LlmResponse(content=gt.Content(role="model", parts=[
+                            gt.Part(function_call=gt.FunctionCall(name="retrieve", args=a))])) for a in (filtered, again)]
+                        m = self.AdkScript(turns=said + [LlmResponse(content=gt.Content(
+                            role="model", parts=[gt.Part(text="done [1]")]))], sent=[])
+                        (out,) = self.run_turns(name, [[]], "again-" + name, adk_model=m)
+                        read = [p.function_response.response for c in m.sent[1].contents for p in c.parts or []
+                                if p.function_response]
+                        self.assertEqual(read[-1]["note"], note, name)
+                    else:
+                        m = Reading(responses=[AIMessage("", tool_calls=[{"name": "retrieve", "args": a, "id": f"c{i}"}])
+                                               for i, a in enumerate((filtered, again))] + [AIMessage("done [1]")], read=[])
+                        (out,) = self.run_turns(name, [[]], "again-" + name, lc_model=m)
+                        self.assertIn(note, str([x for x in m.read[1] if isinstance(x, Read)][-1].content), name)
+                    self.assertEqual(self.filters[asked:], [{"doc_type": "policy"}, None], name)
+                    self.assertEqual((out["tool_calls"], out["refusals"]), (["retrieve", "retrieve"], []), name)
+                    self.assertEqual([c["n"] for c in out["citations"]], [1, 2, 3], name)     # the second search's
+        finally:
+            self.empty.clear()
+            self.tools._REGISTERED.clear()
 
     def test_a_missing_argument_is_an_error_result_in_every_brain(self):
         for tool in ("calculate_processing_cost", "retrieve"):
@@ -430,6 +482,22 @@ class TheDocTypeContract(unittest.TestCase):
         self.held = RuntimeError("Firestore is unavailable")
         self.tools.check_class("invoice", "acme")                  # the filter goes to rag-api as before
         self.assertEqual(self.reads, ["acme"])
+
+    def test_only_a_filtered_search_with_no_passage_says_to_search_again(self):
+        """search()'s note: a held class whose search finds no passage gets the way on; all, a search with passages
+        and a failed search (data that says the search is unavailable) get none."""
+        note = ("doc_type 'policy': no passage in your organisation's policy documents answers this. "
+                "Search again with doc_type all.")
+        answers = {"no passage": {"answerable": False, "confidence": "high", "citations": []},
+                   "passages": {"answerable": True, "confidence": "high",
+                                "citations": [{"chunk_id": "acme:x#0", "source_uri": "gs://b/acme/x.pdf", "quote": "x"}]},
+                   "failed": {"error": "rag-api answered 500"}}
+        for kind, answer in answers.items():
+            for doc_type in ("policy", "all"):
+                with patch.object(self.tools.documind_tools, "retrieve", lambda *a, **k: dict(answer)):
+                    out = self.tools.search("g", doc_type, tenant_id="acme")
+                want = note if (kind, doc_type) == ("no passage", "policy") else None
+                self.assertEqual(out.get("note"), want, (kind, doc_type))
 
     def test_the_cache_holds_a_minute_per_tenant(self):
         clock = [1000.0]

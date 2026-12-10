@@ -48,6 +48,11 @@ the filter went to rag-api, which emptied the pool and answered like a corpus th
 class can still find rows labelled unknown until they are relabelled. The local profile has no registry and refuses
 nothing; shared/documind_tools.retrieve stays permissive for its own callers.
 
+A held class can still be the wrong one. On the lane (10 December 2026) a model filtered a gratuity question by policy,
+the handbook, and answered that it could not find it, though the statutes answer it. So a filtered search that comes
+back with no passage carries a note, beside its empty citations, that says to search again with doc_type all: the
+model's choice stays its own, and the way on is in the result it reads.
+
 Verified 2026-09-04 against langchain 1.4.0 / langchain-google-genai 4.4.0; the ToolRuntime
 wiring against langgraph 1.2.11 / langchain-core 1.5.6 on 2026-09-05.
 """
@@ -185,6 +190,10 @@ def search(query: str, doc_type: str = "all", top_k: int = 5, *, tenant_id: str 
         "answerable": answer.get("answerable", False),
         "confidence": answer.get("confidence", "low"),
     }
+    if doc_type != "all" and not out["citations"]:
+        # A filter that found no passage (THE CLASSES): the model reads the way on, not only an empty result.
+        out["note"] = (f"doc_type {doc_type!r}: no passage in your organisation's {doc_type} documents answers this. "
+                       "Search again with doc_type all.")
     if cited is not None and delivered:
         _number(out["citations"], cited)
     out = spotlight.fenced(out, "citations", "quote") if spotlight.FENCE else out    # AGENT_FENCE (lesson 10.8)

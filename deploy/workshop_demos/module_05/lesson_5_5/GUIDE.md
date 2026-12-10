@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_5.5_Tool_Failures_WIX.html`, reviewed at blob `e63cf68e7430c7183ce59542048f4c468d18b083`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_5.5_Tool_Failures_WIX.html`, reviewed at blob `9bf2e124e515b6b2eb5d599fa7b82bfeaa6c84e3`. Learners read that page on the course site; this guide keeps its prose.
 
 A tool call can fail in more places than it can succeed. Some failures stop a request at the door, and some reach the model as an error. Some reach it as ordinary data that happens to say something went wrong. And some are not failures of a tool at all: a turn that never ends, because the model keeps asking. You force five failures through the kit's own LangChain brain: a blocked name, a wrong argument, a tool that does not exist, a retrieval that times out, and a retrieval cut at its budget. You stop a model that never stops asking, and see the next turn answer. Then you meet three identities at the chat service's door, and a filter argument the corpus cannot honour. For each one you find where it surfaced and who was told.
 
@@ -160,7 +160,7 @@ The chat service's `retrieve` tool lets the model filter by `doc_type`: one of t
 
 Without the filter, five citations and the invoice's total. With `doc_type` `invoice`, nothing: no citations, `answerable` false, and the empty-pool text, which reads exactly like a corpus that holds no invoice. The only trace of the bad argument is rag-api's row: `pool 0`, beside a question the corpus can answer. The filter itself appears on no row and in no log.
 
-Asked by a model, the chat tool checks the class first, against the tenant's doc_type registry. A class no document of the tenant is registered as never reaches rag-api: the model gets an error result that names the classes the tenant's documents are registered as and says to search with `doc_type` `all`, the turn lists `refusals ['retrieve']`, and the model can search again without the filter. The registry is approximate: a class that is registered, on rows not yet relabelled, still reaches rag-api and comes back exactly as this cell's second call did.
+Asked by a model, the chat tool checks the class first, against the tenant's doc_type registry. A class no document of the tenant is registered as never reaches rag-api: the model gets an error result that names the classes the tenant's documents are registered as and says to search with `doc_type` `all`, the turn lists `refusals ['retrieve']`, and the model can search again without the filter. The registry is approximate: a class that is registered, on rows not yet relabelled, still reaches rag-api and comes back as empty as this cell's second call did. So does a class whose documents do not answer the question: a gratuity question filtered to `policy` searches the handbook alone. For either, the chat tool adds a `note` beside the empty citations: no passage of that class answers this, search again with `doc_type` `all`. The note is data, not an error, so `refusals` stays empty, and a model that follows it searches the whole corpus.
 
 ### Reading a failure on the lane
 
