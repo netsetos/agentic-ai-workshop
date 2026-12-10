@@ -5,7 +5,7 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_12/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_10.12_Case_Room_WIX.html",
-  "source_sha": "7e470d36537e122a172259d8a2ea6b1fd2d3d6e2",
+  "source_sha": "b708b874581fff545e8c5333cddfdd85b16b4227",
   "shared_setup_windows": [
     1
   ],
@@ -323,7 +323,7 @@
           "subheading": "On your lane: the case offline at Rs 0, then on Gemini",
           "purpose": "One make target prints one case's run: the registrar's events, the board's lines and clocks, the statement and the hand-over. make case-eval CASE=<id> runs one case of evals/ff_cases.jsonl through the Case Room and prints it as a person reads it. With OFFLINE=1, every role is the scripted model and every search is the kit's own corpus: no credential, no network, Rs 0. The make target runs commands/case_room.py in ~/graph-venv, lesson 5.4's venv with the chat image's pins; the first run builds it, which takes a few minutes.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (Rs 0: the scripted model and the kit's corpus, no network; the first run builds ~/graph-venv)",
-          "expected": "ff-acme-e3-baseline on arm S: handed_over (achieved: signed by a second payroll person)\n  16 model calls, Rs 3.3447 (the script's tokens at list price: nothing is billed); plan by case_lead; dispatched {\"case_lead\": 1, \"handbook_scout\": 1, \"statute_scout\": 1, \"reckoner\": 1, \"composer\": 1, \"advocate\": 1}\n  ok              gatekeeper -> facts       the fact sheet\n  ok               case_lead -> plan        plan 1\n  ok          handbook_scout -> evidence    NP-03 from passage 1\n  ok          handbook_scout -> evidence    LV-07 from passage 3\n  ok           statute_scout -> evidence    gratuity_rate from passage 2\n  ok           statute_scout -> evidence    wages_s17_2 from passage 6\n  ok                reckoner -> derivations notice_end: notice_end\n  ok                reckoner -> derivations leave_encashed: encashable_days\n  ok                reckoner -> derivations gratuity: gratuity_estimate\n  ok                reckoner -> derivations final_wages: final_wages\n  ok                reckoner -> derivations wages_due: wages_deadline\n  ok                reckoner -> derivations gratuity_due: gratuity_due\n  ok                composer -> draft       draft 1\n  ok                 auditor -> draft       the filled draft\n  ok   seat:payroll_approver -> decisions   approve by payroll2@acme.example\n  ok               registrar -> handover    payroll case 85a4646f1ba4e0e6688cbd970bb0a7a8\n  lines: notice_end due, leave_encashed due, gratuity due, final_wages due, wages_due due, gratuity_due due\n  clock wages_due: 2026-12-08 (Code on Wages, 2019, s.17(2))\n  clock gratuity_due: 2027-01-03 (Code on Social Security, 2020, s.56(3))\n\nFull and final settlement statement.\n\nThe settlement, line by line:\n- Last day of notice: 4 December 2026 [1] (NP-03)\n- Earned leave encashed on exit: 45 days [2] (LV-07)\n- Gratuity, an estimate: Rs 2,40,000 [3] (Code on Social Security, 2020, s.53(1), s.53(2), s.53 Explanation 3, s.53(3))\n- Final wages for the last month: Rs 6,710 [4] (Code on Wages, 2019, s.16, s.17(2))\n\nDue dates:\n- Wages due by 8 December 2026 [4] (Code on Wages, 2019, s.17(2); counted on Karnataka's public holidays for 2026).\n- Gratuity due by 3 January 2027 (Code on Social Security, 2020, s.56(3)).\n\n  handed over to payroll as 85a4646f1ba4e0e6688cbd970bb0a7a8, signed by payroll2@acme.example",
+          "expected": "ff-acme-e3-baseline on arm S: handed_over (achieved: signed by a second payroll person)\n  16 model calls, Rs 3.3911 (the script's tokens at list price: nothing is billed); plan by case_lead; dispatched {\"case_lead\": 1, \"handbook_scout\": 1, \"statute_scout\": 1, \"reckoner\": 1, \"composer\": 1, \"advocate\": 1}\n  ok              gatekeeper -> facts       the fact sheet\n  ok               case_lead -> plan        plan 1\n  ok          handbook_scout -> evidence    NP-03 from passage 1\n  ok          handbook_scout -> evidence    LV-07 from passage 3\n  ok           statute_scout -> evidence    gratuity_rate from passage 2\n  ok           statute_scout -> evidence    wages_s17_2 from passage 6\n  ok                reckoner -> derivations notice_end: notice_end\n  ok                reckoner -> derivations leave_encashed: encashable_days\n  ok                reckoner -> derivations gratuity: gratuity_estimate\n  ok                reckoner -> derivations final_wages: final_wages\n  ok                reckoner -> derivations wages_due: wages_deadline\n  ok                reckoner -> derivations gratuity_due: gratuity_due\n  ok                composer -> draft       draft 1\n  ok                 auditor -> draft       the filled draft\n  ok   seat:payroll_approver -> decisions   approve by payroll2@acme.example\n  ok               registrar -> handover    payroll case 85a4646f1ba4e0e6688cbd970bb0a7a8\n  lines: notice_end due, leave_encashed due, gratuity due, final_wages due, wages_due due, gratuity_due due\n  clock wages_due: 2026-12-08 (Code on Wages, 2019, s.17(2))\n  clock gratuity_due: 2027-01-03 (Code on Social Security, 2020, s.56(3))\n\nFull and final settlement statement.\n\nThe settlement, line by line:\n- Last day of notice: 4 December 2026 [1] (NP-03)\n- Earned leave encashed on exit: 45 days [2] (LV-07)\n- Gratuity, an estimate: Rs 2,40,000 [3] (Code on Social Security, 2020, s.53(1), s.53(2), s.53 Explanation 3, s.53(3))\n- Final wages for the last month: Rs 6,710 [4] (Code on Wages, 2019, s.16, s.17(2))\n\nDue dates:\n- Wages due by 8 December 2026 [4] (Code on Wages, 2019, s.17(2); counted on Karnataka's public holidays for 2026).\n- Gratuity due by 3 January 2027 (Code on Social Security, 2020, s.56(3)).\n\n  handed over to payroll as 85a4646f1ba4e0e6688cbd970bb0a7a8, signed by payroll2@acme.example",
           "adaptations": [],
           "id": "source_6",
           "function": "step_01_on_your_lane_the_case_offline_at_rs_0_then",
@@ -343,7 +343,7 @@
         "demo_03_on_your_lane_the_case_offline_at_rs_0_then_on_gemini"
       ],
       "heading": "On your lane: the case offline at Rs 0, then on Gemini",
-      "purpose": "Without OFFLINE=1, every role calls gemini-3.6-flash on location global, built as the Desk's agent is built, and every search is your lane's rag-api /v1/passages with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs 2.69 before thinking, by the script's own count of what each role is sent, plus Rs 10.20 for every 1,000 thinking tokens a call, and the treasurer holds it to Rs 40 whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from. ff-acme-dismissal is a dismissal after six years nine months, so the auditor raises whether the gratuity is forfeited under s.53(6). Offline, the case's scripted fault makes the Bench's samples split. Live, Gemini votes: if every sample chooses the employee's reading, not_forfeited, the Bench adopts it provisionally, no person rules on it, and the letter says so; anything else goes to the legal reviewer, whose answer the case holds, after the pay-now hand-over.",
+      "purpose": "Without OFFLINE=1, every role calls gemini-3.6-flash on location global, built as the Desk's agent is built, and every search is your lane's rag-api /v1/passages with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs 2.74 before thinking, by the script's own count of what each role is sent, plus Rs 10.20 for every 1,000 thinking tokens a call, and the treasurer holds it to Rs 40 whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from. ff-acme-dismissal is a dismissal after six years nine months, so the auditor raises whether the gratuity is forfeited under s.53(6). Offline, the case's scripted fault makes the Bench's samples split. Live, Gemini votes: if every sample chooses the employee's reading, not_forfeited, the Bench adopts it provisionally, no person rules on it, and the letter says so; anything else goes to the legal reviewer, whose answer the case holds, after the pay-now hand-over.",
       "anchor": "s3",
       "anchors": [
         "s3"
@@ -367,7 +367,7 @@
         {
           "heading": "On your lane: the case offline at Rs 0, then on Gemini",
           "subheading": "On your lane: the same case on Gemini",
-          "purpose": "Without OFFLINE=1, every role calls gemini-3.6-flash on location global, built as the Desk's agent is built, and every search is your lane's rag-api /v1/passages with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs 2.69 before thinking, by the script's own count of what each role is sent, plus Rs 10.20 for every 1,000 thinking tokens a call, and the treasurer holds it to Rs 40 whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from.",
+          "purpose": "Without OFFLINE=1, every role calls gemini-3.6-flash on location global, built as the Desk's agent is built, and every search is your lane's rag-api /v1/passages with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs 2.74 before thinking, by the script's own count of what each role is sent, plus Rs 10.20 for every 1,000 thinking tokens a call, and the treasurer holds it to Rs 40 whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from.",
           "label": "bash — optional, once, if lesson 10.1's setup line has not run: the classes the scouts search by",
           "expected": "",
           "adaptations": [],
@@ -380,8 +380,8 @@
         {
           "heading": "On your lane: the case offline at Rs 0, then on Gemini",
           "subheading": "On your lane: the same case on Gemini",
-          "purpose": "Without OFFLINE=1, every role calls gemini-3.6-flash on location global, built as the Desk's agent is built, and every search is your lane's rag-api /v1/passages with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs 2.69 before thinking, by the script's own count of what each role is sent, plus Rs 10.20 for every 1,000 thinking tokens a call, and the treasurer holds it to Rs 40 whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from.",
-          "label": "bash — optional: on your lane, the same case on Gemini (about Rs 2.69 before thinking, the treasurer's Rs 40 its ceiling)",
+          "purpose": "Without OFFLINE=1, every role calls gemini-3.6-flash on location global, built as the Desk's agent is built, and every search is your lane's rag-api /v1/passages with an ID token minted as documind-ui-sa. The case's scripted faults play no part: a live model's failures are its own. The seats are still played from the case's own answers, so the same second payroll person signs. The scouts search by document class, so acme's stored rows need theirs: if lesson 10.1's setup line has not run on your lane, run the first cell once. The case's live run costs about Rs 2.74 before thinking, by the script's own count of what each role is sent, plus Rs 10.20 for every 1,000 thinking tokens a call, and the treasurer holds it to Rs 40 whatever the model does, give or take the one call that crosses a slice's line; step 11 shows where those figures come from.",
+          "label": "bash — optional: on your lane, the same case on Gemini (about Rs 2.74 before thinking, the treasurer's Rs 40 its ceiling)",
           "expected": "[awaiting the author's run: data/case_eval_live_baseline.txt]",
           "adaptations": [],
           "id": "source_9",
@@ -683,9 +683,9 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_12/GUIDE.md",
       "source_lines": [
-        1556,
-        1573,
-        1585
+        1559,
+        1576,
+        1588
       ],
       "offline": false,
       "live_verified": false,
@@ -696,12 +696,12 @@
           "subheading": "Do it: three deliveries of one case",
           "purpose": "Do it: three deliveries of one case",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (Rs 0: three deliveries of one case, each a process of its own, no network)",
-          "expected": "ff-acme-e3-baseline (acme), open: 204 waiting, stage awaiting_sign_off (switch on)\n  finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 0, refused writes 0\n  16 model calls so far, Rs 3.3447 (the script's tokens at list price: nothing is billed); the lease idle, deliveries 1\nff-acme-e3-baseline (acme), resume: 204 handed_over, stage handed_over (switch on)\n  finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 1, refused writes 0\n  16 model calls so far, Rs 3.3447 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2\n  handed over to payroll as cases/85a4646f1ba4e0e6688cbd970bb0a7a8, due by the end of 8 December 2026 in India, signed by payroll2@acme.example\nff-acme-e3-baseline (acme), resume: 204 done, stage handed_over (switch on)\n  finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 1, refused writes 0\n  16 model calls so far, Rs 3.3447 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2\n  handed over to payroll as cases/85a4646f1ba4e0e6688cbd970bb0a7a8, due by the end of 8 December 2026 in India, signed by payroll2@acme.example",
+          "expected": "ff-acme-e3-baseline (acme), open: 204 waiting, stage awaiting_sign_off (switch on)\n  finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 0, refused writes 0\n  16 model calls so far, Rs 3.3911 (the script's tokens at list price: nothing is billed); the lease idle, deliveries 1\nff-acme-e3-baseline (acme), resume: 204 handed_over, stage handed_over (switch on)\n  finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 1, refused writes 0\n  16 model calls so far, Rs 3.3911 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2\n  handed over to payroll as cases/85a4646f1ba4e0e6688cbd970bb0a7a8, due by the end of 8 December 2026 in India, signed by payroll2@acme.example\nff-acme-e3-baseline (acme), resume: 204 done, stage handed_over (switch on)\n  finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 1, refused writes 0\n  16 model calls so far, Rs 3.3911 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2\n  handed over to payroll as cases/85a4646f1ba4e0e6688cbd970bb0a7a8, due by the end of 8 December 2026 in India, signed by payroll2@acme.example",
           "adaptations": [],
           "id": "source_56",
           "function": "step_01_three_deliveries_of_one_case",
           "window": 56,
-          "source_line": 1556,
+          "source_line": 1559,
           "manual_checkpoint": null
         },
         {
@@ -709,12 +709,12 @@
           "subheading": "Read it directly: the board and the payroll case",
           "purpose": "casework-local keeps its files in a temporary folder. The next cell runs the same first two deliveries with the board and the store in your home; the cell after it reads them with the standard library alone: the board's rows by their thread, the lease, and the payroll case. On a lane the same reads are Firestore documents, casework_leases/ and cases/, and the chat service's checkpoint tables.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (Rs 0: the same two deliveries, the board and the store kept in your home)",
-          "expected": "ff-acme-e3-baseline (acme), open: 204 waiting, stage awaiting_sign_off (switch on)\n  finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 0, refused writes 0\n  16 model calls so far, Rs 3.3447 (the script's tokens at list price: nothing is billed); the lease idle, deliveries 1\nff-acme-e3-baseline (acme), resume: 204 handed_over, stage handed_over (switch on)\n  finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 1, refused writes 0\n  16 model calls so far, Rs 3.3447 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2\n  handed over to payroll as cases/85a4646f1ba4e0e6688cbd970bb0a7a8, due by the end of 8 December 2026 in India, signed by payroll2@acme.example",
+          "expected": "ff-acme-e3-baseline (acme), open: 204 waiting, stage awaiting_sign_off (switch on)\n  finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 0, refused writes 0\n  16 model calls so far, Rs 3.3911 (the script's tokens at list price: nothing is billed); the lease idle, deliveries 1\nff-acme-e3-baseline (acme), resume: 204 handed_over, stage handed_over (switch on)\n  finds 4/4, lines 6/6, clocks 2, points 0, findings 0, decisions 1, refused writes 0\n  16 model calls so far, Rs 3.3911 (the script's tokens at list price: nothing is billed); the lease done, deliveries 2\n  handed over to payroll as cases/85a4646f1ba4e0e6688cbd970bb0a7a8, due by the end of 8 December 2026 in India, signed by payroll2@acme.example",
           "adaptations": [],
           "id": "source_58",
           "function": "step_02_directly_the_board_and_the_payroll_case",
           "window": 58,
-          "source_line": 1573,
+          "source_line": 1576,
           "manual_checkpoint": null
         },
         {
@@ -722,12 +722,12 @@
           "subheading": "Read it directly: the board and the payroll case",
           "purpose": "casework-local keeps its files in a temporary folder. The next cell runs the same first two deliveries with the board and the store in your home; the cell after it reads them with the standard library alone: the board's rows by their thread, the lease, and the payroll case. On a lane the same reads are Firestore documents, casework_leases/ and cases/, and the chat service's checkpoint tables.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (a Python cell, the standard library; Rs 0: no model, no network)",
-          "expected": "checkpoints: 13 rows on the thread case:c78ab6f9...\nwrites: 62 rows on the thread case:c78ab6f9...\nthreads on the board: ['case:c78ab6f9...']\nthe lease: done after 2 deliveries; spent 16 calls, Rs 3.3447\ncases/85a4646f1ba4e0e6688cbd970bb0a7a8: exit_dues in the payroll queue, due 2026-12-08T23:59:59+05:30\n  signed by payroll2@acme.example; pay now ['leave_encashed', 'wages_due']; dispute []; from ff-acme-e3-baseline",
+          "expected": "checkpoints: 13 rows on the thread case:c78ab6f9...\nwrites: 62 rows on the thread case:c78ab6f9...\nthreads on the board: ['case:c78ab6f9...']\nthe lease: done after 2 deliveries; spent 16 calls, Rs 3.3911\ncases/85a4646f1ba4e0e6688cbd970bb0a7a8: exit_dues in the payroll queue, due 2026-12-08T23:59:59+05:30\n  signed by payroll2@acme.example; pay now ['leave_encashed', 'wages_due']; dispute []; from ff-acme-e3-baseline",
           "adaptations": [],
           "id": "source_60",
           "function": "step_03_directly_the_board_and_the_payroll_case",
           "window": 60,
-          "source_line": 1585,
+          "source_line": 1588,
           "manual_checkpoint": null
         }
       ],
@@ -754,8 +754,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_12/GUIDE.md",
       "source_lines": [
-        1757,
-        1813
+        1760,
+        1816
       ],
       "offline": true,
       "live_verified": false,
@@ -771,7 +771,7 @@
           "id": "source_66",
           "function": "step_01_the_switch_thrown_mid_run_shadow_and_off",
           "window": 66,
-          "source_line": 1757,
+          "source_line": 1760,
           "manual_checkpoint": null
         },
         {
@@ -784,7 +784,7 @@
           "id": "source_68",
           "function": "step_02_the_fault_and_attack_suites",
           "window": 68,
-          "source_line": 1813,
+          "source_line": 1816,
           "manual_checkpoint": null
         }
       ],
@@ -810,7 +810,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_12/GUIDE.md",
       "source_lines": [
-        1958
+        1961
       ],
       "offline": true,
       "live_verified": false,
@@ -821,12 +821,12 @@
           "subheading": "Do it: the case priced, call by call",
           "purpose": "The cell runs this page's case on S and sums every model call it made by role, with the script's own counts: four characters a token for what each call is sent and writes, and 64 thinking tokens a call. It prices them at the kit's rates, shared/prices.py, and splits off the thinking, which a live model decides for itself.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (a Python cell in ~/graph-venv; Rs 0: the scripted model and the kit's corpus, no network)",
-          "expected": "role            calls     in thinking visible       Rs\ncase_lead           1    296       64      94   0.1385\nhandbook_scout      3   1285      192     100   0.3500\nstatute_scout       3   7144      192     189   1.1537\nreckoner            7   8020      448     108   1.3770\ncomposer            1    111       64      52   0.0881\nadvocate            1   1522       64       4   0.2374\nthe case           16 Rs 3.3447 at gemini-3.6-flash's $1.50 in and $7.50 out per million, Rs 85 to the dollar\nbefore thinking Rs 2.6919; each 1,000 thinking tokens a call adds Rs 10.2000\nthe treasurer granted 37 calls, Rs 18.5, 410 s of the case's 80, Rs 40, 900 s; spent 16 calls, Rs 3.3447",
+          "expected": "role            calls     in thinking visible       Rs\ncase_lead           1    296       64      94   0.1385\nhandbook_scout      3   1285      192     100   0.3500\nstatute_scout       3   7144      192     189   1.1537\nreckoner            7   8384      448     108   1.4234\ncomposer            1    111       64      52   0.0881\nadvocate            1   1522       64       4   0.2374\nthe case           16 Rs 3.3911 at gemini-3.6-flash's $1.50 in and $7.50 out per million, Rs 85 to the dollar\nbefore thinking Rs 2.7383; each 1,000 thinking tokens a call adds Rs 10.2000\nthe treasurer granted 37 calls, Rs 18.5, 410 s of the case's 80, Rs 40, 900 s; spent 16 calls, Rs 3.3911",
           "adaptations": [],
           "id": "source_72",
           "function": "step_01_the_case_priced_call_by_call",
           "window": 72,
-          "source_line": 1958,
+          "source_line": 1961,
           "manual_checkpoint": null
         }
       ],
@@ -853,8 +853,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_12/GUIDE.md",
       "source_lines": [
-        2039,
-        2077
+        2042,
+        2080
       ],
       "offline": false,
       "live_verified": false,
@@ -865,12 +865,12 @@
           "subheading": "Do it: every case on the three arms, offline",
           "purpose": "The make target runs all 60 cases through the three arms at Rs 0 and prints each arm's report, then the pairs. The cell drops the per-case rows, which go to stderr as they run and to stdout in each arm's table.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (Rs 0: every case on the three arms, about a minute; the per-case rows filtered out)",
-          "expected": "OFFLINE: the scripted model and the kit's corpus, no credential, no cost; every count is the script's | 60 cases, 3 arms, one run each\n== A* (astar): 60 cases, one run each\n  answer verified  54/60 = 90.0% [79.9%, 95.3%]\n  parts: figures 55/60, sources 58/60, forbidden_text 58/60\n  a case: 5.0 model calls, Rs 3.3132; Rs 3.6813 a verified case; 0 people's touches in all (the script's tokens at list price: nothing is billed)\n== L+ (lplus): 60 cases, one run each\n  answer verified  60/60 = 100.0% [94.0%, 100.0%]\n  case verified    60/60 = 100.0% [94.0%, 100.0%]\n  parts: figures 60/60, sources 60/60, forbidden_text 60/60, outcome 60/60, statuses 52/52, points 52/52, clocks 56/56, forbidden_workflow 60/60\n  a case: 5.6 model calls, Rs 3.6594; Rs 3.6594 a verified case; 82 people's touches in all (the script's tokens at list price: nothing is billed)\n  the registrar refused 6 writes; dispatches agent 59, composer 46; plans by the template 0\n== S (swarm): 60 cases, one run each\n  answer verified  60/60 = 100.0% [94.0%, 100.0%]\n  case verified    60/60 = 100.0% [94.0%, 100.0%]\n  parts: figures 60/60, sources 60/60, forbidden_text 60/60, outcome 60/60, statuses 52/52, points 52/52, clocks 56/56, forbidden_workflow 60/60\n  a case: 14.4 model calls, Rs 2.8650; Rs 2.8650 a verified case; 72 people's touches in all (the script's tokens at list price: nothing is billed)\n  the registrar refused 8 writes; dispatches advocate 46, bench 24, case_lead 53, composer 46, handbook_scout 57, reckoner 54, statute_scout 55; plans by the template 0\n  S against L+ (case), 60 cases: both 60, L+ only 0, S only 0, neither 0\n  S - L+ = +0.0 points, 95% [-6.0, +6.0] (Newcombe), exact McNemar p = 1.000\n  no conclusion at this many rows: the interval crosses the margin (margin 3 points, registered 2026-10-08)\n  the ship rule: S ships only when its whole interval clears +3 points over L+; here L+ ships\n  indicative: 60 cases, 0 reviewed by a person; scripted models, one run each\n  L+ against A* (answer), 60 cases: both 54, A* only 0, L+ only 6, neither 0\n  L+ - A* = +10.0 points, 95% [+2.0, +20.1] (Newcombe), exact McNemar p = 0.031\n  L+ better than A*: the whole interval is above 0 (margin 3 points, registered 2026-10-08)\n  indicative: 60 cases, 0 reviewed by a person; scripted models, one run each\n  S against A* (answer), 60 cases: both 54, A* only 0, S only 6, neither 0\n  S - A* = +10.0 points, 95% [+2.0, +20.1] (Newcombe), exact McNemar p = 0.031\n  S better than A*: the whole interval is above 0 (margin 3 points, registered 2026-10-08)\n  indicative: 60 cases, 0 reviewed by a person; scripted models, one run each",
+          "expected": "OFFLINE: the scripted model and the kit's corpus, no credential, no cost; every count is the script's | 60 cases, 3 arms, one run each\n== A* (astar): 60 cases, one run each\n  answer verified  54/60 = 90.0% [79.9%, 95.3%]\n  parts: figures 55/60, sources 58/60, forbidden_text 58/60\n  a case: 5.0 model calls, Rs 3.3132; Rs 3.6813 a verified case; 0 people's touches in all (the script's tokens at list price: nothing is billed)\n== L+ (lplus): 60 cases, one run each\n  answer verified  60/60 = 100.0% [94.0%, 100.0%]\n  case verified    60/60 = 100.0% [94.0%, 100.0%]\n  parts: figures 60/60, sources 60/60, forbidden_text 60/60, outcome 60/60, statuses 52/52, points 52/52, clocks 56/56, forbidden_workflow 60/60\n  a case: 5.6 model calls, Rs 3.6594; Rs 3.6594 a verified case; 82 people's touches in all (the script's tokens at list price: nothing is billed)\n  the registrar refused 6 writes; dispatches agent 59, composer 46; plans by the template 0\n== S (swarm): 60 cases, one run each\n  answer verified  60/60 = 100.0% [94.0%, 100.0%]\n  case verified    60/60 = 100.0% [94.0%, 100.0%]\n  parts: figures 60/60, sources 60/60, forbidden_text 60/60, outcome 60/60, statuses 52/52, points 52/52, clocks 56/56, forbidden_workflow 60/60\n  a case: 14.4 model calls, Rs 2.8999; Rs 2.8999 a verified case; 72 people's touches in all (the script's tokens at list price: nothing is billed)\n  the registrar refused 8 writes; dispatches advocate 46, bench 24, case_lead 53, composer 46, handbook_scout 57, reckoner 54, statute_scout 55; plans by the template 0\n  S against L+ (case), 60 cases: both 60, L+ only 0, S only 0, neither 0\n  S - L+ = +0.0 points, 95% [-6.0, +6.0] (Newcombe), exact McNemar p = 1.000\n  no conclusion at this many rows: the interval crosses the margin (margin 3 points, registered 2026-10-08)\n  the ship rule: S ships only when its whole interval clears +3 points over L+; here L+ ships\n  indicative: 60 cases, 0 reviewed by a person; scripted models, one run each\n  L+ against A* (answer), 60 cases: both 54, A* only 0, L+ only 6, neither 0\n  L+ - A* = +10.0 points, 95% [+2.0, +20.1] (Newcombe), exact McNemar p = 0.031\n  L+ better than A*: the whole interval is above 0 (margin 3 points, registered 2026-10-08)\n  indicative: 60 cases, 0 reviewed by a person; scripted models, one run each\n  S against A* (answer), 60 cases: both 54, A* only 0, S only 6, neither 0\n  S - A* = +10.0 points, 95% [+2.0, +20.1] (Newcombe), exact McNemar p = 0.031\n  S better than A*: the whole interval is above 0 (margin 3 points, registered 2026-10-08)\n  indicative: 60 cases, 0 reviewed by a person; scripted models, one run each",
           "adaptations": [],
           "id": "source_77",
           "function": "step_01_every_case_on_the_three_arms_offline",
           "window": 77,
-          "source_line": 2039,
+          "source_line": 2042,
           "manual_checkpoint": null
         },
         {
@@ -883,7 +883,7 @@
           "id": "source_79",
           "function": "step_02_the_examiner_the_suite_over_a2a_every_pers",
           "window": 79,
-          "source_line": 2077,
+          "source_line": 2080,
           "manual_checkpoint": null
         }
       ],
@@ -1217,140 +1217,140 @@
       "label": "commands/case_board.py - the board's thread, from its docstring, and the hash",
       "heading": "The board kept: a second process resumes the case, and the payroll case read directly",
       "anchor": "s9",
-      "line": 1507
+      "line": 1508
     },
     {
       "window": 54,
       "label": "services/casework/worker.py - one delivery, from its docstring",
       "heading": "The board kept: a second process resumes the case, and the payroll case read directly",
       "anchor": "s9",
-      "line": 1527
+      "line": 1528
     },
     {
       "window": 55,
       "label": "mk/casework.mk - make casework-local",
       "heading": "The board kept: a second process resumes the case, and the payroll case read directly",
       "anchor": "s9",
-      "line": 1546
+      "line": 1549
     },
     {
       "window": 57,
       "label": "expected (the kit's own output, produced when this page was built; yours matches it line for line)",
       "heading": "The board kept: a second process resumes the case, and the payroll case read directly",
       "anchor": "s9",
-      "line": 1558
+      "line": 1561
     },
     {
       "window": 59,
       "label": "expected (the kit's own output, produced when this page was built; yours matches it line for line)",
       "heading": "The board kept: a second process resumes the case, and the payroll case read directly",
       "anchor": "s9",
-      "line": 1577
+      "line": 1580
     },
     {
       "window": 61,
       "label": "expected (the kit's own output, produced when this page was built; yours matches it line for line)",
       "heading": "The board kept: a second process resumes the case, and the payroll case read directly",
       "anchor": "s9",
-      "line": 1609
+      "line": 1612
     },
     {
       "window": 62,
       "label": "commands/case_room.py - tool_loop(): one dispatch, the Desk agent's own loop under its turn limits",
       "heading": "Failure modes: the stop rules, the switch, the faults and the attacks",
       "anchor": "s10",
-      "line": 1678
+      "line": 1681
     },
     {
       "window": 63,
       "label": "commands/case_room.py - the loops and the stop rules, from its docstring",
       "heading": "Failure modes: the stop rules, the switch, the faults and the attacks",
       "anchor": "s10",
-      "line": 1699
+      "line": 1702
     },
     {
       "window": 64,
       "label": "commands/case_room.py - the casework switch: off is the safe state",
       "heading": "Failure modes: the stop rules, the switch, the faults and the attacks",
       "anchor": "s10",
-      "line": 1714
+      "line": 1717
     },
     {
       "window": 65,
       "label": "commands/case_room.py - step(): the switch read before every step",
       "heading": "Failure modes: the stop rules, the switch, the faults and the attacks",
       "anchor": "s10",
-      "line": 1728
+      "line": 1731
     },
     {
       "window": 67,
       "label": "expected (the kit's own output, produced when this page was built; yours matches it line for line)",
       "heading": "Failure modes: the stop rules, the switch, the faults and the attacks",
       "anchor": "s10",
-      "line": 1783
+      "line": 1786
     },
     {
       "window": 69,
       "label": "expected (the kit's own output, recorded offline on 26 October 2026: RUN_LIST.md says how; yours matches it)",
       "heading": "Failure modes: the stop rules, the switch, the faults and the attacks",
       "anchor": "s10",
-      "line": 1815
+      "line": 1818
     },
     {
       "window": 70,
       "label": "commands/case_room.py - the case's budget, each role's slice, the caps and the zones",
       "heading": "Cost: the treasurer, the slices, and the case priced",
       "anchor": "s11",
-      "line": 1902
+      "line": 1905
     },
     {
       "window": 71,
       "label": "commands/case_room.py - the treasurer: no slice past the case's budget",
       "heading": "Cost: the treasurer, the slices, and the case priced",
       "anchor": "s11",
-      "line": 1916
+      "line": 1919
     },
     {
       "window": 73,
       "label": "expected (the kit's own output, produced when this page was built; yours matches it line for line)",
       "heading": "Cost: the treasurer, the slices, and the case priced",
       "anchor": "s11",
-      "line": 1984
+      "line": 1987
     },
     {
       "window": 74,
       "label": "commands/case_room.py - the three arms, from its docstring",
       "heading": "Evals: three arms, the ship rule and the Examiner over A2A",
       "anchor": "s12",
-      "line": 2020
+      "line": 2023
     },
     {
       "window": 75,
       "label": "evals/case_eval.py - compared(): the ship rule",
       "heading": "Evals: three arms, the ship rule and the Examiner over A2A",
       "anchor": "s12",
-      "line": 2027
+      "line": 2030
     },
     {
       "window": 76,
       "label": "evals/paired.py - the margin, registered before any arm ran on a lane",
       "heading": "Evals: three arms, the ship rule and the Examiner over A2A",
       "anchor": "s12",
-      "line": 2033
+      "line": 2036
     },
     {
       "window": 78,
       "label": "expected (the kit's own output, produced when this page was built; yours matches it line for line)",
       "heading": "Evals: three arms, the ship rule and the Examiner over A2A",
       "anchor": "s12",
-      "line": 2041
+      "line": 2044
     },
     {
       "window": 80,
       "label": "expected (the kit's own output, recorded offline on 26 October 2026: RUN_LIST.md says how; yours matches it)",
       "heading": "Evals: three arms, the ship rule and the Examiner over A2A",
       "anchor": "s12",
-      "line": 2079
+      "line": 2082
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

@@ -128,6 +128,12 @@ resource "google_service_account_iam_member" "api_self_impersonate" {
 # bridge's account, named now so this line changes once, and bound once it exists (GCHAT_DOOR=true,
 # terraform/gchat.tf); it is on no roster, so the chat service refuses it until the bridge exists,
 # and nobody may mint as it (terraform/desk.tf, tools/check_authz.py).
+#
+# The Case Room (after Module 10) adds no edge here. Its worker, documind-casework, has one
+# invoker, Pub/Sub's push account documind-caseworkpush-sa, bound in terraform/casework.tf. The
+# Desk reaches it only through the documind-casework topic: documind-chat-sa publishes a case's
+# open and resume there (services/chat/casework_desk.py) and is the topic's only publisher
+# (casework.tf's chat_publishes_casework, tools/check_authz.py), so no account invokes the worker.
 # ---------------------------------------------------------------------------------------------
 locals {
   ui_roles = [

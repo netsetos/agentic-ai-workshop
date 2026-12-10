@@ -15,15 +15,17 @@ ONE DELIVERY, in order (work()):
     4. the lease (leases.py): one delivery a case at a time. Busy is a 503 (the case is where the other delivery leaves
        it when this one comes again); a case that has ended is acknowledged
     5. the board (commands/case_board.Board): a case never run starts (open only); one stopped between steps goes on
-       from there; one paused at the payroll approver's seat is resumed with the next answer its case file holds
-       (resume only: an open that finds the pause is a duplicate, and does nothing); one that ended waiting for a fact
-       goes on, on a resume, once its case file gives the facts the case asked for (case_room.facts_supplied(): a
-       file that changed anything else is refused, as a new case). At each step's end the lease is
+       from there; one paused at a seat is resumed with the next answer its case file holds for that seat (THE SEATS,
+       below; resume only: an open that finds the pause is a duplicate, and does nothing); one that ended waiting for
+       a fact goes on, on a resume, once its case file gives the facts the case asked for (case_room.facts_supplied():
+       a file that changed anything else is refused, as a new case). At each step's end the lease is
        renewed with the case's running cost, the case's stage, progress and cost are projected into its queue record,
        and the drain flag, the switch and the delivery's time are read: any of them drains the run there
-    6. a board that ended handed over writes the payroll case once (hand_over(), keyed by the hand-over's own key)
-       while the switch is on; in shadow it writes nothing; off, the write waits for the switch
-    7. the lease is let go: idle while the case waits for a person, a fact or a message, done once it has ended
+    6. a board that handed over writes the payroll case once (hand_over(), keyed by the hand-over's own key) while the
+       switch is on, whether it has ended or waits for the legal reviewer's ruling on its dispute track, so the wages
+       never wait for a ruling; in shadow it writes nothing; off, the write waits for the switch
+    7. the lease is let go: idle while the case waits for a person, a fact or a message, done once it has ended. The
+       seat it waits at, if any, is written into its case file first (THE SEATS)
 
 THE CLOCK. Pub/Sub waits ACK_DEADLINE_S for a push's answer. A delivery asks for a drain once WORK_BUDGET_S have
 passed; the step running then ends within STEP_MAX_S (a role's slice is 100 s of model time at most, case_room.SLICES,
@@ -32,6 +34,16 @@ next one goes on from the board. The lease (leases.LEASE_S) is renewed at every 
 
 THE BUDGET holds across deliveries: each delivery's treasurer is granted what the case has left
 (case_board.budget_left()), and the lease keeps what was granted and spent.
+
+THE SEATS. A case file keeps each seat's answers in a list of its own, named as a case of evals/ff_cases.jsonl names
+it (case_seats.FIXTURE): sign_off for the payroll approver, plan_review for the initiator, legal for the legal
+reviewer. Every answer the board takes at a seat, accepted or refused, is one of its decisions there, so the next
+answer is the first those decisions have not used. When the board waits at a seat, the worker writes what the seat
+asks into the case file beside its answers, asks.<that list's name> (ask()): the request as the graph wrote it (for
+the sign-off: the statement, the findings, each blocking finding by its id, due_by), how many answers the board has
+taken there, and why it refused the last, if it did. DocuMind's own interface reads it there and appends a person's
+answer to the list (services/chat/casework_desk.py); once no seat waits, asks is {}. A request holds the statement's
+figures, so it is never projected into the queue record, a row or a span.
 
 THE HAND-OVER. The payroll case is shared/cases.py's record: an exit_dues case in the payroll queue, opened at once,
 due by the end of the wages clock's day in India, with the signed settlement beside it (shared/cases.py's view
@@ -45,7 +57,7 @@ the tenant's: {stage, step, status, stop, progress, cost, mode, handover, update
 words, never a fact, a quote, a figure or a name; a case the gate paused does not say which class took it. The lease
 keeps the same view, so a case with no queue record (the eval set's) is still read. The case routes return it with
 the case (shared/cases.py's VIEW), and the Desk page shows its stage and counts. A case that waits for a fact rests at
-the stage needs_fact until the case file gives it.
+the stage needs_fact until the case file gives it; one that waits at a seat rests at that seat's stage (SEAT_STAGES).
 
 THE TRACE. Each delivery that runs the board is a case_room.delivery span (case_room.span()), the Case Room's
 case_room.<step> spans under it: its action and the model calls and rupees it spent, never a fact, a note or a figure.
@@ -83,6 +95,7 @@ for _p in (str(KIT / "commands"), str(KIT / "services" / "chat"), str(KIT)):
         sys.path.insert(0, _p)
 
 import case_board  # noqa: E402 - commands/case_board.py, which the Dockerfile copies in; the standard library at import
+import case_seats  # noqa: E402 - commands/case_seats.py, the seats' contracts: the standard library only
 import leases  # noqa: E402
 from shared import cases  # noqa: E402
 
@@ -100,6 +113,7 @@ ACK_DEADLINE_S = 600                   # the push subscription's (terraform/case
 STEP_MAX_S = 110                       # the longest step: a role's slice and the limits' margin, rounded up
 WORK_BUDGET_S = 400                    # a delivery asks for a drain after this; it ends within STEP_MAX_S more
 MAX_FAILURES = 5                       # deliveries in a row that raised: then the case is acknowledged as failed
+MAX_ANSWERS = 8                        # answers one delivery hands the board, seat after seat: a guard, never reached
 SETTINGS_TTL_S = 60                    # tenant_settings, read at most once a minute per tenant (services/chat/desk.py)
 TENANT = re.compile(r"[a-z0-9][a-z0-9_-]{0,62}")
 CASE_ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
@@ -109,9 +123,14 @@ ASKED = "a drain was asked for"
 OFF = "casework is off for this company"
 TIME = "this delivery's time is up: the next delivery goes on from the board"
 ENDED = ("handed_over", "rejected", "withdrawn", "stopped", "needs_fact", "unachievable", "paused_gate", "refused")
+# The stage of a case that waits at a seat (commands/case_seats.SEATS): the legal reviewer's comes after the pay-now
+# hand-over, so its case has been handed over to payroll.
+SEAT_STAGES = {"payroll_approver": "awaiting_sign_off", "initiator": "awaiting_plan_review",
+               "legal_reviewer": "awaiting_ruling"}
 # Every stage a case's view can name (the projection's "stage"): the Desk page words each one
 # (services/frontend/desk.py's CASEWORK_STAGES).
-STAGES = ("queued", "working", "awaiting_sign_off", "drained", "switched_off", "shadow", "failed", "ended") + ENDED
+STAGES = ("queued", "working", "awaiting_sign_off", "awaiting_plan_review", "awaiting_ruling", "drained",
+          "switched_off", "shadow", "failed", "ended") + ENDED
 
 
 # ----------------------------------------------------------------------------- what a delivery runs with
@@ -232,6 +251,45 @@ def project(db, tenant: str, case_id: str, view: dict) -> bool:
         return True
 
     return _tx(db.transaction())
+
+
+# ----------------------------------------------------------------------------- the seats
+def seat_waiting(st: dict) -> str | None:
+    """The seat a board waits at: the "seat" its pause's request names (commands/case_seats.request()), or None."""
+    req = (st.get("waiting") or [None])[0]
+    return req.get("seat") if isinstance(req, dict) else None
+
+
+def answers_for(case: dict, seat: str | None) -> list:
+    """A seat's answers in the case file: the list named for it (case_seats.FIXTURE: sign_off, plan_review, legal)."""
+    return list(((case.get("seats") or {}).get(case_seats.FIXTURE.get(seat or "", ""))) or [])
+
+
+def used_at(values: dict, seat: str | None) -> int:
+    """How many answers the board has taken at a seat: each, accepted or refused, is one of its decisions there."""
+    return sum(1 for d in values.get("decisions") or () if d.get("seat") == seat)
+
+
+def asks_of(st: dict) -> dict:
+    """What the case file says the board asks (THE SEATS): {} when no seat waits, else the seat's list name -> {seat,
+    request, used, refused}. The request goes through JSON, so it holds only what Firestore stores."""
+    seat = seat_waiting(st)
+    if seat not in case_seats.FIXTURE:
+        return {}
+    taken = [d for d in st["values"].get("decisions") or () if d.get("seat") == seat]
+    refused = taken[-1].get("why") if taken and not taken[-1].get("accepted") else None
+    return {case_seats.FIXTURE[seat]: {"seat": seat, "request": json.loads(json.dumps(st["waiting"][0], default=str)),
+                                       "used": len(taken), "refused": refused}}
+
+
+def ask(db, case: dict, asks: dict) -> bool:
+    """The seat the board waits at, into the case file beside its answers (casework/{case_id}.asks), or {} once none
+    waits. Written only when it changed, and as one field: the answers a person appends beside it are never touched.
+    True when written."""
+    if asks == (case.get("asks") or {}):
+        return False
+    db.collection(CASE_FILES).document(case["id"]).update({"asks": asks})
+    return True
 
 
 def totals(before: dict, ctx: dict | None) -> dict:
@@ -366,10 +424,12 @@ def _carry(action: str, case: dict, mode: str, rec: dict, key: str, owner: str, 
     ctx = None
 
     def let_go(state: str, stage: str, view: dict | None = None, seen: str | None = None, **more) -> None:
-        """Let go of the lease as idle or done, with the view projected first: seen is the switch as last read."""
+        """Let go of the lease as idle or done, with the seat the board waits at written into the case file and the
+        view projected first: seen is the switch as last read."""
         sums = totals(rec, ctx)
         view = {**(view or view_of(values, stage)), "stage": stage, "mode": seen or mode, "cost": sums["spent"],
                 "handover": more.get("handover", rec.get("handover"))}
+        ask(db, case, asks_of(st))
         project(db, tenant, case_id, view)
         leases.release(key, owner, state, {"view": view, **sums, "failures": 0, **more}, db)
 
@@ -382,8 +442,8 @@ def _carry(action: str, case: dict, mode: str, rec: dict, key: str, owner: str, 
     if drained:
         let_go("idle", "needs_fact" if ended else "drained")
         return 204, "drained", "needs_fact" if ended else "drained"
-    seats = list(((case.get("seats") or {}).get("sign_off")) or [])
-    used = len(values.get("decisions") or [])               # each answer a resume gave is one decision on the board
+    seat = seat_waiting(st)
+    answers, used = answers_for(case, seat), used_at(values, seat)      # the seat's own answers, and those it took
     if ended:                                                # a fact missing: the board waits, at rest, for it
         supplied, why = case_room.facts_supplied(values.get("case") or {}, case)
         if why:
@@ -394,10 +454,13 @@ def _carry(action: str, case: dict, mode: str, rec: dict, key: str, owner: str, 
             return 204, "refused_facts" if why else "waiting" if action == "resume" else "skipped", "needs_fact"
         how, value = "supply", supplied
     elif st["waiting"]:
-        if action != "resume" or used >= len(seats):
-            let_go("idle", "awaiting_sign_off")
-            return 204, "waiting" if action == "resume" else "skipped", "awaiting_sign_off"
-        how, value = "resume", seats[used]
+        if action != "resume" or used >= len(answers):
+            if handed(values):                               # handed over, a ruling awaited: the write is due
+                return _handing_over(case, values, deps, let_go, "idle", SEAT_STAGES.get(seat, "awaiting_sign_off"))
+            stage = SEAT_STAGES.get(seat, "awaiting_sign_off")
+            let_go("idle", stage)
+            return 204, "waiting" if action == "resume" else "skipped", stage
+        how, value = "resume", answers[used]
     elif not started:
         if action != "open":
             let_go("idle", "queued")
@@ -426,15 +489,17 @@ def _carry(action: str, case: dict, mode: str, rec: dict, key: str, owner: str, 
         return None
 
     with case_room.span("delivery", ARM) as sp:             # the steps' spans under it: one trace a delivery
-        while True:
+        for _ in range(MAX_ANSWERS):
             result, why = deps.board.run(case, ctx, how, value, on_step=on_step)
             st = deps.board.state(tenant, case_id)
             values = st["values"]
-            now = len(values.get("decisions") or [])
-            if result == "ran" and st["waiting"] and how == "resume" and used < now < len(seats):
-                used, value = now, seats[now]                # a refused answer, and another person's after it
-                continue
-            break
+            if result != "ran" or how != "resume" or not st["waiting"]:
+                break
+            nxt = seat_waiting(st)                           # a refused answer and the next, or the next seat's answer
+            more, now = answers_for(case, nxt), used_at(values, nxt)
+            if now >= len(more) or (nxt == seat and now <= used):
+                break                                        # nothing left for that seat, or it took nothing just now
+            seat, used, value = nxt, now, more[now]
         spent = ctx["treasurer"].spent()
         if sp is not None:
             sp.set_attribute("casework.action", action)
@@ -450,35 +515,50 @@ def _carry(action: str, case: dict, mode: str, rec: dict, key: str, owner: str, 
         let_go("idle", "drained", view={**view_of(values, "drained"), "stop": why})
         return 204, "drained", "drained"
     if st["waiting"]:
-        let_go("idle", "awaiting_sign_off")
-        return 204, "waiting", "awaiting_sign_off"
+        stage = SEAT_STAGES.get(seat_waiting(st), "awaiting_sign_off")
+        if handed(values):                                   # the pay-now track handed over, a ruling awaited
+            return _handing_over(case, values, deps, let_go, "idle", stage)
+        let_go("idle", stage)
+        return 204, "waiting", stage
     if st["next"]:                                           # stopped between steps with no drain: run it again
         let_go("idle", "working")
         return 503, "continues", "working"
     return _finish(case, values, deps, let_go)
 
 
+def handed(values: dict) -> bool:
+    """The board handed over: its pay-now track is the payroll queue's, whether or not a seat waits after it."""
+    return values.get("status") == "handed_over" and bool(values.get("handover"))
+
+
 def _finish(case: dict, values: dict, deps: Deps, let_go) -> tuple[int, str, str]:
-    """An ended board: the hand-over written while the switch is on (read again here: a switch turned off during the
-    run holds the write, and a read that fails holds it too), nothing written in shadow, and the lease done."""
-    record = values.get("handover")
+    """An ended board: the hand-over written (_handing_over()) and the lease done, or the case's own end."""
     if values.get("status") == "needs_fact":                 # a fact missing: the case waits for it, not done
         let_go("idle", "needs_fact")
         return 204, "needs_fact", "needs_fact"
-    if values.get("status") == "handed_over" and record:
-        seen = case_board.casework_mode(case["tenant"], deps.settings, unread="off")
-        if seen == "on":
-            _, fresh = hand_over(deps.db, case, record)
-            let_go("done", "handed_over", seen=seen, handover={"key": record["key"], "written": True})
-            return 204, "handed_over" if fresh else "handed_over_before", "handed_over"
-        if seen == "shadow":
-            let_go("done", "shadow", seen=seen, handover={"key": record["key"], "written": False})
-            return 204, "shadow", "shadow"
-        let_go("idle", "drained", view={**view_of(values, "drained"), "stop": OFF}, seen=seen)
-        return 204, "held_off", "drained"
+    if handed(values):
+        return _handing_over(case, values, deps, let_go, "done", "handed_over")
     stage = values.get("status") if values.get("status") in ENDED else "ended"
     let_go("done", stage)
     return 204, stage, stage
+
+
+def _handing_over(case: dict, values: dict, deps: Deps, let_go, state: str, stage: str) -> tuple[int, str, str]:
+    """The board's hand-over into the payroll queue while the switch is on (read again here: a switch turned off
+    during the run holds the write, and a read that fails holds it too), nothing written in shadow, then the lease let
+    go as `state`: done for an ended board, idle for one that waits at the legal reviewer's seat after it (its stage
+    says so)."""
+    record = values["handover"]
+    seen = case_board.casework_mode(case["tenant"], deps.settings, unread="off")
+    if seen == "on":
+        _, fresh = hand_over(deps.db, case, record)
+        let_go(state, stage, seen=seen, handover={"key": record["key"], "written": True})
+        return 204, "handed_over" if fresh else "handed_over_before", stage
+    if seen == "shadow":
+        let_go(state, "shadow", seen=seen, handover={"key": record["key"], "written": False})
+        return 204, "shadow", "shadow"
+    let_go("idle", "drained", view={**view_of(values, "drained"), "stop": OFF}, seen=seen)
+    return 204, "held_off", "drained"
 
 
 # ----------------------------------------------------------------------------- run here, at Rs 0

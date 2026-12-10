@@ -41,7 +41,7 @@ def step_01_on_your_lane_the_case_offline_at_rs_0_then(session):
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
     Observe: ff-acme-e3-baseline on arm S: handed_over (achieved: signed by a second payroll person)
-      16 model calls, Rs 3.3447 (the script's tokens at list price: nothing is billed); plan by case_lead; dispatched {"case_lead": 1, "handbook_scout": 1, "statute_scout": 1, "reckoner": 1, "composer": 1, "advocate": 1}
+      16 model calls, Rs 3.3911 (the script's tokens at list price: nothing is billed); plan by case_lead; dispatched {"case_lead": 1, "handbook_scout": 1, "statute_scout": 1, "reckoner": 1, "composer": 1, "advocate": 1}
       ok              gatekeeper -> facts       the fact sheet
       ok               case_lead -> plan        plan 1
       ok          handbook_scout -> evidence    NP-03 from passage 1

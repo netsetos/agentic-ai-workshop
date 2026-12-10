@@ -6,7 +6,7 @@ tree on every pull request. **Named in**: a lesson page names the file (a comman
 Lesson numbers are the Agents Workshop's (course-manifest.json). A file with neither is not yet explained
 by a lesson; its own docstring, README.md and UNOWNED.md are where it is described.
 
-1717 files; 244 quoted by a lesson, 370 shown or named by one.
+1718 files; 244 quoted by a lesson, 371 shown or named by one.
 
 | File | Kind | Quoted in | Named in |
 |---|---|---|---|
@@ -369,6 +369,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `services/chat/approval.py` | code | 5.8 | 10.12 |
 | `services/chat/approval_routes.py` | code | 5.8 | - |
 | `services/chat/brains.py` | code | 0.2, 5.1, 5.4, 5.5, 5.7, 5.8, 6.1, 6.5, 6.6, 6.8, 6.9, 10.2, 10.7 | 10.1, 12.4 |
+| `services/chat/casework_desk.py` | code | - | 10.12 |
 | `services/chat/context_window.py` | code | 6.9 | - |
 | `services/chat/delegation.py` | code | 10.4 | - |
 | `services/chat/desk.py` | code | B.1, 5.6, 6.9, 10.4, 10.5 | - |
@@ -514,7 +515,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `terraform/backend.tf` | code | - | 0.2, 0.3 |
 | `terraform/batch.tf` | code | 1.5 | - |
 | `terraform/budget.tf` | code | 0.1, 11.8 | 0.3, 0.4 |
-| `terraform/casework.tf` | code | - | 0.3 |
+| `terraform/casework.tf` | code | - | 0.3, 10.12 |
 | `terraform/clouddeploy.tf` | code | - | 0.3 |
 | `terraform/cloudsql.tf` | code | 0.1, 0.3, 0.4, 6.6 | 6.5 |
 | `terraform/dataplex.tf` | code | 1.4 | 0.3 |

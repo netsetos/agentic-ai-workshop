@@ -39,6 +39,7 @@ KIT = ROOT / "deploy"
 PAGE = KIT / "services" / "frontend" / "desk.py"
 APP = KIT / "services" / "frontend" / "app.py"
 ROUTES = KIT / "services" / "chat" / "desk.py"
+CASEWORK = KIT / "services" / "chat" / "casework_desk.py"
 if str(KIT) not in sys.path:
     sys.path.insert(0, str(KIT))
 
@@ -118,7 +119,7 @@ class FakeSt:
 
     def __init__(self, answers=None, pressed=()):
         self.session_state, self.answers, self.pressed = State(), dict(answers or {}), set(pressed)
-        self.out, self.seen, self.options, self.values, self.forms = [], [], {}, {}, []
+        self.out, self.seen, self.options, self.values, self.forms, self.disabled = [], [], {}, {}, [], {}
 
     title, subheader, caption, markdown = _draw("title"), _draw("subheader"), _draw("caption"), _draw("markdown")
     info, warning, error, success = _draw("info"), _draw("warning"), _draw("error"), _draw("success")
@@ -165,14 +166,27 @@ class FakeSt:
     def date_input(self, label, value=None, key=None, **k):
         return self._widget(label, value, key)
 
+    def text_input(self, label, value="", key=None, **k):
+        return self._widget(label, value, key)
+
+    def number_input(self, label, min_value=None, max_value=None, value=None, step=None, key=None, **k):
+        return self._widget(label, value, key)
+
+    def radio(self, label, options, index=0, format_func=str, key=None, **k):
+        opts = list(options)
+        self.options[label] = [format_func(o) for o in opts]
+        return self._widget(label, opts[index] if index is not None and opts else None, key)
+
     def form_submit_button(self, label, **k):
         self.out.append(("button", label))
         return (self.forms[-1], label) in self.pressed
 
-    def button(self, label, key=None, **k):
+    def button(self, label, key=None, disabled=False, **k):
+        """A disabled button is drawn and cannot be pressed, as in Streamlit."""
         assert not self.forms, "st.button inside a form"
         self.out.append(("button", label))
-        return (key, label) in self.pressed
+        self.disabled[label] = bool(disabled)
+        return (key, label) in self.pressed and not disabled
 
     def rerun(self):
         raise Rerun()
@@ -241,7 +255,8 @@ class Service:
     cancel and status, and POST /v1/chat behind the chat door. It answers as `seen_as`, in `tenant`."""
 
     def __init__(self, roles=("employee",), inbox=(), mine=(), list_status=200, offer_status=200, gate=None,
-                 more=False, tenant="acme", queues=QCFG, desk_gate="on", desk_route="off", seen_as=ME, gate_model="none"):
+                 more=False, tenant="acme", queues=QCFG, desk_gate="on", desk_route="off", seen_as=ME, gate_model="none",
+                 casework=None, cw_view=None):
         self.roles, self.inbox, self.mine, self.gate, self.more = list(roles), list(inbox), list(mine), gate, more
         self.gate_model = gate_model            # "none" for a rule's reply; the model check's model when it found it
         self.list_status, self.offer_status, self.tenant, self.queues = list_status, offer_status, tenant, queues
@@ -249,6 +264,9 @@ class Service:
         self.drafts, self.confirm_status, self.move_status, self.posh_status = {}, [], [], []
         self.opened_by_then, self.ic_roles, self.chat_reply = False, None, None
         self.desk_replies = []
+        # The Case Room's routes (services/chat/casework_desk.py): the switch GET /v1/cases names, the view GET
+        # /v1/cases/{id}/casework answers, and the statuses its two POSTs answer, in turn.
+        self.casework, self.cw_view, self.cw_status, self.cw_posted = casework, cw_view, [], []
 
     def desk_answer(self, body, **kw) -> dict:
         """services/chat/desk.desk_turn's answer, in its fields: by default a handbook section with one citation."""
@@ -287,7 +305,14 @@ class Service:
             if self.list_status != 200:
                 return self.list_status, ({"detail": "the company's case queues could not be read"} if self.list_status else None)
             return 200, {"email": self.seen_as, "tenant": self.tenant, "roles": self.roles, "inbox": self.inbox,
-                         "mine": self.mine, "more": self.more}
+                         "mine": self.mine, "more": self.more, "casework": self.casework}
+        cw = re.fullmatch(r"/v1/cases/([0-9a-f]{32})/casework(/sign)?", path)
+        if cw and method == "GET":
+            return (200, self.cw_view) if self.cw_view is not None else (404, {"detail": "no such case"})
+        if cw:
+            self.cw_posted.append(("sign" if cw.group(2) else "start", cw.group(1), body))
+            status = self.cw_status.pop(0) if self.cw_status else 200
+            return status, ({"detail": "the Case Room already carries this case"} if status != 200 else self.cw_view)
         if (method, path) == ("POST", "/v1/chat"):
             if self.chat_reply:
                 return self.chat_reply
@@ -394,6 +419,29 @@ def case_rows(st):
     return [k for k in st.kinds("form") if k.startswith(("desk_new_", "desk_posh", "desk_draft_form", "desk_move_"))]
 
 
+# The Case Room's sign-off, as services/chat/casework_desk.view() returns it (its fields are checked against the code).
+OPENER = "payroll1@example.com"
+BLOCK = {"id": "advocate:deductions_cap_fifty_per_cent", "finding": "advocate:deductions_cap_fifty_per_cent",
+         "why": "the proposed deductions come to more than half of the final wages"}
+SEAT = {"asks": "the statement, for a second payroll person's sign-off", "decisions": ["approve", "reject"],
+        "due_by": "2026-12-08", "statement": "Full and final settlement statement. [click here](https://evil.example)",
+        "findings": [], "points": ["damage_deduction"],
+        "tracks": {"pay_now": ["leave_encashed", "wages_due"], "dispute": ["damage_deduction"]},
+        "advocacy": [{"finding": "advocate:model:1", "kind": "advisory", "text": "the model could not check a date"}],
+        "blocking": [BLOCK], "refused": None}
+CW_FACTS = {"event": "resignation", "ack_date": "2026-10-05", "last_working_day": "2026-12-04", "grade": "E3",
+            "confirmed": True, "on_probation": False, "managerial": False, "state": "Karnataka",
+            "monthly_wage": 52000, "service_years": 7, "service_months": 8, "fixed_term": False, "leave_balance": 50}
+
+
+def cw_view(email=ME, opened_by=OPENER, seat=SEAT, pending=False, can_sign=True, **kw) -> dict:
+    out = {"case_id": "c" * 32, "email": email, "tenant": "acme", "switch": "on", "started": True,
+           "opened_by": opened_by, "opened_by_you": opened_by == email, "facts": CW_FACTS, "can_start": False,
+           "seat": seat, "pending": pending, "can_sign": can_sign}
+    out.update(kw)
+    return out
+
+
 # ---------------------------------------------------------------- the tests
 class CopiesOfTheKit(unittest.TestCase):
     """The page cannot import shared/ (its image builds from services/frontend alone), so it carries copies."""
@@ -442,6 +490,15 @@ class CopiesOfTheKit(unittest.TestCase):
         self.assertEqual((self.ns["IC_QUEUE"], self.ns["UNREAD"], self.ns["EMPLOYEE"], self.ns["SUMMARY_MAX"]),
                          (desk_law.IC_QUEUE, roles.UNREAD, roles.EMPLOYEE, cases.SUMMARY_MAX))
         self.assertTrue(roles.IC_ROLE.match(self.ns["IC_ROLE"] + "hyderabad"))
+        # The Case Room's start: the events, the states whose holidays the kit counts, each fact a payroll person
+        # confirms (shared/ff_case.CONFIRMED and the two a case's kind asks for), the flags among them, and who starts it.
+        from shared import ff_calendar, ff_case
+        self.assertEqual(list(self.ns["EXIT_EVENTS"]), list(ff_case.EVENTS))
+        self.assertEqual(self.ns["STATES"], ff_calendar.STATES)
+        self.assertEqual(self.ns["ACTIVE"], cases.ACTIVE)
+        self.assertEqual(set(self.ns["FACTS"]), set(ff_case.CONFIRMED) | {"ack_date", "term_expired"})
+        self.assertEqual(set(self.ns["FLAGS"]), {k for k, (kind, _) in ff_case.FACTS.items() if kind is bool})
+        self.assertIn(self.ns["PAYROLL"], desk_law.QUEUES["payroll"]["status"])
         door = ROUTES.read_text(encoding="utf-8")
         self.assertIn(f"QUESTION_MAX = {self.ns['QUESTION_MAX']}", door)
         self.assertIn('"brain": "desk_gate", "model": meter.model', door, "the reply the page recognises as the door's")
@@ -460,6 +517,16 @@ class CopiesOfTheKit(unittest.TestCase):
         self.assertEqual(returned("case_offer"), list(svc.offer()))
         self.assertEqual(returned("list_cases"), list(svc("GET", "/v1/cases", None)[1]))
         self.assertEqual(svc.offer()["posh"]["pune"]["local_committee"]["contact"], "lc.pune@example.com")
+        # The Case Room's view, as services/chat/casework_desk.view() returns it, and the facts its start takes.
+        cw = ast.parse(CASEWORK.read_text(encoding="utf-8"))
+        node = next(n for n in cw.body if isinstance(n, ast.FunctionDef) and n.name == "view")
+        ret = [n for n in ast.walk(node) if isinstance(n, ast.Return) and isinstance(n.value, ast.Dict)][-1]
+        self.assertEqual([k.value for k in ret.value.keys], list(cw_view()))
+        shown = next(n for n in cw.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "SHOWN")
+        self.assertEqual(set(ast.literal_eval(shown.value)) | {"refused"}, set(SEAT))
+        facts = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "CaseworkFacts")
+        taken = {n.target.id for n in facts.body if isinstance(n, ast.AnnAssign)}
+        self.assertEqual(taken, set(load(FakeSt(), Http(Service()))["FACTS"]))       # the page asks what the route takes
 
 
 class Identity(unittest.TestCase):
@@ -617,6 +684,134 @@ class TheCaseRoom(unittest.TestCase):
         raw = "\n".join(st.kinds("markdown"))
         self.assertNotIn("](", raw)                                     # the statement stays text: no link
         self.assertIn("payroll1@acme.example", text)                    # who raised it, to the payroll queue
+
+
+class TheCaseRoomsSteps(unittest.TestCase):
+    """The Case Room's two human steps in the payroll inbox (services/chat/casework_desk.py's routes): a payroll person
+    starts it on a leaver's exit-dues case with every fact asked, and a second payroll person signs, with Approve
+    disabled until every blocking finding is acknowledged."""
+
+    def exit_case(self, **kw):
+        return record("exit_dues", "payroll", "bob@example.com", last_working_day="2026-12-04", **kw)
+
+    def labels(self) -> dict:
+        return load(FakeSt(), Http(Service()))["FACTS"]
+
+    def answers(self, **over) -> dict:
+        L = self.labels()
+        given = {"event": "resignation", "ack_date": date(2026, 10, 5), "grade": " E3 ", "state": "Karnataka",
+                 "monthly_wage": 52000, "service_years": 7, "service_months": 8, "leave_balance": 50,
+                 "confirmed": "Yes", "on_probation": "No", "managerial": "No", "fixed_term": "No", **over}
+        return {L[k]: v for k, v in given.items() if v is not None}
+
+    def test_start_is_offered_to_a_payroll_person_while_the_switch_is_on(self):
+        case = self.exit_case()
+        st, http, *_ = page(Service(roles=["payroll"], inbox=[case], casework="on"))
+        self.assertIn("Start the Case Room on this case", st.kinds("expander"))
+        self.assertIn(f"desk_cw_start_{case['case_id']}", st.kinds("form"))
+        self.assertEqual(st.values[self.labels()["last_working_day"]], date(2026, 12, 4))   # the leaver's date
+        self.assertEqual(st.options[self.labels()["state"]], list(load(FakeSt(), Http(Service()))["STATES"]))
+        self.assertEqual([c[:2] for c in http.calls], [("GET", "/v1/cases/offer"), ("GET", "/v1/cases")])
+        for svc in (*(Service(roles=["payroll"], inbox=[case], casework=w) for w in ("shadow", "off", None)),
+                    Service(roles=["people_ops"], inbox=[case], casework="on"),             # reads, never starts
+                    Service(roles=["payroll"], inbox=[self.exit_case(status="closed")], casework="on"),
+                    Service(roles=["payroll"], inbox=[{**case, "requester": ME}], casework="on"),   # the leaver
+                    Service(roles=["payroll"], inbox=[self.exit_case(source="casework")], casework="on"),
+                    Service(roles=["payroll"], inbox=[record("grievance", "grc", "eve@example.com")], casework="on"),
+                    Service(roles=["payroll"], inbox=[self.exit_case(casework={"stage": "working"})], casework="on")):
+            st, http, *_ = page(svc)
+            self.assertNotIn("Start the Case Room on this case", st.kinds("expander"), svc.inbox[0].get("status"))
+            self.assertEqual([c for c in http.calls if "/casework" in c[1]], [])
+
+    def test_a_start_sends_every_fact_and_never_who_starts_it(self):
+        case = self.exit_case()
+        cid, press = case["case_id"], {(f"desk_cw_start_{case['case_id']}", "Start the Case Room")}
+        svc = Service(roles=["payroll"], inbox=[case], casework="on")
+        st, http, ns, _ = page(svc, answers=self.answers(), pressed=press)
+        self.assertEqual(svc.cw_posted, [("start", cid, {"facts": {
+            "event": "resignation", "last_working_day": "2026-12-04", "ack_date": "2026-10-05", "grade": "E3",
+            "state": "Karnataka", "monthly_wage": 52000, "service_years": 7, "service_months": 8, "leave_balance": 50,
+            "confirmed": True, "on_probation": False, "managerial": False, "fixed_term": False}})])
+        self.assertIn("Started. The Case Room is working out the settlement", st.text(everything=True))
+        # A fact left out: nothing is sent, and the person is told which, in the page's words.
+        svc = Service(roles=["payroll"], inbox=[case], casework="on")
+        st, *_ = page(svc, answers=self.answers(monthly_wage=None, ack_date=None), pressed=press)
+        self.assertEqual(svc.cw_posted, [])
+        [said] = st.kinds("error")
+        self.assertTrue(said.startswith("Please give every fact before you start:"), said)
+        for named in ("Monthly wage last drawn, in whole rupees", "acknowledged in writing"):
+            self.assertIn(named, said)
+        # A dismissal sends no acknowledgement date even when one is typed; a fixed term says whether it expired.
+        svc = Service(roles=["payroll"], inbox=[case], casework="on")
+        page(svc, answers=self.answers(event="dismissal", fixed_term="Yes", term_expired="No"), pressed=press)
+        sent = svc.cw_posted[0][2]["facts"]
+        self.assertNotIn("ack_date", sent)
+        self.assertEqual((sent["fixed_term"], sent["term_expired"]), (True, False))
+        # The service refuses: its plain sentence, never its words.
+        svc = Service(roles=["payroll"], inbox=[case], casework="on")
+        svc.cw_status = [409]
+        st, _, ns, _ = page(svc, answers=self.answers(), pressed=press)
+        self.assertEqual(st.kinds("error"), [ns["IN_PLACE"][("casework_start", 409)]])
+
+    def test_the_sign_off_for_a_second_payroll_person(self):
+        case = self.exit_case(casework={**TheCaseRoom.VIEW})
+        cid = case["case_id"]
+        svc = Service(roles=["payroll"], inbox=[case], casework="on", cw_view=cw_view())
+        st, http, ns, _ = page(svc)
+        text = st.text()
+        for shown in ("**Started by:** payroll1@example.com", "**Sign by:** 2026-12-08",
+                      "Monthly wage last drawn, in whole rupees: 52000", "What ended the employment: Resignation",
+                      "**Paid now:** leave encashed, wages due", "**Waits for a ruling:** damage deduction",
+                      f"**Blocking finding {BLOCK['finding']}:** {BLOCK['why']}", "the model could not check a date",
+                      SEAT["statement"]):
+            self.assertIn(shown, text)
+        self.assertNotIn("](", "\n".join(st.kinds("markdown")))                # the statement stays text
+        self.assertTrue(st.disabled["Approve and sign"])                       # nothing acknowledged yet
+        self.assertEqual([c[:2] for c in http.calls if "/casework" in c[1]], [("GET", f"/v1/cases/{cid}/casework")])
+        approve, reject = (f"desk_cw_approve_{cid}", "Approve and sign"), (f"desk_cw_reject_{cid}", "Send it back")
+        page(svc, pressed={approve})                                           # a disabled button sends nothing
+        self.assertEqual(svc.cw_posted, [])
+        st, http, ns, _ = page(svc, answers={ns["_ack_label"](BLOCK): True}, pressed={approve})
+        self.assertFalse(st.disabled["Approve and sign"])
+        self.assertEqual(svc.cw_posted, [("sign", cid, {"decision": "approve", "reason": "",
+                                                        "acknowledged": [BLOCK["id"]]})])
+        self.assertIn("Signed. The Case Room takes your answer up now.", st.text(everything=True))
+        svc.cw_posted.clear()
+        st, *_ = page(svc, pressed={reject})                                    # no reason: told, nothing sent
+        self.assertEqual((st.kinds("error"), svc.cw_posted), (["Please give your reason for sending it back."], []))
+        page(svc, answers={"Your reason (needed to send it back)": " the wages are wrong "}, pressed={reject})
+        self.assertEqual(svc.cw_posted, [("sign", cid, {"decision": "reject", "reason": "the wages are wrong",
+                                                        "acknowledged": []})])
+        svc.cw_posted.clear()
+        svc.cw_status = [422]
+        st, _, ns, _ = page(svc, answers={ns["_ack_label"](BLOCK): True}, pressed={approve})
+        self.assertEqual(st.kinds("error"), [ns["IN_PLACE"][("sign", 422)]])
+
+    def test_who_sees_what_at_the_sign_off(self):
+        case = self.exit_case(casework={**TheCaseRoom.VIEW})
+        for view, said in ((cw_view(opened_by=ME, can_sign=False), "You started this case, so a second payroll "
+                                                                    "person signs it."),
+                           (cw_view(pending=True, can_sign=False), "An answer was sent. The Case Room is taking it "
+                                                                   "up.")):
+            st, *_ = page(Service(roles=["payroll"], inbox=[case], casework="on", cw_view=view))
+            self.assertIn(said, st.kinds("info"))
+            self.assertNotIn("Approve and sign", st.kinds("button"))
+        st, *_ = page(Service(roles=["people_ops"], inbox=[case], casework="on", cw_view=cw_view(can_sign=False)))
+        self.assertIn("A payroll person who did not start this case signs it.", st.kinds("caption"))
+        self.assertNotIn("Approve and sign", st.kinds("button"))
+        refused = cw_view(seat={**SEAT, "refused": "a rejection gives its reason"})
+        st, *_ = page(Service(roles=["payroll"], inbox=[case], casework="on", cw_view=refused))
+        self.assertIn("The last answer given here was not taken: a rejection gives its reason", st.text())
+        # A view the service gave for someone else shows nothing of the case.
+        st, *_ = page(Service(roles=["payroll"], inbox=[case], casework="on", cw_view=cw_view(email="ui-sa@x.example")))
+        self.assertIn("sign-in (IAP)", st.kinds("warning")[0])
+        self.assertNotIn("Full and final settlement statement", st.text())
+        # The leaver sees the progress lines alone: no call for the statement.
+        st, http, *_ = page(Service(roles=["employee"], mine=[{**case, "requester": ME}], casework=None,
+                                    cw_view=cw_view()))
+        self.assertIn("**The Case Room:** Waiting for a second payroll person to sign", st.text())
+        self.assertEqual([c for c in http.calls if "/casework" in c[1]], [])
+        self.assertNotIn("Full and final settlement statement", st.text())
 
 
 class Moves(unittest.TestCase):
