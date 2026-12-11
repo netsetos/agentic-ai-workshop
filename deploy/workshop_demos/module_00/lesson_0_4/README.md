@@ -101,7 +101,7 @@ Expected shape, not a promised result:
 
 ### demo_05_make_smoke_one_line_per_check.py
 
-No guard-project, and no variables passed: smoke.py reads everything from its environment. These are the names it reads, and what it does when one is missing: Three of them decide who is asking and about what. DOCUMIND_PROJECT gives the identity: without DOCUMIND_IMPERSONATE_SA, the script impersonates documind-ui-sa in that project. DOCUMIND_TENANT gives the tenant, and its default is tenant-smoke. Hold on to that default; step 6 is about it. Run the script with no URL at all and it refuses, then prints its own checklist. This costs nothing and touches nothing: main() returns before it mints a token or opens a connection. The last required check asks the same question with no token at all. A service that answers everybody would pass every check above it, so this one asserts a refusal: 401 or 403, and anything else is a failure. Run it with the three variables, the tenant included. API, PROJECT and TENANT come from the setup block; TENANT is acme.
+No guard-project, and no variables passed: smoke.py reads everything from its environment. These are the names it reads, and what it does when one is missing: Three of them decide who is asking and about what. DOCUMIND_PROJECT gives the identity: without DOCUMIND_IMPERSONATE_SA, the script impersonates documind-ui-sa in that project. DOCUMIND_TENANT gives the tenant, and its default is tenant-smoke. Hold on to that default; step 6 is about it. Run the script with no URL at all and it refuses, then prints its own checklist. This costs nothing and touches nothing: main() returns before it mints a token or opens a connection. The last required check asks the same question with no token at all. A service that answers everybody would pass every check above it, so this one asserts a refusal: 401 or 403, and anything else is a failure. Run it with the three variables, the tenant included. API, PROJECT and TENANT come from the setup block; TENANT is acme. The smoke's questions were the lane's first usage rows. The admin dashboard's Usage tab reads BigQuery views over those rows, and make up skips building them while the rows do not exist yet, so build them now:
 
 **`step_01_make_smoke_one_line_per_check(session)` — make smoke: one line per check / make smoke: one line per check**
 
@@ -161,6 +161,12 @@ Expected shape, not a promised result:
 ```text
 [awaiting the author's run: data/smoke_green.txt]
 ```
+
+**`step_03_now_the_admin_dashboard_s_usage_views(session)` — make smoke: one line per check / Now the admin dashboard's usage views**
+
+The smoke's questions were the lane's first usage rows. The admin dashboard's Usage tab reads BigQuery views over those rows, and make up skips building them while the rows do not exist yet, so build them now:
+
+Operation: bash — run in the operator shell.
 
 ### demo_06_break_it_once_a_tenant_nobody_lists.py
 
@@ -361,6 +367,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_0.4_Prove_Switch_Off_WIX.html`. All 76 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `0925e73b92f0f407229bac5fab5f2a4694f0f5d0`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_0.4_Prove_Switch_Off_WIX.html`. All 78 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `4c538871a74d3081c7030e30dd015ccf0b68b84c`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

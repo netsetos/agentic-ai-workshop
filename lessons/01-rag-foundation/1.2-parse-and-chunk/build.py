@@ -118,7 +118,9 @@ ING, PAR, CON, IDEM, MK = ((KIT / p).read_text(encoding="utf-8") for p in (
 assert 'raise ValueError("object is not under a tenant prefix")' in CON                        # refused: no tenant folder
 assert '"event":"ingest_duplicate"' in IDEM                                                     # the same bytes: no new work
 assert 'if content_type.startswith("text/"):' in ING and "Plain text needs no processor" in ING   # text is read as it is
-assert "MAX_INLINE_PAGES = 250" in ING and "ONLINE_PAGE_LIMIT = 15" in PAR and "CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200" in ING
+# the inline ceiling is a setting since 9 December 2026 (MAX_INLINE_PAGES on the worker); the kit's default is still 250
+assert re.search(r'^MAX_INLINE_PAGES = int\(os\.environ\.get\("MAX_INLINE_PAGES", "250"\)\)$', ING, re.M)
+assert "ONLINE_PAGE_LIMIT = 15" in PAR and "CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200" in ING
 assert ('MEDIA_TYPES = {"image/png": "figure", "image/jpeg": "figure",\n'
         '               "video/mp4": "segment", "audio/mpeg": "segment"}') in ING                  # Gemini describes media
 IDX = ING[ING.index("def index_document("):]
@@ -138,9 +140,9 @@ assert "townhall_2026_q1.mp4" in V161 and "[Clip N, mm:ss]" in V161
 wages, posh = PAGES["code_on_wages_2019"], PAGES["posh_act_2013"]
 ROUTES = [  # type, its detail, how it is read, its detail, example file, what it becomes, style (t read, s stops or waits)
     ("Markdown, text", ".md, .txt", "Read directly", "no parser, no cost", "hr_policy_2026.md", "283 clause chunks", "t"),
-    ("Normal PDF", "250 pages or fewer", "Document AI", "in 15-page slices", "code_on_wages_2019.pdf",
+    ("Normal PDF", "up to the ceiling: 60 pages on your lane", "Document AI", "in 15-page slices", "code_on_wages_2019.pdf",
      f"{wages} pages: {SLICES(wages)} slices", "t"),
-    ("Big PDF", "over 250 pages", "Batch lane", "queued, parsed later", "270-page bundle", "lesson 1.5's joined PDF waits", "s"),
+    ("Big PDF", "over the ceiling (250 without the batch job)", "Batch lane", "queued, parsed by the job", "cgst_act_2017.pdf", "236 pages: the batch job reads it", "s"),
     ("Scanned PDF", "no text layer", "Document AI", "reads the page images", "posh_act_2013.pdf",
      f"{posh} pages: {SLICES(posh)} slice", "t"),
     ("Image", ".png, .jpg", "Gemini caption", "the picture becomes text", "inv_2026_0412.png", "1 figure chunk", "t"),
@@ -174,7 +176,7 @@ def _svg(w, h, key, body):
     return (f'<svg viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="{key}T {key}D">'
             f'<title id="{key}T">The road each kind of file takes, from upload to chunks</title>'
             f'<desc id="{key}D">An upload outside a tenant folder is refused and bytes seen before need no new work. Markdown '
-            f'and text are read directly. A PDF of 250 pages or fewer goes to Document AI in 15-page slices; a bigger one '
+            f'and text are read directly. A PDF up to the worker\'s ceiling (60 pages with the batch job, 250 without) goes to Document AI in 15-page slices; a bigger one '
             f'waits for the batch lane; a scanned PDF is read from its page images. An image gets a Gemini caption and a '
             f'video or recording timed Gemini segments. Text is cut by headings or by page windows, every chunk is scanned '
             f'for personal data, then embedded and written.</desc>'

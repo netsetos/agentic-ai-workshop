@@ -16,8 +16,9 @@
 #     (cloudtrace.agent: services/casework/main.py's tracing()), the case files,
 #     leases, queue records and tenant_settings in the default database and no other (datastore.user, conditioned),
 #     the checkpoint database's connector (cloudsql.client) and that database's one DSN secret. Not roles/run.invoker
-#     on documind-api: invokers are bound by each service's deploy script, as sa.tf's caller graph lists them, and
-#     rag-api answers the worker's searches only once the account is also on the case tenant's roster (make roster).
+#     on documind-api: invokers are bound by each service's deploy script, as sa.tf's caller graph lists them
+#     (lesson-12.2.sh binds this account once it exists), and rag-api answers the worker's searches only once the
+#     account is also on the case tenant's roster (make casework-switch puts it there).
 #   - Pub/Sub mints the push token as a second account, documind-caseworkpush-sa, which holds no project role and can
 #     reach the worker and nothing else (gchat.tf's pattern); only Pub/Sub's service agent may mint as it.
 #   - The service also serves the Case Room's A2A face at /a2a (services/casework/main.py), and Cloud Run admits only

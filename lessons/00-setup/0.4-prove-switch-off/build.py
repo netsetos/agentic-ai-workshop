@@ -84,6 +84,7 @@ def nth_exact(rel: str, start: str, exact: str) -> int:
 
 
 EXCERPTS = {
+    "mk_bq_views": ("the kit's Makefile - the bq-views target", block("Makefile", "# The SQL that terraform does not own.", n=7)),
     "mk_preflight": ("Makefile - make preflight: read-only, one shell script",
                      block("Makefile", "# Read-only: is everything `make up` needs in place?", n=4)),
     "preflight_sh": ("smoke/preflight.sh - the whole script", block(PRE, "#!/usr/bin/env sh", n=200)),

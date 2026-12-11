@@ -119,7 +119,7 @@ IDE adaptation: Read the twin test's red as the cell's answer: with the worker a
 Expected shape, not a promised result:
 
 ```text
-services/ingest/main.py:105:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50
+services/ingest/main.py:108:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50
 shared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200                     # services/ingest/main.py
 FAIL: test_one_size_and_one_overlap (commands.tests.test_twin_chunker.TheTwinsAgree.test_one_size_and_one_overlap)
 AssertionError: services/ingest/main.py sets CHUNK_CHARS, CHUNK_OVERLAP = 400, 50 and shared/documind_corpus.py sets 2000, 200: a chunker change edits both lines
@@ -140,7 +140,7 @@ Operation: bash — run in the operator shell, in $DEMO_ROOT (the other twin).
 Expected shape, not a promised result:
 
 ```text
-services/ingest/main.py:105:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50
+services/ingest/main.py:108:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50
 shared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50                     # services/ingest/main.py
 Ran 11 tests in ...s
 OK
@@ -284,7 +284,7 @@ Operation: bash — run in the operator shell, in $DEMO_ROOT (the checkout put b
 Expected shape, not a promised result:
 
 ```text
-services/ingest/main.py:105:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200
+services/ingest/main.py:108:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200
 shared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200                     # services/ingest/main.py
 Ran 11 tests in ...s
 OK
@@ -309,6 +309,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_8.2_Rechunk_Reembed_WIX.html`. All 46 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `5111868eecf916b3400fd9d5899661c81313622a`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_8.2_Rechunk_Reembed_WIX.html`. All 46 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `7d507d2e1cd9190ab807f5cbc042da6e26b6c08f`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

@@ -3,8 +3,8 @@
 Four switches and a check. Each switch is a make target of its own, and each line starts with -, which tells make to carry on when the line fails. That matters on your lane. make up deploys seven services, and of the four make off floors, only documind-ui is among them: the small model, the vLLM engine and the gateway arrive in Module 9. Their switches fail on a service that does not exist, make notes each error as ignored, and the loop prints absent for them. gke-down removes the vLLM workload from the GKE cluster, which has none yet, and leaves the cluster and its node standing, as its own message says. The loop at the end reads each floor back from the service's template. The same four floors are lowered every night at 23:00 IST by the documind-off job, so a floor you forget costs an evening; make off-now runs that job by hand. Now run the target: One thing make off does not cover is worth knowing before you ever raise a floor: MIN_INSTANCES reaches three deploy scripts, the UI's, the MCP server's and the A2A peer's, and make off floors only the UI. Deploy with MIN_INSTANCES=1 for a session day, and the read below will show documind-mcp and documind-agent still holding an instance after make off. The cell waits out the idle window, then reads instance_count for every Cloud Run service in the project, one point a minute over the last half hour:
 
 Run order inside this file:
-1. make off, and zero instances (source window 52)
-2. make off, and zero instances (source window 56)
+1. make off, and zero instances (source window 54)
+2. make off, and zero instances (source window 58)
 
 Prerequisites: demo_08_save_the_session_the_state_the_inputs_the_keys.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -99,8 +99,8 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_52', step_01_make_off_and_zero_instances),
-        ('source_56', step_02_make_off_and_zero_instances),
+        ('source_54', step_01_make_off_and_zero_instances),
+        ('source_58', step_02_make_off_and_zero_instances),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

@@ -155,10 +155,10 @@ Expected shape, not a promised result:
 
 ```text
 make deploy-services runs 7 deploy scripts, and each sets its service's whole environment:
-  documind-ingest  commands/lesson-12.5.sh    --set-env-vars, 13 variables
+  documind-ingest  commands/lesson-12.5.sh    --set-env-vars, 14 variables
   documind-api     commands/lesson-12.2.sh    --set-env-vars, 29 variables
   documind-admin   commands/lesson-12.3.sh    --set-env-vars, 4 variables
-  documind-ui      commands/lesson-12.4.sh    --set-env-vars, 18 variables
+  documind-ui      commands/lesson-12.4.sh    --set-env-vars, 19 variables
   documind-chat    commands/lesson-12.8.sh    --set-env-vars, 10 variables
   documind-mcp     commands/lesson-7.2.sh     --set-env-vars, 6 variables
   documind-agent   commands/lesson-8.4.sh     --set-env-vars, 8 variables
@@ -396,6 +396,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_11.7_Production_Gotchas_WIX.html`. All 43 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `3b7c21fe9698327c5c705df17b12bee0ccfc497a`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_11.7_Production_Gotchas_WIX.html`. All 43 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `462fd813c45477853424026726aa336e92c111ac`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

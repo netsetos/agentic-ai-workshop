@@ -99,7 +99,7 @@ resource "google_service_account_iam_member" "api_self_impersonate" {
 # the peer. The gate check_authz.py parses the six lines below and the six scripts, and fails
 # when they disagree.
 #
-#   documind-api    <- documind-ui-sa, documind-chat-sa, documind-mcp-sa, documind-outsider-sa  (lesson-12.2.sh)
+#   documind-api    <- documind-ui-sa, documind-chat-sa, documind-mcp-sa, documind-outsider-sa, documind-casework-sa  (lesson-12.2.sh)
 #   documind-chat   <- documind-ui-sa, documind-outsider-sa, documind-evalacme-sa, documind-evalzeta-sa, documind-evalglobex-sa, documind-evalleaver-sa, documind-evalgrc-sa, documind-gchat-sa  (lesson-12.8.sh)
 #   documind-mcp    <- documind-ui-sa, documind-agent-sa, documind-outsider-sa                  (lesson-7.2.sh)
 #   documind-agent  <- documind-ui-sa, documind-chat-sa                                         (lesson-8.4.sh)
@@ -129,7 +129,10 @@ resource "google_service_account_iam_member" "api_self_impersonate" {
 # terraform/gchat.tf); it is on no roster, so the chat service refuses it until the bridge exists,
 # and nobody may mint as it (terraform/desk.tf, tools/check_authz.py).
 #
-# The Case Room (after Module 10) adds no edge here. Its worker, documind-casework, has one
+# The Case Room (CASEWORK=true) adds one edge here, and none into its worker. Its scouts search the
+# lane through the ONE retrieve() as documind-casework-sa (services/casework/main.py), so the API
+# names that account as a caller, bound once it exists (lesson-12.2.sh), and make casework-switch
+# puts it on the case tenant's roster. Its worker, documind-casework, has one
 # invoker, Pub/Sub's push account documind-caseworkpush-sa, bound in terraform/casework.tf. The
 # Desk reaches it only through the documind-casework topic: documind-chat-sa publishes a case's
 # open and resume there (services/chat/casework_desk.py) and is the topic's only publisher

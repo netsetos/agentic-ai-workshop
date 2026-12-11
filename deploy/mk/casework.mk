@@ -80,3 +80,11 @@ CASEWORK ?= false
 CASEWORK_IMAGE ?= $(IMAGE_REPO)/casework:$(GIT_SHA)
 CASEWORK_MODEL ?= gemini-3.6-flash
 TF_EXTRA_VARS += -var casework=$(CASEWORK) -var casework_image=$(CASEWORK_IMAGE) -var casework_model=$(CASEWORK_MODEL)
+
+# The Case Room's switch for TENANT (11 December 2026; commands/casework_switch.py): MODE=on unless given, or shadow or
+# off, into tenant_settings/{TENANT}.casework, and for on and shadow the worker's account on TENANT's roster first,
+# which the API checks on every search the Case Room makes. MODE= with nothing after it prints the switch and the
+# roster. Needs the worker on the lane first: CASEWORK=true on make plan and make up (which also deploys the API again,
+# binding the worker's account as its caller in lesson-12.2.sh).
+casework-switch: guard-project
+	@GOOGLE_CLOUD_PROJECT=$(PROJECT) $(PY) commands/casework_switch.py --project $(PROJECT) --tenant $(TENANT) $(if $(filter undefined,$(origin MODE)),--mode on,$(if $(MODE),--mode $(MODE),))

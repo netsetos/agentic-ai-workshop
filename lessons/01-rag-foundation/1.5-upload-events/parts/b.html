@@ -1,9 +1,11 @@
-<div class="box box-amber"><div class="box-title">One name this lesson reads off the worker</div>
-<p>Whether the batch job is declared on your lane is a fact the worker carries in its environment as <code>BATCH_JOB</code>. Read it once; step 6 uses it.</p>
+<div class="box box-amber"><div class="box-title">Two settings this lesson reads off the worker</div>
+<p>The batch lane is two facts in the worker's environment: <code>BATCH_JOB</code>, the job it starts as it queues a document, and <code>MAX_INLINE_PAGES</code>, the page count above which it queues one. Module 0 declared the job before it loaded the corpus and deployed the worker again, which gave it both. Read them once; step 6 uses them.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, once per shell</span><button class="cp" type="button">copy</button></div><pre tabindex="0">svc_env() { gcloud run services describe "$1" --region "$REGION" --project "$PROJECT" \
   --format='value(spec.template.spec.containers[0].env)' | tr ';' '\n' | grep "'name': '$2'" | sed -nE "s/.*'value': '([^']*)'.*/\1/p"; }   # -n ... p: an entry with an empty value prints nothing
-export BATCH_JOB="$(svc_env documind-ingest BATCH_JOB)"; echo "batch job declared: ${BATCH_JOB:-no (BATCH_JOB is empty)}"</pre></div>
-<div class="cw"><div class="ch-bar"><span>expected on a lane deployed with the defaults</span><span class="ro">read only</span></div><pre tabindex="0">batch job declared: no (BATCH_JOB is empty)</pre></div></div>
+export BATCH_JOB="$(svc_env documind-ingest BATCH_JOB)"; echo "batch job declared: ${BATCH_JOB:-no (BATCH_JOB is empty)}"
+export MAX_INLINE_PAGES="$(svc_env documind-ingest MAX_INLINE_PAGES)"; echo "inline page ceiling: ${MAX_INLINE_PAGES:-250 (unset, the kit default)}"</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected on the lane Module 0 deployed (without the job: no, and the kit's default of 250)</span><span class="ro">read only</span></div><pre tabindex="0">batch job declared: documind-ingest-batch
+inline page ceiling: 60</pre></div></div>
 
 <!-- ============================ STEP 3 ============================ -->
 <div class="step" id="s3"><div class="step-n">3</div><div><span class="kicker">Level 2 &middot; Plumbing</span><h3>The plumbing: read the notification, the topic and the subscription off your lane</h3><p>Three resources and two grants, declared in one Terraform file, and the four read-only commands that show them as the platform holds them.</p></div></div>
@@ -129,19 +131,20 @@ refusals logged so far: 6 of 12</pre></div>
 <p>One object produced one message, and the message has been delivered six times in five minutes: the gaps read ten, twenty, forty, eighty and one hundred and sixty seconds, the doubling the policy declares. Every delivery got the same 400 in about thirty milliseconds, because the worker refuses at the contract and never downloads the object. The seventh attempt comes five minutes after the sixth, the eighth ten minutes after that, and from there every ten minutes until the twelfth, about an hour after the first. Then, and only then, the message leaves this subscription for the dead-letter topic. Step 7 reads it there; step 6 fits in the meantime. Before that, about half an hour in, the kit's backlog policy opens an incident too (13 October 2026, lesson 8.4): until it is dead-lettered, the poison message is the oldest one on <code>documind-ingest-push</code>, and the policy pages once the oldest message has waited thirty minutes.</p></div>
 
 <!-- ============================ STEP 6 ============================ -->
-<div class="step" id="s6"><div class="step-n">6</div><div><span class="kicker">Level 4 &middot; Batch lane</span><h3>The batch lane: the 250-page decision, the queued claim, the job</h3><p>The document a push request must not attempt, the record that hands it off, and the consumer that runs the same pipeline without a deadline.</p></div></div>
+<div class="step" id="s6"><div class="step-n">6</div><div><span class="kicker">Level 4 &middot; Batch lane</span><h3>The batch lane: the page ceiling, the queued claim, the job</h3><p>The document a push request must not attempt, the record that hands it off, and the consumer that runs the same pipeline without a deadline.</p></div></div>
 
 <h4>Definition</h4>
-<p>A push request has 600 seconds. Document AI reads about a page a second, so a 400-page contract cannot finish, and a worker killed at the deadline cannot release its claim: each retry waits out the claim's lease, takes it back and is killed at the same deadline, until the document lands on the dead-letter queue. The kit refuses to let that happen. Before any page is sent to Document AI, the worker counts a PDF's pages off its page tree (lesson 1.2) and, above <code>MAX_INLINE_PAGES</code> (250), writes two records instead of indexing: an <code>ingest_batch</code> record with everything needed to fetch the same bytes later, and the claim with status <code>queued</code>. The request is acknowledged. The consumer is a Cloud Run job on the very same image, started by the worker the moment it queues (when the job is declared) and by an hourly schedule regardless; it takes each queued claim in a transaction, downloads the bytes by generation, and calls the worker's own <code>index_document()</code> with <code>lane="batch"</code>, which is how the page ceiling is not consulted a second time. A failure leaves the claim <code>failed</code> with the error, and the next run does not retake it.</p>
+<p>A push request has 600 seconds, and a long PDF does not finish inside them. The kit's first ceiling was 250 pages, on the reckoning that Document AI reads about a page a second; a lane measured otherwise on 9 December 2026, when the corpus's 86-, 116- and 236-page Acts were cut off at 600 seconds and delivered again, each delivery paying Document AI again, while the 56-page Act finished inline. A worker killed at the deadline cannot release its claim: each retry waits out the claim's lease, takes it back and is killed at the same deadline, until the document lands on the dead-letter queue. The kit refuses to let that happen. Before any page is sent to Document AI, the worker counts a PDF's pages off its page tree (lesson 1.2) and, above <code>MAX_INLINE_PAGES</code>, writes two records instead of indexing: an <code>ingest_batch</code> record with everything needed to fetch the same bytes later, and the claim with status <code>queued</code>. The request is acknowledged. The consumer is a Cloud Run job on the very same image, started by the worker the moment it queues (when the job is declared) and by an hourly schedule regardless; it takes each queued claim in a transaction, downloads the bytes by generation, and calls the worker's own <code>index_document()</code> with <code>lane="batch"</code>, which is how the page ceiling is not consulted a second time. A failure leaves the claim <code>failed</code> with the error, and the next run does not retake it. The ceiling is a setting: 60 on a lane with the job declared, as Module 0 deployed yours, so those three Acts took this lane in acme, as the two of them zeta holds did in zeta; on a lane without the job it is the kit's default of 250.</p>
 
 <h4>The code</h4>
+@@ceiling@@
 @@lane_decision@@
 @@enqueue@@
 @@take_batch@@
 @@batch_tf@@
 
 <h4>Read the lane, Rs 0</h4>
-<p>The queue is a Firestore query the kit prints for you. The job and its schedule exist only if <code>BATCH_JOB</code> was set when the lane was deployed; the box above the setup read it off the worker.</p>
+<p>The queue is a Firestore query the kit prints for you. The job and its schedule exist because Module 0 declared them with <code>make batch-job</code> before it loaded the corpus; the box above read the job's name off the worker.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT (read-only)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make queued PROJECT=$PROJECT
 
 if [ -n "$BATCH_JOB" ]; then
@@ -160,19 +163,24 @@ else
   echo "no batch job on this lane: a queued claim waits until make batch-job declares it (BATCH_JOB=true, a Terraform plan and apply)"
 fi</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected on a lane without the job (the default; a Firestore UserWarning line may precede the count)</span><span class="ro">read only</span></div><pre tabindex="0">0 queued document(s)
-no batch job on this lane: a queued claim waits until make batch-job declares it (BATCH_JOB=true, a Terraform plan and apply)</pre></div>
-
-<div class="cw"><div class="ch-bar"><span>expected on a lane where make batch-job has run</span><span class="ro">read only</span></div><pre tabindex="0">0 queued document(s)
+<div class="cw"><div class="ch-bar"><span>expected on the lane Module 0 deployed (a Firestore UserWarning line may precede the count)</span><span class="ro">read only</span></div><pre tabindex="0">0 queued document(s)
 taskCount: 1
 maxRetries: 0
 timeoutSeconds: 7200s
-image: asia-south1-docker.pkg.dev/documind-ai-YOUR-ID/documind/ingest:3f2a9c1
+image: asia-south1-docker.pkg.dev/documind-ai-YOUR-ID/documind/ingest:COMMIT
 args: ['batch.py', '--project', 'documind-ai-YOUR-ID']
 15 * * * *	Asia/Kolkata	ENABLED</pre></div>
 
+<div class="cw"><div class="ch-bar"><span>expected on a lane without the job</span><span class="ro">read only</span></div><pre tabindex="0">0 queued document(s)
+no batch job on this lane: a queued claim waits until make batch-job declares it (BATCH_JOB=true, a Terraform plan and apply)</pre></div>
+
+<p>The job keeps its own log. Its <code>ingest_ok</code> lines are the documents it indexed, and on your lane those are Module 0's corpus load: the 236-, 116- and 86-page Acts in acme and the 116- and 86-page ones in zeta, each line with <code>lane: batch</code> where the worker's say <code>push</code>.</p>
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell (read-only; the job's lines of the last thirty days)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">gcloud logging read "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"documind-ingest-batch\" AND jsonPayload.event=\"ingest_ok\"" \
+  --project "$PROJECT" --freshness 30d --limit 10 --format='table(timestamp,jsonPayload.tenant,jsonPayload.lane,jsonPayload.pages,jsonPayload.chunks)'</pre></div>
+%%BATCH_LINES%%
+
 <div class="box box-amber"><div class="box-title">Optional, and it costs money: send a 270-page document down the lane</div>
-<p>The corpus has no PDF over 250 pages, so the drill makes one: the CGST Act (236 pages) and the IT Act (34) joined with pypdf on your machine, at no cost. Uploading it costs nothing either, and that is the point of the first half: the worker counts 270 pages, writes the queued claim, answers 200, and no page has been sent to Document AI. The second half is where the money goes. When the job is declared, the worker starts it at once and it parses all 270 pages: about Rs 34 on the OCR processor, about Rs 230 on the Layout Parser (at the list prices lesson 1.2 quoted and Rs 85 to the dollar), plus a few rupees of embeddings for roughly six hundred windows. When the job is not declared, the claim simply waits, and <code>make queued</code> shows it. Decide before you upload.</p>
+<p>Module 0's corpus load already sent five PDFs down this lane. To watch the hand-off as it happens, the drill makes one more: the CGST Act (236 pages) and the IT Act (34) joined with pypdf on your machine, at no cost. Uploading it costs nothing either, and that is the point of the first half: the worker counts 270 pages, writes the queued claim, answers 200, and no page has been sent to Document AI. The second half is where the money goes. With the job declared, as on your lane, the worker starts it at once and it parses all 270 pages: about Rs 34 on the OCR processor, about Rs 230 on the Layout Parser (at the list prices lesson 1.2 quoted and Rs 85 to the dollar), plus a few rupees of embeddings for roughly six hundred windows. On a lane without the job, the claim simply waits, and <code>make queued</code> shows it. Either way the bundle is a second copy of two Acts acme already holds, so the drill ends by taking it out again, with the block after it. Decide before you upload.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT (the join is free; the upload starts the paid parse if the job is declared)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">python - &lt;&lt;'PY'
 from pypdf import PdfReader, PdfWriter
 w = PdfWriter()
@@ -196,8 +204,40 @@ make queued PROJECT=$PROJECT</pre></div>
 >> queued: pages, consumer: 270	documind-ingest-batch started (run requested); the hourly schedule backstops it
 1 queued document(s)
   acme_3ff3f2ac3237...  gs://documind-ai-YOUR-ID-uploads/acme/cgst_it_bundle.pdf  pages=270  generation=1758543112345678</pre></div>
-<p>With the job declared, the queue empties within minutes and the worker's usual records appear for the bundle, this time with <code>lane: batch</code> on the <code>ingest_ok</code> line and a <code>batch_run</code> line from the job. Without it, the claim stays queued; <code>make batch-job</code> declares and schedules the job with a plan through <code>make plan</code>'s guard, then its apply (keep <code>BATCH_JOB=true</code> on every later <code>make plan</code> or <code>make up</code>, or the guard refuses the plan that would delete the job), and <code>make batch</code> starts a run and waits for it.</p></div>
+<p>With the job declared, the queue empties within minutes and the worker's usual records appear for the bundle, this time with <code>lane: batch</code> on the <code>ingest_ok</code> line and a <code>batch_run</code> line from the job. Without it, the claim stays queued; <code>make batch-job</code> declares and schedules the job with a plan through <code>make plan</code>'s guard, then its apply (keep <code>BATCH_JOB=true</code> on every later <code>make plan</code> or <code>make up</code>, or the guard refuses the plan that would delete the job), and <code>make batch</code> starts a run and waits for it.</p>
+<p>Then take the bundle out. Left in place, it answers acme's questions as a second copy of the CGST and IT Acts beside the real ones, and on a lane without the job its queued claim waits for the first batch run to index it. The block waits while the job is still busy with the bundle, then withdraws what the job indexed with <code>make retire</code> (lesson 1.7's target: the rows retired, the datapoints and the managed copies out, the ledger row <code>withdrawn</code>) and deletes every generation of the object, so no later event or batch run can read those bytes again. A queued claim on a lane without the job is recorded as gone by the first run that reaches it.</p>
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT, only if you uploaded the bundle (waits for the job, withdraws the bundle, deletes its object)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">bundle_cleanup() {
+  python - &lt;&lt;'PY' || return
+import os, sys, time, warnings
+warnings.filterwarnings("ignore", category=UserWarning)
+from google.cloud import firestore
+db = firestore.Client(project=os.environ["PROJECT"])
+uri = f"gs://{os.environ['PROJECT']}-uploads/acme/cgst_it_bundle.pdf"
+claims = lambda: {s.id[:17] + "...": (s.to_dict() or {}).get("status") for s in db.collection("documents").where("gcs_uri", "==", uri).stream()}
+busy = lambda: bool(os.environ.get("BATCH_JOB")) and bool(set(claims().values()) &amp; {"queued", "processing"})
+for _ in range(90):                  # with the job declared: until it has finished with the bundle, 30 minutes at most
+    if not busy():
+        break
+    time.sleep(20)
+print("the bundle's claim:", claims() or "none")
+sys.exit("STOP: the job is still working on the bundle; run this block again in a few minutes" if busy() else 0)
+PY
+  local sources
+  sources="$(curl -fsS "$API/v1/sources?tenant_id=acme" -H "Authorization: Bearer $(tok "$API")")" || return
+  if echo "$sources" | python -c "import json,sys; sys.exit(0 if any(r['name'] == 'acme/cgst_it_bundle.pdf' and r['status'] == 'indexed' for r in json.load(sys.stdin)['sources']) else 1)"; then
+    make retire PROJECT=$PROJECT SOURCE=acme/cgst_it_bundle.pdf || return
+  fi
+  gcloud storage rm --all-versions "gs://$PROJECT-uploads/acme/cgst_it_bundle.pdf" || return
+  rm -f /tmp/cgst_it_bundle.pdf
+  make queued PROJECT=$PROJECT
+}
+bundle_cleanup</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected on your lane, once the job is done with the bundle (your keys, counts and generation differ)</span><span class="ro">read only</span></div><pre tabindex="0">the bundle's claim: {'acme_3ff3f2ac3237...': 'indexed'}
+{"event": "reconcile_withdrawn", "gcs_uri": "gs://documind-ai-YOUR-ID-uploads/acme/cgst_it_bundle.pdf", "fingerprint": "...", "retired_doc_keys": ["acme_3ff3f2ac3237..."], "retired_ids": ["acme:3ff3f2ac3237...#0", ...], "retired_chunks": N, "datapoints_removed": N, "note": "a tombstone: the object is kept and nothing automatic re-ingests it; make restore SOURCE= does"}
+Removing gs://documind-ai-YOUR-ID-uploads/acme/cgst_it_bundle.pdf#GENERATION...
+0 queued document(s)</pre></div>
+<p>The note on the withdrawal's line is about the object, and the next line settles it: the bytes are gone, so the tombstone has nothing left to keep. The nightly walk of lesson 1.8 reports the row as withdrawn with its object gone, which is not drift.</p></div>
 
 <div class="wjh"><div class="wjh-title">What just happened</div>
-<p>You read the batch lane as three records and one job: the queue (a Firestore query, empty unless you took the optional drill), the job (the ingest image with a different command, two hours instead of ten minutes, no platform retries because the claim carries the retry), and the schedule that drains whatever the worker could not start. The decision that feeds it is made before the first rupee is spent, which you saw if you uploaded the bundle: 270 pages counted for free, a claim written, a 200 returned, and the parse belongs to the job.</p></div>
+<p>You read the batch lane as three records and one job: the queue (a Firestore query, empty once the job has run), the job (the ingest image with a different command, two hours instead of ten minutes, no platform retries because the claim carries the retry), the schedule that drains whatever the worker could not start, and the job's own lines for the five long Acts Module 0 sent it. The decision that feeds it is made before the first rupee is spent, which you saw if you uploaded the bundle: 270 pages counted for free, a claim written, a 200 returned, and the parse belongs to the job.</p></div>
 

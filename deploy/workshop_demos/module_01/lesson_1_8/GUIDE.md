@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_1.8_Restore_Reconcile_WIX.html`, reviewed at blob `1071cdd21108fa3390a4d88102c100d4069b8275`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_1.8_Restore_Reconcile_WIX.html`, reviewed at blob `20864f903bb640ceaccbf7f1471afd38133c1a40`. Learners read that page on the course site; this guide keeps its prose.
 
 Start with a document that answers a question. Delete its cloud file and show why the index can still answer. Preview the reconciliation plan, apply retirement, and prove that storage and the index agree again. Then upload the exact original bytes and watch the worker reuse the existing embeddings. A fresh fixture, exact source checks and a clean baseline make each change visible.
 
@@ -32,7 +32,7 @@ Start with a document that answers a question. Delete its cloud file and show wh
 
 - The separate module smoke test
 
-- Verify the story and restore the original backend
+- Verify the story, clean up and restore the original backend
 
 Prove one document's deletion, retirement and restoration before studying the exceptions. Then trace each reconciliation action to its real bucket, ledger and claim evidence.
 
@@ -88,7 +88,7 @@ Every `make` target on these pages is a one-line entry in the kit's `mk/ingestio
 
 #### Keep the backend change with the demo
 
-Step 3 saves the existing tenant pin before selecting vector. Step 12 restores that saved value. Run them at their own checkpoints; copying a setup and restoration command together immediately undoes the lesson setting.
+Step 3 saves the existing tenant pin before selecting vector, once: a rerun keeps the value its first run saved. Step 12 restores that saved value. Run them at their own checkpoints; copying a setup and restoration command together immediately undoes the lesson setting.
 
 Calls from the shell impersonate `documind-ui-sa`, the UI's own account, which `make roster` put on the three golden tenants (acme, zeta, globex). That is why a shell call can name any of the three. `otok` mints a token for `documind-outsider-sa`, an account IAM admits into the service and no roster lists. Tokens last about an hour; the functions mint a fresh one on every call. Your browser session is different: IAP signs you in as yourself, and the roster maps your email to exactly one tenant. Keep the two apart in your head; the exact-source checks below use the operator token's tenant access.
 
@@ -96,9 +96,9 @@ Calls from the shell impersonate `documind-ui-sa`, the UI's own account, which `
 
 Do this before presenting. Stop at an error; do not paste the next stage until its checkpoint passes.
 
-Use the same operator shell and virtual environment throughout. Create a chapter directory before changing the backend, save its original pin, and run the offline planner check. These files are local demo state; keep them out of commits.
+Use the same operator shell and virtual environment throughout. Create a chapter directory before changing the backend, save acme's original pin, and run the offline planner check. The pin is saved once, under `.lesson44/` in the kit: a second run of this block keeps the first value, because by then acme reads `vector`, the pin this block itself sets, and step 12 must put back the one acme had before the chapter. Everything here is local demo state; keep it out of commits, and step 12 removes it.
 
-The baseline must have no pending retire, reingest, backfill or touch actions. Queued and withdrawn entries may remain; neither is drift. If an unrelated PDF is missing from the ledger, handle it in preparation: inspect the plan, apply only a plan you intend to execute, wait for ingestion and plan again. `APPLY=1` operates across acme, not only this chapter's note. Do not hide a failed managed-mirror operation by disabling the mirror midway through the demonstration.
+The baseline must have no pending retire, reingest, backfill or touch actions. Queued and withdrawn entries may remain; neither is drift. A `retire` for an earlier run's `acme/lesson44_` fixture is this chapter's own leftover, from a run stopped between steps 6 and 7: step 12's clean-up block takes every such fixture out and needs only the shell setup, so run it, then this block again. If an unrelated PDF is missing from the ledger, handle it in preparation: inspect the plan, apply only a plan you intend to execute, wait for ingestion and plan again. `APPLY=1` operates across acme, not only this chapter's note. Do not hide a failed managed-mirror operation by disabling the mirror midway through the demonstration.
 
 A Firestore `ACCESS_TOKEN_SCOPE_INSUFFICIENT` means the token used by Python lacks the required scope. Renew the intended Application Default Credentials in this workstation, and check whether `GOOGLE_APPLICATION_CREDENTIALS` is selecting a different credential file. A successful gcloud command alone does not prove Python's ADC works.
 
@@ -110,7 +110,7 @@ This chapter does not use `~/lesson34_note.md` or the smoke-lantern question. An
 
 #### Load the checks once
 
-The helper block is preparation, not a slide to type live. It stops on failed uploads, polls the exact source and generation, checks citations, and refuses to apply an unexplained tenant-wide plan. The log filter includes both the version key and generation, so another acme upload cannot satisfy the wait. To resume after reopening a shell, first run the shared shell setup, then source this directory's `session.env` and `helpers.sh`; do not create a new note midway through a restore.
+The helper block is preparation, not a slide to type live. It stops on failed uploads, polls the exact source and generation, checks citations, and refuses to apply an unexplained tenant-wide plan: `ch44_plan retire` wants exactly one retirement, of this run's fixture unless a second argument names another source. The log filter includes both the version key and generation, so another acme upload cannot satisfy the wait. To resume after reopening a shell, first run the shared shell setup, then source this directory's `session.env` and `helpers.sh`; do not create a new note midway through a restore.
 
 The generated local directory contains the query, checksum, original pin and latest responses. If a command fails, inspect its message and the saved response. An upload failure must end that stage; there is no ingestion event to wait for.
 
@@ -190,19 +190,35 @@ The reindex smoke tests a different fixture and a wider lifecycle; it is not the
 
 `make smoke-reindex` uploads the kit's version 1 and version 2 under its own name, checks carry-over and reactivation, and asks the smoke-lantern question. Existing copies of that fact can affect the answer checks. Rehearse this separately, inspect its citations and fixture state, and report its actual pass/fail result. Do not replace the exact source and generation checks above with a green answer from this other note.
 
-The smoke leaves its own fixture indexed. That does not demonstrate that `$SOURCE` was retired or restored. Count embedding work from the worker's actual events; a refused undo can require fresh embeddings, while a successful reactivation reuses retained vectors.
+The smoke leaves its own fixture indexed, `acme/smoke_note.md`, until step 12 takes it out. That does not demonstrate that `$SOURCE` was retired or restored. Count embedding work from the worker's actual events; a refused undo can require fresh embeddings, while a successful reactivation reuses retained vectors.
 
 Two causes, told apart by one log read. A kit older than 23 September 2026 waits for a worker line carrying `jsonPayload.tenant`, and the line the worker writes for the unchanged fixture bytes, `ingest_duplicate`, carries only the document key, so the smoke waits its five minutes for a match that cannot come. The setup block pulls the latest kit every session; on a clone, one pull is the fix, after putting back any copy of the smoke file made by hand, and the count on the second line must be at least 1 afterwards. If the read shows nothing at all, the event never reached the worker, and the push subscription's endpoint is the place to look: it must be the worker's URL.
 
-The check wants the answer to say bay 7 and not bay 4. Lesson 1.4's note, `acme/smoke_note_v1.md`, which step 5 restored, carries the same clause with bay 4 and no date, so with it current the model reads two sources that disagree; rule six tells it to follow the dated one and say from when it applies, and an answer that mentions the old bay fails the check although it is right. Withdraw the note for the smoke and restore it after: both are the kit's own targets from lesson 1.7, and the restore embeds nothing.
+The check wants the answer to say bay 7 and not bay 4. Lesson 1.4's note, `acme/smoke_note_v1.md`, which lesson 1.7 restored, carries the same clause with bay 4 and no date, so with it current the model reads two sources that disagree; rule six tells it to follow the dated one and say from when it applies, and an answer that mentions the old bay fails the check although it is right. Withdraw the note for the smoke and restore it after: both are the kit's own targets from lesson 1.7, and the restore embeds nothing.
 
-### Verify the story and restore the original backend
+### Verify the story, clean up and restore the original backend
 
-Use the state transition and the exact evidence, then return the tenant to its saved configuration.
+Use the state transition and the exact evidence, take out what the chapter put in, then return the tenant to its saved configuration.
 
-Before reporting the chapter complete, check the final source and plan. If the optional incomplete-undo variation was run, record its fresh ingestion separately from the successful reuse in step 8. Leave the verified fixture and local original available for the audience to inspect.
+Before reporting the chapter complete, check the final source and plan. If the optional incomplete-undo variation was run, record its fresh ingestion separately from the successful reuse in step 8. If the audience wants to inspect the fixture or the local original, do it now: the blocks after this one take both away.
 
-One fresh chapter fixture was indexed, deleted, retired by reconciliation and restored from verified original bytes. Its new generation and exact citation proved the return. The original tenant backend was restored from the saved value, and unrelated batch work stayed separate. Module 2, Retrieval, starts with lesson 2.1: Apply query embeddings and authorized filters.
+#### Take out what the chapter put in
+
+Each run of this chapter leaves one document in acme, `acme/lesson44_.md`: indexed, in the bucket, copied into acme's managed stores, and carried by every later walk. A rerun leaves another beside it. The block withdraws every such document the ledger still calls indexed, this run's and any earlier run's, with lesson 1.7's `make retire` (the rows retired, the datapoints and the managed copies out, the ledger row `withdrawn`), deletes every such object, and plans the walk once more, read-only. It needs only the shell setup, so it also clears a stopped run's fixture before a new run's step 3. A withdrawn row whose object is gone is not drift: the plan names it and leaves it, as it names lesson 1.1's withdrawn amendment, whose object stays.
+
+If you ran step 11, its smoke left its own fixture current as well: `acme/smoke_note.md`, version 1 of the warehouse note. Take it out the way the main demonstration did, by deleting the object and letting the walk retire the source, and not with `make retire`: a withdrawn source refuses its own bytes, and lesson 3.4 uploads this fixture's two versions under the same name again. A retired source takes them back, reactivated inside the thirty days or indexed afresh after them.
+
+#### Before the pin back: acme's managed stores against the ledger
+
+Every state of the fixture reached acme's managed stores: its first ingest copied its text into the RAG Engine corpus and the Vertex AI Search data store, the walk's retirement took it out, the undo put it back, and the clean-up took it out again. A copy that fails is one log line, `mirror_failed`, never a failed ingest or a failed walk (`services/ingest/managed.py`), and nothing puts it back on its own: one 429 from RAG Engine once left acme's corpus without its handbook while acme was pinned to it. If the pin step 3 saved is `rag_engine`, make up's choice, the last block sends acme's questions to that corpus again, so hold both stores against the ledger first. The check only reads.
+
+Read `drift` with care. The check holds each store against every version the ledger calls current, and the mirror copies text only, so the corpus's 3 pictures are missing from both stores for good (lesson 7.3 shows why). The stores are whole when `missing` is 3, the keys it lists are the pictures' above, and `orphans` is 0; a fixture still listed among the orphans is a copy the clean-up's delete did not reach. A larger `missing` is a text version a store lacks: the block below uploads every such version through the worker's own mirror, counts the pictures it leaves, and reads the stores again. A Vertex AI Search import takes minutes, so a version missing from `vertex_search` alone just after a change may still be on its way: read the stores again a few minutes later before you sync. `orphans` above 0 is the other kind of drift, a version a store still holds after the ledger stopped calling it current; `make managed-sync` removes nothing, so leave acme on the kit's own index until lesson 7.3.
+
+#### Put the pin back, and the chapter's local state away
+
+The pin comes from the file step 3 saved before the chapter's first run, so a rerun still restores the pin acme had before it. Then the chapter's local state goes: `.lesson44/` holds that file and every run's note, checksum, query and saved responses, and it is an untracked folder in your clone of the kit. Copy anything you want to keep before you run the block.
+
+One fresh chapter fixture was indexed, deleted, retired by reconciliation and restored from verified original bytes; its new generation and exact citation proved the return. Then it was withdrawn with every other fixture the chapter had left in acme, its object deleted and its managed copies gone: the ledger keeps a `withdrawn` row for each, with retired rows that expire in thirty days. If you ran step 11, the smoke's fixture was deleted and retired by the walk, so lesson 3.4 can bring it back. Before the pin went back, acme's managed stores were held against the ledger; the pin is the one acme had before the chapter's first run, `.lesson44/` is gone from the kit, and unrelated batch work stayed separate. Module 2, Retrieval, starts with lesson 2.1: Apply query embeddings and authorized filters.
 
 Netsetos GenAI on GCP · Module 1 RAG foundation · Lesson 1.8 Restore documents and reconcile index differences · v5.0
 

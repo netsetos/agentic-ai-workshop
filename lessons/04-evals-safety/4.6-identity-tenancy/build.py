@@ -50,8 +50,8 @@ setup = setup_section()
 IAP, TEN = "shared/iap.py", "shared/tenancy.py"
 RAPI, FE, CHAT, MAIN = "services/rag-api/auth.py", "services/frontend/auth.py", "services/frontend/chat.py", "services/rag-api/main.py"
 EXCERPTS = {
-    "invokers": ("commands/lesson-12.2.sh - who may knock on documind-api: run.invoker for four accounts, on this service only",
-                 block("commands/lesson-12.2.sh", "# Who may KNOCK", n=10)),
+    "invokers": ("commands/lesson-12.2.sh - who may knock on documind-api: run.invoker for five accounts, the Case Room's once it exists",
+                 block("commands/lesson-12.2.sh", "# Who may KNOCK", n=15)),
     "identity": ("shared/iap.py - identity(): the assertion first, the bearer token second, never a header",
                  block(IAP, "def identity(headers, *, bearer_audience: str | None = None) -> dict:")),
     "verify": ("shared/iap.py - verify(): IAP's own keys, every accepted audience, IAP's issuer, an email",
@@ -89,8 +89,8 @@ os.environ["IAP_AUDIENCE"] = "/projects/NUMBER/locations/asia-south1/services/do
 from shared import iap  # noqa: E402
 
 deploy = (KIT / "commands" / "lesson-12.2.sh").read_text(encoding="utf-8")
-INVOKERS = re.search(r"for who in ([a-z\- ]+); do\n  gcloud run services add-iam-policy-binding documind-api", deploy).group(1).split()
-assert INVOKERS == ["documind-ui-sa", "documind-chat-sa", "documind-mcp-sa", "documind-outsider-sa"], INVOKERS
+INVOKERS = re.search(r"for who in ([a-z\- ]+); do\n(?:[^\n]*\n){0,3}?  gcloud run services add-iam-policy-binding documind-api", deploy).group(1).split()
+assert INVOKERS == ["documind-ui-sa", "documind-chat-sa", "documind-mcp-sa", "documind-outsider-sa", "documind-casework-sa"], INVOKERS
 assert "|IAP_AUDIENCE=/projects/$PROJECT_NUMBER/locations/${REGION:-us-central1}/services/documind-ui,/projects/$PROJECT_NUMBER/locations/${REGION:-us-central1}/services/documind-chat|" in deploy
 assert "|SELF_URL=https://documind-api-$PROJECT_NUMBER.${REGION:-us-central1}.run.app|" in deploy
 mk_roster = (KIT / "mk" / "ingestion.mk").read_text(encoding="utf-8")
@@ -231,7 +231,7 @@ FAKE_GCLOUD = ("import json, sys, types\n"
                "    raise SystemExit('unexpected: ' + ' '.join(cmd))\n"
                "fake = types.ModuleType('subprocess'); fake.run = run; sys.modules['subprocess'] = fake\n")
 OUT = {"settings": run_cell(PY_SETTINGS, FAKE_GCLOUD)}
-assert "run.invoker   serviceAccount:documind-chat-sa@" in OUT["settings"] and OUT["settings"].count("serviceAccount:") == 4
+assert "run.invoker   serviceAccount:documind-casework-sa@" in OUT["settings"] and OUT["settings"].count("serviceAccount:") == 5
 
 
 def jwt(claims: dict) -> str:

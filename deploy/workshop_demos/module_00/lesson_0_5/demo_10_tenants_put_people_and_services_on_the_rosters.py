@@ -1,12 +1,13 @@
 """Lesson 0.5: Tenants: put people and services on the rosters
 
-So the UI, MCP and chat accounts go on all three golden tenants (acme, zeta and globex), the A2A agent's account on acme only, and the policies become acme any, zeta any, globex in. The command writes to Firestore with your Application Default Credentials; if it fails with a permission error, run gcloud auth application-default login --no-launch-browser again (Phase 2, T2). Preview first. The dry run writes nothing: Preview first. The dry run writes nothing: Now write it. The command adds members only to the tenant named by --tenant, so put yourself on each tenant in turn. Repeating the service-account entries is harmless: each one is the same Firestore document every time. Each pass prints one ... is on <tenant> line per member and service account, then acme: data_region=any, zeta: data_region=any and globex: data_region=in. Read the rosters back from Firestore, the same documents the API checks on every request: Your email and documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com appear under every tenant; documind-agent-sa appears under acme only. To let a colleague in, they need both the door and the list: IAP access on the UI, and a place on the tenant they work in. Add several at once with a comma-separated list.
+So the UI, MCP and chat accounts go on all three golden tenants (acme, zeta and globex), the A2A agent's account on acme only, and the policies become acme any, zeta any, globex in. The command writes to Firestore with your Application Default Credentials; if it fails with a permission error, run gcloud auth application-default login --no-launch-browser again (Phase 2, T2). Preview first. The dry run writes nothing: Preview first. The dry run writes nothing: Now write it. The command adds members only to the tenant named by --tenant, so put yourself on each tenant in turn. Repeating the service-account entries is harmless: each one is the same Firestore document every time. Each pass prints one ... is on <tenant> line per member and service account, then acme: data_region=any, zeta: data_region=any and globex: data_region=in. Read the rosters back from Firestore, the same documents the API checks on every request: Your email and documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com appear under every tenant; documind-agent-sa appears under acme only. To let a colleague in, they need both the door and the list: IAP access on the UI, and a place on the tenant they work in. Add several at once with a comma-separated list. The make target does the same write, if you prefer it: make roster PROJECT="$PROJECT" TENANT=acme MEMBERS="$OPERATOR_EMAIL". A colleague who should also see the admin pages needs their email added to ADMIN_EMAILS and F5 and F7 run again. One grant remains that make up makes last and this runbook has not: your account may mint tokens as the UI's account and as the outsider fixture. make smoke, make eval-live and every tok in lesson 0.4 and Module 1 call the lane that way, and Project Owner does not carry the permission. The kit's target grants it to each address in ADMIN_EMAILS:
 
 Run order inside this file:
 1. Tenants: put people and services on the rosters (source window 50)
 2. Tenants: put people and services on the rosters (source window 52)
 3. Tenants: put people and services on the rosters (source window 53)
 4. Tenants: put people and services on the rosters (source window 54)
+5. Tenants: put people and services on the rosters (source window 55)
 
 Prerequisites: demo_09_deploy_the_seven_services_the_worker_and_the_api_the_admin_console_chat_the_ui_m.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -138,6 +139,28 @@ def step_04_tenants_put_people_and_services_on_the_ros(session):
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_04)
 
+# Original CLI workflow for step_05_tenants_put_people_and_services_on_the_ros.
+COMMANDS_05 = """cd "${DEMO_ROOT:?Restore ~/rag-env.sh}" &&
+make operators PROJECT="${PROJECT:?Restore ~/rag-env.sh}" ADMIN_EMAILS="${ADMIN_EMAILS:?Restore ~/rag-env.sh}"
+
+"""
+
+def step_05_tenants_put_people_and_services_on_the_ros(session):
+    """Run Tenants: put people and services on the rosters at this checkpoint.
+
+    The make target does the same write, if you prefer it: make roster PROJECT="$PROJECT" TENANT=acme MEMBERS="$OPERATOR_EMAIL". A colleague who should also see the admin pages needs their email added to ADMIN_EMAILS and F5 and F7 run again. One grant remains that make up makes last and this runbook has not: your account may mint tokens as the UI's account and as the outsider fixture. make smoke, make eval-live and every tok in lesson 0.4 and Module 1 call the lane that way, and Project Owner does not carry the permission. The kit's target grants it to each address in ADMIN_EMAILS:
+
+    Args: session is the active lesson run, with validated settings and saved prerequisites.
+    Operations: bash - the operators' token grant, make up's last step.
+    Returns: None; observations are printed or saved by the lesson code.
+    Failures propagate to the session; inspect its failed attempt before continuing.
+
+    Example: Run this file after its README prerequisites, or set a breakpoint in this function.
+    Observe the printed/saved evidence for this heading; a zero exit alone is not proof.
+    """
+    # Preserve the kit CLI's arguments, conditions and observation order.
+    session.shell(COMMANDS_05)
+
 def demonstrate(session):
     """Run this section in source order, saving each function's outcome.
 
@@ -149,6 +172,7 @@ def demonstrate(session):
         ('source_52', step_02_tenants_put_people_and_services_on_the_ros),
         ('source_53', step_03_tenants_put_people_and_services_on_the_ros),
         ('source_54', step_04_tenants_put_people_and_services_on_the_ros),
+        ('source_55', step_05_tenants_put_people_and_services_on_the_ros),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

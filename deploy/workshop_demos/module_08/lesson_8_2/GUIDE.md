@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_8.2_Rechunk_Reembed_WIX.html`, reviewed at blob `5111868eecf916b3400fd9d5899661c81313622a`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_8.2_Rechunk_Reembed_WIX.html`, reviewed at blob `7d507d2e1cd9190ab807f5cbc042da6e26b6c08f`. Learners read that page on the course site; this guide keeps its prose.
 
 The kit cuts every text document into chunks of up to 2,000 characters, and it says so in two places: once in the ingest worker, which cuts what the lane indexes, and once in the module the notebooks, the Rs 0 lane and the offline checks share. This lesson changes the chunk size and its overlap to 400/50 in both places, with a test that fails if only one is changed, and follows the change through a real deploy: a worker built under its own image tag, the handbook re-issued so the new rule cuts it, the counts of what was reused and what was embedded, the ledger walked against the bucket, the handbook's golden questions asked again, and the original image put back.
 

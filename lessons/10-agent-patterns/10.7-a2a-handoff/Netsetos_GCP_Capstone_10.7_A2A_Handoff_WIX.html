@@ -756,7 +756,7 @@ PY</pre></div>
 <p>Who may invoke a Cloud Run service is that service's own IAM binding, <code>roles/run.invoker</code>, made by the script that deploys it. <code>terraform/sa.tf</code> names the services on the request path and the script for each. <code>check_callers.py</code> reads each script as it stands: the account its <code>gcloud run deploy</code> runs the service as, and the accounts its invoker bindings name, with a <code>for</code> loop expanded. Wherever one service's account may invoke another service, that is an edge. Then it walks the graph. It prints <code>acyclic</code> and an order in which every service calls only services after it, or the first cycle it meets, and exits 1. It reads files only: no gcloud, no credential.</p>
 
 <h4>The code</h4>
-<div class="cw"><div class="ch-bar"><span>terraform/sa.tf - the caller graph: each service, who may invoke it, and the script that binds them</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm">#   documind-api    &lt;- documind-ui-sa, documind-chat-sa, documind-mcp-sa, documind-outsider-sa  (lesson-12.2.sh)</span>
+<div class="cw"><div class="ch-bar"><span>terraform/sa.tf - the caller graph: each service, who may invoke it, and the script that binds them</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm">#   documind-api    &lt;- documind-ui-sa, documind-chat-sa, documind-mcp-sa, documind-outsider-sa, documind-casework-sa  (lesson-12.2.sh)</span>
 <span class="cm">#   documind-chat   &lt;- documind-ui-sa, documind-outsider-sa, documind-evalacme-sa, documind-evalzeta-sa, documind-evalglobex-sa, documind-evalleaver-sa, documind-evalgrc-sa, documind-gchat-sa  (lesson-12.8.sh)</span>
 <span class="cm">#   documind-mcp    &lt;- documind-ui-sa, documind-agent-sa, documind-outsider-sa                  (lesson-7.2.sh)</span>
 <span class="cm">#   documind-agent  &lt;- documind-ui-sa, documind-chat-sa                                         (lesson-8.4.sh)</span>
@@ -822,7 +822,7 @@ service -&gt; service: the caller's account holds roles/run.invoker on the calle
   documind-ui -&gt; documind-agent
   documind-gchat -&gt; documind-chat
 
-callers that run no service, so nothing calls them and they close no cycle: documind-evalacme-sa, documind-evalglobex-sa, documind-evalgrc-sa, documind-evalleaver-sa, documind-evalzeta-sa, documind-gchatpush-sa, documind-outsider-sa, gcp-sa-gsuiteaddons, gcp-sa-iap
+callers that run no service, so nothing calls them and they close no cycle: documind-casework-sa, documind-evalacme-sa, documind-evalglobex-sa, documind-evalgrc-sa, documind-evalleaver-sa, documind-evalzeta-sa, documind-gchatpush-sa, documind-outsider-sa, gcp-sa-gsuiteaddons, gcp-sa-iap
 
 acyclic: documind-ui, documind-gchat, documind-chat, documind-agent, documind-mcp, documind-api
   (each service may call only services after it, so no request can wait on itself)</pre></div>
@@ -864,7 +864,7 @@ service -&gt; service: the caller's account holds roles/run.invoker on the calle
   documind-ui -&gt; documind-agent
   documind-gchat -&gt; documind-chat
 
-callers that run no service, so nothing calls them and they close no cycle: documind-evalacme-sa, documind-evalglobex-sa, documind-evalgrc-sa, documind-evalleaver-sa, documind-evalzeta-sa, documind-gchatpush-sa, documind-outsider-sa, gcp-sa-gsuiteaddons, gcp-sa-iap
+callers that run no service, so nothing calls them and they close no cycle: documind-casework-sa, documind-evalacme-sa, documind-evalglobex-sa, documind-evalgrc-sa, documind-evalleaver-sa, documind-evalzeta-sa, documind-gchatpush-sa, documind-outsider-sa, gcp-sa-gsuiteaddons, gcp-sa-iap
 
 cycle: documind-chat -&gt; documind-agent -&gt; documind-chat
   (documind-agent-sa may invoke documind-chat: a request can come back to a service that is waiting on it)

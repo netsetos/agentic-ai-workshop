@@ -1,25 +1,30 @@
 <div class="step" id="s3"><div class="step-n">3</div><div><span class="kicker">Level 2 &middot; Prepare</span><h3>Credentials, backend and a clean baseline</h3><p>Do this before presenting. Stop at an error; do not paste the next stage until its checkpoint passes.</p></div></div>
-<p>Use the same operator shell and virtual environment throughout. Create a chapter directory before changing the backend, save its original pin, and run the offline planner check. These files are local demo state; keep them out of commits.</p>
+<p>Use the same operator shell and virtual environment throughout. Create a chapter directory before changing the backend, save acme's original pin, and run the offline planner check. The pin is saved once, under <code>.lesson44/</code> in the kit: a second run of this block keeps the first value, because by then acme reads <code>vector</code>, the pin this block itself sets, and step 12 must put back the one acme had before the chapter. Everything here is local demo state; keep it out of commits, and step 12 removes it.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT; prepare once per demonstration</span><button class="cp" type="button">copy</button></div><pre tabindex="0">: "${PROJECT:?run the shell setup first}"
 : "${API:?run the shell setup first}"
 export RUN_ID="$(python -c 'import uuid; print(uuid.uuid4().hex[:10])')"
-export DEMO_DIR="$PWD/.lesson44/$RUN_ID"
+export DEMO_BASE="$PWD/.lesson44"                 # every run's local state, and the pin saved before the first
+export DEMO_DIR="$DEMO_BASE/$RUN_ID"
 mkdir -p "$DEMO_DIR"
 
 ch44_prepare() {
-  GOOGLE_CLOUD_PROJECT="$PROJECT" python - &lt;&lt;'PY' &gt; "$DEMO_DIR/backend-before.txt"
+  if [ ! -s "$DEMO_BASE/backend-before.txt" ]; then   # once: a rerun would read the vector pin set below
+    GOOGLE_CLOUD_PROJECT="$PROJECT" python - &lt;&lt;'PY' &gt; "$DEMO_BASE/backend-before.tmp"
 import warnings
 warnings.filterwarnings("ignore", category=UserWarning)
 from shared.tenancy import backend_for
 print(backend_for("acme") or "default")
 PY
-  [ "$?" -eq 0 ] &amp;&amp; [ -s "$DEMO_DIR/backend-before.txt" ] || return 1
+    [ "$?" -eq 0 ] &amp;&amp; [ -s "$DEMO_BASE/backend-before.tmp" ] || return 1
+    mv "$DEMO_BASE/backend-before.tmp" "$DEMO_BASE/backend-before.txt"
+  fi
+  echo "acme's pin before this chapter, which step 12 puts back: $(cat "$DEMO_BASE/backend-before.txt")"
   make tenant-backend PROJECT="$PROJECT" TENANT=acme RETRIEVAL_BACKEND=vector || return
   python services/ingest/reconcile.py --selftest || return
   make reconcile PROJECT="$PROJECT" TENANT_ONLY=acme
 }
 ch44_prepare</pre></div>
-<div class="box box-amber"><div class="box-title">Prepare the lane before creating the deliberate difference</div><p>The baseline must have no pending retire, reingest, backfill or touch actions. Queued and withdrawn entries may remain; neither is drift. If an unrelated PDF is missing from the ledger, handle it in preparation: inspect the plan, apply only a plan you intend to execute, wait for ingestion and plan again. <code>APPLY=1</code> operates across acme, not only this chapter's note. Do not hide a failed managed-mirror operation by disabling the mirror midway through the demonstration.</p><p>A Firestore <code>ACCESS_TOKEN_SCOPE_INSUFFICIENT</code> means the token used by Python lacks the required scope. Renew the intended Application Default Credentials in this workstation, and check whether <code>GOOGLE_APPLICATION_CREDENTIALS</code> is selecting a different credential file. A successful gcloud command alone does not prove Python's ADC works.</p></div>
+<div class="box box-amber"><div class="box-title">Prepare the lane before creating the deliberate difference</div><p>The baseline must have no pending retire, reingest, backfill or touch actions. Queued and withdrawn entries may remain; neither is drift. A <code>retire</code> for an earlier run's <code>acme/lesson44_</code> fixture is this chapter's own leftover, from a run stopped between steps 6 and 7: step 12's clean-up block takes every such fixture out and needs only the shell setup, so run it, then this block again. If an unrelated PDF is missing from the ledger, handle it in preparation: inspect the plan, apply only a plan you intend to execute, wait for ingestion and plan again. <code>APPLY=1</code> operates across acme, not only this chapter's note. Do not hide a failed managed-mirror operation by disabling the mirror midway through the demonstration.</p><p>A Firestore <code>ACCESS_TOKEN_SCOPE_INSUFFICIENT</code> means the token used by Python lacks the required scope. Renew the intended Application Default Credentials in this workstation, and check whether <code>GOOGLE_APPLICATION_CREDENTIALS</code> is selecting a different credential file. A successful gcloud command alone does not prove Python's ADC works.</p></div>
 <div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 2 &middot; Fixture</span><h3>Create this chapter's note and the checks</h3><p>A fresh name, a new fact and an unchanged local copy remove the dependencies on earlier lessons.</p></div></div>
 <p>This chapter does not use <code>~/lesson34_note.md</code> or the smoke-lantern question. Another smoke note may still answer that question even after one copy is retired. Our primary checks are the exact source name, its object generation and its citation; a bare <code>answerable True</code> is insufficient.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run once; keep the note and its checksum unchanged</span><button class="cp" type="button">copy</button></div><pre tabindex="0">export NOTE="$DEMO_DIR/note.md"
@@ -41,9 +46,9 @@ Path(os.environ["DEMO_DIR"], "query.json").write_text(json.dumps({
     "query": os.environ["QUESTION"], "tenant_id": "acme", "stream": False
 }), encoding="utf-8")
 PY
-declare -p RUN_ID DEMO_DIR NOTE SOURCE OBJECT QUESTION DOC_KEY &gt; "$DEMO_DIR/session.env"
+declare -p RUN_ID DEMO_BASE DEMO_DIR NOTE SOURCE OBJECT QUESTION DOC_KEY &gt; "$DEMO_DIR/session.env"
 printf 'Keep this directory for the whole demo: %s\n' "$DEMO_DIR"</pre></div>
-<h4>Load the checks once</h4><p>The helper block is preparation, not a slide to type live. It stops on failed uploads, polls the exact source and generation, checks citations, and refuses to apply an unexplained tenant-wide plan. The log filter includes both the version key and generation, so another acme upload cannot satisfy the wait. To resume after reopening a shell, first run the shared shell setup, then source this directory's <code>session.env</code> and <code>helpers.sh</code>; do not create a new note midway through a restore.</p>
+<h4>Load the checks once</h4><p>The helper block is preparation, not a slide to type live. It stops on failed uploads, polls the exact source and generation, checks citations, and refuses to apply an unexplained tenant-wide plan: <code>ch44_plan retire</code> wants exactly one retirement, of this run's fixture unless a second argument names another source. The log filter includes both the version key and generation, so another acme upload cannot satisfy the wait. To resume after reopening a shell, first run the shared shell setup, then source this directory's <code>session.env</code> and <code>helpers.sh</code>; do not create a new note midway through a restore.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; save and load the chapter checks; no cloud writes in this block</span><button class="cp" type="button">copy</button></div><pre tabindex="0">cat &gt; "$DEMO_DIR/helpers.sh" &lt;&lt;'SH'
 set -o pipefail
 
@@ -125,7 +130,7 @@ ch44_plan() {
   make --no-print-directory reconcile PROJECT="$PROJECT" TENANT_ONLY=acme \
     &gt; "$DEMO_DIR/plan.txt" || { cat "$DEMO_DIR/plan.txt"; return 1; }
   cat "$DEMO_DIR/plan.txt"
-  python - "$1" &lt;&lt;'PY'
+  python - "$1" "${2:-$SOURCE}" &lt;&lt;'PY'
 import json, os, sys
 from pathlib import Path
 rows=[json.loads(s) for s in Path(os.environ["DEMO_DIR"], "plan.txt").read_text().splitlines()
@@ -137,7 +142,7 @@ if sys.argv[1]=="clean":
     assert summary["drift"]==0 and not repairs, "Resolve unrelated repairs before the live demo."
 else:
     assert len(repairs)==1 and repairs[0]["reconcile"]=="retire" \
-        and repairs[0]["name"]==os.environ["SOURCE"], "STOP: plan includes unexpected work."
+        and repairs[0]["name"]==sys.argv[2], "STOP: plan includes unexpected work."
     assert summary["drift"]==1
 print("Checkpoint passed:", sys.argv[1])
 PY

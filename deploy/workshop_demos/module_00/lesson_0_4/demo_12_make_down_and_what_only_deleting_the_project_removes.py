@@ -3,7 +3,7 @@
 So the six lines of step 10 stop billing with make down. What the destroy cannot delete is what the list names: Firestore, which keeps its delete protection, and every bucket that still holds objects, because no bucket in storage.tf sets force_destroy to true. A used lane's uploads bucket holds the corpus, so the destroy ends with an error for each such bucket, and the recipe prints its list and exits with that error. No bucket depends on any of the six lines, so the error holds none of them back. The recipe's last line is the one that ends the bill: delete the throwaway project. Shutting a project down stops all of its billing; for 30 days the project can still be restored, and then it and everything in it are deleted. The same page adds two cautions: charges already run up can still arrive until the current billing cycle ends, and it advises disabling billing on the project before you shut it down. One switch would block the deletion itself: AUDIT_LOCK=true locks the audit bucket's five-year retention and liens the project, which is why it is false for a lab.
 
 Run order inside this file:
-1. make down, and what only deleting the project removes (source window 75)
+1. make down, and what only deleting the project removes (source window 77)
 
 Prerequisites: demo_11_next_session_a_restored_shell.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -55,7 +55,7 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_75', step_01_make_down_and_what_only_deleting_the_proje),
+        ('source_77', step_01_make_down_and_what_only_deleting_the_proje),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

@@ -169,8 +169,8 @@ Expected shape, not a promised result:
 {"tenant": "acme",
  "email": "you@example.com",
  "before": ["employee"],
- "after": ["employee", "grc_member", "ic_member:hyderabad", "ic_member:pune"],
- "granted": ["grc_member", "ic_member:hyderabad", "ic_member:pune"],
+ "after": ["employee", "grc_member", "ic_member:hyderabad", "ic_member:pune", "payroll"],
+ "granted": ["grc_member", "ic_member:hyderabad", "ic_member:pune", "payroll"],
  "revoked": []}
 ```
 
@@ -362,7 +362,7 @@ cases/70356c174ba69ae3100d3d830531f27e
     grievance closed in grc, tenant acme, source button, via direct
     summary 'Lesson 5.6 test case: please close it.'  expire_at gone  audit_pending []  token_sha256 64 hex digits
   the smoke's posh case: withdrawn in ic:hyderabad, unit hyderabad, contacts ['you@example.com'], summary None, question_sha256 None
-  tenants/acme/roles/you@...: ['employee', 'grc_member', 'ic_member:hyderabad', 'ic_member:pune'], set by you@example.com
+  tenants/acme/roles/you@...: ['employee', 'grc_member', 'ic_member:hyderabad', 'ic_member:pune', 'payroll'], set by you@example.com
   tenants/acme/roles/documind-evalgrc-sa@...: ['grc_member'], set by you@example.com
 ```
 
@@ -383,7 +383,7 @@ Expected shape, not a promised result:
     case.open-57204f61-542c-4dd8-83b7-279e956f644e.json
     case.close-08415b1b-e70e-463d-95d9-8c6746037e67.json
   case.open: actor {'tenant_id': 'acme', 'case_ref': 'case:721aa2320010d00117794591262ca9bb'}  target {'case_id': '721aa2320010d00117794591262ca9bb', 'case_type': 'sensitive'}  meta {'status': 'open', 'source': 'button', 'via': 'direct'}
-  role.grant: actor {'tenant_id': 'acme', 'email': 'you@example.com'}  target {'email': 'you@example.com', 'roles': ['grc_member', 'ic_member:hyderabad', 'ic_member:pune']}  meta {}
+  role.grant: actor {'tenant_id': 'acme', 'email': 'you@example.com'}  target {'email': 'you@example.com', 'roles': ['grc_member', 'ic_member:hyderabad', 'ic_member:pune', 'payroll']}  meta {}
 ```
 
 **`step_03_the_log_rows(session)` — The records, the audit events and the log rows / Do it: the log rows**
@@ -421,6 +421,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_5.6_Case_Desk_WIX.html`. All 54 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `d41b06026831d76b5b450c3369ea00f4f4c42666`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_5.6_Case_Desk_WIX.html`. All 54 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `0099c78ac4a9b2fa5da07660d7892d5e61517ac7`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

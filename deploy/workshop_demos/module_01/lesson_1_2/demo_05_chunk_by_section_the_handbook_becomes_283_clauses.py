@@ -6,7 +6,7 @@ Run order inside this file:
 1. Do it: cut the handbook, Rs 0 (source window 19)
 2. Read it on the lane (source window 21)
 
-Prerequisites: demo_04_count_pages_first_slices_and_the_250_page_line.
+Prerequisites: demo_04_count_pages_first_slices_and_the_inline_ceiling.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
 The functions below contain the lesson examples in source order. Helpers
 supply configuration, authentication, state and CLI execution. See README.md

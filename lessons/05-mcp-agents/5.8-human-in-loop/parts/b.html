@@ -5,10 +5,10 @@
 <div class="step" id="s3"><div class="step-n">3</div><div><span class="kicker">Level 1 &middot; Your lane and the deployed UI</span><h3>Your lane: the People team's reader, and a request for a person on the Desk page</h3><p>The People team's role for you, then a request for a person told to the Desk, sent as a case, and read in the People team's inbox.</p></div></div>
 
 <h4>Do it: the People team's reader</h4>
-<p>A request for a person goes to acme's <code>people</code> queue, the People team's. A case there is read by whoever holds <code>people_ops</code>, and nobody on your lane holds it yet: lesson 5.6 gave you the roles that read grievances and POSH cases. So far a request for a person would reach no one. The cell sets the names the later steps use, notes the time in <code>SINCE108</code> for step 7's log read, and gives you <code>people_ops</code> beside the four roles you have. <code>ROLES=</code> sets exactly the roles it lists, so it names all five.</p>
+<p>A request for a person goes to acme's <code>people</code> queue, the People team's. A case there is read by whoever holds <code>people_ops</code>, and nobody on your lane holds it yet: lesson 0.6 gave you <code>payroll</code>, and lesson 5.6 the roles that read grievances and POSH cases. So far a request for a person would reach no one. The cell sets the names the later steps use, notes the time in <code>SINCE108</code> for step 7's log read, and gives you <code>people_ops</code> beside the five roles you have. <code>ROLES=</code> sets exactly the roles it lists, so it names all six.</p>
 %%CELL_ROLES%%
 %%OUT_ROLES%%
-<p><code>make roles</code> wrote your role document. <code>before</code> lists the four roles lesson 5.6 gave you, <code>granted</code> names <code>people_ops</code> alone, and <code>revoked</code> is empty. The grant is one <code>role.grant</code> event in the audit bucket. Roles are read on every request, so the Desk page shows you the People team's inbox at once.</p>
+<p><code>make roles</code> wrote your role document. <code>before</code> lists the five roles lessons 0.6 and 5.6 gave you, <code>granted</code> names <code>people_ops</code> alone, and <code>revoked</code> is empty. The grant is one <code>role.grant</code> event in the audit bucket. Roles are read on every request, so the Desk page shows you the People team's inbox at once.</p>
 
 <h4>Do it: ask for a person on the Desk page</h4>
 <ol>

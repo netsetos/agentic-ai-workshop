@@ -31,3 +31,7 @@ evals/corpus/**/*.mp4
 evals/corpus/**/*.mp3
 evals/corpus/**/*.wav
 evals/corpus/**/*.segments.json
+# The switches of the last apply (commands/infrastructure.py, 11 December 2026): per checkout, never committed
+terraform/lane-switches.mk
+# Lesson 1.8's working folder (DEMO_BASE), made inside the kit checkout: never committed
+.lesson44/

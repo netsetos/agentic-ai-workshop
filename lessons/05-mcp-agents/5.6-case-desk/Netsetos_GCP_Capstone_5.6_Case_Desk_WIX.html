@@ -498,7 +498,7 @@ make desk PROJECT="$PROJECT" TENANT=acme   # the switch as it stands: no DESK_GA
 <h4>Do it: the roles</h4>
 <p><code>evalgrc</code> gets <code>grc_member</code> alone, so it can read and move grievances but cannot raise a case: the note says so. You get <code>employee</code>, so the Desk page shows you Tell the Desk and lets you raise cases. You also get the three roles that read: grievances, and the POSH cases of both offices.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in the kit (the committee's account and you get your roles)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$(sa evalgrc)" ROLES=grc_member
-make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$ME" ROLES=employee,grc_member,ic_member:hyderabad,ic_member:pune</pre></div>
+make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$ME" ROLES=employee,payroll,grc_member,ic_member:hyderabad,ic_member:pune</pre></div>
 
 <div class="cw"><div class="ch-bar"><span>expected (commands/desk_ops.py against the same stand-in)</span><span class="ro">read only</span></div><pre tabindex="0">{"tenant": "acme",
  "email": "documind-evalgrc-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com",
@@ -510,14 +510,14 @@ make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$ME" ROLES=employee,grc_member,
 {"tenant": "acme",
  "email": "you@example.com",
  "before": ["employee"],
- "after": ["employee", "grc_member", "ic_member:hyderabad", "ic_member:pune"],
- "granted": ["grc_member", "ic_member:hyderabad", "ic_member:pune"],
+ "after": ["employee", "grc_member", "ic_member:hyderabad", "ic_member:pune", "payroll"],
+ "granted": ["grc_member", "ic_member:hyderabad", "ic_member:pune", "payroll"],
  "revoked": []}</pre></div>
 
 
 <div class="wjh"><div class="wjh-title">What just happened</div>
-<p>Before each change, both accounts read as <code>["employee"]</code>, because a member with no role document is an employee. <code>make roles</code> wrote a document for each, with you as <code>set_by</code>. It also wrote three audit events: a grant and a revoke for <code>evalgrc</code>, whose employee role went, and a grant for you. With you holding <code>ic_member:hyderabad</code> and <code>ic_member:pune</code>, each office has a member who can read its POSH cases, so the record you raise in step 4 reaches someone. Roles are read on every request, so step 4 needs no wait.</p>
-<p>A person on a real lane would not hold all four roles. The one who raises a POSH case and the member who reads it are different people. Here you are both, so one sign-in shows both sides.</p></div>
+<p>On a fresh lane, both accounts read as <code>["employee"]</code> before each change, because a member with no role document is an employee. On a lane that followed lesson 0.6, yours already holds these roles, and setting the same list again changes nothing. <code>make roles</code> wrote a document for each, with you as <code>set_by</code>. It also wrote three audit events: a grant and a revoke for <code>evalgrc</code>, whose employee role went, and a grant for you. With you holding <code>ic_member:hyderabad</code> and <code>ic_member:pune</code>, each office has a member who can read its POSH cases, so the record you raise in step 4 reaches someone. Roles are read on every request, so step 4 needs no wait.</p>
+<p>A person on a real lane would not hold all five roles. <code>payroll</code> is lesson 0.6's, for the Case Room, and stays in the list because <code>make roles</code> sets exactly what it is given. The one who raises a POSH case and the member who reads it are different people. Here you are both, so one sign-in shows both sides.</p></div>
 
 <!-- ============================ STEP 4 ============================ -->
 <div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 1 &middot; The deployed UI</span><h3>The Desk page: tell, raise, read</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_6/demo_04_the_desk_page_tell_raise_read.py" target="_blank" rel="noopener"><code>demo_04_the_desk_page_tell_raise_read.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
@@ -1236,7 +1236,7 @@ PY</pre></div>
     grievance closed in grc, tenant acme, source button, via direct
     summary 'Lesson 5.6 test case: please close it.'  expire_at gone  audit_pending []  token_sha256 64 hex digits
   the smoke's posh case: withdrawn in ic:hyderabad, unit hyderabad, contacts ['you@example.com'], summary None, question_sha256 None
-  tenants/acme/roles/you@...: ['employee', 'grc_member', 'ic_member:hyderabad', 'ic_member:pune'], set by you@example.com
+  tenants/acme/roles/you@...: ['employee', 'grc_member', 'ic_member:hyderabad', 'ic_member:pune', 'payroll'], set by you@example.com
   tenants/acme/roles/documind-evalgrc-sa@...: ['grc_member'], set by you@example.com</pre></div>
 
 
@@ -1267,7 +1267,7 @@ PY</pre></div>
     case.open-57204f61-542c-4dd8-83b7-279e956f644e.json
     case.close-08415b1b-e70e-463d-95d9-8c6746037e67.json
   case.open: actor {'tenant_id': 'acme', 'case_ref': 'case:721aa2320010d00117794591262ca9bb'}  target {'case_id': '721aa2320010d00117794591262ca9bb', 'case_type': 'sensitive'}  meta {'status': 'open', 'source': 'button', 'via': 'direct'}
-  role.grant: actor {'tenant_id': 'acme', 'email': 'you@example.com'}  target {'email': 'you@example.com', 'roles': ['grc_member', 'ic_member:hyderabad', 'ic_member:pune']}  meta {}</pre></div>
+  role.grant: actor {'tenant_id': 'acme', 'email': 'you@example.com'}  target {'email': 'you@example.com', 'roles': ['grc_member', 'ic_member:hyderabad', 'ic_member:pune', 'payroll']}  meta {}</pre></div>
 
 
 <h4>Do it: the log rows</h4>

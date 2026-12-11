@@ -41,7 +41,7 @@ def step_01_the_records(session):
         grievance closed in grc, tenant acme, source button, via direct
         summary 'Lesson 5.6 test case: please close it.'  expire_at gone  audit_pending []  token_sha256 64 hex digits
       the smoke's posh case: withdrawn in ic:hyderabad, unit hyderabad, contacts ['you@example.com'], summary None, question_sha256 None
-      tenants/acme/roles/you@...: ['employee', 'grc_member', 'ic_member:hyderabad', 'ic_member:pune'], set by you@example.com
+      tenants/acme/roles/you@...: ['employee', 'grc_member', 'ic_member:hyderabad', 'ic_member:pune', 'payroll'], set by you@example.com
       tenants/acme/roles/documind-evalgrc-sa@...: ['grc_member'], set by you@example.com
     """
     import os, warnings

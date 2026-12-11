@@ -69,7 +69,7 @@ def step_02_definition(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: services/ingest/main.py:105:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200
+    Observe: services/ingest/main.py:108:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200
     shared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200                     # services/ingest/main.py
     Ran 11 tests in ...s
     OK

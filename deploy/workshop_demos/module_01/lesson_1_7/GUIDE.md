@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_1.7_Versions_WIX.html`, reviewed at blob `9d9079026f91a68b0b2e43907d5109b3a5aaf36e`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_1.7_Versions_WIX.html`, reviewed at blob `ca09b60335e1491ee2b58719afcc955b8981ca06`. Learners read that page on the course site; this guide keeps its prose.
 
 A document on the lane has exactly one current version, and this lesson is about how that stays true. A new version is published by one swap, never by a stream of writes. A version stops being current in one of three ways, each with its own name and its own way back: superseded by a newer one, retired because its object left the bucket, or withdrawn by a person. And an event that arrives late, carrying an older generation of the object, is refused before a byte is downloaded, because acting on it would publish the past. You will read all of it off your lane, replay three events yourself, and withdraw and restore a document by hand.
 
@@ -106,7 +106,7 @@ Retiring is a flag. `retire_previous()` and the swap write four fields and touch
 
 #### Do it: the purge plan, Rs 0
 
-The plan found 566 retired rows for acme and none past their expiry, so it had nothing to do, and with the policy applied it never will: the platform gets there first. Read the date arithmetic once: a version undone on 22 September can be brought back until 22 October, and after that its bytes are a fresh version, parsed and embedded again. The window is a variable in Terraform, and lesson 1.3's embedding stamp is what lets the worker trust a row it finds inside it.
+The plan found 566 retired rows for acme and none past their expiry, so it had nothing to do, and with the policy applied it never will: the platform gets there first. Read the date arithmetic once: a version whose rows were retired on any given day can be brought back for thirty days after it, and after that its bytes are a fresh version, parsed and embedded again. The window is a variable in Terraform, and lesson 1.3's embedding stamp is what lets the worker trust a row it finds inside it.
 
 ### Stale: the generation guard, and three replayed events
 
@@ -138,7 +138,7 @@ A person retires a document with `make retire SOURCE=`. The reconcile CLI retire
 
 The document is the note lesson 1.4 indexed, three chunks under `acme/smoke_note_v1.md`, with its bytes still at `~/lesson34_note.md`; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs.
 
-Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read `ingest_ok` with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming your account and the day, and tries the last sixty days against the ledger's hash.
+Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read `ingest_ok` with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming the lesson and the day, and tries the last sixty days against the ledger's hash.
 
 `make retire` also tells the tenant's managed stores that the version left, because acme's data region allows copies there. If that call refuses (a store the lane never created, a permission), the line names it. `MANAGED_MIRROR=off make retire PROJECT=$PROJECT SOURCE=…` withdraws the kit's own rows and the ledger row alone; the managed copy is then the walk's to reconcile, which is lesson 1.8.
 
@@ -182,7 +182,13 @@ The asymmetry to remember: publishing is cheap and reversible because it is flag
 
 Nine checks, each one block above, each with the value that proves it on your lane.
 
-The note was withdrawn and restored: its three rows carry a `reactivated_at`, its ledger row is `indexed` again, and the bucket holds one more generation of it. Three events were replayed and changed nothing. The handbook was only read. Lesson 1.8 runs the nightly walk that compares the bucket with this ledger, and brings back what it should and only that.
+#### Before the pin back: acme's managed stores against the ledger
+
+Step 6 took the note out of acme's managed stores and put it back: the withdrawal told the mirror the version had left, and the worker's reactivation copied its text into the RAG Engine corpus and the Vertex AI Search data store again. A copy that fails is one log line, `mirror_failed`, never a failed ingest or a failed withdrawal (`services/ingest/managed.py`), and nothing puts it back on its own: one 429 from RAG Engine once left acme's corpus without its handbook while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads.
+
+Read `drift` with care. The check holds each store against every version the ledger calls current, and the mirror copies text only, so the corpus's 3 pictures are missing from both stores for good (lesson 7.3 shows why). The stores are whole when `missing` is 3, the keys it lists are the pictures' above, and `orphans` is 0. A larger `missing` is a text version a store lacks: the block below uploads every such version through the worker's own mirror, counts the pictures it leaves, and reads the stores again. A Vertex AI Search import takes minutes, so a version missing from `vertex_search` alone just after a change may still be on its way: read the stores again a few minutes later before you sync. `orphans` above 0 is the other kind of drift, a version a store still holds after the ledger stopped calling it current; `make managed-sync` removes nothing, so leave acme on the kit's own index until lesson 7.3. Then put the pin back with the setup section's last block.
+
+The note was withdrawn and restored: its three rows carry a `reactivated_at`, its ledger row is `indexed` again, and the bucket holds one more generation of it. Three events were replayed and changed nothing. The handbook was only read. Before the pin went back, acme's managed stores were held against the ledger, and filled by `make managed-sync` if they lacked a version. Lesson 1.8 runs the nightly walk that compares the bucket with this ledger, and brings back what it should and only that.
 
 Netsetos GenAI on GCP · Module 1 RAG foundation · Lesson 1.7 Publish versions, retire documents and reject stale events · v5.0
 

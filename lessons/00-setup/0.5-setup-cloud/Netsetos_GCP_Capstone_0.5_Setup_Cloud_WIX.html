@@ -1677,6 +1677,14 @@ python commands/lane.py --project "$PROJECT" roster --tenant "$TENANT" --members
 
 <p>The make target does the same write, if you prefer it: <code>make roster PROJECT="$PROJECT" TENANT=acme MEMBERS="$OPERATOR_EMAIL"</code>. A colleague who should also see the admin pages needs their email added to <code>ADMIN_EMAILS</code> and F5 and F7 run again.</p>
 
+<p>One grant remains that <code>make up</code> makes last and this runbook has not: your account may mint tokens as the UI's account and as the outsider fixture. <code>make smoke</code>, <code>make eval-live</code> and every <code>tok</code> in lesson 0.4 and Module 1 call the lane that way, and Project Owner does not carry the permission. The kit's target grants it to each address in <code>ADMIN_EMAILS</code>:</p>
+
+<div class="cw"><div class="ch-bar"><span>bash - the operators&#x27; token grant, make up&#x27;s last step</span><button class="cp" type="button">copy</button></div><pre tabindex="0">cd "${DEMO_ROOT:?Restore ~/rag-env.sh}" &amp;&amp;
+make operators PROJECT="${PROJECT:?Restore ~/rag-env.sh}" ADMIN_EMAILS="${ADMIN_EMAILS:?Restore ~/rag-env.sh}"</pre></div>
+
+
+<p>It prints one line per account and address, <code>&gt;&gt; you@example.com may mint tokens as documind-ui-sa</code> and the same for <code>documind-outsider-sa</code>.</p>
+
 <div class="fixnote"><span class="fixnote-t">New in this runbook</span> The earlier Section 6 deployed the UI but never wrote a roster, so a signed-in operator got 403 on every question. This step is the missing link between a page that loads and a page that answers.</div>
 
 <!-- ============================ STEP 11 ============================ -->
@@ -1699,6 +1707,20 @@ make wait-index managed-stores bq-views-when-ready vector-status \
 
 <div class="box box-teal"><div class="box-title">Checkpoint</div>
 <p><code>&gt;&gt; indexes READY</code>, then <code>&gt;&gt; managed stores ready: corpora for acme zeta; acme reads rag_engine, zeta vertex_search, globex the kit's rows</code>, then <code>&gt;&gt; bq-views deferred: the log sink's table appears after the API's first answer</code> on a new lane (or the view statements' results, once it has answered), and the index's vector count, 0.</p></div>
+
+<p>Then the documents. Nothing above uploads any, so every store is still empty. First switch on the batch lane: the corpus's 86-, 116- and 236-page Acts would otherwise time out inside the worker's 600-second push window and be parsed again on every redelivery. <code>make batch-job</code> plans and applies the job and records the switch in <code>terraform/lane-switches.mk</code>, so every later plan keeps it. Deploying the worker again gives it the job's name and a 60-page inline ceiling. Then upload the corpus and let the job take the long documents:</p>
+
+<div class="cw"><div class="ch-bar"><span>bash - the batch lane, then the corpus, from the kit root</span><button class="cp" type="button">copy</button></div><pre tabindex="0">cd "${DEMO_ROOT:?Restore ~/rag-env.sh}" &amp;&amp;
+make batch-job PROJECT="${PROJECT:?Restore ~/rag-env.sh}" REGION="${REGION:?Restore ~/rag-env.sh}" &amp;&amp;
+make deploy-services SERVICES=ingest PROJECT="$PROJECT" REGION="$REGION" &amp;&amp;
+make ingest-corpus PROJECT="$PROJECT" &amp;&amp;
+make batch PROJECT="$PROJECT" REGION="$REGION" &amp;&amp;
+make wait-vectors PROJECT="$PROJECT" REGION="$REGION" &amp;&amp;
+make sources PROJECT="$PROJECT" TENANT=acme</pre></div>
+
+
+<div class="box box-teal"><div class="box-title">Checkpoint</div>
+<p><code>make sources</code> lists every acme document as current, each with a chunk count, and none still <code>queued</code>. If one is queued, the job has not reached it: run <code>make batch</code> again. Lesson 1.5 explains both lanes.</p></div>
 
 <div class="box box-amber"><div class="box-title">The corpora bill until deleted</div>
 <p>RAG Engine corpora are not Terraform's to destroy: <code>make down</code> runs <code>managed-stores-down</code> before its destroy, and so must you if you take the lane apart by hand.</p></div>
@@ -1743,7 +1765,7 @@ done</pre></div>
 <div class="cw"><div class="ch-bar"><span>bash - the UI&#x27;s address</span><button class="cp" type="button">copy</button></div><pre tabindex="0">echo "${UI_URL:?Run F1 in this terminal}"</pre></div>
 
 
-<p>Google asks you to sign in; that is IAP. The page then shows your tenant (acme first). Upload a document on the Documents tab, wait for it to be indexed, and ask a question about it in Chat: the answer comes back with citations. Open the same address in a private window signed in as an account that is not on <code>ADMIN_EMAILS</code>: Google refuses it before the UI loads.</p>
+<p>Google asks you to sign in; that is IAP. The page then shows your tenant (acme first). Ask Chat a question the corpus answers, such as <em>What is the notice period for an E3 employee?</em>, or upload a document of your own on the Documents tab, wait for it to be indexed, and ask about it: the answer comes back with citations. Open the same address in a private window signed in as an account that is not on <code>ADMIN_EMAILS</code>: Google refuses it before the UI loads.</p>
 
 <div class="box box-amber"><div class="box-title">If the page loads but every question fails</div>
 <p>A 403 after you signed in means the roster, not IAP: rerun the tenants step and read the rosters back. A first-time IAP setup on a project without an organization may also ask for the OAuth consent screen in the console (Cloud Run, the service, Security, Identity-Aware Proxy); complete it there and retry the failed command. Never switch authentication off to make the page load.</p></div>
@@ -1752,6 +1774,11 @@ done</pre></div>
 
 <div class="cw"><div class="ch-bar"><span>bash - the usage views, after the first answer</span><button class="cp" type="button">copy</button></div><pre tabindex="0">cd "${DEMO_ROOT:?Restore ~/rag-env.sh}" &amp;&amp;
 make bq-views PROJECT="${PROJECT:?Restore ~/rag-env.sh}"</pre></div>
+
+
+<p>The admin dashboard is its own service behind IAP, admitting the same addresses in <code>ADMIN_EMAILS</code>; the UI's Admin page links to it. Print its address and open it in the same browser:</p>
+
+<div class="cw"><div class="ch-bar"><span>bash - the admin dashboard&#x27;s address</span><button class="cp" type="button">copy</button></div><pre tabindex="0">gcloud run services describe documind-admin --region="${REGION:?Restore ~/rag-env.sh}" --project="${PROJECT:?Restore ~/rag-env.sh}" --format='value(status.url)'</pre></div>
 
 
 <p>The admin console's Usage tab reads them. If <code>bq</code> still says <em>Not found: Table</em>, the sink has not exported yet: wait a minute and run it again. A Ready service is an infrastructure checkpoint, not proof the usage query has data yet.</p>
@@ -1773,6 +1800,9 @@ make bq-views PROJECT="${PROJECT:?Restore ~/rag-env.sh}"</pre></div>
 <tr><td>9</td><td data-label="Claim">The managed stores exist and are pinned</td><td data-label="The check"><code>make managed-status PROJECT="$PROJECT"</code></td><td data-label="Pass looks like">A corpus for acme and one for zeta, no error</td></tr>
 <tr><td>10</td><td data-label="Claim">The UI lets you in and keeps strangers out</td><td data-label="The check">Your browser; a private window as another account</td><td data-label="Pass looks like">A cited answer; the stranger refused by Google</td></tr>
 <tr><td>11</td><td data-label="Claim">The CI trust names your fork</td><td data-label="The check"><code>grep github_repository ~/deploy_module_rag/terraform/runbook-project.auto.tfvars.json</code></td><td data-label="Pass looks like">Your fork and its numeric id, never <code>netsetos/agents_workshop_learner</code></td></tr>
+<tr><td>12</td><td data-label="Claim">You may call the lane as the UI's account</td><td data-label="The check"><code>make operators</code> in the tenants step</td><td data-label="Pass looks like">two <code>may mint tokens as</code> lines per address</td></tr>
+<tr><td>13</td><td data-label="Claim">The corpus is indexed, the long Acts through the batch lane</td><td data-label="The check"><code>make sources TENANT=acme</code> after <code>make batch</code></td><td data-label="Pass looks like">every acme document current; none <code>queued</code></td></tr>
+<tr><td>14</td><td data-label="Claim">The admin dashboard admits you, with usage</td><td data-label="The check">its address from step 13, after <code>make bq-views</code></td><td data-label="Pass looks like">the tabs, and Usage counting your first questions</td></tr>
 </tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
 
 <div class="box box-teal"><div class="box-title">What changed on your lane</div>

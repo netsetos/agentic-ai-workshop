@@ -15,12 +15,13 @@ The number after `demo_` is the visible HTML section number, not the demo count 
 | 6 | [demo_06_page_and_section_where_inside_the_document.py](demo_06_page_and_section_where_inside_the_document.py) | Page and section: where inside the document |
 | 7 | [demo_07_chunk_the_unit_a_question_can_find.py](demo_07_chunk_the_unit_a_question_can_find.py) | Chunk: the unit a question can find |
 | 8 | [demo_08_why_it_is_built_this_way_the_failures_behind_each_rule.py](demo_08_why_it_is_built_this_way_the_failures_behind_each_rule.py) | Why it is built this way: the failures behind each rule |
+| 9 | [demo_09_verify_it_yourself_the_checklist.py](demo_09_verify_it_yourself_the_checklist.py) | Verify it yourself: the checklist |
 
 ## Before starting
 
 Select `/home/user/rag-shell-venv/bin/python`. Run `workshop_demos/setup/bootstrap.py` once and edit `workshop_demos/setup/config/settings.local.json`. The helper sets the working directory and resolves project/API settings; terminal exports are unnecessary.
 
-Module 0 deployment and seeded HR/Code on Wages documents. Section 5 requires the exact amendment uploaded in the ACME UI before Run. Later sections use those saved generations.
+Module 0 deployment and seeded HR/Code on Wages documents. Section 5 requires the exact amendment uploaded in the ACME UI before Run. Later sections use those saved generations; section 9 withdraws the amendment again in both tenants.
 
 Each demo contains named Python functions in teaching order. Set breakpoints in those functions. Kit CLI operations stay visible as command constants; Python calls use this interpreter. Repeated session, authentication, configuration and command handling live in `workshop_demos/setup/workshop_helpers/`.
 
@@ -355,6 +356,28 @@ Expected shape, not a promised result:
 Rewrapping retains the chunk hash; a root object is refused.
 ```
 
+### demo_09_verify_it_yourself_the_checklist.py
+
+Put the lane back before the pin: the rehearsal amendment from section 5 withdrawn in acme and zeta with make retire (its rows retired, its datapoints and managed copies out, the ledger row withdrawn, the object kept), golden row lk-16 asked again, and the checklist's object at the bucket's root removed.
+
+**`step_01_put_the_lane_back_the_rehearsal_amendment(session)` — Verify it yourself: the checklist / Put the lane back: the rehearsal amendment withdrawn, the root object removed**
+
+Two things from this lesson must not stay. The file from step 5 is a rehearsal, not a real notification: it substitutes "six years" for "five years" in the gratuity rule from 1 October 2026, and while it is current, a gratuity question in either tenant can be answered from it. The question Module 0's smoke asks is golden row lk-16, and lk-16 and jn-10 both expect five years. So withdraw it in both tenants with the kit's own target, make retire, which lesson 1.7 takes apart: every current row of the source retired with a thirty-day expiry, its datapoints out of the index, its copies out of the tenant's managed stores, the ledger row set to withdrawn and the fingerprint moved. The object stays in the bucket on purpose, and the nightly walk leaves it there. The object from checklist row 2 has no tenant folder, so no tenant owns it; removing it stops nothing already in flight (its message is still refused twelve times and then waits in the dead-letter queue lesson 1.5 reads), but it leaves nothing at the bucket's root.
+
+Operation: bash — run in the operator shell, in $DEMO_ROOT, before the pin back (two withdrawals, two reads, one question, the root object).
+
+Expected shape, not a promised result:
+
+```text
+{"event": "reconcile_withdrawn", "gcs_uri": "gs://documind-ai-YOUR-ID-uploads/acme/gratuity_amendment_2026.md", "fingerprint": "...", "retired_doc_keys": ["acme_5b62d236d87a..."], "retired_ids": ["acme:5b62d236d87a...#0", "acme:5b62d236d87a...#1", "acme:5b62d236d87a...#2"], "retired_chunks": 3, "datapoints_removed": 3, "note": "a tombstone: the object is kept and nothing automatic re-ingests it; make restore SOURCE= does"}
+{"event": "reconcile_withdrawn", "gcs_uri": "gs://documind-ai-YOUR-ID-uploads/zeta/gratuity_amendment_2026.md", "fingerprint": "...", "retired_doc_keys": ["zeta_5b62d236d87a..."], "retired_ids": ["zeta:5b62d236d87a...#0", "zeta:5b62d236d87a...#1", "zeta:5b62d236d87a...#2"], "retired_chunks": 3, "datapoints_removed": 3, "note": "a tombstone: the object is kept and nothing automatic re-ingests it; make restore SOURCE= does"}
+acme/gratuity_amendment_2026.md withdrawn
+zeta/gratuity_amendment_2026.md withdrawn
+Gratuity becomes payable after not less than five years of continuous service [Source 1] ...
+cites the Act: True | cites the amendment: False
+Removing gs://documind-ai-YOUR-ID-uploads/somefile.md...
+```
+
 ### setup/finish.py
 
 Run this before changing lessons or deleting local results. Both restoration
@@ -374,6 +397,6 @@ IDE adaptation: Retain the authored contract assertions and exact-generation che
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_1.1_Contracts_WIX.html`. All 36 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `7277054b97dddc272a1b324797d585f81fb07401`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_1.1_Contracts_WIX.html`. All 38 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `848a920e5a9ded2b6525cd0e67eb1ae8b996dcd1`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

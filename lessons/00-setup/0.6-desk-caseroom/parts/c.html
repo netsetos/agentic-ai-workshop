@@ -1,0 +1,89 @@
+
+<!-- ============================ STEP 5 ============================ -->
+<div class="step" id="s5"><div class="step-n">5</div><div><span class="kicker">Level 3 &middot; The plan</span><h3>The Case Room's worker: CASEWORK=true, planned and brought up</h3><p>Its image first, then a plan with the switch on, the apply, and the memory that keeps the switch on.</p></div></div>
+
+<p>The worker is declared only when a plan asks for it. Its image is built first, because the apply creates the Cloud Run service from it, and every agent in it calls one model, <code>CASEWORK_MODEL</code> (<code>%%CASEWORK_MODEL%%</code> unless you give another):</p>
+@@mk_casework@@
+<p>With <code>CASEWORK=true</code> the plan adds %%N_CASEWORK%% resources from <code>terraform/casework.tf</code>: the worker's two accounts (one it runs as, one Pub/Sub delivers with) and their narrow grants, the topic the Desk publishes a case to with its push subscription, and the Cloud Run service with the one grant that lets Pub/Sub's account call it. Read the plan as in lesson 0.3: only <code>create</code>, and nothing to destroy. Then apply it with <code>make up</code>, which also builds and deploys the seven services again. That takes a while, and it is what binds the worker as one of the API's callers, because the API's deploy script names the worker's account and binds it once the account exists:</p>
+@@api_callers@@
+
+<!--BASH bash - run in the operator shell, from the kit root-->
+make build SERVICES=casework PROJECT="$PROJECT" REGION="$REGION"
+make plan PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS" CASEWORK=true
+make up PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS" 2>&1 | tee "$HOME/up-casework.log"
+cat terraform/lane-switches.mk                       # BATCH_JOB = true, CASEWORK = true and the worker's image
+gcloud run services describe documind-casework --region="$REGION" --project="$PROJECT" --format='value(status.conditions[0].status)'
+<!--/BASH-->
+%%REC_PLAN_CASEWORK%%
+%%REC_UP_CASEWORK%%
+
+<p>The apply wrote <code>terraform/lane-switches.mk</code>. The Makefile reads it last, so every later <code>make plan</code>, in this lesson's shell or a new one, keeps the batch job from lesson 0.3 and the worker from this step, pinned to the image you just built. Without it, a later plan that forgot <code>CASEWORK=true</code> would want to delete the worker, and the kit's plan check would refuse it. A switch given on the command line still wins over the file.</p>
+@@lane_switches@@
+
+<!-- ============================ STEP 6 ============================ -->
+<div class="step" id="s6"><div class="step-n">6</div><div><span class="kicker">Level 4 &middot; The switch</span><h3>The switch: the worker on acme's roster, then on</h3><p>One target, two writes: the roster first, so the switch never turns on for a worker the API would refuse.</p></div></div>
+
+<p>The worker searches the handbook and the law through the API, as its own account. The API admits a caller only if it may invoke the service, which step 5's deploy granted, and only if it is on the tenant's roster. <code>make casework-switch</code> puts the worker's account on acme's roster and then writes acme's casework switch, the way the Desk's own switches are written, with who set it and when:</p>
+@@mk_switch@@
+@@switch_fn@@
+
+<!--BASH bash - run in the operator shell-->
+make casework-switch PROJECT="$PROJECT" TENANT=acme
+<!--/BASH-->
+<!--EXPECT output - the switch and the roster, as the code prints them-->
+acme: casework=on; documind-casework-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on the roster
+<!--/EXPECT-->
+
+<p><code>MODE=shadow</code> runs a case and hands nothing over, which is how a company would try it first; <code>MODE=off</code> stops new cases and drains an open one at its next step; <code>MODE=</code> with nothing after it only prints the state. The Desk reads the switch to decide whether to offer the Case Room at all:</p>
+@@start_rule@@
+
+<!-- ============================ STEP 7 ============================ -->
+<div class="step" id="s7"><div class="step-n">7</div><div><span class="kicker">Level 5 &middot; The UI</span><h3>One case end to end, as three people</h3><p>The leaver raises it, you start it, the second payroll person signs it, and the leaver sees the hand-over.</p></div></div>
+
+<p>Keep three browser profiles open, one per account. Each step below says whose it is.</p>
+<ol>
+<li><strong>The leaver.</strong> On the Desk, tell it <em>My final salary has not been paid since I left.</em> The fixed reply quotes the Code on Wages and offers <strong>Ask about money owed after leaving</strong>. Take it, write what is owed in your own words, give the last working day, check the draft (it goes to Payroll, with the company's target date) and send it. Note the reference.</li>
+<li><strong>You, payroll.</strong> Open Your inbox and the case. Move it to <strong>Acknowledged</strong>, then open <strong>Start the Case Room on this case</strong>. Confirm every fact it asks for: what ended the employment, the last working day (already filled in), the day the resignation was acknowledged, the grade as the handbook names it (for example <code>E3</code>), the state, the monthly wage, the years and months of service, the leave balance, and whether the leaver was confirmed, on probation, a manager or on a fixed term. Start it.</li>
+<li><strong>Wait.</strong> The case shows <em>Being worked out</em>, then, after a few minutes, <em>Waiting for a second payroll person to sign</em>. The worker's lead agent planned the work, two scouts found the handbook clauses and the sections of law, the reckoner worked out each figure with calculators, the auditor and the clock keeper checked them in code, and the composer and the Advocate wrote the statement and its notes.</li>
+<li><strong>The second payroll person.</strong> Open the inbox and the case. Read the statement: each figure with the clause or section behind it, what is paid now, what waits for a ruling, and any finding that blocks the hand-over. Sign it.</li>
+<li><strong>The leaver.</strong> Under Your cases, the case now says it was handed over to payroll, with the payroll case's reference.</li>
+</ol>
+
+<!--BASH bash - run in the operator shell: the same cases, from the shell-->
+make cases PROJECT="$PROJECT" TENANT=acme
+<!--/BASH-->
+%%REC_CASE_RUN%%
+
+<p>You started the case, so you cannot sign it, and the leaver can neither start nor sign their own: the Desk does not offer the buttons to the wrong person, and the service refuses them anyway. A case with a contested deduction also waits for a ruling, which your <code>grc_member</code> role lets you give under Rulings. Lesson 10.12 opens the Case Room up agent by agent, with its trace and its cost.</p>
+
+<!-- ============================ STEP 8 ============================ -->
+<div class="step" id="s8"><div class="step-n">8</div><div><span class="kicker">Optional</span><h3>Optional: Ask the Desk</h3><p>A router that sends each question to the handbook desk, the law desk or a person. Lesson 10.4 builds it; this is how to switch it on now.</p></div></div>
+
+<p>Ask the Desk needs acme's documents labelled by class (handbook, statute, guidance and the rest), a small index of example questions per route, and its switch. It is off by default, and nothing in Module 1 needs it:</p>
+
+<!--BASH bash - run in the operator shell, only if you want Ask the Desk now-->
+make doc-types PROJECT="$PROJECT" TENANT=acme SEED=manifest APPLY=1   # each document's class, from the corpus manifest
+make route-index PROJECT="$PROJECT" TENANT=acme                       # the example questions per route, embedded once
+make desk PROJECT="$PROJECT" TENANT=acme DESK_ROUTE=on                # off again: DESK_ROUTE=off
+<!--/BASH-->
+
+<!-- ============================ STEP 9 ============================ -->
+<div class="step" id="s9"><div class="step-n">9</div><div><span class="kicker">Check</span><h3>Verify it yourself: the checklist</h3><p>Each claim this page makes, the command or screen that shows it, and what a pass looks like.</p></div></div>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>#</th><th>Claim</th><th>The check</th><th>Pass looks like</th></tr></thead>
+<tbody>
+<tr><td>1</td><td data-label="Claim">acme has its case queues</td><td data-label="The check"><code>make desk-queues TENANT=acme</code></td><td data-label="Pass looks like">the %%N_KINDS%% kinds, with your address where the file had <code>you@example.com</code></td></tr>
+<tr><td>2</td><td data-label="Claim">Your roles are set exactly</td><td data-label="The check"><code>make roles TENANT=acme EMAIL="$ME"</code></td><td data-label="Pass looks like"><code>%%LEARNER_ROLES%%</code></td></tr>
+<tr><td>3</td><td data-label="Claim">The other two people are in</td><td data-label="The check">their own sign-ins, on the Desk</td><td data-label="Pass looks like">the payroll inbox for the second payroll person; no inbox for the leaver</td></tr>
+<tr><td>4</td><td data-label="Claim">The worker is up</td><td data-label="The check"><code>gcloud run services describe documind-casework</code></td><td data-label="Pass looks like"><code>True</code></td></tr>
+<tr><td>5</td><td data-label="Claim">The worker may call the API</td><td data-label="The check"><code>gcloud run services get-iam-policy documind-api</code></td><td data-label="Pass looks like"><code>documind-casework-sa</code> among the <code>roles/run.invoker</code> members</td></tr>
+<tr><td>6</td><td data-label="Claim">The switches are kept</td><td data-label="The check"><code>cat terraform/lane-switches.mk</code></td><td data-label="Pass looks like"><code>BATCH_JOB = true</code>, <code>CASEWORK = true</code> and the worker's image</td></tr>
+<tr><td>7</td><td data-label="Claim">The Case Room is on for acme</td><td data-label="The check"><code>make casework-switch TENANT=acme MODE=</code></td><td data-label="Pass looks like"><code>casework=on</code>, the worker on the roster</td></tr>
+<tr><td>8</td><td data-label="Claim">A case went end to end</td><td data-label="The check">the leaver's Your cases</td><td data-label="Pass looks like">handed over to payroll, with a payroll case reference</td></tr>
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<div class="box box-teal"><div class="box-title">What changed on your lane</div>
+<p>acme has its case queues, with your address as each queue's contact. You hold the roles <code>%%LEARNER_ROLES%%</code>. Two more people can open the UI through IAP, sit on acme's roster and hold their roles: a second payroll person and a leaver. The Case Room's %%N_CASEWORK%% resources exist, including its worker on Cloud Run, and <code>terraform/lane-switches.mk</code> keeps them, and the batch job, in every later plan. The API admits the worker's account, acme's roster lists it, and acme's casework switch is on. One exit-dues case and its signed hand-over sit in Firestore.</p></div>
+
+</div>

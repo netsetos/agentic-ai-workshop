@@ -109,10 +109,53 @@ GATE = gate.stdout.strip()
 assert "rows citing hr_policy_2026.md: 10" in GATE, GATE[-400:]
 
 
+# ---- make managed-status before the pin back: acme's two managed stores against the ledger, on the course's path ----
+# make ingest-corpus uploads evals/corpus/acme/ by evals/upload.sh's rule (a .md whose .pdf or .mp4 twin exists stays home;
+# a .segments.json is ground truth, not a document), and lesson 1.4's note is the one document Module 1 leaves current
+# beside them. The mirror copies text only (services/ingest/managed.py), and status() counts every indexed version, so
+# the corpus's pictures are missing from both stores for good (lesson 7.3); sync() uploads the text versions a store lacks.
+UPLOAD_SH = (KIT / "evals/upload.sh").read_text(encoding="utf-8")
+assert 'if [[ "${f}" == *.md && ( -f "${f%.md}.pdf" || -f "${f%.md}.mp4" ) ]]; then' in UPLOAD_SH and "*.segments.json" in UPLOAD_SH
+MANAGED_PY = (KIT / "services/ingest/managed.py").read_text(encoding="utf-8")
+assert 'line = {"tenant": tenant, "store": store.name, "ledger_current": len(current[tenant])}' in MANAGED_PY
+assert '"status": "in sync" if not missing and not orphans else "drift"' in MANAGED_PY and "pictures.append(doc_key)" in MANAGED_PY
+assert 'out.append({"tenant": tenant, "store": store.name, "missing": len(missing), "uploaded": len(uploaded),' in MANAGED_PY
+UPLOADED = [p for p in sorted((KIT / "evals/corpus/acme").iterdir()) if p.is_file() and not p.name.endswith(".segments.json")
+            and not (p.suffix == ".md" and (p.with_suffix(".pdf").exists() or p.with_suffix(".mp4").exists()))]
+PICTURES = sorted("acme_" + hashlib.sha256(p.read_bytes()).hexdigest() for p in UPLOADED if p.suffix in (".png", ".jpg", ".jpeg"))
+CURRENT = len(UPLOADED) + 1                                   # the corpus, and lesson 1.4's note
+assert len(PICTURES) == 3, PICTURES                           # lesson 7.3's three pictures
+
+
+def plain(label: str, text: str) -> str:
+    """An expected-output window, unhighlighted like the parts' own."""
+    return ('<div class="cw"><div class="ch-bar"><span>' + html.escape(label, quote=False) + '</span><span class="ro">read only</span></div>'
+            '<pre tabindex="0">' + html.escape(text, quote=False) + "</pre></div>")
+
+
+STATUS_LINES = "\n".join(json.dumps({"tenant": "acme", "store": store, "ledger_current": CURRENT, "held": CURRENT - len(PICTURES),
+                                     "missing": len(PICTURES), "orphans": 0, "status": "drift",
+                                     "missing_doc_keys": [k[:17] + "..." for k in PICTURES], "orphan_doc_keys": []})
+                         for store in ("rag_engine", "vertex_search"))
+MANAGED_STATUS = plain(f"expected on the course's path ({CURRENT} current: the corpus and lesson 1.4's note; the {len(PICTURES)} "
+                       "missing are the corpus's pictures, the same keys on every lane; a document you added raises both counts)",
+                       STATUS_LINES)
+MANAGED_SYNC = plain("expected when the corpus had lost one text version (a mirror_ok line per upload, a line per store, "
+                     "then the check as above)",
+                     '{"event": "mirror_ok", "store": "rag_engine", "tenant": "acme", "doc_key": "acme_...", "op": "upsert", '
+                     '"result": "projects/NUMBER/locations/us-central1/ragCorpora/.../ragFiles/..."}\n'
+                     + json.dumps({"tenant": "acme", "store": "rag_engine", "missing": len(PICTURES) + 1, "uploaded": 1,
+                                   "failed_or_not_permitted": [], "pictures": len(PICTURES)}) + "\n"
+                     + json.dumps({"tenant": "acme", "store": "vertex_search", "missing": len(PICTURES), "uploaded": 0,
+                                   "failed_or_not_permitted": [], "pictures": len(PICTURES)}) + "\n" + STATUS_LINES)
+
+
 def subst(text: str) -> str:
     return (text.replace("%%GATE%%", html.escape(GATE)).replace("%%MEASURE%%", html.escape(MEASURE)).replace("%%MEASURE_ROWS%%", MEASURE_ROWS)
             .replace("%%SHA3_12%%", SHA3[:12]).replace("%%SHA3_16%%", SHA3[:16]).replace("%%SHA3_8%%", SHA3[:8])
-            .replace("%%SHA1_16%%", SHA1[:16]).replace("%%SHA1_8%%", SHA1[:8]).replace("%%SHA2_8%%", SHA2[:8]))
+            .replace("%%SHA1_16%%", SHA1[:16]).replace("%%SHA1_8%%", SHA1[:8]).replace("%%SHA2_8%%", SHA2[:8])
+            .replace("%%MANAGED_STATUS%%", MANAGED_STATUS).replace("%%MANAGED_SYNC%%", MANAGED_SYNC)
+            .replace("%%N_PICTURES%%", str(len(PICTURES))))
 
 
 # ---- the reuse meter: the excerpt lesson 1.2's explorer used, the kit's section rule, the carry-over's hash rule ----

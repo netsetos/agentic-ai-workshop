@@ -39,7 +39,8 @@ def step_01_the_api_s_audiences_and_who_may_invoke_it(session):
     Observe: IAP_AUDIENCE  /projects/NUMBER/locations/asia-south1/services/documind-ui
                   /projects/NUMBER/locations/asia-south1/services/documind-chat
     SELF_URL      https://documind-api-NUMBER.asia-south1.run.app
-    run.invoker   serviceAccount:documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+    run.invoker   serviceAccount:documind-casework-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+                  serviceAccount:documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
                   serviceAccount:documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
                   serviceAccount:documind-outsider-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
                   serviceAccount:documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com

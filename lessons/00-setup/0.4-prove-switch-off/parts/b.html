@@ -82,6 +82,13 @@
 
 <p>Read it top to bottom. Each <code>[PASS]</code> line is one check, with the evidence beside it: the bodies of <code>/health</code> and <code>/ready</code>, the start of the cited answer, how many chunks the index supplied, and the status the anonymous call received. A <code>[ -- ]</code> line is a check that did not apply and says why: the semantic cache is off on the lane, so there is nothing to assert. The <code>[info]</code> lines are BigQuery counts the script prints and never asserts. The summary counts passes and failures, and the script exits 0 only with no failure, so <code>make</code> reports nothing after it.</p>
 
+<h4>Now the admin dashboard's usage views</h4>
+<p>The smoke's questions were the lane's first usage rows. The admin dashboard's Usage tab reads BigQuery views over those rows, and <code>make up</code> skips building them while the rows do not exist yet, so build them now:</p>
+@@mk_bq_views@@
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make bq-views PROJECT="$PROJECT"
+gcloud run services describe documind-admin --region="$REGION" --project="$PROJECT" --format='value(status.url)'</pre></div>
+<p>Open the address in the browser you signed in with: the Usage tab now counts the smoke's questions for acme, with their tokens, the slowest answers and the share that found no answer. The Tenants, Audit Log, DLP and Ingestion tabs needed no views and worked from step 9 of lesson 0.3.</p>
+
 <!-- ============================ STEP 6 ============================ -->
 <div class="step" id="s6"><div class="step-n">6</div><div><span class="kicker">Level 3 &middot; A failure</span><h3>Break it once: a tenant nobody lists</h3><p>The same smoke without <code>DOCUMIND_TENANT</code>: one check fails, and you follow it to the code that printed it and the code that refused.</p></div></div>
 

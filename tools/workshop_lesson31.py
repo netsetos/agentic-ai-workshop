@@ -5,7 +5,31 @@ Function bodies remain authored Python; the common renderer supplies the index.
 """
 import ast
 
-REVIEWED_SOURCE = '7277054b97dddc272a1b324797d585f81fb07401'   # the demo file's real hash and preamble chunk_hash in windows 22, 35 and 36; section 1's lesson ranges
+REVIEWED_SOURCE = '848a920e5a9ded2b6525cd0e67eb1ae8b996dcd1'   # section 9's clean-up (window 37): the amendment withdrawn in both tenants, the root object removed; the page ceiling a setting
+
+
+def closing_section(builder, folder, source, windows, title, requires):
+    """Section 9's clean-up, generated like every other lesson's command windows rather than authored.
+
+    Example: window 37 withdraws gratuity_amendment_2026.md in acme and zeta with make retire, asks golden row lk-16
+    again and removes the checklist's root object; demo_09 runs it through the shared shell, after demo_08.
+    """
+    from group_workshop_demos import build_file
+    members, sources = [], {}
+    for w in (w for w in windows if w['anchor'] == 's9' and w['copy']):
+        record = {**{k: w[k] for k in ('window', 'label', 'heading', 'subheading', 'anchor', 'purpose', 'expected', 'line')},
+                  'id': f"s9_window_{w['window']}", 'lesson': '1.1', 'file': f"_s9_window_{w['window']}.py",
+                  'category': 'required', 'requires': [], 'source': source, 'adaptations': [], 'live_verified': False,
+                  'offline': False}
+        builder.make_demo(folder, record, w['code'], None, live=True)
+        sources[record['id']] = builder.OUTPUTS.pop(folder / record['file'])
+        members.append(record)
+    assert members, 'Section 9 lost its clean-up window'
+    purpose = ('Put the lane back before the pin: the rehearsal amendment from section 5 withdrawn in acme and zeta with '
+               'make retire (its rows retired, its datapoints and managed copies out, the ledger row withdrawn, the object '
+               'kept), golden row lk-16 asked again, and the checklist\'s object at the bucket\'s root removed.')
+    return build_file(builder, folder, {'lesson': '1.1', 'source': source}, f"demo_09_{builder.slug(title, 80)}.py", purpose, members,
+                      sources, 'required', requires)
 
 
 def build_mapping(builder, folder, specification, path, sha, headings, windows):
@@ -59,6 +83,10 @@ def build_mapping(builder, folder, specification, path, sha, headings, windows):
         records.append(record)
         if category == 'required':
             required.append(record['id'])
+    closing = closing_section(builder, folder, source, windows, titles['s9'], required[-1:])
+    used.update(closing['windows'])
+    records.insert(len(records) - 1, closing)                  # after demo_08, before setup/finish.py
+    required.append(closing['id'])
     for index, record in enumerate(records):
         record['next'] = records[index+1]['file'] if index+1 < len(records) else 'Lesson finished; start_new_session.py enables a deliberate replay.'
     reading = [{k: w[k] for k in ('window','label','heading','anchor','line')} for w in windows if w['window'] not in used]
@@ -69,7 +97,7 @@ def build_mapping(builder, folder, specification, path, sha, headings, windows):
         'persist_variables': ['API','API_URL','ME','NUMBER','PROJECT','REGION','TENANT'],
         'headings': [{'level': h['level'], 'heading': h['text']} for h in headings],
         'demos': records, 'read_only_windows': reading,
-        'prerequisites': 'Module 0 deployment and seeded HR/Code on Wages documents. Section 5 requires the exact amendment uploaded in the ACME UI before Run. Later sections use those saved generations.',
+        'prerequisites': 'Module 0 deployment and seeded HR/Code on Wages documents. Section 5 requires the exact amendment uploaded in the ACME UI before Run. Later sections use those saved generations; section 9 withdraws the amendment again in both tenants.',
         'prose_checkpoints': [
             {'anchor': 's5', 'file': records[3]['file'], 'function': 'upload_same_bytes', 'proof': 'ACME UI upload required; operator mode is a labelled alternative.'},
             {'anchor': 's6', 'file': records[4]['file'], 'function': 'inspect_citations', 'proof': 'Ask both the Markdown and PDF question.'},

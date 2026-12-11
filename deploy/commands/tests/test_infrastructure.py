@@ -289,5 +289,37 @@ class IngestBacklogAlert(unittest.TestCase):
         self.assertLess(threshold, 3600, "the backlog pages before the dead-letter queue would, about an hour in")
 
 
+class LaneSwitchesAreKept(unittest.TestCase):
+    """11 December 2026: what an apply was made with is kept for the next plan (terraform/lane-switches.mk)."""
+
+    @staticmethod
+    def plan(**values):
+        return {"variables": {key: {"value": value} for key, value in values.items()}}
+
+    def test_only_the_switches_that_are_on_with_the_case_rooms_image(self):
+        plan = self.plan(batch_job=True, casework=True, casework_image="r/casework:abc", desk_job=False,
+                         reconcile_job="false")
+        self.assertEqual(infra.lane_switches(plan),
+                         {"BATCH_JOB": "true", "CASEWORK": "true", "CASEWORK_IMAGE": "r/casework:abc"})
+        self.assertEqual(infra.lane_switches(self.plan(casework=False, casework_image="r/casework:abc")), {})
+
+    def test_every_guarded_switch_has_a_terraform_name(self):
+        self.assertEqual(set(infra.SWITCH_VARS), set(infra.SWITCHES))
+
+    def test_the_file_is_written_then_removed_when_nothing_is_on(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = infra.write_switches(directory, {"CASEWORK": "true", "BATCH_JOB": "true"})
+            lines = path.read_text().splitlines()
+            self.assertEqual([line for line in lines if "=" in line and not line.startswith("#")],
+                             ["BATCH_JOB = true", "CASEWORK = true"])
+            infra.write_switches(directory, {})
+            self.assertFalse(path.exists())
+
+    def test_make_reads_it_last_and_git_ignores_it(self):
+        kit = Path(__file__).resolve().parents[2]
+        self.assertTrue((kit / "mk" / "lane.mk").read_text().rstrip().endswith("-include $(TF_DIR)/lane-switches.mk"))
+        self.assertIn("terraform/lane-switches.mk", (kit / ".gitignore").read_text().splitlines())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3,7 +3,7 @@
 A new shell, one function, and proof that it found the same project and region, and an API that answers. Next weekend, the shell you saved from is gone. Open a new one and restore it:
 
 Run order inside this file:
-1. Next session: a restored shell (source window 66)
+1. Next session: a restored shell (source window 68)
 
 Prerequisites: demo_10_what_still_bills_when_nothing_runs.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -53,7 +53,7 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_66', step_01_next_session_a_restored_shell),
+        ('source_68', step_01_next_session_a_restored_shell),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

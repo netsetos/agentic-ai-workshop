@@ -300,7 +300,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none;}
 <thead><tr><th>Word</th><th>Meaning</th><th>On your lane</th></tr></thead>
 <tbody>
 <tr><td><strong>The twins</strong></td><td data-label="Meaning">The kit's two chunkers: <code>_chunk()</code> in the worker's <code>main.py</code>, and <code>chunk_document()</code> in <code>shared/documind_corpus.py</code>, which everything outside the worker's image uses.</td><td data-label="On your lane">both edited in step 5, both put back in step 9</td></tr>
-<tr><td><strong>The pair</strong></td><td data-label="Meaning"><code>CHUNK_CHARS, CHUNK_OVERLAP</code>: the most characters a window holds, and how far back the next window starts. Each twin sets it on one line.</td><td data-label="On your lane">2000/200 today, on line 105 of <code>main.py</code> and line 38 of <code>documind_corpus.py</code>; 400/50 in this lesson</td></tr>
+<tr><td><strong>The pair</strong></td><td data-label="Meaning"><code>CHUNK_CHARS, CHUNK_OVERLAP</code>: the most characters a window holds, and how far back the next window starts. Each twin sets it on one line.</td><td data-label="On your lane">2000/200 today, on line 108 of <code>main.py</code> and line 38 of <code>documind_corpus.py</code>; 400/50 in this lesson</td></tr>
 <tr><td><strong>Section</strong></td><td data-label="Meaning">The text under one <code>## </code> heading of a handbook. A section is one chunk unless it is longer than the size; its locator is the clause code in its heading.</td><td data-label="On your lane">282 in the handbook, plus a preamble</td></tr>
 <tr><td><strong>Window</strong></td><td data-label="Meaning">One piece of a section (or a page) longer than the size, ending on a sentence when one ends in the window's second half. A window after the first carries <code>-1</code>, <code>-2</code> on its locator.</td><td data-label="On your lane">544 windows from 272 sections at 400/50</td></tr>
 <tr><td><strong>The twin test</strong></td><td data-label="Meaning"><code>commands/tests/test_twin_chunker.py</code>: the same pair on both lines, and the same chunks from both twins over every Markdown text in the corpus. Standard library only.</td><td data-label="On your lane">11 tests, Rs 0, in steps 3, 5 and 9</td></tr>
@@ -547,7 +547,7 @@ the longest section: 599 characters (15 of them), so no size from 599 up cuts an
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT (one twin only, on purpose)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">sed -i 's/^CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200/CHUNK_CHARS, CHUNK_OVERLAP = 400, 50/' services/ingest/main.py
 grep -n "^CHUNK_CHARS" services/ingest/main.py shared/documind_corpus.py
 python -m unittest commands/tests/test_twin_chunker.py 2&gt;&amp;1 | grep -E "^(FAIL:|AssertionError|Ran |OK|FAILED)"</pre></div>
-<div class="cw"><div class="ch-bar"><span>expected (the time differs)</span><span class="ro">read only</span></div><pre tabindex="0">services/ingest/main.py:105:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50
+<div class="cw"><div class="ch-bar"><span>expected (the time differs)</span><span class="ro">read only</span></div><pre tabindex="0">services/ingest/main.py:108:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50
 shared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200                     # services/ingest/main.py
 FAIL: test_one_size_and_one_overlap (commands.tests.test_twin_chunker.TheTwinsAgree.test_one_size_and_one_overlap)
 AssertionError: services/ingest/main.py sets CHUNK_CHARS, CHUNK_OVERLAP = 400, 50 and shared/documind_corpus.py sets 2000, 200: a chunker change edits both lines
@@ -565,7 +565,7 @@ FAILED (failures=3)</pre></div>
 grep -n "^CHUNK_CHARS" services/ingest/main.py shared/documind_corpus.py
 python -m unittest commands/tests/test_twin_chunker.py 2&gt;&amp;1 | grep -E "^(FAIL:|AssertionError|Ran |OK|FAILED)"
 git status --short</pre></div>
-<div class="cw"><div class="ch-bar"><span>expected (the time differs)</span><span class="ro">read only</span></div><pre tabindex="0">services/ingest/main.py:105:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50
+<div class="cw"><div class="ch-bar"><span>expected (the time differs)</span><span class="ro">read only</span></div><pre tabindex="0">services/ingest/main.py:108:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50
 shared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50                     # services/ingest/main.py
 Ran 11 tests in ...s
 OK
@@ -889,7 +889,7 @@ make reindex PROJECT=$PROJECT TENANT=acme FILE=evals/corpus/acme/hr_policy_2026.
 grep -n "^CHUNK_CHARS" services/ingest/main.py shared/documind_corpus.py
 python -m unittest commands/tests/test_twin_chunker.py 2&gt;&amp;1 | grep -E "^(FAIL:|AssertionError|Ran |OK|FAILED)"
 git diff --quiet &amp;&amp; echo "the checkout matches the kit again"</pre></div>
-<div class="cw"><div class="ch-bar"><span>expected (the time differs)</span><span class="ro">read only</span></div><pre tabindex="0">services/ingest/main.py:105:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200
+<div class="cw"><div class="ch-bar"><span>expected (the time differs)</span><span class="ro">read only</span></div><pre tabindex="0">services/ingest/main.py:108:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200
 shared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200                     # services/ingest/main.py
 Ran 11 tests in ...s
 OK
