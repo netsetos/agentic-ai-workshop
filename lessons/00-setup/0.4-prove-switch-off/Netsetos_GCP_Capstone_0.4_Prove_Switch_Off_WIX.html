@@ -686,6 +686,20 @@ exit 2</pre></div>
 
 <p>Read it top to bottom. Each <code>[PASS]</code> line is one check, with the evidence beside it: the bodies of <code>/health</code> and <code>/ready</code>, the start of the cited answer, how many chunks the index supplied, and the status the anonymous call received. A <code>[ -- ]</code> line is a check that did not apply and says why: the semantic cache is off on the lane, so there is nothing to assert. The <code>[info]</code> lines are BigQuery counts the script prints and never asserts. The summary counts passes and failures, and the script exits 0 only with no failure, so <code>make</code> reports nothing after it.</p>
 
+<h4>Now the admin dashboard's usage views</h4>
+<p>The smoke's questions were the lane's first usage rows. The admin dashboard's Usage tab reads BigQuery views over those rows, and <code>make up</code> skips building them while the rows do not exist yet, so build them now:</p>
+<div class="cw"><div class="ch-bar"><span>the kit&#x27;s Makefile - the bq-views target</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm"># The SQL that terraform does not own. tenant_daily is a VIEW over the log sink (12.3) and</span>
+<span class="cm"># was, until 2026-09-05, applied by nobody - the file existed and the view did not.</span>
+<span class="cm"># The view reads fields the API logs (12.2&#x27;s usage_row), and BigQuery types a sink table&#x27;s jsonPayload</span>
+<span class="cm"># from the rows it has seen: run this after an API at this version has answered once (make smoke), or</span>
+<span class="cm"># the CREATE fails on &quot;Field name retrieve_ms does not exist&quot; - a refusal, never a column of NULLs.</span>
+bq-views: guard-project
+	bq --project_id=$(PROJECT) query --use_legacy_sql=false &lt; terraform/sql/tenant_daily.sql</pre></div>
+
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make bq-views PROJECT="$PROJECT"
+gcloud run services describe documind-admin --region="$REGION" --project="$PROJECT" --format='value(status.url)'</pre></div>
+<p>Open the address in the browser you signed in with: the Usage tab now counts the smoke's questions for acme, with their tokens, the slowest answers and the share that found no answer. The Tenants, Audit Log, DLP and Ingestion tabs needed no views and worked from step 9 of lesson 0.3.</p>
+
 <!-- ============================ STEP 6 ============================ -->
 <div class="step" id="s6"><div class="step-n">6</div><div><span class="kicker">Level 3 &middot; A failure</span><h3>Break it once: a tenant nobody lists</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_06_break_it_once_a_tenant_nobody_lists.py" target="_blank" rel="noopener"><code>demo_06_break_it_once_a_tenant_nobody_lists.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>The same smoke without <code>DOCUMIND_TENANT</code>: one check fails, and you follow it to the code that printed it and the code that refused.</p></div></div>
@@ -869,9 +883,9 @@ CRITICAL = (<span class="st">&quot;project_id&quot;</span>, <span class="st">&qu
 <div class="cw"><div class="ch-bar"><span>commands/infrastructure.py - apply(): the checked plan is consumed</span><span class="ro">read only</span></div><pre tabindex="0">    <span class="kw">def</span> <span class="fn">apply</span>(self):
         path = self.check()
         self.check()  <span class="cm"># Recheck immediately before mutation; apply itself is explicit approval.</span>
+        switches = lane_switches(self.json_command([<span class="st">&quot;terraform&quot;</span>, <span class="st">&quot;show&quot;</span>, <span class="st">&quot;-json&quot;</span>, str(path)]))
         self.selected.unlink(missing_ok=<span class="kw">True</span>)
-        path.with_suffix(path.suffix + <span class="st">&quot;.checked.json&quot;</span>).unlink(missing_ok=<span class="kw">True</span>)
-        self.command([<span class="st">&quot;terraform&quot;</span>, <span class="st">&quot;apply&quot;</span>, <span class="st">&quot;-lock-timeout=5m&quot;</span>, <span class="st">&quot;-parallelism=3&quot;</span>, str(path)], capture=<span class="kw">False</span>)</pre></div>
+        path.with_suffix(path.suffix + <span class="st">&quot;.checked.json&quot;</span>).unlink(missing_ok=<span class="kw">True</span>)</pre></div>
 
 
 <p>So after <code>make up</code> there is no saved plan waiting to be applied again; the next change to the lane starts with a new <code>make plan</code>, which is the point. Read both:</p>
