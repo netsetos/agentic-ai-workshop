@@ -194,7 +194,7 @@ SCRIPTS    = commands/lesson-12.5.sh commands/lesson-12.2.sh commands/lesson-12.
         release-candidate record-candidate promote rollback smoke-all usage ingest-one poison dlq down-services \
         reindex retire restore reconcile reconcile-job backfill-current sources purge smoke-reindex \
         batch queued batch-job graph managed-status managed-sync rag-corpus rag-engine-enable tenant-policy tenant-backend \
-        managed-stores managed-stores-down vector-status wait-vectors backfill-vectors desk-check route-probe doc-types limits limits-check limits-drill desk roles desk-queues cases cases-overdue smoke-cases desk-job desk-operators route-index route-calibrate smoke-desk route-eval desk-views deploy-gchat smoke-gchat decide bench exemplars label-sheet judge-agree judge-frozen prompt-version agent-turn agent-eval agent-tests approval-check thread replay ci-vars keys-check triage attack-offline attack-eval context-sources window-check gate promote-gated smoke-deployed incident gotchas gotcha-drill gotcha-detect remediate incident-drill managed-peer-up managed-peer-ask managed-peer-trace managed-peer-smoke managed-peer-sessions managed-peer-down ralph-image ralph ralph-workspace ralph-check ralph-probe review-diff review-eval improve prompt-candidate route-compare arms-combine capstone-check handover agent-drill handoff smoke-handoff check-callers pin-tools evil-mcp mcp-local attack-agents agent-shapes agent-actions withdraw-run smoke-approval case-check case-eval case-tests case-attacks case-sweep case-examiner casework-local
+        managed-stores managed-stores-down vector-status wait-vectors backfill-vectors desk-check route-probe doc-types limits limits-check limits-drill desk roles desk-queues cases cases-overdue smoke-cases desk-job desk-operators route-index route-calibrate smoke-desk route-eval desk-views deploy-gchat smoke-gchat decide bench exemplars label-sheet judge-agree judge-frozen prompt-version agent-turn agent-eval agent-tests approval-check thread replay ci-vars keys-check triage attack-offline attack-eval context-sources window-check gate promote-gated smoke-deployed incident gotchas gotcha-drill gotcha-detect remediate incident-drill managed-peer-up managed-peer-ask managed-peer-trace managed-peer-smoke managed-peer-sessions managed-peer-down ralph-image ralph ralph-workspace ralph-check ralph-probe review-diff review-eval improve prompt-candidate route-compare arms-combine capstone-check handover agent-drill handoff smoke-handoff check-callers pin-tools evil-mcp mcp-local attack-agents agent-shapes agent-actions withdraw-run smoke-approval case-check case-eval case-tests case-attacks case-sweep case-examiner casework-local casework-switch
 
 # ---------- the module files (22 September 2026): one .mk per lane; the Makefile keeps the variables and the core ----------
 # mk/ingestion.mk  the roster and the tenant pins, the vector tier's status and repair, the ingest drills (the v5 course's Module 1)
@@ -365,7 +365,7 @@ deploy-services: guard-project tf-backend
 	  GENERATOR_MODEL=$(GENERATOR_MODEL) RAG_MODEL_BASE=$(RAG_MODEL_BASE) ROUTING=$(ROUTING) MODEL_BACKEND=$(MODEL_BACKEND) ARMOR=$(ARMOR) SEMANTIC_CACHE=$(SEMANTIC_CACHE) \
   RETRIEVAL_CURRENT_ONLY=$(RETRIEVAL_CURRENT_ONLY) RETRIEVAL_GRAPH=$(RETRIEVAL_GRAPH) \
 	  GRAPH_BACKEND=$(GRAPH_BACKEND) SPANNER_INSTANCE=$(SPANNER_INSTANCE) SPANNER_DATABASE=$(SPANNER_DATABASE) \
-	  BATCH_JOB_NAME=$(if $(filter true,$(BATCH_JOB)),documind-ingest-batch,) \
+	  BATCH_JOB_NAME=$(if $(filter true,$(BATCH_JOB)),documind-ingest-batch,) MAX_INLINE_PAGES=$(MAX_INLINE_PAGES) \
 	  MANAGED_MIRROR=$(MANAGED_MIRROR) RAG_LOCATION=$(RAG_LOCATION) \
 	  RETENTION_DAYS=$$RETENTION_DAYS EMBEDDING_MODEL=$$EMBEDDING_MODEL EMBEDDING_VERSION=$$EMBEDDING_VERSION \
 	  BUDGET_USD=$(BUDGET_USD) SPEND_PCT=$(SPEND_PCT) \
@@ -886,3 +886,13 @@ graph: guard-project
 	cd services/ingest && GOOGLE_CLOUD_PROJECT=$(PROJECT) PYTHONPATH=../.. \
 	  SPANNER_INSTANCE=$(SPANNER_INSTANCE) SPANNER_DATABASE=$(SPANNER_DATABASE) \
 	  $(PY) graph.py --project $(PROJECT) --tenant $(TENANT) --backend $(GRAPH_BACKEND) $(GRAPH_ARGS)
+
+# The ingest worker's inline ceiling (11 December 2026; services/ingest/main.py MAX_INLINE_PAGES, which
+# deploy-services passes to commands/lesson-12.5.sh): with the batch job declared, the corpus's long Acts take the
+# batch lane instead of timing out inline at 600 s; without it, 250 as before.
+MAX_INLINE_PAGES ?= $(if $(filter true,$(BATCH_JOB)),60,250)
+
+# The switches the last apply on this checkout's lane was made with, and the Case Room's image once it is on
+# (commands/infrastructure.py writes the file after every apply): read last, so the next make plan keeps them and the
+# plan check has nothing to refuse. A switch given on the command line still wins. Keep this the Makefile's last line.
+-include $(TF_DIR)/lane-switches.mk

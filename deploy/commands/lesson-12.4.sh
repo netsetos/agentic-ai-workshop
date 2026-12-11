@@ -10,7 +10,8 @@
 #
 # The env delimiter is ^|^: the values carry ':' (URLs) and ',' (ADMIN_EMAILS). RAG_API_URL
 # is the API's deterministic run.app URL; CHAT_URL is the chat service's (make deploy-services sets it;
-# empty, and chat.py hides the surface); the VECTOR_ pair comes from the state. IAP_AUDIENCE is THIS service's:
+# empty, and chat.py hides the surface); ADMIN_URL is the admin service's, the Admin page's one link (11 December 2026:
+# admin_dashboard.py); the VECTOR_ pair comes from the state. IAP_AUDIENCE is THIS service's:
 # /projects/NUMBER/locations/REGION/services/documind-ui, project number, leading slash.
 gcloud run deploy documind-ui \
   --image=${REGION:-us-central1}-docker.pkg.dev/$PROJECT/documind/ui:$GIT_SHA \
@@ -21,7 +22,7 @@ gcloud run deploy documind-ui \
   --min-instances=${MIN_INSTANCES:-0} --max-instances=10 \
   --cpu-boost --session-affinity --execution-environment=gen2 \
   --service-account=documind-ui-sa@$PROJECT.iam.gserviceaccount.com \
-  --set-env-vars="^|^AUTH_MODE=iap|RAG_API_URL=https://documind-api-$PROJECT_NUMBER.${REGION:-us-central1}.run.app|CHAT_URL=$CHAT_URL|SPEECH_REGION=asia-south1|GOOGLE_CLOUD_PROJECT=$PROJECT|GOOGLE_CLOUD_LOCATION=${REGION:-us-central1}|UPLOAD_BUCKET=$PROJECT-uploads|LAYOUT_PROCESSOR=projects/$PROJECT/locations/$DOCAI_LOCATION/processors/$DOCAI_PROCESSOR_ID|TTS_CACHE_BUCKET=$PROJECT-tts-cache|VECTOR_INDEX_ENDPOINT=$VECTOR_INDEX_ENDPOINT|DEPLOYED_INDEX_ID=$VECTOR_DEPLOYED_INDEX_ID|CHUNKS_COLLECTION=chunks|AUDIT_COLLECTION=audit_events|OBSERVABILITY_DATASET=documind_observability|RAG_MODEL=gemini-3.6-flash|ADMIN_EMAILS=$ADMIN_EMAILS|ADMIN_DOMAINS=$ADMIN_DOMAINS|IAP_AUDIENCE=/projects/$PROJECT_NUMBER/locations/${REGION:-us-central1}/services/documind-ui" \
+  --set-env-vars="^|^AUTH_MODE=iap|RAG_API_URL=https://documind-api-$PROJECT_NUMBER.${REGION:-us-central1}.run.app|CHAT_URL=$CHAT_URL|ADMIN_URL=https://documind-admin-$PROJECT_NUMBER.${REGION:-us-central1}.run.app|SPEECH_REGION=asia-south1|GOOGLE_CLOUD_PROJECT=$PROJECT|GOOGLE_CLOUD_LOCATION=${REGION:-us-central1}|UPLOAD_BUCKET=$PROJECT-uploads|LAYOUT_PROCESSOR=projects/$PROJECT/locations/$DOCAI_LOCATION/processors/$DOCAI_PROCESSOR_ID|TTS_CACHE_BUCKET=$PROJECT-tts-cache|VECTOR_INDEX_ENDPOINT=$VECTOR_INDEX_ENDPOINT|DEPLOYED_INDEX_ID=$VECTOR_DEPLOYED_INDEX_ID|CHUNKS_COLLECTION=chunks|AUDIT_COLLECTION=audit_events|OBSERVABILITY_DATASET=documind_observability|RAG_MODEL=gemini-3.6-flash|ADMIN_EMAILS=$ADMIN_EMAILS|ADMIN_DOMAINS=$ADMIN_DOMAINS|IAP_AUDIENCE=/projects/$PROJECT_NUMBER/locations/${REGION:-us-central1}/services/documind-ui" \
   --set-secrets="COOKIE_SECRET=cookie-secret:latest" \
   --vpc-connector=projects/$PROJECT/locations/${REGION:-us-central1}/connectors/documind-vpc \
   --vpc-egress=private-ranges-only

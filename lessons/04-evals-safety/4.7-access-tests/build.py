@@ -89,7 +89,7 @@ from shared.tenancy import policy_of  # noqa: E402
 golden = rv.load_golden()
 ISO = [r for r in golden if r["shape"] == "isolation"]
 deploy = (KIT / "commands" / "lesson-12.2.sh").read_text(encoding="utf-8")
-INVOKERS = re.search(r"for who in ([a-z\- ]+); do\n  gcloud run services add-iam-policy-binding documind-api", deploy).group(1).split()
+INVOKERS = re.search(r"for who in ([a-z\- ]+); do\n(?:[^\n]*\n){0,3}?  gcloud run services add-iam-policy-binding documind-api", deploy).group(1).split()
 r = subprocess.run([sys.executable, "commands/lane.py", "--project", PROJ, "roster", "--tenant", "acme", "--members", ME, "--dry-run"],
                    cwd=str(KIT), capture_output=True, text=True, encoding="utf-8")
 assert r.returncode == 0, r.stderr[-400:]

@@ -114,7 +114,7 @@ MAIN = src["services/ingest/main.py"]
 assert "# parser.py sends a PDF to Document AI in 15-page slices at roughly a second a page, and the" in MAIN
 assert 'if content_type.startswith("text/"):' in MAIN
 DOCAI_S_PER_PAGE = 1
-MAX_INLINE_PAGES = int(one(r"^MAX_INLINE_PAGES = (\d+)$", MAIN, re.M))
+MAX_INLINE_PAGES = int(one(r'^MAX_INLINE_PAGES = int\(os\.environ\.get\("MAX_INLINE_PAGES", "(\d+)"\)\)$', MAIN, re.M))
 
 R = src["terraform/reconcile.tf"]
 WALK_TASKS = int(one(r"task_count = (\d+)", R))

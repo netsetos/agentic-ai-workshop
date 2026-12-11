@@ -54,12 +54,17 @@ gcloud run deploy documind-api \
   --vpc-connector=projects/$PROJECT/locations/${REGION:-us-central1}/connectors/documind-vpc \
   --vpc-egress=private-ranges-only
 
-# Who may KNOCK (12 September 2026): roles/run.invoker on THIS service, for the four identities that reach it,
+# Who may KNOCK (12 September 2026): roles/run.invoker on THIS service, for the identities that reach it,
 # and no longer project-wide in sa.tf - project-wide admitted every one of them to every service, the A2A peer
 # included. The UI's account streams answers and runs the smoke below; chat-sa and mcp-sa arrive through the
 # ONE retrieve(); the outsider is the eval gate's fixture, admitted so that its refusal is the roster's 403 and
-# not the network's. sa.tf's caller graph is the list, and the gate check_authz.py compares this loop with it.
-for who in documind-ui-sa documind-chat-sa documind-mcp-sa documind-outsider-sa; do
+# not the network's. The Case Room's worker (11 December 2026) searches through the same retrieve() as
+# documind-casework-sa, which exists only on a lane planned with CASEWORK=true (terraform/casework.tf): the loop
+# names it, skips it until it exists, and binds it on the deploy after that apply (make up deploys every service).
+# sa.tf's caller graph is the list, and the gate check_authz.py compares this loop with it.
+for who in documind-ui-sa documind-chat-sa documind-mcp-sa documind-outsider-sa documind-casework-sa; do
+  gcloud iam service-accounts describe "$who@$PROJECT.iam.gserviceaccount.com" --project=$PROJECT >/dev/null 2>&1 \
+    || { echo ">> $who does not exist yet (documind-casework-sa only with CASEWORK=true) - not bound"; continue; }
   gcloud run services add-iam-policy-binding documind-api \
     --region=${REGION:-us-central1} --project=$PROJECT \
     --member="serviceAccount:$who@$PROJECT.iam.gserviceaccount.com" --role=roles/run.invoker --quiet

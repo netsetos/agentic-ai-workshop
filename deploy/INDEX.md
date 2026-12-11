@@ -6,7 +6,7 @@ tree on every pull request. **Named in**: a lesson page names the file (a comman
 Lesson numbers are the Agents Workshop's (course-manifest.json). A file with neither is not yet explained
 by a lesson; its own docstring, README.md and UNOWNED.md are where it is described.
 
-1719 files; 244 quoted by a lesson, 371 shown or named by one.
+1721 files; 244 quoted by a lesson, 371 shown or named by one.
 
 | File | Kind | Quoted in | Named in |
 |---|---|---|---|
@@ -45,6 +45,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `commands/case_seats.py` | code | 10.12 | - |
 | `commands/case_sweep.py` | code | - | - |
 | `commands/case_tools.py` | code | - | 10.12 |
+| `commands/casework_switch.py` | code | - | - |
 | `commands/check-firestore-fallback.py` | code | 2.4, 11.4 | 1.4 |
 | `commands/check-hybrid-plumbing.sh` | code | - | - |
 | `commands/check_callers.py` | code | 10.7 | - |
@@ -124,6 +125,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `commands/tests/test_case_room.py` | code | - | - |
 | `commands/tests/test_case_worker.py` | code | - | - |
 | `commands/tests/test_cases.py` | code | - | 5.6 |
+| `commands/tests/test_casework_switch.py` | code | - | - |
 | `commands/tests/test_chat_brains.py` | code | - | 5.4, 5.7 |
 | `commands/tests/test_chat_limits.py` | code | - | 5.5 |
 | `commands/tests/test_check_callers.py` | code | - | 10.7 |
@@ -516,7 +518,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `terraform/backend.tf` | code | - | 0.2, 0.3 |
 | `terraform/batch.tf` | code | 1.5 | - |
 | `terraform/budget.tf` | code | 0.1, 11.8 | 0.3, 0.4 |
-| `terraform/casework.tf` | code | - | 0.3, 10.12 |
+| `terraform/casework.tf` | code | - | 0.3, 4.6, 10.12 |
 | `terraform/clouddeploy.tf` | code | - | 0.3 |
 | `terraform/cloudsql.tf` | code | 0.1, 0.3, 0.4, 6.6 | 6.5 |
 | `terraform/dataplex.tf` | code | 1.4 | 0.3 |

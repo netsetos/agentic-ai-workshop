@@ -41,10 +41,11 @@ names the code change that would turn it red:
                             (workshop lesson 10.4) Only Pub/Sub's agent may mint as the push account,
                             documind-gchatpush-sa; only the bridge may publish to its work topic; no
                             Pub/Sub publisher, editor or admin role is granted at project scope.
-  the Case Room             (after Module 10) only the chat service's account publishes to the casework
+  the Case Room             (CASEWORK=true) only the chat service's account publishes to the casework
                             topic, the Desk's start and sign-off (services/chat/casework_desk.py): one
                             binding in terraform/casework.tf, counting on var.casework, and no script grants
-                            one; the worker keeps its one invoker, Pub/Sub's push account.
+                            one; the worker keeps its one invoker, Pub/Sub's push account. Its own account is
+                            a caller of documind-api (its scouts' searches), in the graph and lesson-12.2.sh.
 
 Exit 0 when nothing failed.
 """
