@@ -5,11 +5,11 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_0.3_Deploy_Lane_WIX.html",
-  "source_sha": "912851ea9705e296afcaf3d006a98a97d22d184c",
+  "source_sha": "219c46262f763fc252b4b74bf90270b08b3c8157",
   "shared_setup_windows": [
     1
   ],
-  "source_window_count": 77,
+  "source_window_count": 81,
   "persist_variables": [
     "ADMIN_EMAILS",
     "API",
@@ -20,6 +20,7 @@
     "GH_REPO_ID",
     "HOME",
     "IDX",
+    "LANE_MODEL",
     "ME",
     "NUMBER",
     "PLAN",
@@ -85,6 +86,10 @@
     {
       "level": 4,
       "heading": "5. Ask the kit whether the project is ready"
+    },
+    {
+      "level": 4,
+      "heading": "If the last line is a MISS: the model your project can call"
     },
     {
       "level": 3,
@@ -179,7 +184,7 @@
       "category": "required",
       "requires": [],
       "heading": "A blank project, made ready for a plan",
-      "purpose": "A Google Cloud API is off until a project turns it on, and Terraform cannot create a resource whose API is off. make apis turns on the 41 the lane uses, in three calls, because the Service Usage API takes at most twenty at a time. It is safe to run again; an API already on stays on. Terraform keeps its record of what it built, the state, in a bucket, so that the next plan in any shell compares the files with what exists instead of trying to create everything again. Bucket names are global: the first person in the world to create a name owns it, so the kit names yours after your project. <project>-tfstate is the default of the Makefile and of smoke/preflight.sh, and the setup block exported the same name as TFSTATE_BUCKET, with TFSTATE_PREFIX, so the targets that connect to the state later (make tf-backend, make down) find this one. Versioning keeps every earlier copy of the state file, which is how a damaged state is recovered. The kit includes a keyless pipeline: terraform/wif.tf declares a workload identity pool that lets GitHub Actions workflows from one repository, on one branch, become sa-documind-cicd, the pipeline's account, with no key file anywhere. That account may act as 8 accounts (step 4), which makes this one of the most powerful settings in your project: whoever controls that repository's workflows can deploy code that runs as your services. Lesson 11.1 builds and deploys through this trust. A new project has to name it now, and the kit refuses to guess. Name a repository you own, for instance your fork of netsetos/agents_workshop_learner. Its numeric id is what the trust is really keyed on, because a repository's name can be released and claimed by someone else and its id cannot. prepare then reads your project and its billing account, checks that the project has no GitHub provider the state does not know about, and saves the three values with your project, region and billing account in terraform/runbook-project.auto.tfvars.json, a local file Git ignores. Every later plan reads them from there. IAP signs people in with Google's OAuth, and an OAuth sign-in needs a consent screen with a name on it. Configure it once in the console, under Google Auth Platform > Branding: an app name such as DocuMind and your address as the support e-mail. The kit cannot check this for you, and its preflight says so on its last line. Whether you need more depends on where your project lives: IAP signs people in with Google's OAuth, and an OAuth sign-in needs a consent screen with a name on it. Configure it once in the console, under Google Auth Platform > Branding: an app name such as DocuMind and your address as the support e-mail. The kit cannot check this for you, and its preflight says so on its last line. Whether you need more depends on where your project lives: If it prints organization and the people you will let in belong to that organization, IAP's Google-managed sign-in is enough. If it prints nothing, which is the usual case for a project made with a personal account, Google's IAP guide says you must bring your own OAuth client: IAP's managed client serves only people inside an organization, and a project outside any organization has none. In the console, create one under Google Auth Platform > Clients (or APIs & Services > Credentials), type Web application; once it exists, add the redirect URI https://iap.googleapis.com/v1/oauth/clientIds/CLIENT_ID:handleRedirect with its own client id in place of CLIENT_ID. Set the consent screen's audience to External; while it is in testing, list each address in ADMIN_EMAILS as a test user. Then hand the client to IAP for the whole project: make preflight reads, and creates nothing: the four tools on PATH and Terraform's version, your sign-in, the project and its billing, the state bucket, 22 of the APIs, and the one Python package make roster needs. A line that starts with MISS carries the command that fixes it.",
+      "purpose": "A Google Cloud API is off until a project turns it on, and Terraform cannot create a resource whose API is off. make apis turns on the 41 the lane uses, in three calls, because the Service Usage API takes at most twenty at a time. It is safe to run again; an API already on stays on. Terraform keeps its record of what it built, the state, in a bucket, so that the next plan in any shell compares the files with what exists instead of trying to create everything again. Bucket names are global: the first person in the world to create a name owns it, so the kit names yours after your project. <project>-tfstate is the default of the Makefile and of smoke/preflight.sh, and the setup block exported the same name as TFSTATE_BUCKET, with TFSTATE_PREFIX, so the targets that connect to the state later (make tf-backend, make down) find this one. Versioning keeps every earlier copy of the state file, which is how a damaged state is recovered. The kit includes a keyless pipeline: terraform/wif.tf declares a workload identity pool that lets GitHub Actions workflows from one repository, on one branch, become sa-documind-cicd, the pipeline's account, with no key file anywhere. That account may act as 8 accounts (step 4), which makes this one of the most powerful settings in your project: whoever controls that repository's workflows can deploy code that runs as your services. Lesson 11.1 builds and deploys through this trust. A new project has to name it now, and the kit refuses to guess. Name a repository you own, for instance your fork of netsetos/agents_workshop_learner. Its numeric id is what the trust is really keyed on, because a repository's name can be released and claimed by someone else and its id cannot. prepare then reads your project and its billing account, checks that the project has no GitHub provider the state does not know about, and saves the three values with your project, region and billing account in terraform/runbook-project.auto.tfvars.json, a local file Git ignores. Every later plan reads them from there. IAP signs people in with Google's OAuth, and an OAuth sign-in needs a consent screen with a name on it. Configure it once in the console, under Google Auth Platform > Branding: an app name such as DocuMind and your address as the support e-mail. The kit cannot check this for you, and its preflight says so on its last line. Whether you need more depends on where your project lives: IAP signs people in with Google's OAuth, and an OAuth sign-in needs a consent screen with a name on it. Configure it once in the console, under Google Auth Platform > Branding: an app name such as DocuMind and your address as the support e-mail. The kit cannot check this for you, and its preflight says so on its last line. Whether you need more depends on where your project lives: If it prints organization and the people you will let in belong to that organization, IAP's Google-managed sign-in is enough. If it prints nothing, which is the usual case for a project made with a personal account, Google's IAP guide says you must bring your own OAuth client: IAP's managed client serves only people inside an organization, and a project outside any organization has none. In the console, create one under Google Auth Platform > Clients (or APIs & Services > Credentials), type Web application; once it exists, add the redirect URI https://iap.googleapis.com/v1/oauth/clientIds/CLIENT_ID:handleRedirect with its own client id in place of CLIENT_ID. Set the consent screen's audience to External; while it is in testing, list each address in ADMIN_EMAILS as a test user. Then hand the client to IAP for the whole project: make preflight creates nothing. It reads the four tools on PATH and Terraform's version, your sign-in, the project and its billing, the state bucket, 22 of the APIs and the one Python package make roster needs, and it calls the lane's model once, for a few tokens. A line that starts with MISS carries the command that fixes it.",
       "anchor": "s3",
       "anchors": [
         "s3"
@@ -274,14 +279,54 @@
         {
           "heading": "A blank project, made ready for a plan",
           "subheading": "5. Ask the kit whether the project is ready",
-          "purpose": "make preflight reads, and creates nothing: the four tools on PATH and Terraform's version, your sign-in, the project and its billing, the state bucket, 22 of the APIs, and the one Python package make roster needs. A line that starts with MISS carries the command that fixes it.",
+          "purpose": "make preflight creates nothing. It reads the four tools on PATH and Terraform's version, your sign-in, the project and its billing, the state bucket, 22 of the APIs and the one Python package make roster needs, and it calls the lane's model once, for a few tokens. A line that starts with MISS carries the command that fixes it.",
           "label": "bash — run in the operator shell",
-          "expected": "ok    gcloud on PATH\n  ok    terraform on PATH\n  ok    make on PATH\n  ok    python on PATH\n  ok    terraform VERSION (backend.tf wants >= 1.9)\n  ok    signed in as you@example.com\n  ok    project documind-ai-YOUR-ID exists\n  ok    billing linked\n  ok    state bucket gs://documind-ai-YOUR-ID-tfstate\n  ok    APIs enabled\n  ok    google-cloud-firestore for make roster\n\npreflight clean - next: make plan, then make up\nnot checkable from here: the OAuth consent screen (Google Auth Platform > Branding) - IAP needs it",
+          "expected": "ok    gcloud on PATH\n  ok    terraform on PATH\n  ok    make on PATH\n  ok    python on PATH\n  ok    terraform VERSION (backend.tf wants >= 1.9)\n  ok    signed in as you@example.com\n  ok    project documind-ai-YOUR-ID exists\n  ok    billing linked\n  ok    state bucket gs://documind-ai-YOUR-ID-tfstate\n  ok    APIs enabled\n  ok    google-cloud-firestore for make roster\n  ok    model gemini-3.6-flash answers on this project\n\npreflight clean - next: make plan, then make up\nnot checkable from here: the OAuth consent screen (Google Auth Platform > Branding) - IAP needs it",
           "adaptations": [],
           "id": "source_14",
           "function": "step_06_5_ask_the_kit_whether_the_project_is_ready",
           "window": 14,
           "source_line": 502,
+          "manual_checkpoint": null
+        }
+      ],
+      "next": "demo_06_make_plan_a_saved_plan_checked_before_you_apply_it.py"
+    },
+    {
+      "id": "recovery_demo_03_a_blank_project_made_ready_for_a_plan",
+      "lesson": "0.3",
+      "file": "recovery/demo_03_a_blank_project_made_ready_for_a_plan.py",
+      "category": "recovery",
+      "requires": [],
+      "heading": "A blank project, made ready for a plan",
+      "purpose": "Every service on the lane that calls Gemini calls one model, gemini-3.6-flash unless the lane names another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered gemini-3.6-flash with a 404, while gemini-3.1-flash-lite answered on both. A lane built on a model its project cannot call deploys without an error and then fails every question, so preflight's last check asks the model before anything is built. On such a project it prints: Name the model that line gives, once, in this shell, and ask again. Every line should now read ok:",
+      "anchor": "s3",
+      "anchors": [
+        "s3"
+      ],
+      "section_number": 3,
+      "windows": [
+        17
+      ],
+      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
+      "source_lines": [
+        528
+      ],
+      "offline": false,
+      "live_verified": false,
+      "implementation": "mixed_python_and_kit_cli",
+      "steps": [
+        {
+          "heading": "A blank project, made ready for a plan",
+          "subheading": "If the last line is a MISS: the model your project can call",
+          "purpose": "Every service on the lane that calls Gemini calls one model, gemini-3.6-flash unless the lane names another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered gemini-3.6-flash with a 404, while gemini-3.1-flash-lite answered on both. A lane built on a model its project cannot call deploys without an error and then fails every question, so preflight's last check asks the model before anything is built. On such a project it prints: Name the model that line gives, once, in this shell, and ask again. Every line should now read ok:",
+          "label": "bash — run in the operator shell, only if preflight printed that MISS",
+          "expected": "",
+          "adaptations": [],
+          "id": "source_17",
+          "function": "step_01_if_the_last_line_is_a_miss_the_model_your",
+          "window": 17,
+          "source_line": 528,
           "manual_checkpoint": null
         }
       ],
@@ -303,13 +348,13 @@
       ],
       "section_number": 6,
       "windows": [
-        35,
-        37
+        38,
+        40
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1004,
-        1012
+        1027,
+        1035
       ],
       "offline": false,
       "live_verified": false,
@@ -322,10 +367,10 @@
           "label": "bash — run in the operator shell",
           "expected": "",
           "adaptations": [],
-          "id": "source_35",
+          "id": "source_38",
           "function": "step_01_make_plan_a_saved_plan_checked_before_you",
-          "window": 35,
-          "source_line": 1004,
+          "window": 38,
+          "source_line": 1027,
           "manual_checkpoint": null
         },
         {
@@ -335,10 +380,10 @@
           "label": "bash — run in the operator shell, after make plan and before make up",
           "expected": "",
           "adaptations": [],
-          "id": "source_37",
+          "id": "source_40",
           "function": "step_02_every_resource_counted_from_the_saved_plan",
-          "window": 37,
-          "source_line": 1012,
+          "window": 40,
+          "source_line": 1035,
           "manual_checkpoint": null
         }
       ],
@@ -353,20 +398,22 @@
         "demo_06_make_plan_a_saved_plan_checked_before_you_apply_it"
       ],
       "heading": "make up: apply that plan, then build, deploy and seed",
-      "purpose": "The deploy step is the reason the kit has no second copy of its deploy flags: it cuts the block between # ---- DEPLOY ---- and the next marker out of each script and runs it as it is, in the order the services must come up. The worker comes first, because the push subscription Terraform made already points at its address. Now run it. It takes a long time: Cloud SQL, the GKE cluster and the deployed index each take minutes to create, and the builds run one after another. Run it inside tmux if your shell has it, so that a closed browser tab or a dropped connection does not stop an apply halfway; an interrupted apply needs a new plan. time reports how long it took. make up builds every store and leaves every one of them empty. No document is uploaded, so the UI has nothing to answer from, lesson 0.4's smoke would be refused, and Module 1 would find no rows to read. The kit's corpus goes in with one target, make ingest-corpus: 31 files under evals/corpus/ for acme, zeta and globex, 20 of them PDFs with 1,065 pages between them. Every PDF page goes through Document AI once, and that is nearly all of the cost; lesson 1.2 prices a full parse page by page. Turn one switch on first. The worker reads a PDF inline, inside the 600 seconds a push delivery allows, and five of the Acts run past 60 pages. On 9 December 2026 the 86-, 116- and 236-page Acts were cut off at 600 seconds and delivered again, each time paying Document AI again. The batch lane takes them instead: make batch-job declares the job with a plan and an apply, the apply records the switch in terraform/lane-switches.mk so every later plan keeps it, and deploying the worker again gives it the job's name and a 60-page ceiling.",
+      "purpose": "The deploy step is the reason the kit has no second copy of its deploy flags: it cuts the block between # ---- DEPLOY ---- and the next marker out of each script and runs it as it is, in the order the services must come up. The worker comes first, because the push subscription Terraform made already points at its address. Now run it. It takes a long time: Cloud SQL, the GKE cluster and the deployed index each take minutes to create, and the builds run one after another. Run it inside tmux if your shell has it, so that a closed browser tab or a dropped connection does not stop an apply halfway; an interrupted apply needs a new plan. time reports how long it took. make up builds every store and leaves every one of them empty. No document is uploaded, so the UI has nothing to answer from, lesson 0.4's smoke would be refused, and Module 1 would find no rows to read. The kit's corpus goes in with one target, make ingest-corpus: 31 files under evals/corpus/ for acme, zeta and globex, 20 of them PDFs with 1,065 pages between them. Every PDF page goes through Document AI once, and that is nearly all of the cost; lesson 1.2 prices a full parse page by page. Turn one switch on first. The worker reads a PDF inline, inside the 600 seconds a push delivery allows, and five of the Acts run past 60 pages. On 9 December 2026 the 86-, 116- and 236-page Acts were cut off at 600 seconds and delivered again, each time paying Document AI again. The batch lane takes them instead: make batch-job declares the job with a plan and an apply, the apply records the switch in terraform/lane-switches.mk so every later plan keeps it, and deploying the services again gives the worker the job's name and a 60-page ceiling. make deploy-services deploys every service, not one: allow about ten minutes. Turn one switch on first. The worker reads a PDF inline, inside the 600 seconds a push delivery allows, and five of the Acts run past 60 pages. On 9 December 2026 the 86-, 116- and 236-page Acts were cut off at 600 seconds and delivered again, each time paying Document AI again. The batch lane takes them instead: make batch-job declares the job with a plan and an apply, the apply records the switch in terraform/lane-switches.mk so every later plan keeps it, and deploying the services again gives the worker the job's name and a 60-page ceiling. make deploy-services deploys every service, not one: allow about ten minutes. The upload returns in seconds and the work happens behind it. Each object is one message to the worker. A short document is parsed, embedded and written inside its own request: on the author's lane on 11 December 2026 the last of them was indexed nine minutes after the upload. A PDF over the ceiling is not parsed there. The worker queues it and starts the batch job itself, one execution for each document it queues, so there is nothing for you to start. The 86- and 116-page Acts took 12 to 19 minutes each, and the 236-page Act about half an hour. When no execution is still running, read the ledger:",
       "anchor": "s7",
       "anchors": [
         "s7"
       ],
       "section_number": 7,
       "windows": [
-        46,
-        51
+        49,
+        54,
+        55
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1179,
-        1209
+        1202,
+        1232,
+        1237
       ],
       "offline": false,
       "live_verified": false,
@@ -379,23 +426,36 @@
           "label": "bash — run in the operator shell",
           "expected": "",
           "adaptations": [],
-          "id": "source_46",
+          "id": "source_49",
           "function": "step_01_make_up_apply_that_plan_then_build_deploy",
-          "window": 46,
-          "source_line": 1179,
+          "window": 49,
+          "source_line": 1202,
           "manual_checkpoint": null
         },
         {
           "heading": "make up: apply that plan, then build, deploy and seed",
           "subheading": "Then the documents: make up loads none",
-          "purpose": "make up builds every store and leaves every one of them empty. No document is uploaded, so the UI has nothing to answer from, lesson 0.4's smoke would be refused, and Module 1 would find no rows to read. The kit's corpus goes in with one target, make ingest-corpus: 31 files under evals/corpus/ for acme, zeta and globex, 20 of them PDFs with 1,065 pages between them. Every PDF page goes through Document AI once, and that is nearly all of the cost; lesson 1.2 prices a full parse page by page. Turn one switch on first. The worker reads a PDF inline, inside the 600 seconds a push delivery allows, and five of the Acts run past 60 pages. On 9 December 2026 the 86-, 116- and 236-page Acts were cut off at 600 seconds and delivered again, each time paying Document AI again. The batch lane takes them instead: make batch-job declares the job with a plan and an apply, the apply records the switch in terraform/lane-switches.mk so every later plan keeps it, and deploying the worker again gives it the job's name and a 60-page ceiling.",
+          "purpose": "make up builds every store and leaves every one of them empty. No document is uploaded, so the UI has nothing to answer from, lesson 0.4's smoke would be refused, and Module 1 would find no rows to read. The kit's corpus goes in with one target, make ingest-corpus: 31 files under evals/corpus/ for acme, zeta and globex, 20 of them PDFs with 1,065 pages between them. Every PDF page goes through Document AI once, and that is nearly all of the cost; lesson 1.2 prices a full parse page by page. Turn one switch on first. The worker reads a PDF inline, inside the 600 seconds a push delivery allows, and five of the Acts run past 60 pages. On 9 December 2026 the 86-, 116- and 236-page Acts were cut off at 600 seconds and delivered again, each time paying Document AI again. The batch lane takes them instead: make batch-job declares the job with a plan and an apply, the apply records the switch in terraform/lane-switches.mk so every later plan keeps it, and deploying the services again gives the worker the job's name and a 60-page ceiling. make deploy-services deploys every service, not one: allow about ten minutes.",
           "label": "bash — run in the operator shell",
           "expected": "",
           "adaptations": [],
-          "id": "source_51",
+          "id": "source_54",
           "function": "step_02_then_the_documents_make_up_loads_none",
-          "window": 51,
-          "source_line": 1209,
+          "window": 54,
+          "source_line": 1232,
+          "manual_checkpoint": null
+        },
+        {
+          "heading": "make up: apply that plan, then build, deploy and seed",
+          "subheading": "Then the documents: make up loads none",
+          "purpose": "Turn one switch on first. The worker reads a PDF inline, inside the 600 seconds a push delivery allows, and five of the Acts run past 60 pages. On 9 December 2026 the 86-, 116- and 236-page Acts were cut off at 600 seconds and delivered again, each time paying Document AI again. The batch lane takes them instead: make batch-job declares the job with a plan and an apply, the apply records the switch in terraform/lane-switches.mk so every later plan keeps it, and deploying the services again gives the worker the job's name and a 60-page ceiling. make deploy-services deploys every service, not one: allow about ten minutes. The upload returns in seconds and the work happens behind it. Each object is one message to the worker. A short document is parsed, embedded and written inside its own request: on the author's lane on 11 December 2026 the last of them was indexed nine minutes after the upload. A PDF over the ceiling is not parsed there. The worker queues it and starts the batch job itself, one execution for each document it queues, so there is nothing for you to start. The 86- and 116-page Acts took 12 to 19 minutes each, and the 236-page Act about half an hour. When no execution is still running, read the ledger:",
+          "label": "bash — run in the operator shell, once the batch executions have finished",
+          "expected": "",
+          "adaptations": [],
+          "id": "source_55",
+          "function": "step_03_then_the_documents_make_up_loads_none",
+          "window": 55,
+          "source_line": 1237,
           "manual_checkpoint": null
         }
       ],
@@ -415,11 +475,11 @@
       ],
       "section_number": 7,
       "windows": [
-        49
+        52
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1195
+        1218
       ],
       "offline": false,
       "live_verified": false,
@@ -432,10 +492,10 @@
           "label": "bash — run in the operator shell, only if the build stopped on that 403",
           "expected": "",
           "adaptations": [],
-          "id": "source_49",
+          "id": "source_52",
           "function": "step_01_make_up_apply_that_plan_then_build_deploy",
-          "window": 49,
-          "source_line": 1195,
+          "window": 52,
+          "source_line": 1218,
           "manual_checkpoint": null
         }
       ],
@@ -457,13 +517,13 @@
       ],
       "section_number": 8,
       "windows": [
-        53,
-        55
+        57,
+        59
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1225,
-        1234
+        1249,
+        1258
       ],
       "offline": false,
       "live_verified": false,
@@ -476,10 +536,10 @@
           "label": "bash — run in the operator shell",
           "expected": "",
           "adaptations": [],
-          "id": "source_53",
+          "id": "source_57",
           "function": "step_01_seven_services_and_the_account_each_runs_a",
-          "window": 53,
-          "source_line": 1225,
+          "window": 57,
+          "source_line": 1249,
           "manual_checkpoint": null
         },
         {
@@ -489,10 +549,10 @@
           "label": "bash — run in the operator shell",
           "expected": "",
           "adaptations": [],
-          "id": "source_55",
+          "id": "source_59",
           "function": "step_02_the_shard_size_of_your_index",
-          "window": 55,
-          "source_line": 1234,
+          "window": 59,
+          "source_line": 1258,
           "manual_checkpoint": null
         }
       ],
@@ -514,17 +574,17 @@
       ],
       "section_number": 9,
       "windows": [
-        60,
-        63,
+        64,
         67,
-        71
+        71,
+        75
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1288,
-        1296,
-        1318,
-        1345
+        1312,
+        1320,
+        1342,
+        1369
       ],
       "offline": false,
       "live_verified": false,
@@ -537,10 +597,10 @@
           "label": "bash — run in the operator shell",
           "expected": "",
           "adaptations": [],
-          "id": "source_60",
+          "id": "source_64",
           "function": "step_01_the_ui_behind_iap_and_the_roster_behind_th",
-          "window": 60,
-          "source_line": 1288,
+          "window": 64,
+          "source_line": 1312,
           "manual_checkpoint": null
         },
         {
@@ -550,10 +610,10 @@
           "label": "bash — run in the operator shell",
           "expected": "",
           "adaptations": [],
-          "id": "source_63",
+          "id": "source_67",
           "function": "step_02_the_ui_behind_iap_and_the_roster_behind_th",
-          "window": 63,
-          "source_line": 1296,
+          "window": 67,
+          "source_line": 1320,
           "manual_checkpoint": null
         },
         {
@@ -563,10 +623,10 @@
           "label": "bash — run in the operator shell",
           "expected": "would put you@example.com on acme\nwould put documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com on acme\nwould put documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com on zeta\nwould put documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com on globex\nwould put documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com on acme\nwould put documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com on zeta\nwould put documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com on globex\nwould put documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com on acme\nwould put documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com on zeta\nwould put documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com on globex\nwould put documind-agent-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com on acme\nwould set acme: data_region=any\nwould set zeta: data_region=any\nwould set globex: data_region=in",
           "adaptations": [],
-          "id": "source_67",
+          "id": "source_71",
           "function": "step_03_the_roster_make_up_wrote",
-          "window": 67,
-          "source_line": 1318,
+          "window": 71,
+          "source_line": 1342,
           "manual_checkpoint": null
         },
         {
@@ -576,10 +636,10 @@
           "label": "bash — run in the operator shell",
           "expected": "",
           "adaptations": [],
-          "id": "source_71",
+          "id": "source_75",
           "function": "step_04_the_admin_dashboard_the_platform_team_s_vi",
-          "window": 71,
-          "source_line": 1345,
+          "window": 75,
+          "source_line": 1369,
           "manual_checkpoint": null
         }
       ],
@@ -645,360 +705,374 @@
     },
     {
       "window": 16,
-      "label": "terraform/sa.tf - the first accounts, one per service",
-      "heading": "Identities: 19 accounts, seven of them running a service",
-      "anchor": "s4",
-      "line": 553
-    },
-    {
-      "window": 17,
-      "label": "terraform/sa.tf - the outsider: an account IAM admits and no roster lists",
-      "heading": "Identities: 19 accounts, seven of them running a service",
-      "anchor": "s4",
-      "line": 571
+      "label": "expected - make preflight on a project Google has not opened the model to",
+      "heading": "A blank project, made ready for a plan",
+      "anchor": "s3",
+      "line": 522
     },
     {
       "window": 18,
-      "label": "terraform/sa.tf - the caller graph, one line per service",
-      "heading": "Identities: 19 accounts, seven of them running a service",
-      "anchor": "s4",
-      "line": 600
+      "label": "deploy/mk/lane.mk - the lane's model: one name, kept by the apply",
+      "heading": "A blank project, made ready for a plan",
+      "anchor": "s3",
+      "line": 531
     },
     {
       "window": 19,
-      "label": "terraform/sa.tf - actAs, named account by account",
+      "label": "terraform/sa.tf - the first accounts, one per service",
       "heading": "Identities: 19 accounts, seven of them running a service",
       "anchor": "s4",
-      "line": 610
+      "line": 576
     },
     {
       "window": 20,
-      "label": "the kit's Makefile - make operators, the last step of deploy-services",
+      "label": "terraform/sa.tf - the outsider: an account IAM admits and no roster lists",
       "heading": "Identities: 19 accounts, seven of them running a service",
       "anchor": "s4",
-      "line": 635
+      "line": 594
     },
     {
       "window": 21,
-      "label": "terraform/sa.tf - the UI's project roles, and the reasons for the ones it lacks",
+      "label": "terraform/sa.tf - the caller graph, one line per service",
       "heading": "Identities: 19 accounts, seven of them running a service",
       "anchor": "s4",
-      "line": 651
+      "line": 623
     },
     {
       "window": 22,
-      "label": "terraform/desk.tf - the five Desk eval accounts",
+      "label": "terraform/sa.tf - actAs, named account by account",
       "heading": "Identities: 19 accounts, seven of them running a service",
       "anchor": "s4",
-      "line": 672
+      "line": 633
     },
     {
       "window": 23,
-      "label": "the kit's Makefile - where the services run, and where the data rests",
-      "heading": "The stores, and the switches that add more",
-      "anchor": "s5",
-      "line": 692
+      "label": "the kit's Makefile - make operators, the last step of deploy-services",
+      "heading": "Identities: 19 accounts, seven of them running a service",
+      "anchor": "s4",
+      "line": 658
     },
     {
       "window": 24,
-      "label": "terraform/storage.tf - the audit bucket: five years, locked only on purpose",
+      "label": "terraform/sa.tf - the UI's project roles, and the reasons for the ones it lacks",
+      "heading": "Identities: 19 accounts, seven of them running a service",
+      "anchor": "s4",
+      "line": 674
+    },
+    {
+      "window": 25,
+      "label": "terraform/desk.tf - the five Desk eval accounts",
+      "heading": "Identities: 19 accounts, seven of them running a service",
+      "anchor": "s4",
+      "line": 695
+    },
+    {
+      "window": 26,
+      "label": "the kit's Makefile - where the services run, and where the data rests",
       "heading": "The stores, and the switches that add more",
       "anchor": "s5",
       "line": 715
     },
     {
-      "window": 25,
-      "label": "terraform/firestore_indexes.tf - a vector index on chunks",
+      "window": 27,
+      "label": "terraform/storage.tf - the audit bucket: five years, locked only on purpose",
       "heading": "The stores, and the switches that add more",
       "anchor": "s5",
-      "line": 745
+      "line": 738
     },
     {
-      "window": 26,
-      "label": "terraform/firestore_indexes.tf - two of the TTL fields",
+      "window": 28,
+      "label": "terraform/firestore_indexes.tf - a vector index on chunks",
       "heading": "The stores, and the switches that add more",
       "anchor": "s5",
       "line": 768
     },
     {
-      "window": 27,
-      "label": "terraform/vector.tf - the deployed index, and the machine its shard size picks",
-      "heading": "The stores, and the switches that add more",
-      "anchor": "s5",
-      "line": 812
-    },
-    {
-      "window": 28,
-      "label": "commands/infrastructure.py - the switches a plan must keep",
-      "heading": "The stores, and the switches that add more",
-      "anchor": "s5",
-      "line": 883
-    },
-    {
       "window": 29,
-      "label": "the kit's Makefile - the plan target",
-      "heading": "make plan: a saved plan, checked before you apply it",
-      "anchor": "s6",
-      "line": 905
+      "label": "terraform/firestore_indexes.tf - two of the TTL fields",
+      "heading": "The stores, and the switches that add more",
+      "anchor": "s5",
+      "line": 791
     },
     {
       "window": 30,
-      "label": "the kit's Makefile - the Terraform variables make plan passes",
-      "heading": "make plan: a saved plan, checked before you apply it",
-      "anchor": "s6",
-      "line": 912
+      "label": "terraform/vector.tf - the deployed index, and the machine its shard size picks",
+      "heading": "The stores, and the switches that add more",
+      "anchor": "s5",
+      "line": 835
     },
     {
       "window": 31,
-      "label": "mk/agents.mk - the four switches it appends to that list",
-      "heading": "make plan: a saved plan, checked before you apply it",
-      "anchor": "s6",
-      "line": 931
+      "label": "commands/infrastructure.py - the switches a plan must keep",
+      "heading": "The stores, and the switches that add more",
+      "anchor": "s5",
+      "line": 906
     },
     {
       "window": 32,
-      "label": "mk/casework.mk - the seventh switch, the image its worker runs and the model its roles call",
+      "label": "the kit's Makefile - the plan target",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
-      "line": 936
+      "line": 928
     },
     {
       "window": 33,
-      "label": "commands/infrastructure.py - plan(): a unique saved plan, checked, then selected",
+      "label": "the kit's Makefile - the Terraform variables make plan passes",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
-      "line": 943
+      "line": 935
     },
     {
       "window": 34,
-      "label": "commands/infrastructure.py - inspect_plan(): what the check refuses",
+      "label": "mk/agents.mk - the four switches it appends to that list",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
-      "line": 975
+      "line": 954
+    },
+    {
+      "window": 35,
+      "label": "mk/casework.mk - the seventh switch, the image its worker runs and the model its roles call",
+      "heading": "make plan: a saved plan, checked before you apply it",
+      "anchor": "s6",
+      "line": 959
     },
     {
       "window": 36,
-      "label": "output - make plan on a blank project, the summary lines (the author's run)",
+      "label": "commands/infrastructure.py - plan(): a unique saved plan, checked, then selected",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
-      "line": 1007
+      "line": 966
     },
     {
-      "window": 38,
-      "label": "output - the saved plan, counted by type (the author's run)",
+      "window": 37,
+      "label": "commands/infrastructure.py - inspect_plan(): what the check refuses",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
-      "line": 1025
+      "line": 998
     },
     {
       "window": 39,
-      "label": "text - the instances terraform/*.tf declares for a blank lane, by type (computed from the files at build time)",
+      "label": "output - make plan on a blank project, the summary lines (the author's run)",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
-      "line": 1027
-    },
-    {
-      "window": 40,
-      "label": "the kit's Makefile - the up target",
-      "heading": "make up: apply that plan, then build, deploy and seed",
-      "anchor": "s7",
-      "line": 1090
+      "line": 1030
     },
     {
       "window": 41,
-      "label": "commands/infrastructure.py - apply(): check twice, then apply exactly that file",
-      "heading": "make up: apply that plan, then build, deploy and seed",
-      "anchor": "s7",
-      "line": 1098
+      "label": "output - the saved plan, counted by type (the author's run)",
+      "heading": "make plan: a saved plan, checked before you apply it",
+      "anchor": "s6",
+      "line": 1048
     },
     {
       "window": 42,
-      "label": "the kit's Makefile - the build target",
-      "heading": "make up: apply that plan, then build, deploy and seed",
-      "anchor": "s7",
-      "line": 1124
+      "label": "text - the instances terraform/*.tf declares for a blank lane, by type (computed from the files at build time)",
+      "heading": "make plan: a saved plan, checked before you apply it",
+      "anchor": "s6",
+      "line": 1050
     },
     {
       "window": 43,
-      "label": "cloudbuild.yaml - one config, a Dockerfile named per service",
+      "label": "the kit's Makefile - the up target",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1141
+      "line": 1113
     },
     {
       "window": 44,
-      "label": "the kit's Makefile - the seven services and the scripts that deploy them",
+      "label": "commands/infrastructure.py - apply(): check twice, then apply exactly that file",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1155
+      "line": 1121
     },
     {
       "window": 45,
-      "label": "the kit's Makefile - deploy-services: the DEPLOY block of each script, run as it is",
+      "label": "the kit's Makefile - the build target",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1166
+      "line": 1147
+    },
+    {
+      "window": 46,
+      "label": "cloudbuild.yaml - one config, a Dockerfile named per service",
+      "heading": "make up: apply that plan, then build, deploy and seed",
+      "anchor": "s7",
+      "line": 1164
     },
     {
       "window": 47,
-      "label": "output - the last lines of make up from a blank project, and how long it took (the author's run)",
+      "label": "the kit's Makefile - the seven services and the scripts that deploy them",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1182
+      "line": 1178
     },
     {
       "window": 48,
-      "label": "the kit's Makefile - the bq-views target",
+      "label": "the kit's Makefile - deploy-services: the DEPLOY block of each script, run as it is",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1187
+      "line": 1189
     },
     {
       "window": 50,
+      "label": "output - the last lines of make up from a blank project, and how long it took (the author's run)",
+      "heading": "make up: apply that plan, then build, deploy and seed",
+      "anchor": "s7",
+      "line": 1205
+    },
+    {
+      "window": 51,
+      "label": "the kit's Makefile - the bq-views target",
+      "heading": "make up: apply that plan, then build, deploy and seed",
+      "anchor": "s7",
+      "line": 1210
+    },
+    {
+      "window": 53,
       "label": "deploy/mk/lane.mk - the inline ceiling the worker gets once the batch job is declared",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1204
-    },
-    {
-      "window": 52,
-      "label": "output - the batch lane, the corpus and acme's sources (the author's run)",
-      "heading": "make up: apply that plan, then build, deploy and seed",
-      "anchor": "s7",
-      "line": 1217
-    },
-    {
-      "window": 54,
-      "label": "output - the services, and the account each runs as (the author's run)",
-      "heading": "Seven services, and the account each runs as",
-      "anchor": "s8",
-      "line": 1228
+      "line": 1227
     },
     {
       "window": 56,
-      "label": "output - the index's shard size, and the machine it deployed (the author's run)",
-      "heading": "Seven services, and the account each runs as",
-      "anchor": "s8",
-      "line": 1238
-    },
-    {
-      "window": 57,
-      "label": "commands/lesson-12.4.sh - the UI: IAP on the service itself",
-      "heading": "The UI behind IAP, and the roster behind the UI",
-      "anchor": "s9",
-      "line": 1245
+      "label": "output - the batch lane, the corpus and acme's sources (the author's run)",
+      "heading": "make up: apply that plan, then build, deploy and seed",
+      "anchor": "s7",
+      "line": 1241
     },
     {
       "window": 58,
-      "label": "commands/lesson-12.4.sh - who invokes it, and who may sign in",
-      "heading": "The UI behind IAP, and the roster behind the UI",
-      "anchor": "s9",
+      "label": "output - the services, and the account each runs as (the author's run)",
+      "heading": "Seven services, and the account each runs as",
+      "anchor": "s8",
       "line": 1252
     },
     {
-      "window": 59,
-      "label": "services/frontend/chat.py - what the UI shows a signed-in person",
+      "window": 60,
+      "label": "output - the index's shard size, and the machine it deployed (the author's run)",
+      "heading": "Seven services, and the account each runs as",
+      "anchor": "s8",
+      "line": 1262
+    },
+    {
+      "window": 61,
+      "label": "commands/lesson-12.4.sh - the UI: IAP on the service itself",
+      "heading": "The UI behind IAP, and the roster behind the UI",
+      "anchor": "s9",
+      "line": 1269
+    },
+    {
+      "window": 62,
+      "label": "commands/lesson-12.4.sh - who invokes it, and who may sign in",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
       "line": 1276
     },
     {
-      "window": 61,
-      "label": "output - the UI without a sign-in (the author's run)",
+      "window": 63,
+      "label": "services/frontend/chat.py - what the UI shows a signed-in person",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1290
-    },
-    {
-      "window": 62,
-      "label": "output - who may pass IAP on documind-ui (the author's run)",
-      "heading": "The UI behind IAP, and the roster behind the UI",
-      "anchor": "s9",
-      "line": 1292
-    },
-    {
-      "window": 64,
-      "label": "output - what each kind of visitor saw in the browser (the author's notes)",
-      "heading": "The UI behind IAP, and the roster behind the UI",
-      "anchor": "s9",
-      "line": 1297
+      "line": 1300
     },
     {
       "window": 65,
-      "label": "mk/ingestion.mk - the roster target",
+      "label": "output - the UI without a sign-in (the author's run)",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1303
+      "line": 1314
     },
     {
       "window": 66,
-      "label": "commands/lane.py - roster_plan(): the memberships and policies make roster writes",
+      "label": "output - who may pass IAP on documind-ui (the author's run)",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1309
+      "line": 1316
     },
     {
       "window": 68,
-      "label": "expected - the dry run, computed from commands/lane.py at build time",
+      "label": "output - what each kind of visitor saw in the browser (the author's notes)",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1320
+      "line": 1321
     },
     {
       "window": 69,
-      "label": "output - make roster on the new lane (the author's run)",
+      "label": "mk/ingestion.mk - the roster target",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1335
+      "line": 1327
     },
     {
       "window": 70,
-      "label": "services/frontend/admin_dashboard.py - the UI's Admin page: one link, to ADMIN_URL",
+      "label": "commands/lane.py - roster_plan(): the memberships and policies make roster writes",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1340
+      "line": 1333
     },
     {
       "window": 72,
-      "label": "README.md - the one shape, and what bills while it exists",
-      "heading": "What bills by the hour, in rupees",
-      "anchor": "s10",
-      "line": 1352
+      "label": "expected - the dry run, computed from commands/lane.py at build time",
+      "heading": "The UI behind IAP, and the roster behind the UI",
+      "anchor": "s9",
+      "line": 1344
     },
     {
       "window": 73,
-      "label": "terraform/spanner.tf - the Spanner instance: provisioned, and billed by the hour",
-      "heading": "What bills by the hour, in rupees",
-      "anchor": "s10",
-      "line": 1356
+      "label": "output - make roster on the new lane (the author's run)",
+      "heading": "The UI behind IAP, and the roster behind the UI",
+      "anchor": "s9",
+      "line": 1359
     },
     {
       "window": 74,
-      "label": "terraform/cloudsql.tf - what the checkpointer's instance costs, by the kit's own account",
-      "heading": "What bills by the hour, in rupees",
-      "anchor": "s10",
-      "line": 1371
-    },
-    {
-      "window": 75,
-      "label": "terraform/gke.tf - the one node",
-      "heading": "What bills by the hour, in rupees",
-      "anchor": "s10",
-      "line": 1377
+      "label": "services/frontend/admin_dashboard.py - the UI's Admin page: one link, to ADMIN_URL",
+      "heading": "The UI behind IAP, and the roster behind the UI",
+      "anchor": "s9",
+      "line": 1364
     },
     {
       "window": 76,
-      "label": "terraform/network.tf - the connector",
+      "label": "README.md - the one shape, and what bills while it exists",
       "heading": "What bills by the hour, in rupees",
       "anchor": "s10",
-      "line": 1397
+      "line": 1376
     },
     {
       "window": 77,
+      "label": "terraform/spanner.tf - the Spanner instance: provisioned, and billed by the hour",
+      "heading": "What bills by the hour, in rupees",
+      "anchor": "s10",
+      "line": 1380
+    },
+    {
+      "window": 78,
+      "label": "terraform/cloudsql.tf - what the checkpointer's instance costs, by the kit's own account",
+      "heading": "What bills by the hour, in rupees",
+      "anchor": "s10",
+      "line": 1395
+    },
+    {
+      "window": 79,
+      "label": "terraform/gke.tf - the one node",
+      "heading": "What bills by the hour, in rupees",
+      "anchor": "s10",
+      "line": 1401
+    },
+    {
+      "window": 80,
+      "label": "terraform/network.tf - the connector",
+      "heading": "What bills by the hour, in rupees",
+      "anchor": "s10",
+      "line": 1421
+    },
+    {
+      "window": 81,
       "label": "gke/README.md - the kit's own price table for the cluster fee",
       "heading": "What bills by the hour, in rupees",
       "anchor": "s10",
-      "line": 1406
+      "line": 1430
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

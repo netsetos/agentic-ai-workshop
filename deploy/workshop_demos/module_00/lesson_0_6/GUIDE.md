@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_0.6_Desk_Case_Room_WIX.html`, reviewed at blob `41dae011e871462fa31671ebb562c1bdd5111601`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_0.6_Desk_Case_Room_WIX.html`, reviewed at blob `46932827f756c670d344af9c5e37fc491d65a24b`. Learners read that page on the course site; this guide keeps its prose.
 
 Lessons 0.3 to 0.5 left a lane that answers questions with citations. This lesson gives it the rest of its job. The Desk sends what needs a person to the team your company names. The Case Room works out a leaver's full and final settlement with a team of agents, and a second payroll person signs before anything is handed over. Everything below is the kit's own targets, run as they are, and every switch you turn on stays on for the rest of the course.
 
@@ -92,7 +92,7 @@ These are the roles the kit knows, and the desks the two base roles open:
 
 #### The second payroll person and the leaver
 
-A case needs a leaver who raises it, a payroll person who starts the Case Room and is not the leaver, and a second payroll person who signs. You are the first payroll person. For the other two, use two more Google accounts you control; free Gmail accounts are fine. Each needs three things: IAP's permission to open the UI, a place on acme's roster, and roles. Neither goes into `ADMIN_EMAILS`, which would also make them administrators and admit them to the admin dashboard.
+A case needs a leaver who raises it, a payroll person who starts the Case Room and is not the leaver, and a second payroll person who signs. You are the first payroll person. For the other two, use two more Google accounts you control. Which accounts can sign in depends on where your project lives (lesson 0.3, step 3). On a project inside an organization the UI's sign-in admits that organization's accounts only, so both must belong to it. On a project with no organization any Google account works once it is a test user on your consent screen, and free Gmail accounts are fine. Each needs three things: IAP's permission to open the UI, a place on acme's roster, and roles. Neither goes into `ADMIN_EMAILS`, which would also make them administrators and admit them to the admin dashboard.
 
 On a project without an organization, the UI's sign-in uses your own OAuth client from lesson 0.3. While its consent screen is in testing, it admits only the test users it lists, and IAP's permission alone does not get past it. Add both addresses as test users on the consent screen (Google Auth Platform, Audience), then sign in again.
 
@@ -102,7 +102,7 @@ Sign in to the UI as each of the three in turn, each in its own browser profile 
 
 Its image first, then a plan with the switch on, the apply, and the memory that keeps the switch on.
 
-The worker is declared only when a plan asks for it. Its image is built first, because the apply creates the Cloud Run service from it, and every agent in it calls one model, `CASEWORK_MODEL` (`gemini-3.6-flash` unless you give another):
+The worker is declared only when a plan asks for it. Its image is built first, because the apply creates the Cloud Run service from it, and every agent in it calls one model: the lane's, which is `gemini-3.6-flash` or the `LANE_MODEL` lesson 0.3 had you name, unless you give `CASEWORK_MODEL` another:
 
 With `CASEWORK=true` the plan adds 14 resources from `terraform/casework.tf`: the worker's two accounts (one it runs as, one Pub/Sub delivers with) and their narrow grants, the topic the Desk publishes a case to with its push subscription, and the Cloud Run service with the one grant that lets Pub/Sub's account call it. Read the plan as in lesson 0.3: only `create`, and nothing to destroy. Then apply it with `make up`, which also builds and deploys the seven services again. That takes a while, and it is what binds the worker as one of the API's callers, because the API's deploy script names the worker's account and binds it once the account exists:
 

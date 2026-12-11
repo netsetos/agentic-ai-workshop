@@ -68,7 +68,8 @@ class TheCapInTheKit(unittest.TestCase):
         deploy = read("commands", "lesson-8.4.sh").split("# ---- DEPLOY ----")[1].split("# ---- SMOKE ----")[0]
         env = dict(kv.split("=", 1) for kv in re.search(r'--set-env-vars="\^\|\^([^"]+)"', deploy).group(1).split("|"))
         self.assertEqual(env["ADK_MAX_LLM_CALLS"], str(DEFAULT_CAP))
-        self.assertEqual(env["AGENT_MODEL"], "gemini-3.6-flash")     # lesson 10.6 reads the model from the same line
+        # the lane's model (mk/lane.mk LANE_MODEL), the kit's own when the deploy is given none; lesson 10.6 reads this line
+        self.assertEqual(env["AGENT_MODEL"], "${LANE_MODEL:-gemini-3.6-flash}")
 
     def test_the_managed_peer_deploys_the_same_cap(self):
         managed = KIT / "commands" / "managed_peer.py"

@@ -5,9 +5,9 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_0.5_Setup_Cloud_WIX.html",
-  "source_sha": "502a038eeedd62290b00684f796af3b559acafbd",
+  "source_sha": "4f96becea77c01a53caf521c55a37f5e89226b0f",
   "shared_setup_windows": [],
-  "source_window_count": 62,
+  "source_window_count": 65,
   "persist_variables": [
     "ADMIN_DOMAINS",
     "ADMIN_EMAILS",
@@ -47,6 +47,7 @@
     "GRAPH_BACKEND",
     "HOME",
     "IMAGE_REPO",
+    "LANE_MODEL",
     "MANAGED_MIRROR",
     "MCP_URL",
     "ME",
@@ -240,6 +241,10 @@
       "heading": "F1. Export runtime settings from Terraform state"
     },
     {
+      "level": 4,
+      "heading": "The model this project can call"
+    },
+    {
       "level": 3,
       "heading": "F2. Prepare cookie-secret and the checkpoint DSN"
     },
@@ -352,7 +357,7 @@
         "setup_prepare"
       ],
       "heading": "Prepare the project and the shell: the project, the sign-in, the variables, the tools",
-      "purpose": "The account every later command runs as. One set of variables, checked, then saved for new terminals. Change PROJECT to your project ID. The block stops at the first failed check. Ends with PASS: project <id> (<number>) is active, billed, operator <email>. Write the helper that saves your settings for new terminals, then save. It now also keeps GIT_SHA, the source snapshot your images are built from (pinned in Phase 3). Terraform 1.9 or newer, git, jq, make and file. Terraform v1.9.0 or newer and no MISSING lines: skip to S5. Otherwise run the matching install below. Install Terraform (only if missing or older than 1.9.0). First the utilities for HashiCorp's signed repository: Install Terraform (only if missing or older than 1.9.0). First the utilities for HashiCorp's signed repository: The fingerprint identifies HashiCorp's package-signing key. Do not continue if the download or conversion failed. The last command prints Terraform v1.9.0 or newer. Only if terraform still isn't found, or an older binary shadows it: Packages installed outside your home directory may need reinstalling after a Cloud Shell VM reset. Never loosen required_version or provider constraints, and never use insecure TLS or unsigned-package flags. Install git, jq, make or file (only if one is missing):",
+      "purpose": "The account every later command runs as. One set of variables, checked, then saved for new terminals. Change PROJECT to your project ID. The block stops at the first failed check. Ends with PASS: project <id> (<number>) is active, billed, operator <email>. Write the helper that saves your settings for new terminals, then save. It now also keeps GIT_SHA, the source snapshot your images are built from (pinned in Phase 3), and LANE_MODEL, the model your lane's services call (checked in Phase 3). Terraform 1.9 or newer, git, jq, make and file. Terraform v1.9.0 or newer and no MISSING lines: skip to S5. Otherwise run the matching install below. Install Terraform (only if missing or older than 1.9.0). First the utilities for HashiCorp's signed repository: Install Terraform (only if missing or older than 1.9.0). First the utilities for HashiCorp's signed repository: The fingerprint identifies HashiCorp's package-signing key. Do not continue if the download or conversion failed. The last command prints Terraform v1.9.0 or newer. Only if terraform still isn't found, or an older binary shadows it: Packages installed outside your home directory may need reinstalling after a Cloud Shell VM reset. Never loosen required_version or provider constraints, and never use insecure TLS or unsigned-package flags. Install git, jq, make or file (only if one is missing):",
       "anchor": "s3",
       "anchors": [
         "s3"
@@ -416,7 +421,7 @@
         {
           "heading": "Prepare the project and the shell: the project, the sign-in, the variables, the tools",
           "subheading": "S3. Set the project and session variables",
-          "purpose": "Ends with PASS: project <id> (<number>) is active, billed, operator <email>. Write the helper that saves your settings for new terminals, then save. It now also keeps GIT_SHA, the source snapshot your images are built from (pinned in Phase 3).",
+          "purpose": "Ends with PASS: project <id> (<number>) is active, billed, operator <email>. Write the helper that saves your settings for new terminals, then save. It now also keeps GIT_SHA, the source snapshot your images are built from (pinned in Phase 3), and LANE_MODEL, the model your lane's services call (checked in Phase 3).",
           "label": "bash - Save settings",
           "expected": "",
           "adaptations": [],
@@ -852,7 +857,7 @@
         "demo_06_run_terraform_init_one_saved_plan_the_apply_the_vector_index"
       ],
       "heading": "Restore the shell, pin GIT_SHA, export the runtime settings and prepare the secrets",
-      "purpose": "Settings back, Python checked, and the commit every image is built from. Run this first in every new terminal. It restores the settings saved in Phases 1 and 2, activates Python 3.12, loads the repository helpers from commands/session-restart.sh and checks Terraform and the Python dependencies. It changes nothing in the cloud. Ends with PASS: shell restored. A Python STOP means rerun S7; a sign-in error means gcloud auth login, and for Terraform also T2. Now pin GIT_SHA: the exact commit every image is built from and every service is deployed with. The first time, it records the commit you have checked out. After that, it checks the checkout still matches. Its form is the short hash, the one the kit's own make build tags images with (GIT_SHA ?= git rev-parse --short HEAD in the Makefile), so a later make deploy-services or make promote finds these images. Never set GIT_SHA by hand to a value that was not built. If you see the “not the checked-out commit” STOP, choose one of the two options it prints; do not mix images from different commits. Check Python syntax in the build inputs: The runtime settings every deploy reads, from Terraform's outputs. Run only after the full reviewed Terraform plan has been applied. A missing or empty output is a stop condition. This block must run in your main shell (not a subshell) because it exports variables for every later step. Rerun it after any restart. The UI's cookie secret and the chat checkpoint DSN. Terraform creates cookie-secret as an empty holder. The UI and admin services mount :latest, so it needs one enabled version. A permission error must be fixed; it is not evidence that no version exists.",
+      "purpose": "Settings back, Python checked, and the commit every image is built from. Run this first in every new terminal. It restores the settings saved in Phases 1 and 2, activates Python 3.12, loads the repository helpers from commands/session-restart.sh and checks Terraform and the Python dependencies. It changes nothing in the cloud. Ends with PASS: shell restored. A Python STOP means rerun S7; a sign-in error means gcloud auth login, and for Terraform also T2. Now pin GIT_SHA: the exact commit every image is built from and every service is deployed with. The first time, it records the commit you have checked out. After that, it checks the checkout still matches. Its form is the short hash, the one the kit's own make build tags images with (GIT_SHA ?= git rev-parse --short HEAD in the Makefile), so a later make deploy-services or make promote finds these images. Never set GIT_SHA by hand to a value that was not built. If you see the “not the checked-out commit” STOP, choose one of the two options it prints; do not mix images from different commits. Check Python syntax in the build inputs: The runtime settings every deploy reads, from Terraform's outputs. Run only after the full reviewed Terraform plan has been applied. A missing or empty output is a stop condition. This block must run in your main shell (not a subshell) because it exports variables for every later step. Rerun it after any restart. Every service that calls Gemini calls one model, LANE_MODEL: gemini-3.6-flash unless you name another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered gemini-3.6-flash with a 404, while gemini-3.1-flash-lite answered on both. A lane deployed on a model its project cannot call builds without an error and then fails every question. The kit's preflight asks the model once, for a few tokens, and its last check is the one that matters here: Every service that calls Gemini calls one model, LANE_MODEL: gemini-3.6-flash unless you name another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered gemini-3.6-flash with a 404, while gemini-3.1-flash-lite answered on both. A lane deployed on a model its project cannot call builds without an error and then fails every question. The kit's preflight asks the model once, for a few tokens, and its last check is the one that matters here: ok model gemini-3.6-flash answers on this project, then preflight clean. If the line reads MISS model gemini-3.6-flash is not open to this project (404), run the next block; otherwise skip it. The UI's cookie secret and the chat checkpoint DSN. Terraform creates cookie-secret as an empty holder. The UI and admin services mount :latest, so it needs one enabled version. A permission error must be fixed; it is not evidence that no version exists.",
       "anchor": "s7",
       "anchors": [
         "s7"
@@ -864,7 +869,9 @@
         30,
         31,
         32,
-        33
+        33,
+        34,
+        35
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
@@ -872,8 +879,10 @@
         1006,
         1043,
         1060,
-        1121,
-        1149
+        1122,
+        1148,
+        1155,
+        1168
       ],
       "offline": false,
       "live_verified": false,
@@ -941,7 +950,33 @@
           "id": "source_32",
           "function": "step_05_f1_export_runtime_settings_from_terraform",
           "window": 32,
-          "source_line": 1121,
+          "source_line": 1122,
+          "manual_checkpoint": null
+        },
+        {
+          "heading": "Restore the shell, pin GIT_SHA, export the runtime settings and prepare the secrets",
+          "subheading": "The model this project can call",
+          "purpose": "Every service that calls Gemini calls one model, LANE_MODEL: gemini-3.6-flash unless you name another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered gemini-3.6-flash with a 404, while gemini-3.1-flash-lite answered on both. A lane deployed on a model its project cannot call builds without an error and then fails every question. The kit's preflight asks the model once, for a few tokens, and its last check is the one that matters here:",
+          "label": "bash - F1 the lane's model, from the kit root",
+          "expected": "",
+          "adaptations": [],
+          "id": "source_33",
+          "function": "step_06_the_model_this_project_can_call",
+          "window": 33,
+          "source_line": 1148,
+          "manual_checkpoint": null
+        },
+        {
+          "heading": "Restore the shell, pin GIT_SHA, export the runtime settings and prepare the secrets",
+          "subheading": "The model this project can call",
+          "purpose": "Every service that calls Gemini calls one model, LANE_MODEL: gemini-3.6-flash unless you name another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered gemini-3.6-flash with a 404, while gemini-3.1-flash-lite answered on both. A lane deployed on a model its project cannot call builds without an error and then fails every question. The kit's preflight asks the model once, for a few tokens, and its last check is the one that matters here: ok model gemini-3.6-flash answers on this project, then preflight clean. If the line reads MISS model gemini-3.6-flash is not open to this project (404), run the next block; otherwise skip it.",
+          "label": "bash - F1 only after that MISS: name the model, export again, save",
+          "expected": "",
+          "adaptations": [],
+          "id": "source_34",
+          "function": "step_07_the_model_this_project_can_call",
+          "window": 34,
+          "source_line": 1155,
           "manual_checkpoint": null
         },
         {
@@ -951,10 +986,10 @@
           "label": "bash - F2",
           "expected": "",
           "adaptations": [],
-          "id": "source_33",
-          "function": "step_06_f2_prepare_cookie_secret_and_the_checkpoin",
-          "window": 33,
-          "source_line": 1149,
+          "id": "source_35",
+          "function": "step_08_f2_prepare_cookie_secret_and_the_checkpoin",
+          "window": 35,
+          "source_line": 1168,
           "manual_checkpoint": null
         }
       ],
@@ -976,17 +1011,17 @@
       ],
       "section_number": 8,
       "windows": [
-        34,
-        35,
         36,
-        37
+        37,
+        38,
+        39
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
-        1185,
-        1213,
-        1239,
-        1263
+        1204,
+        1232,
+        1258,
+        1282
       ],
       "offline": false,
       "live_verified": false,
@@ -999,10 +1034,10 @@
           "label": "bash - Build gate",
           "expected": "",
           "adaptations": [],
-          "id": "source_34",
+          "id": "source_36",
           "function": "step_01_build_gate_regression_tests_and_shared_imp",
-          "window": 34,
-          "source_line": 1185,
+          "window": 36,
+          "source_line": 1204,
           "manual_checkpoint": null
         },
         {
@@ -1012,10 +1047,10 @@
           "label": "bash - Build bucket",
           "expected": "",
           "adaptations": [],
-          "id": "source_35",
+          "id": "source_37",
           "function": "step_02_f3_build_all_seven_images",
-          "window": 35,
-          "source_line": 1213,
+          "window": 37,
+          "source_line": 1232,
           "manual_checkpoint": null
         },
         {
@@ -1025,10 +1060,10 @@
           "label": "bash - Build context",
           "expected": "",
           "adaptations": [],
-          "id": "source_36",
+          "id": "source_38",
           "function": "step_03_f3_build_all_seven_images",
-          "window": 36,
-          "source_line": 1239,
+          "window": 38,
+          "source_line": 1258,
           "manual_checkpoint": null
         },
         {
@@ -1038,10 +1073,10 @@
           "label": "bash - Build images",
           "expected": "",
           "adaptations": [],
-          "id": "source_37",
+          "id": "source_39",
           "function": "step_04_f3_build_all_seven_images",
-          "window": 37,
-          "source_line": 1263,
+          "window": 39,
+          "source_line": 1282,
           "manual_checkpoint": null
         }
       ],
@@ -1063,8 +1098,6 @@
       ],
       "section_number": 9,
       "windows": [
-        38,
-        39,
         40,
         41,
         42,
@@ -1072,20 +1105,22 @@
         44,
         45,
         46,
-        47
+        47,
+        48,
+        49
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
-        1299,
-        1324,
-        1355,
-        1369,
-        1411,
-        1431,
-        1439,
-        1481,
-        1526,
-        1548
+        1318,
+        1343,
+        1374,
+        1388,
+        1430,
+        1450,
+        1458,
+        1500,
+        1545,
+        1567
       ],
       "offline": false,
       "live_verified": false,
@@ -1098,10 +1133,10 @@
           "label": "bash - Ingest",
           "expected": "",
           "adaptations": [],
-          "id": "source_38",
+          "id": "source_40",
           "function": "step_01_f4_deploy_the_ingest_worker_and_rag_api",
-          "window": 38,
-          "source_line": 1299,
+          "window": 40,
+          "source_line": 1318,
           "manual_checkpoint": null
         },
         {
@@ -1111,10 +1146,10 @@
           "label": "bash - RAG API",
           "expected": "",
           "adaptations": [],
-          "id": "source_39",
+          "id": "source_41",
           "function": "step_02_f4_deploy_the_ingest_worker_and_rag_api",
-          "window": 39,
-          "source_line": 1324,
+          "window": 41,
+          "source_line": 1343,
           "manual_checkpoint": null
         },
         {
@@ -1124,10 +1159,10 @@
           "label": "bash - Promote API",
           "expected": "",
           "adaptations": [],
-          "id": "source_40",
+          "id": "source_42",
           "function": "step_03_f4_deploy_the_ingest_worker_and_rag_api",
-          "window": 40,
-          "source_line": 1355,
+          "window": 42,
+          "source_line": 1374,
           "manual_checkpoint": null
         },
         {
@@ -1137,10 +1172,10 @@
           "label": "bash - Admin",
           "expected": "",
           "adaptations": [],
-          "id": "source_41",
+          "id": "source_43",
           "function": "step_04_f5_deploy_the_admin_console_with_iap",
-          "window": 41,
-          "source_line": 1369,
+          "window": 43,
+          "source_line": 1388,
           "manual_checkpoint": null
         },
         {
@@ -1150,10 +1185,10 @@
           "label": "bash - Checkpoint job",
           "expected": "",
           "adaptations": [],
-          "id": "source_42",
+          "id": "source_44",
           "function": "step_05_f6_initialize_the_checkpoint_schema_then_d",
-          "window": 42,
-          "source_line": 1411,
+          "window": 44,
+          "source_line": 1430,
           "manual_checkpoint": null
         },
         {
@@ -1163,10 +1198,10 @@
           "label": "bash - Rerun existing job (only after review)",
           "expected": "",
           "adaptations": [],
-          "id": "source_43",
+          "id": "source_45",
           "function": "step_06_f6_initialize_the_checkpoint_schema_then_d",
-          "window": 43,
-          "source_line": 1431,
+          "window": 45,
+          "source_line": 1450,
           "manual_checkpoint": null
         },
         {
@@ -1176,10 +1211,10 @@
           "label": "bash - Chat",
           "expected": "",
           "adaptations": [],
-          "id": "source_44",
+          "id": "source_46",
           "function": "step_07_f6_initialize_the_checkpoint_schema_then_d",
-          "window": 44,
-          "source_line": 1439,
+          "window": 46,
+          "source_line": 1458,
           "manual_checkpoint": null
         },
         {
@@ -1189,10 +1224,10 @@
           "label": "bash - UI",
           "expected": "",
           "adaptations": [],
-          "id": "source_45",
+          "id": "source_47",
           "function": "step_08_f7_deploy_the_ui",
-          "window": 45,
-          "source_line": 1481,
+          "window": 47,
+          "source_line": 1500,
           "manual_checkpoint": null
         },
         {
@@ -1202,10 +1237,10 @@
           "label": "bash - MCP",
           "expected": "",
           "adaptations": [],
-          "id": "source_46",
+          "id": "source_48",
           "function": "step_09_f8_deploy_mcp_then_the_a2a_agent",
-          "window": 46,
-          "source_line": 1526,
+          "window": 48,
+          "source_line": 1545,
           "manual_checkpoint": null
         },
         {
@@ -1215,10 +1250,10 @@
           "label": "bash - A2A agent",
           "expected": "",
           "adaptations": [],
-          "id": "source_47",
+          "id": "source_49",
           "function": "step_10_f8_deploy_mcp_then_the_a2a_agent",
-          "window": 47,
-          "source_line": 1548,
+          "window": 49,
+          "source_line": 1567,
           "manual_checkpoint": null
         }
       ],
@@ -1240,19 +1275,19 @@
       ],
       "section_number": 10,
       "windows": [
-        50,
         52,
-        53,
         54,
-        55
+        55,
+        56,
+        57
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
-        1615,
-        1633,
-        1644,
-        1658,
-        1673
+        1634,
+        1652,
+        1663,
+        1677,
+        1692
       ],
       "offline": false,
       "live_verified": false,
@@ -1265,10 +1300,10 @@
           "label": "bash - the roster plan, written nowhere",
           "expected": "would put you@your-domain on acme\nwould put documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com on acme\nwould put documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com on zeta\nwould put documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com on globex\n...\nwould put documind-agent-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com on acme\nwould set acme: data_region=any\nwould set zeta: data_region=any\nwould set globex: data_region=in",
           "adaptations": [],
-          "id": "source_50",
+          "id": "source_52",
           "function": "step_01_tenants_put_people_and_services_on_the_ros",
-          "window": 50,
-          "source_line": 1615,
+          "window": 52,
+          "source_line": 1634,
           "manual_checkpoint": null
         },
         {
@@ -1278,10 +1313,10 @@
           "label": "bash - you on all three tenants",
           "expected": "",
           "adaptations": [],
-          "id": "source_52",
+          "id": "source_54",
           "function": "step_02_tenants_put_people_and_services_on_the_ros",
-          "window": 52,
-          "source_line": 1633,
+          "window": 54,
+          "source_line": 1652,
           "manual_checkpoint": null
         },
         {
@@ -1291,10 +1326,10 @@
           "label": "bash - who is on each roster",
           "expected": "",
           "adaptations": [],
-          "id": "source_53",
+          "id": "source_55",
           "function": "step_03_tenants_put_people_and_services_on_the_ros",
-          "window": 53,
-          "source_line": 1644,
+          "window": 55,
+          "source_line": 1663,
           "manual_checkpoint": null
         },
         {
@@ -1304,10 +1339,10 @@
           "label": "bash - a colleague: IAP access plus one roster",
           "expected": "",
           "adaptations": [],
-          "id": "source_54",
+          "id": "source_56",
           "function": "step_04_tenants_put_people_and_services_on_the_ros",
-          "window": 54,
-          "source_line": 1658,
+          "window": 56,
+          "source_line": 1677,
           "manual_checkpoint": null
         },
         {
@@ -1317,10 +1352,10 @@
           "label": "bash - the operators' token grant, make up's last step",
           "expected": "",
           "adaptations": [],
-          "id": "source_55",
+          "id": "source_57",
           "function": "step_05_tenants_put_people_and_services_on_the_ros",
-          "window": 55,
-          "source_line": 1673,
+          "window": 57,
+          "source_line": 1692,
           "manual_checkpoint": null
         }
       ],
@@ -1335,20 +1370,22 @@
         "demo_10_tenants_put_people_and_services_on_the_rosters"
       ],
       "heading": "Finish what make up finishes: the index wait, the managed stores and the BigQuery views",
-      "purpose": "The kit's own make up does not stop at the deploy. Its recipe names what follows, and this runbook has done most of it by hand: the drift check in T7, the cookie secret in F2, the builds in F3, the deploys in F4 to F8 and the roster in the step before this one: Four remain, and they are the kit's targets, run as they are. wait-index blocks until Firestore's composite indexes leave CREATING. managed-stores switches RAG Engine on once for the project, makes a corpus for each tenant whose text may travel (acme and zeta) and pins acme to rag_engine and zeta to vertex_search, so one deployment answers from all three stores; the data stores themselves were declared by Terraform (managed_search=true). bq-views-when-ready creates the usage views the admin console reads, once the table they read exists: the log sink's table appears only after the API has answered a first request, so on a new lane it prints that the views are deferred and you create them after the first answer (step 13). vector-status prints the index's own vector count, 0 until the first document is ingested. These targets read the state Phase 2 wrote, because the bucket and prefix are the kit's. >> indexes READY, then >> managed stores ready: corpora for acme zeta; acme reads rag_engine, zeta vertex_search, globex the kit's rows, then >> bq-views deferred: the log sink's table appears after the API's first answer on a new lane (or the view statements' results, once it has answered), and the index's vector count, 0. Then the documents. Nothing above uploads any, so every store is still empty. First switch on the batch lane: the corpus's 86-, 116- and 236-page Acts would otherwise time out inside the worker's 600-second push window and be parsed again on every redelivery. make batch-job plans and applies the job and records the switch in terraform/lane-switches.mk, so every later plan keeps it. Deploying the worker again gives it the job's name and a 60-page inline ceiling. Then upload the corpus and let the job take the long documents:",
+      "purpose": "The kit's own make up does not stop at the deploy. Its recipe names what follows, and this runbook has done most of it by hand: the drift check in T7, the cookie secret in F2, the builds in F3, the deploys in F4 to F8 and the roster in the step before this one: Four remain, and they are the kit's targets, run as they are. wait-index blocks until Firestore's composite indexes leave CREATING. managed-stores switches RAG Engine on once for the project, makes a corpus for each tenant whose text may travel (acme and zeta) and pins acme to rag_engine and zeta to vertex_search, so one deployment answers from all three stores; the data stores themselves were declared by Terraform (managed_search=true). bq-views-when-ready creates the usage views the admin console reads, once the table they read exists: the log sink's table appears only after the API has answered a first request, so on a new lane it prints that the views are deferred and you create them after the first answer (step 13). vector-status prints the index's own vector count, 0 until the first document is ingested. These targets read the state Phase 2 wrote, because the bucket and prefix are the kit's. >> indexes READY, then >> managed stores ready: corpora for acme zeta; acme reads rag_engine, zeta vertex_search, globex the kit's rows, then >> bq-views deferred: the log sink's table appears after the API's first answer on a new lane (or the view statements' results, once it has answered), and the index's vector count, 0. Then the documents. Nothing above uploads any, so every store is still empty. First switch on the batch lane: the corpus's 86-, 116- and 236-page Acts would otherwise time out inside the worker's 600-second push window and be parsed again on every redelivery. make batch-job plans and applies the job and records the switch in terraform/lane-switches.mk, so every later plan keeps it. Deploying the services again through the kit gives the worker the job's name and a 60-page inline ceiling; make deploy-services deploys every service, not one, so allow about ten minutes. Then upload the corpus: Then the documents. Nothing above uploads any, so every store is still empty. First switch on the batch lane: the corpus's 86-, 116- and 236-page Acts would otherwise time out inside the worker's 600-second push window and be parsed again on every redelivery. make batch-job plans and applies the job and records the switch in terraform/lane-switches.mk, so every later plan keeps it. Deploying the services again through the kit gives the worker the job's name and a 60-page inline ceiling; make deploy-services deploys every service, not one, so allow about ten minutes. Then upload the corpus: The upload returns in seconds and the work happens behind it. A short document is parsed, embedded and written inside its own request, within about ten minutes of the upload. A PDF over the ceiling is not parsed there: the worker queues it and starts the batch job itself, one execution for each document it queues, so there is nothing for you to start. On the author's lane on 11 December 2026 the 86- and 116-page Acts took 12 to 19 minutes each, and the 236-page Act about half an hour. When no execution is still running, read the ledger:",
       "anchor": "s11",
       "anchors": [
         "s11"
       ],
       "section_number": 11,
       "windows": [
-        57,
-        58
+        59,
+        60,
+        61
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
-        1693,
-        1703
+        1712,
+        1722,
+        1730
       ],
       "offline": false,
       "live_verified": false,
@@ -1361,23 +1398,36 @@
           "label": "bash - the four closing targets, from the kit root",
           "expected": "",
           "adaptations": [],
-          "id": "source_57",
+          "id": "source_59",
           "function": "step_01_finish_what_make_up_finishes_the_index_wai",
-          "window": 57,
-          "source_line": 1693,
+          "window": 59,
+          "source_line": 1712,
           "manual_checkpoint": null
         },
         {
           "heading": "Finish what make up finishes: the index wait, the managed stores and the BigQuery views",
           "subheading": "Finish what make up finishes: the index wait, the managed stores and the BigQuery views",
-          "purpose": ">> indexes READY, then >> managed stores ready: corpora for acme zeta; acme reads rag_engine, zeta vertex_search, globex the kit's rows, then >> bq-views deferred: the log sink's table appears after the API's first answer on a new lane (or the view statements' results, once it has answered), and the index's vector count, 0. Then the documents. Nothing above uploads any, so every store is still empty. First switch on the batch lane: the corpus's 86-, 116- and 236-page Acts would otherwise time out inside the worker's 600-second push window and be parsed again on every redelivery. make batch-job plans and applies the job and records the switch in terraform/lane-switches.mk, so every later plan keeps it. Deploying the worker again gives it the job's name and a 60-page inline ceiling. Then upload the corpus and let the job take the long documents:",
+          "purpose": ">> indexes READY, then >> managed stores ready: corpora for acme zeta; acme reads rag_engine, zeta vertex_search, globex the kit's rows, then >> bq-views deferred: the log sink's table appears after the API's first answer on a new lane (or the view statements' results, once it has answered), and the index's vector count, 0. Then the documents. Nothing above uploads any, so every store is still empty. First switch on the batch lane: the corpus's 86-, 116- and 236-page Acts would otherwise time out inside the worker's 600-second push window and be parsed again on every redelivery. make batch-job plans and applies the job and records the switch in terraform/lane-switches.mk, so every later plan keeps it. Deploying the services again through the kit gives the worker the job's name and a 60-page inline ceiling; make deploy-services deploys every service, not one, so allow about ten minutes. Then upload the corpus:",
           "label": "bash - the batch lane, then the corpus, from the kit root",
           "expected": "",
           "adaptations": [],
-          "id": "source_58",
+          "id": "source_60",
           "function": "step_02_finish_what_make_up_finishes_the_index_wai",
-          "window": 58,
-          "source_line": 1703,
+          "window": 60,
+          "source_line": 1722,
+          "manual_checkpoint": null
+        },
+        {
+          "heading": "Finish what make up finishes: the index wait, the managed stores and the BigQuery views",
+          "subheading": "Finish what make up finishes: the index wait, the managed stores and the BigQuery views",
+          "purpose": "Then the documents. Nothing above uploads any, so every store is still empty. First switch on the batch lane: the corpus's 86-, 116- and 236-page Acts would otherwise time out inside the worker's 600-second push window and be parsed again on every redelivery. make batch-job plans and applies the job and records the switch in terraform/lane-switches.mk, so every later plan keeps it. Deploying the services again through the kit gives the worker the job's name and a 60-page inline ceiling; make deploy-services deploys every service, not one, so allow about ten minutes. Then upload the corpus: The upload returns in seconds and the work happens behind it. A short document is parsed, embedded and written inside its own request, within about ten minutes of the upload. A PDF over the ceiling is not parsed there: the worker queues it and starts the batch job itself, one execution for each document it queues, so there is nothing for you to start. On the author's lane on 11 December 2026 the 86- and 116-page Acts took 12 to 19 minutes each, and the 236-page Act about half an hour. When no execution is still running, read the ledger:",
+          "label": "bash - once the batch executions have finished: the ledger and the dead letters",
+          "expected": "",
+          "adaptations": [],
+          "id": "source_61",
+          "function": "step_03_finish_what_make_up_finishes_the_index_wai",
+          "window": 61,
+          "source_line": 1730,
           "manual_checkpoint": null
         }
       ],
@@ -1399,11 +1449,11 @@
       ],
       "section_number": 12,
       "windows": [
-        59
+        62
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
-        1725
+        1750
       ],
       "offline": false,
       "live_verified": false,
@@ -1416,10 +1466,10 @@
           "label": "bash - Verify",
           "expected": "",
           "adaptations": [],
-          "id": "source_59",
+          "id": "source_62",
           "function": "step_01_verify_all_seven_services",
-          "window": 59,
-          "source_line": 1725,
+          "window": 62,
+          "source_line": 1750,
           "manual_checkpoint": null
         }
       ],
@@ -1441,15 +1491,15 @@
       ],
       "section_number": 13,
       "windows": [
-        60,
-        61,
-        62
+        63,
+        64,
+        65
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
-        1753,
-        1763,
-        1769
+        1778,
+        1788,
+        1794
       ],
       "offline": false,
       "live_verified": false,
@@ -1462,10 +1512,10 @@
           "label": "bash - the UI's address",
           "expected": "",
           "adaptations": [],
-          "id": "source_60",
+          "id": "source_63",
           "function": "step_01_open_the_ui_and_ask_a_first_question",
-          "window": 60,
-          "source_line": 1753,
+          "window": 63,
+          "source_line": 1778,
           "manual_checkpoint": null
         },
         {
@@ -1475,10 +1525,10 @@
           "label": "bash - the usage views, after the first answer",
           "expected": "",
           "adaptations": [],
-          "id": "source_61",
+          "id": "source_64",
           "function": "step_02_open_the_ui_and_ask_a_first_question",
-          "window": 61,
-          "source_line": 1763,
+          "window": 64,
+          "source_line": 1788,
           "manual_checkpoint": null
         },
         {
@@ -1488,10 +1538,10 @@
           "label": "bash - the admin dashboard's address",
           "expected": "",
           "adaptations": [],
-          "id": "source_62",
+          "id": "source_65",
           "function": "step_03_open_the_ui_and_ask_a_first_question",
-          "window": 62,
-          "source_line": 1769,
+          "window": 65,
+          "source_line": 1794,
           "manual_checkpoint": null
         }
       ],
@@ -1500,32 +1550,32 @@
   ],
   "read_only_windows": [
     {
-      "window": 48,
+      "window": 50,
       "label": "deploy/mk/ingestion.mk - the roster target",
       "heading": "Tenants: put people and services on the rosters",
       "anchor": "s10",
-      "line": 1589
-    },
-    {
-      "window": 49,
-      "label": "deploy/commands/lane.py - roster_plan, what the roster writes",
-      "heading": "Tenants: put people and services on the rosters",
-      "anchor": "s10",
-      "line": 1593
+      "line": 1608
     },
     {
       "window": 51,
+      "label": "deploy/commands/lane.py - roster_plan, what the roster writes",
+      "heading": "Tenants: put people and services on the rosters",
+      "anchor": "s10",
+      "line": 1612
+    },
+    {
+      "window": 53,
       "label": "expected - the dry run, abbreviated",
       "heading": "Tenants: put people and services on the rosters",
       "anchor": "s10",
-      "line": 1620
+      "line": 1639
     },
     {
-      "window": 56,
+      "window": 58,
       "label": "deploy/Makefile - what make up runs after the apply",
       "heading": "Finish what make up finishes: the index wait, the managed stores and the BigQuery views",
       "anchor": "s11",
-      "line": 1686
+      "line": 1705
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

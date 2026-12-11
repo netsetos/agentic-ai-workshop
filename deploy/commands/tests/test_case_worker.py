@@ -1022,13 +1022,17 @@ class TheTerraform(unittest.TestCase):
 
     def test_every_role_calls_the_model_the_lane_names(self):
         # One setting for the Desk agent and every Case Room role: DESK_AGENT_MODEL in the worker, CASEWORK_MODEL on
-        # make plan, gemini-3.6-flash unless named (a project that answers it with a 404 names gemini-3.1-flash-lite).
+        # make plan, the lane's model unless named (LANE_MODEL in mk/lane.mk: gemini-3.6-flash, or gemini-3.1-flash-lite
+        # on a project that answers it with a 404).
         self.assertRegex(read("terraform", "variables.tf"),
                          r'variable "casework_model" \{\n  type += string\n  default += "gemini-3\.6-flash"\n')
         self.assertRegex(self.block("google_cloud_run_v2_service", "casework"),
                          r'name  = "DESK_AGENT_MODEL"\n +value = var\.casework_model\n')
         mk = read("mk", "casework.mk")
         self.assertIn("\nCASEWORK_MODEL ?= gemini-3.6-flash\n", mk)
+        lane = read("mk", "lane.mk")
+        self.assertIn("\nLANE_MODEL ?= gemini-3.6-flash\n", lane)
+        self.assertIn("\nifeq ($(origin CASEWORK_MODEL),file)\nCASEWORK_MODEL = $(LANE_MODEL)\nendif\n", lane)
         self.assertIn(" -var casework_model=$(CASEWORK_MODEL)\n", mk)
         from shared import prices
         paths = [str(KIT / "services" / "casework"), str(KIT / "commands"), str(KIT / "services" / "chat"), str(KIT)]

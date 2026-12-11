@@ -54,28 +54,28 @@
     {
       "lesson": "0.3",
       "title": "Understand the project, identities and resource map, and deploy the lane",
-      "source_sha": "912851ea9705e296afcaf3d006a98a97d22d184c",
+      "source_sha": "219c46262f763fc252b4b74bf90270b08b3c8157",
       "source_kind": "main_html",
-      "demos": 6
+      "demos": 7
     },
     {
       "lesson": "0.4",
       "title": "Prove the lane, break it once, and switch it off",
-      "source_sha": "4c538871a74d3081c7030e30dd015ccf0b68b84c",
+      "source_sha": "cb452cf18c020a72f14e17dd9f2232dd48113d10",
       "source_kind": "main_html",
       "demos": 14
     },
     {
       "lesson": "0.5",
       "title": "Set up the cloud lane end to end: clone in Cloud Shell, create the infrastructure with Terraform, deploy every service and the UI",
-      "source_sha": "502a038eeedd62290b00684f796af3b559acafbd",
+      "source_sha": "4f96becea77c01a53caf521c55a37f5e89226b0f",
       "source_kind": "main_html",
       "demos": 12
     },
     {
       "lesson": "0.6",
       "title": "Switch on the Desk and the Case Room: case queues, roles, three people and the casework worker",
-      "source_sha": "41dae011e871462fa31671ebb562c1bdd5111601",
+      "source_sha": "46932827f756c670d344af9c5e37fc491d65a24b",
       "source_kind": "main_html",
       "demos": 9
     },
@@ -558,7 +558,7 @@
     {
       "lesson": "10.6",
       "title": "Trace the implemented A2A peer and its permissions",
-      "source_sha": "198a39c4324f3bc579cba2d462e705ee3292516e",
+      "source_sha": "d3809938dc8e3e1506b1bbe33c6b8d2a32d1b7ec",
       "source_kind": "main_html",
       "demos": 7
     },
@@ -649,7 +649,7 @@
     {
       "lesson": "11.7",
       "title": "Reproduce the agent failures production shows and no eval row does",
-      "source_sha": "462fd813c45477853424026726aa336e92c111ac",
+      "source_sha": "4c928c041a138563c6001a287b79ca9d88fc1997",
       "source_kind": "main_html",
       "demos": 10
     },

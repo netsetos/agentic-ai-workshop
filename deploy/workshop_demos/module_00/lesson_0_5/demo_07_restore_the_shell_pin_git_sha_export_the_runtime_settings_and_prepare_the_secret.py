@@ -1,6 +1,6 @@
 """Lesson 0.5: Restore the shell, pin GIT_SHA, export the runtime settings and prepare the secrets
 
-Settings back, Python checked, and the commit every image is built from. Run this first in every new terminal. It restores the settings saved in Phases 1 and 2, activates Python 3.12, loads the repository helpers from commands/session-restart.sh and checks Terraform and the Python dependencies. It changes nothing in the cloud. Ends with PASS: shell restored. A Python STOP means rerun S7; a sign-in error means gcloud auth login, and for Terraform also T2. Now pin GIT_SHA: the exact commit every image is built from and every service is deployed with. The first time, it records the commit you have checked out. After that, it checks the checkout still matches. Its form is the short hash, the one the kit's own make build tags images with (GIT_SHA ?= git rev-parse --short HEAD in the Makefile), so a later make deploy-services or make promote finds these images. Never set GIT_SHA by hand to a value that was not built. If you see the “not the checked-out commit” STOP, choose one of the two options it prints; do not mix images from different commits. Check Python syntax in the build inputs: The runtime settings every deploy reads, from Terraform's outputs. Run only after the full reviewed Terraform plan has been applied. A missing or empty output is a stop condition. This block must run in your main shell (not a subshell) because it exports variables for every later step. Rerun it after any restart. The UI's cookie secret and the chat checkpoint DSN. Terraform creates cookie-secret as an empty holder. The UI and admin services mount :latest, so it needs one enabled version. A permission error must be fixed; it is not evidence that no version exists.
+Settings back, Python checked, and the commit every image is built from. Run this first in every new terminal. It restores the settings saved in Phases 1 and 2, activates Python 3.12, loads the repository helpers from commands/session-restart.sh and checks Terraform and the Python dependencies. It changes nothing in the cloud. Ends with PASS: shell restored. A Python STOP means rerun S7; a sign-in error means gcloud auth login, and for Terraform also T2. Now pin GIT_SHA: the exact commit every image is built from and every service is deployed with. The first time, it records the commit you have checked out. After that, it checks the checkout still matches. Its form is the short hash, the one the kit's own make build tags images with (GIT_SHA ?= git rev-parse --short HEAD in the Makefile), so a later make deploy-services or make promote finds these images. Never set GIT_SHA by hand to a value that was not built. If you see the “not the checked-out commit” STOP, choose one of the two options it prints; do not mix images from different commits. Check Python syntax in the build inputs: The runtime settings every deploy reads, from Terraform's outputs. Run only after the full reviewed Terraform plan has been applied. A missing or empty output is a stop condition. This block must run in your main shell (not a subshell) because it exports variables for every later step. Rerun it after any restart. Every service that calls Gemini calls one model, LANE_MODEL: gemini-3.6-flash unless you name another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered gemini-3.6-flash with a 404, while gemini-3.1-flash-lite answered on both. A lane deployed on a model its project cannot call builds without an error and then fails every question. The kit's preflight asks the model once, for a few tokens, and its last check is the one that matters here: Every service that calls Gemini calls one model, LANE_MODEL: gemini-3.6-flash unless you name another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered gemini-3.6-flash with a 404, while gemini-3.1-flash-lite answered on both. A lane deployed on a model its project cannot call builds without an error and then fails every question. The kit's preflight asks the model once, for a few tokens, and its last check is the one that matters here: ok model gemini-3.6-flash answers on this project, then preflight clean. If the line reads MISS model gemini-3.6-flash is not open to this project (404), run the next block; otherwise skip it. The UI's cookie secret and the chat checkpoint DSN. Terraform creates cookie-secret as an empty holder. The UI and admin services mount :latest, so it needs one enabled version. A permission error must be fixed; it is not evidence that no version exists.
 
 Run order inside this file:
 1. Restore the shell and pin GIT_SHA (source window 28)
@@ -8,7 +8,9 @@ Run order inside this file:
 3. Restore the shell and pin GIT_SHA (source window 30)
 4. F1. Export runtime settings from Terraform state (source window 31)
 5. F1. Export runtime settings from Terraform state (source window 32)
-6. F2. Prepare cookie-secret and the checkpoint DSN (source window 33)
+6. The model this project can call (source window 33)
+7. The model this project can call (source window 34)
+8. F2. Prepare cookie-secret and the checkpoint DSN (source window 35)
 
 Prerequisites: demo_06_run_terraform_init_one_saved_plan_the_apply_the_vector_index.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -175,7 +177,8 @@ COMMANDS_04 = """rag_export_full_runtime_settings() {
   export RAG_LOCATION='us-central1'
   export SEARCH_LOCATION='global'
   export AUDIT_BUCKET="$PROJECT-audit"
-  export GENERATOR_MODEL='gemini-3.6-flash'
+  export LANE_MODEL="${LANE_MODEL:-gemini-3.6-flash}"     # the one model every service calls; the block after F1 checks it
+  export GENERATOR_MODEL="$LANE_MODEL"
   export RAG_MODEL_BASE="$GENERATOR_MODEL"
   export MODEL_BACKEND='vertex'
   export ROUTING='off'
@@ -248,8 +251,54 @@ def step_05_f1_export_runtime_settings_from_terraform(session):
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_05)
 
-# Original CLI workflow for step_06_f2_prepare_cookie_secret_and_the_checkpoin.
-COMMANDS_06 = """(
+# Original CLI workflow for step_06_the_model_this_project_can_call.
+COMMANDS_06 = """cd "${DEMO_ROOT:?Restore ~/rag-env.sh}" &&
+make preflight PROJECT="$PROJECT" TFSTATE_BUCKET="$TFSTATE_BUCKET" REGION="$REGION" LANE_MODEL="$LANE_MODEL" | tail -n 4
+
+"""
+
+def step_06_the_model_this_project_can_call(session):
+    """Run The model this project can call at this checkpoint.
+
+    Every service that calls Gemini calls one model, LANE_MODEL: gemini-3.6-flash unless you name another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered gemini-3.6-flash with a 404, while gemini-3.1-flash-lite answered on both. A lane deployed on a model its project cannot call builds without an error and then fails every question. The kit's preflight asks the model once, for a few tokens, and its last check is the one that matters here:
+
+    Args: session is the active lesson run, with validated settings and saved prerequisites.
+    Operations: bash - F1 the lane's model, from the kit root.
+    Returns: None; observations are printed or saved by the lesson code.
+    Failures propagate to the session; inspect its failed attempt before continuing.
+
+    Example: Run this file after its README prerequisites, or set a breakpoint in this function.
+    Observe the printed/saved evidence for this heading; a zero exit alone is not proof.
+    """
+    # Preserve the kit CLI's arguments, conditions and observation order.
+    session.shell(COMMANDS_06)
+
+# Original CLI workflow for step_07_the_model_this_project_can_call.
+COMMANDS_07 = """export LANE_MODEL=gemini-3.1-flash-lite
+rag_export_full_runtime_settings &&
+source "$HOME/rag-save-env.sh" &&
+make preflight PROJECT="$PROJECT" TFSTATE_BUCKET="$TFSTATE_BUCKET" REGION="$REGION" LANE_MODEL="$LANE_MODEL" | tail -n 4
+
+"""
+
+def step_07_the_model_this_project_can_call(session):
+    """Run The model this project can call at this checkpoint.
+
+    Every service that calls Gemini calls one model, LANE_MODEL: gemini-3.6-flash unless you name another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered gemini-3.6-flash with a 404, while gemini-3.1-flash-lite answered on both. A lane deployed on a model its project cannot call builds without an error and then fails every question. The kit's preflight asks the model once, for a few tokens, and its last check is the one that matters here: ok model gemini-3.6-flash answers on this project, then preflight clean. If the line reads MISS model gemini-3.6-flash is not open to this project (404), run the next block; otherwise skip it.
+
+    Args: session is the active lesson run, with validated settings and saved prerequisites.
+    Operations: bash - F1 only after that MISS: name the model, export again, save.
+    Returns: None; observations are printed or saved by the lesson code.
+    Failures propagate to the session; inspect its failed attempt before continuing.
+
+    Example: Run this file after its README prerequisites, or set a breakpoint in this function.
+    Observe the printed/saved evidence for this heading; a zero exit alone is not proof.
+    """
+    # Preserve the kit CLI's arguments, conditions and observation order.
+    session.shell(COMMANDS_07)
+
+# Original CLI workflow for step_08_f2_prepare_cookie_secret_and_the_checkpoin.
+COMMANDS_08 = """(
 set -euo pipefail
 : "${PROJECT:?Run F1 first}"
 gcloud secrets describe cookie-secret --project="$PROJECT" --format='value(name)'
@@ -273,7 +322,7 @@ echo 'PASS: cookie-secret and checkpoint DSN ready.'
 
 """
 
-def step_06_f2_prepare_cookie_secret_and_the_checkpoin(session):
+def step_08_f2_prepare_cookie_secret_and_the_checkpoin(session):
     """Run F2. Prepare cookie-secret and the checkpoint DSN at this checkpoint.
 
     The UI's cookie secret and the chat checkpoint DSN. Terraform creates cookie-secret as an empty holder. The UI and admin services mount :latest, so it needs one enabled version. A permission error must be fixed; it is not evidence that no version exists.
@@ -287,7 +336,7 @@ def step_06_f2_prepare_cookie_secret_and_the_checkpoin(session):
     Observe the printed/saved evidence for this heading; a zero exit alone is not proof.
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
-    session.shell(COMMANDS_06)
+    session.shell(COMMANDS_08)
 
 def demonstrate(session):
     """Run this section in source order, saving each function's outcome.
@@ -301,7 +350,9 @@ def demonstrate(session):
         ('source_30', step_03_restore_the_shell_and_pin_git_sha),
         ('source_31', step_04_f1_export_runtime_settings_from_terraform),
         ('source_32', step_05_f1_export_runtime_settings_from_terraform),
-        ('source_33', step_06_f2_prepare_cookie_secret_and_the_checkpoin),
+        ('source_33', step_06_the_model_this_project_can_call),
+        ('source_34', step_07_the_model_this_project_can_call),
+        ('source_35', step_08_f2_prepare_cookie_secret_and_the_checkpoin),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

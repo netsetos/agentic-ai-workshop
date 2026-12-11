@@ -126,7 +126,8 @@ rag_export_full_runtime_settings() {
   export RAG_LOCATION='us-central1'
   export SEARCH_LOCATION='global'
   export AUDIT_BUCKET="$PROJECT-audit"
-  export GENERATOR_MODEL='gemini-3.6-flash'
+  export LANE_MODEL="${LANE_MODEL:-%%LANE_MODEL%%}"     # the one model every service calls; the block after F1 checks it
+  export GENERATOR_MODEL="$LANE_MODEL"
   export RAG_MODEL_BASE="$GENERATOR_MODEL"
   export MODEL_BACKEND='vertex'
   export ROUTING='off'
@@ -171,6 +172,26 @@ printf 'API: %s\nVector endpoint: %s\nVector index: %s\nCloud SQL: %s\nBigQuery 
 <p><code>RETRIEVAL_CURRENT_ONLY=on</code> deliberately differs from the upstream Makefile default; an older corpus needs a backfill review first. Keep graph retrieval off for the first vector proof.</p>
 
 <div class="fixnote"><span class="fixnote-t">Fixed in this runbook</span> <code>ADMIN_EMAILS</code> and <code>ADMIN_DOMAINS</code> keep a list you already set instead of being overwritten with only your operator address. The guard also checks <code>IMAGE_REPO</code> and <code>RESIDENCY</code> and prints the image tag. Every Terraform output F1 reads exists in the current repository.</div>
+
+<h4>The model this project can call</h4>
+<p>Every service that calls Gemini calls one model, <code>LANE_MODEL</code>: <code>%%LANE_MODEL%%</code> unless you name another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered <code>%%LANE_MODEL%%</code> with a 404, while <code>%%LANE_FALLBACK%%</code> answered on both. A lane deployed on a model its project cannot call builds without an error and then fails every question. The kit's preflight asks the model once, for a few tokens, and its last check is the one that matters here:</p>
+
+<!--BASH bash - F1 the lane's model, from the kit root-->
+cd "${DEMO_ROOT:?Restore ~/rag-env.sh}" &&
+make preflight PROJECT="$PROJECT" TFSTATE_BUCKET="$TFSTATE_BUCKET" REGION="$REGION" LANE_MODEL="$LANE_MODEL" | tail -n 4
+<!--/BASH-->
+
+<div class="box box-teal"><div class="box-title">Checkpoint</div>
+<p><code>ok    model %%LANE_MODEL%% answers on this project</code>, then <code>preflight clean</code>. If the line reads <code>MISS  model %%LANE_MODEL%% is not open to this project (404)</code>, run the next block; otherwise skip it.</p></div>
+
+<!--BASH bash - F1 only after that MISS: name the model, export again, save-->
+export LANE_MODEL=%%LANE_FALLBACK%%
+rag_export_full_runtime_settings &&
+source "$HOME/rag-save-env.sh" &&
+make preflight PROJECT="$PROJECT" TFSTATE_BUCKET="$TFSTATE_BUCKET" REGION="$REGION" LANE_MODEL="$LANE_MODEL" | tail -n 4
+<!--/BASH-->
+
+<p>F1 ran again, so <code>GENERATOR_MODEL</code> and <code>RAG_MODEL_BASE</code> carry the name, and every deploy below passes <code>LANE_MODEL</code> to its service. <code>~/rag-env.sh</code> keeps it for new terminals. The kit prices <code>%%LANE_FALLBACK%%</code> at USD %%LITE_IN%% in and %%LITE_OUT%% out per million tokens, against %%FLASH_IN%% and %%FLASH_OUT%% for <code>%%LANE_MODEL%%</code> (<code>shared/prices.py</code>). The rupee figures on later pages are computed for <code>%%LANE_MODEL%%</code>, so they read high against a lane on <code>%%LANE_FALLBACK%%</code>.</p>
 
 <h3 id="F2">F2. Prepare cookie-secret and the checkpoint DSN</h3>
 <p>The UI's cookie secret and the chat checkpoint DSN.</p>
@@ -347,7 +368,7 @@ gcloud run deploy documind-ingest --project="$PROJECT" \
   --min-instances=0 --max-instances=30 \
   --execution-environment=gen2 \
   --service-account="documind-ingest-sa@$PROJECT.iam.gserviceaccount.com" \
-  --set-env-vars="^|^GOOGLE_CLOUD_PROJECT=$PROJECT|RESIDENCY=$RESIDENCY|DOCAI_PROCESSOR_ID=$DOCAI_PROCESSOR_ID|AUDIT_BUCKET=$PROJECT-audit|VECTOR_INDEX_NAME=$VECTOR_INDEX_NAME|BQ_CHUNK_TABLE=$BQ_CHUNK_TABLE|RETENTION_DAYS=${RETENTION_DAYS-30}|EMBEDDING_MODEL=${EMBEDDING_MODEL-text-embedding-005}|EMBEDDING_VERSION=${EMBEDDING_VERSION-1}|REGION=$REGION|BATCH_JOB=${BATCH_JOB_NAME-}|MANAGED_MIRROR=${MANAGED_MIRROR-off}|RAG_LOCATION=${RAG_LOCATION-us-central1}"
+  --set-env-vars="^|^GOOGLE_CLOUD_PROJECT=$PROJECT|RESIDENCY=$RESIDENCY|DOCAI_PROCESSOR_ID=$DOCAI_PROCESSOR_ID|AUDIT_BUCKET=$PROJECT-audit|VECTOR_INDEX_NAME=$VECTOR_INDEX_NAME|BQ_CHUNK_TABLE=$BQ_CHUNK_TABLE|RETENTION_DAYS=${RETENTION_DAYS-30}|EMBEDDING_MODEL=${EMBEDDING_MODEL-text-embedding-005}|EMBEDDING_VERSION=${EMBEDDING_VERSION-1}|REGION=$REGION|BATCH_JOB=${BATCH_JOB_NAME-}|GEN_MODEL=$LANE_MODEL|MANAGED_MIRROR=${MANAGED_MIRROR-off}|RAG_LOCATION=${RAG_LOCATION-us-central1}"
 
 # Pub/Sub calls the worker as the ingest service account.
 gcloud run services add-iam-policy-binding documind-ingest \
@@ -492,7 +513,7 @@ gcloud run deploy documind-chat --project="$PROJECT" \
   --service-account="documind-chat-sa@$PROJECT.iam.gserviceaccount.com" \
   --add-cloudsql-instances="$CHECKPOINT_INSTANCE" \
   --set-secrets='CHECKPOINT_DSN=documind-checkpoint-dsn:latest' \
-  --set-env-vars="^|^GOOGLE_CLOUD_PROJECT=$PROJECT|DOCUMIND_PROFILE=gcp|RAG_API_URL=$API_URL|SELF_URL=$CHAT_URL|RAG_TIMEOUT_S=90|DOCUMIND_BRAIN=langchain|GOOGLE_GENAI_USE_VERTEXAI=1|GOOGLE_CLOUD_LOCATION=global|AUDIT_BUCKET=$AUDIT_BUCKET|IAP_AUDIENCE=/projects/$PROJECT_NUMBER/locations/$REGION/services/documind-chat,/projects/$PROJECT_NUMBER/locations/$REGION/services/documind-ui"
+  --set-env-vars="^|^GOOGLE_CLOUD_PROJECT=$PROJECT|DOCUMIND_PROFILE=gcp|RAG_API_URL=$API_URL|SELF_URL=$CHAT_URL|RAG_TIMEOUT_S=90|DOCUMIND_BRAIN=langchain|GOOGLE_GENAI_USE_VERTEXAI=1|GOOGLE_CLOUD_LOCATION=global|AUDIT_BUCKET=$AUDIT_BUCKET|IAP_AUDIENCE=/projects/$PROJECT_NUMBER/locations/$REGION/services/documind-chat,/projects/$PROJECT_NUMBER/locations/$REGION/services/documind-ui|CHAT_MODEL=$LANE_MODEL|DESK_AGENT_MODEL=$LANE_MODEL"
 
 # Who may call it: the UI's account and the eval gate's outsider, then the Desk's five eval accounts and the Google
 # Chat bridge's, each bound only once Terraform has created it (desk.tf; the bridge's only with gchat_door=true).
@@ -535,7 +556,7 @@ gcloud run deploy documind-ui --project="$PROJECT" \
   --min-instances="${MIN_INSTANCES:-0}" --max-instances=10 \
   --cpu-boost --session-affinity --execution-environment=gen2 \
   --service-account="documind-ui-sa@$PROJECT.iam.gserviceaccount.com" \
-  --set-env-vars="^|^AUTH_MODE=iap|RAG_API_URL=$API_URL|CHAT_URL=$CHAT_URL|ADMIN_URL=$ADMIN_URL|SPEECH_REGION=asia-south1|GOOGLE_CLOUD_PROJECT=$PROJECT|GOOGLE_CLOUD_LOCATION=$REGION|UPLOAD_BUCKET=$PROJECT-uploads|LAYOUT_PROCESSOR=projects/$PROJECT/locations/$DOCAI_LOCATION/processors/$DOCAI_PROCESSOR_ID|TTS_CACHE_BUCKET=$PROJECT-tts-cache|VECTOR_INDEX_ENDPOINT=$VECTOR_INDEX_ENDPOINT|DEPLOYED_INDEX_ID=$VECTOR_DEPLOYED_INDEX_ID|CHUNKS_COLLECTION=chunks|AUDIT_COLLECTION=audit_events|OBSERVABILITY_DATASET=documind_observability|RAG_MODEL=gemini-3.6-flash|ADMIN_EMAILS=$ADMIN_EMAILS|ADMIN_DOMAINS=${ADMIN_DOMAINS:-}|IAP_AUDIENCE=/projects/$PROJECT_NUMBER/locations/$REGION/services/documind-ui" \
+  --set-env-vars="^|^AUTH_MODE=iap|RAG_API_URL=$API_URL|CHAT_URL=$CHAT_URL|ADMIN_URL=$ADMIN_URL|SPEECH_REGION=asia-south1|GOOGLE_CLOUD_PROJECT=$PROJECT|GOOGLE_CLOUD_LOCATION=$REGION|UPLOAD_BUCKET=$PROJECT-uploads|LAYOUT_PROCESSOR=projects/$PROJECT/locations/$DOCAI_LOCATION/processors/$DOCAI_PROCESSOR_ID|TTS_CACHE_BUCKET=$PROJECT-tts-cache|VECTOR_INDEX_ENDPOINT=$VECTOR_INDEX_ENDPOINT|DEPLOYED_INDEX_ID=$VECTOR_DEPLOYED_INDEX_ID|CHUNKS_COLLECTION=chunks|AUDIT_COLLECTION=audit_events|OBSERVABILITY_DATASET=documind_observability|RAG_MODEL=$LANE_MODEL|ADMIN_EMAILS=$ADMIN_EMAILS|ADMIN_DOMAINS=${ADMIN_DOMAINS:-}|IAP_AUDIENCE=/projects/$PROJECT_NUMBER/locations/$REGION/services/documind-ui" \
   --set-secrets='COOKIE_SECRET=cookie-secret:latest' \
   --vpc-connector="projects/$PROJECT/locations/$REGION/connectors/documind-vpc" \
   --vpc-egress=private-ranges-only
@@ -602,7 +623,7 @@ gcloud run deploy documind-agent --project="$PROJECT" \
   --min-instances="${MIN_INSTANCES:-0}" --max-instances=5 --cpu-boost \
   --execution-environment=gen2 \
   --service-account="documind-agent-sa@$PROJECT.iam.gserviceaccount.com" \
-  --set-env-vars="^|^GOOGLE_CLOUD_PROJECT=$PROJECT|GOOGLE_GENAI_USE_VERTEXAI=1|GOOGLE_CLOUD_LOCATION=global|MCP_URL=$MCP_URL|SELF_URL=$AGENT_URL|AGENT_MODEL=gemini-3.6-flash|PEER_CHAIN=off|ADK_MAX_LLM_CALLS=12"
+  --set-env-vars="^|^GOOGLE_CLOUD_PROJECT=$PROJECT|GOOGLE_GENAI_USE_VERTEXAI=1|GOOGLE_CLOUD_LOCATION=global|MCP_URL=$MCP_URL|SELF_URL=$AGENT_URL|AGENT_MODEL=$LANE_MODEL|PEER_CHAIN=off|ADK_MAX_LLM_CALLS=12"
 
 for who in documind-ui-sa documind-chat-sa; do
   gcloud run services add-iam-policy-binding documind-agent --project="$PROJECT" --region="$REGION" \
@@ -730,20 +751,27 @@ make wait-index managed-stores bq-views-when-ready vector-status \
 <div class="box box-teal"><div class="box-title">Checkpoint</div>
 <p><code>&gt;&gt; indexes READY</code>, then <code>&gt;&gt; managed stores ready: corpora for acme zeta; acme reads rag_engine, zeta vertex_search, globex the kit's rows</code>, then <code>&gt;&gt; bq-views deferred: the log sink's table appears after the API's first answer</code> on a new lane (or the view statements' results, once it has answered), and the index's vector count, 0.</p></div>
 
-<p>Then the documents. Nothing above uploads any, so every store is still empty. First switch on the batch lane: the corpus's 86-, 116- and 236-page Acts would otherwise time out inside the worker's 600-second push window and be parsed again on every redelivery. <code>make batch-job</code> plans and applies the job and records the switch in <code>terraform/lane-switches.mk</code>, so every later plan keeps it. Deploying the worker again gives it the job's name and a 60-page inline ceiling. Then upload the corpus and let the job take the long documents:</p>
+<p>Then the documents. Nothing above uploads any, so every store is still empty. First switch on the batch lane: the corpus's 86-, 116- and 236-page Acts would otherwise time out inside the worker's 600-second push window and be parsed again on every redelivery. <code>make batch-job</code> plans and applies the job and records the switch in <code>terraform/lane-switches.mk</code>, so every later plan keeps it. Deploying the services again through the kit gives the worker the job's name and a 60-page inline ceiling; <code>make deploy-services</code> deploys every service, not one, so allow about ten minutes. Then upload the corpus:</p>
 
 <!--BASH bash - the batch lane, then the corpus, from the kit root-->
 cd "${DEMO_ROOT:?Restore ~/rag-env.sh}" &&
-make batch-job PROJECT="${PROJECT:?Restore ~/rag-env.sh}" REGION="${REGION:?Restore ~/rag-env.sh}" &&
-make deploy-services SERVICES=ingest PROJECT="$PROJECT" REGION="$REGION" &&
-make ingest-corpus PROJECT="$PROJECT" &&
-make batch PROJECT="$PROJECT" REGION="$REGION" &&
-make wait-vectors PROJECT="$PROJECT" REGION="$REGION" &&
-make sources PROJECT="$PROJECT" TENANT=acme
+make batch-job PROJECT="${PROJECT:?Restore ~/rag-env.sh}" REGION="${REGION:?Restore ~/rag-env.sh}" ADMIN_EMAILS="${ADMIN_EMAILS:?Restore ~/rag-env.sh}" &&
+make deploy-services PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS" &&
+make ingest-corpus PROJECT="$PROJECT"
+<!--/BASH-->
+
+<p>The upload returns in seconds and the work happens behind it. A short document is parsed, embedded and written inside its own request, within about ten minutes of the upload. A PDF over the ceiling is not parsed there: the worker queues it and starts the batch job itself, one execution for each document it queues, so there is nothing for you to start. On the author's lane on 11 December 2026 the 86- and 116-page Acts took 12 to 19 minutes each, and the 236-page Act about half an hour. When no execution is still running, read the ledger:</p>
+
+<!--BASH bash - once the batch executions have finished: the ledger and the dead letters-->
+cd "${DEMO_ROOT:?Restore ~/rag-env.sh}" &&
+gcloud run jobs executions list --job=documind-ingest-batch --region="$REGION" --project="$PROJECT" \
+  --format='table(name,status.completionTime.date("%H:%M"),status.succeededCount,status.failedCount,status.runningCount)' &&
+make sources PROJECT="$PROJECT" TENANT_ONLY=acme &&
+make dlq PROJECT="$PROJECT"
 <!--/BASH-->
 
 <div class="box box-teal"><div class="box-title">Checkpoint</div>
-<p><code>make sources</code> lists every acme document as current, each with a chunk count, and none still <code>queued</code>. If one is queued, the job has not reached it: run <code>make batch</code> again. Lesson 1.5 explains both lanes.</p></div>
+<p><code>make sources</code> lists all %%N_ACME_FILES%% of acme's files as <code>indexed</code>, each with a chunk count, and <code>make dlq</code> lists nothing. An execution with a number under <code>FAILED</code> met an error after it parsed its document, and the batch lane does not take a failed document again by itself; a file <code>make dlq</code> lists was refused by the worker on every delivery. For both, put the cause right and run <code>make ingest-corpus</code> again: the worker skips what it has already indexed and gives the rest a new delivery. Lesson 1.5 explains both lanes.</p></div>
 
 <div class="box box-amber"><div class="box-title">The corpora bill until deleted</div>
 <p>RAG Engine corpora are not Terraform's to destroy: <code>make down</code> runs <code>managed-stores-down</code> before its destroy, and so must you if you take the lane apart by hand.</p></div>
@@ -826,7 +854,7 @@ gcloud run services describe documind-admin --region="${REGION:?Restore ~/rag-en
 <tr><td>10</td><td data-label="Claim">The UI lets you in and keeps strangers out</td><td data-label="The check">Your browser; a private window as another account</td><td data-label="Pass looks like">A cited answer; the stranger refused by Google</td></tr>
 <tr><td>11</td><td data-label="Claim">The CI trust names your fork</td><td data-label="The check"><code>grep github_repository ~/deploy_module_rag/terraform/runbook-project.auto.tfvars.json</code></td><td data-label="Pass looks like">Your fork and its numeric id, never <code>netsetos/agents_workshop_learner</code></td></tr>
 <tr><td>12</td><td data-label="Claim">You may call the lane as the UI's account</td><td data-label="The check"><code>make operators</code> in the tenants step</td><td data-label="Pass looks like">two <code>may mint tokens as</code> lines per address</td></tr>
-<tr><td>13</td><td data-label="Claim">The corpus is indexed, the long Acts through the batch lane</td><td data-label="The check"><code>make sources TENANT=acme</code> after <code>make batch</code></td><td data-label="Pass looks like">every acme document current; none <code>queued</code></td></tr>
+<tr><td>13</td><td data-label="Claim">The corpus is indexed, the long Acts through the batch lane</td><td data-label="The check"><code>make sources TENANT_ONLY=acme</code> once no batch execution is running</td><td data-label="Pass looks like">all %%N_ACME_FILES%% acme files <code>indexed</code>; <code>make dlq</code> lists none</td></tr>
 <tr><td>14</td><td data-label="Claim">The admin dashboard admits you, with usage</td><td data-label="The check">its address from step 13, after <code>make bq-views</code></td><td data-label="Pass looks like">the tabs, and Usage counting your first questions</td></tr>
 </tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
 

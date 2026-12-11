@@ -423,7 +423,7 @@ make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$ME"            <span class="cm
 
 
 <h4>The second payroll person and the leaver</h4>
-<p>A case needs a leaver who raises it, a payroll person who starts the Case Room and is not the leaver, and a second payroll person who signs. You are the first payroll person. For the other two, use two more Google accounts you control; free Gmail accounts are fine. Each needs three things: IAP's permission to open the UI, a place on acme's roster, and roles. Neither goes into <code>ADMIN_EMAILS</code>, which would also make them administrators and admit them to the admin dashboard.</p>
+<p>A case needs a leaver who raises it, a payroll person who starts the Case Room and is not the leaver, and a second payroll person who signs. You are the first payroll person. For the other two, use two more Google accounts you control. Which accounts can sign in depends on where your project lives (lesson 0.3, step 3). On a project inside an organization the UI's sign-in admits that organization's accounts only, so both must belong to it. On a project with no organization any Google account works once it is a test user on your consent screen, and free Gmail accounts are fine. Each needs three things: IAP's permission to open the UI, a place on acme's roster, and roles. Neither goes into <code>ADMIN_EMAILS</code>, which would also make them administrators and admit them to the admin dashboard.</p>
 
 <div class="cw"><div class="ch-bar"><span>bash - run in the operator shell, with your two other addresses</span><button class="cp" type="button">copy</button></div><pre tabindex="0">SECOND="second.payroll@example.com"   <span class="cm"># replace: a second Google account of yours, the payroll person who signs</span>
 LEAVER="the.leaver@example.com"       <span class="cm"># replace: a third, the employee who leaves</span>
@@ -448,12 +448,12 @@ make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$LEAVER" ROLES=employee</pre></
 <div class="step" id="s5"><div class="step-n">5</div><div><span class="kicker">Level 3 &middot; The plan</span><h3>The Case Room's worker: CASEWORK=true, planned and brought up</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_6/demo_05_the_case_room_s_worker_casework_true_planned_and_brought_up.py" target="_blank" rel="noopener"><code>demo_05_the_case_room_s_worker_casework_true_planned_and_brought_up.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>Its image first, then a plan with the switch on, the apply, and the memory that keeps the switch on.</p></div></div>
 
-<p>The worker is declared only when a plan asks for it. Its image is built first, because the apply creates the Cloud Run service from it, and every agent in it calls one model, <code>CASEWORK_MODEL</code> (<code>gemini-3.6-flash</code> unless you give another):</p>
+<p>The worker is declared only when a plan asks for it. Its image is built first, because the apply creates the Cloud Run service from it, and every agent in it calls one model: the lane's, which is <code>gemini-3.6-flash</code> or the <code>LANE_MODEL</code> lesson 0.3 had you name, unless you give <code>CASEWORK_MODEL</code> another:</p>
 <div class="cw"><div class="ch-bar"><span>deploy/mk/casework.mk - the worker is off unless asked for, and what it runs</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm"># The casework worker on the lane (terraform/casework.tf: its accounts, its topic and push subscription, its Cloud Run</span>
 <span class="cm"># service) is off unless asked for: CASEWORK=true on make plan and make up, with CASEWORK_IMAGE built first by</span>
 <span class="cm"># make build SERVICES=casework, as DESK_JOB&#x27;s chat image is; then CASEWORK=true on every later plan. CASEWORK_MODEL is</span>
-<span class="cm"># the model every role calls (the worker&#x27;s DESK_AGENT_MODEL): gemini-3.1-flash-lite on a project that answers</span>
-<span class="cm"># gemini-3.6-flash with a 404.</span>
+<span class="cm"># the model every role calls (the worker&#x27;s DESK_AGENT_MODEL): unless given, mk/lane.mk makes it the lane&#x27;s model</span>
+<span class="cm"># (LANE_MODEL), and one given apart from the lane&#x27;s is kept with the switch (commands/infrastructure.py).</span>
 CASEWORK ?= false
 CASEWORK_IMAGE ?= $(IMAGE_REPO)/casework:$(GIT_SHA)
 CASEWORK_MODEL ?= gemini-<span class="nu">3.6</span>-flash
@@ -470,8 +470,8 @@ done</pre></div>
 
 
 <div class="cw"><div class="ch-bar"><span>bash - run in the operator shell, from the kit root</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make build SERVICES=casework PROJECT="$PROJECT" REGION="$REGION"
-make plan PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS" CASEWORK=true
-make up PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS" 2&gt;&amp;1 | tee "$HOME/up-casework.log"
+make plan PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ME" CASEWORK=true
+make up PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ME" 2&gt;&amp;1 | tee "$HOME/up-casework.log"
 cat terraform/lane-switches.mk                       # BATCH_JOB = true, CASEWORK = true and the worker's image
 gcloud run services describe documind-casework --region="$REGION" --project="$PROJECT" --format='value(status.conditions[0].status)'</pre></div>
 
@@ -482,9 +482,13 @@ gcloud run services describe documind-casework --region="$REGION" --project="$PR
 
 <p>The apply wrote <code>terraform/lane-switches.mk</code>. The Makefile reads it last, so every later <code>make plan</code>, in this lesson's shell or a new one, keeps the batch job from lesson 0.3 and the worker from this step, pinned to the image you just built. Without it, a later plan that forgot <code>CASEWORK=true</code> would want to delete the worker, and the kit's plan check would refuse it. A switch given on the command line still wins over the file.</p>
 <div class="cw"><div class="ch-bar"><span>deploy/commands/infrastructure.py - lane_switches(): what an apply was made with, kept for the next plan</span><span class="ro">read only</span></div><pre tabindex="0"><span class="kw">def</span> <span class="fn">lane_switches</span>(plan):
-    <span class="st">&quot;&quot;&quot;The switches a saved plan sets true, by their Makefile names, with the image each pins: {} when none is on.&quot;&quot;&quot;</span>
+    <span class="st">&quot;&quot;&quot;What a saved plan was made with, by Makefile names: the lane&#x27;s model when it is not the kit&#x27;s own, the switches
+    set true, the image each pins and a model given apart from the lane&#x27;s. {} when there is nothing to keep.&quot;&quot;&quot;</span>
     values = plan.get(<span class="st">&quot;variables&quot;</span>, {})
     out = {}
+    lane = str(values.get(LANE_MODEL[<span class="nu">1</span>], {}).get(<span class="st">&quot;value&quot;</span>) <span class="kw">or</span> LANE_MODEL[<span class="nu">2</span>])
+    <span class="kw">if</span> lane != LANE_MODEL[<span class="nu">2</span>]:
+        out[LANE_MODEL[<span class="nu">0</span>]] = lane
     <span class="kw">for</span> name <span class="kw">in</span> SWITCHES:
         value = values.get(SWITCH_VARS[name], {}).get(<span class="st">&quot;value&quot;</span>)
         <span class="kw">if</span> value <span class="kw">is</span> <span class="kw">True</span> <span class="kw">or</span> str(value).lower() == <span class="st">&quot;true&quot;</span>:
@@ -492,6 +496,9 @@ gcloud run services describe documind-casework --region="$REGION" --project="$PR
             image = SWITCH_IMAGES.get(name)
             <span class="kw">if</span> image <span class="kw">and</span> values.get(image[<span class="nu">1</span>], {}).get(<span class="st">&quot;value&quot;</span>):
                 out[image[<span class="nu">0</span>]] = str(values[image[<span class="nu">1</span>]][<span class="st">&quot;value&quot;</span>])
+            model = SWITCH_MODELS.get(name)
+            <span class="kw">if</span> model <span class="kw">and</span> str(values.get(model[<span class="nu">1</span>], {}).get(<span class="st">&quot;value&quot;</span>) <span class="kw">or</span> lane) != lane:
+                out[model[<span class="nu">0</span>]] = str(values[model[<span class="nu">1</span>]][<span class="st">&quot;value&quot;</span>])
     <span class="kw">return</span> out</pre></div>
 
 

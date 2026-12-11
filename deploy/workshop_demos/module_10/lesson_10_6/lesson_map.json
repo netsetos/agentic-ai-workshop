@@ -5,7 +5,7 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_6/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_10.6_A2A_Peer_WIX.html",
-  "source_sha": "198a39c4324f3bc579cba2d462e705ee3292516e",
+  "source_sha": "d3809938dc8e3e1506b1bbe33c6b8d2a32d1b7ec",
   "shared_setup_windows": [
     1
   ],
@@ -198,7 +198,7 @@
           "subheading": "Do it",
           "purpose": "Do it",
           "label": "bash — run in the operator shell, in the kit (the peer's permissions, as the kit writes them; no network)",
-          "expected": "documind-agent, as commands/lesson-8.4.sh deploys it:\n  runs as documind-agent-sa  model gemini-3.6-flash  knows one URL: MCP_URL\n  who may call it: documind-ui-sa, documind-chat-sa\n  documind-agent-sa may call documind-mcp: True\n  its project roles: aiplatform.user, logging.logWriter, cloudtrace.agent\n  the rosters it is on: acme\n  agent.py imports: __future__, chain, google, logging, os, pins, starlette, urllib, uvicorn\n  the image copies: services/agent/requirements.txt, services/agent/",
+          "expected": "documind-agent, as commands/lesson-8.4.sh deploys it:\n  runs as documind-agent-sa  model ${LANE_MODEL:-gemini-3.6-flash}  knows one URL: MCP_URL\n  who may call it: documind-ui-sa, documind-chat-sa\n  documind-agent-sa may call documind-mcp: True\n  its project roles: aiplatform.user, logging.logWriter, cloudtrace.agent\n  the rosters it is on: acme\n  agent.py imports: __future__, chain, google, logging, os, pins, starlette, urllib, uvicorn\n  the image copies: services/agent/requirements.txt, services/agent/",
           "adaptations": [],
           "id": "source_10",
           "function": "step_01_the_peer_s_permissions_as_the_kit_writes_t",

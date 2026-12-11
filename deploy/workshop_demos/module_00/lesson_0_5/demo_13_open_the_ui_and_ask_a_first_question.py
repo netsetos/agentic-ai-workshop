@@ -3,9 +3,9 @@
 The end-to-end check a person makes. Print the UI's address and open it in a browser signed in as your operator account: A 403 after you signed in means the roster, not IAP: rerun the tenants step and read the rosters back. A first-time IAP setup on a project without an organization may also ask for the OAuth consent screen in the console (Cloud Run, the service, Security, Identity-Aware Proxy); complete it there and retry the failed command. Never switch authentication off to make the page load. That first answer is what the usage views were waiting for: the log sink has now exported the API's first rows, so BigQuery has the table the views read. Create them, from the kit root: That first answer is what the usage views were waiting for: the log sink has now exported the API's first rows, so BigQuery has the table the views read. Create them, from the kit root: The admin dashboard is its own service behind IAP, admitting the same addresses in ADMIN_EMAILS; the UI's Admin page links to it. Print its address and open it in the same browser:
 
 Run order inside this file:
-1. Open the UI and ask a first question (source window 60)
-2. Open the UI and ask a first question (source window 61)
-3. Open the UI and ask a first question (source window 62)
+1. Open the UI and ask a first question (source window 63)
+2. Open the UI and ask a first question (source window 64)
+3. Open the UI and ask a first question (source window 65)
 
 Prerequisites: demo_12_verify_all_seven_services.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -97,9 +97,9 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_60', step_01_open_the_ui_and_ask_a_first_question),
-        ('source_61', step_02_open_the_ui_and_ask_a_first_question),
-        ('source_62', step_03_open_the_ui_and_ask_a_first_question),
+        ('source_63', step_01_open_the_ui_and_ask_a_first_question),
+        ('source_64', step_02_open_the_ui_and_ask_a_first_question),
+        ('source_65', step_03_open_the_ui_and_ask_a_first_question),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

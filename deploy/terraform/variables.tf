@@ -137,3 +137,9 @@ variable "casework_model" {
   default     = "gemini-3.6-flash"
   description = "the model every Case Room role calls on location global (DESK_AGENT_MODEL in the worker)"
 }
+
+variable "lane_model" {
+  type        = string
+  default     = "gemini-3.6-flash"
+  description = "the model the lane's services call on location global (LANE_MODEL, mk/lane.mk). No resource reads it: the saved plan carries it to the apply, which keeps it for the next plan (commands/infrastructure.py)"
+}

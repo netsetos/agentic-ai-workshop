@@ -229,9 +229,9 @@ guard-project:
 	@[ -n "$(PROJECT)" ] || (echo "ERROR: set PROJECT=documind-ai-live-<date>"; exit 1)
 
 # Read-only: is everything `make up` needs in place? Tools, sign-in, project, billing, the state
-# bucket, the APIs, the one local Python package. Creates nothing; says what to run for a MISS.
+# bucket, the APIs, the one local Python package, the lane's model. Creates nothing; says what to run for a MISS.
 preflight: guard-project
-	@PROJECT=$(PROJECT) TFSTATE_BUCKET=$(TFSTATE_BUCKET) REGION=$(REGION) sh smoke/preflight.sh
+	@PROJECT=$(PROJECT) TFSTATE_BUCKET=$(TFSTATE_BUCKET) REGION=$(REGION) LANE_MODEL=$(LANE_MODEL) sh smoke/preflight.sh
 
 # The APIs a fresh project needs, from 12.1's ENABLE_APIS block (commands/lesson-12.1.sh) -
 # the one block of that file that is safe to run as it is. Run once per project, before plan.
@@ -362,7 +362,7 @@ deploy-services: guard-project tf-backend
 	  VECTOR_DEPLOYED_INDEX_ID=$$VECTOR_DEPLOYED_INDEX_ID VECTOR_INDEX_NAME=$$VECTOR_INDEX_NAME \
 	  BQ_CHUNK_TABLE=$$BQ_CHUNK_TABLE CHAT_URL=$$CHAT_URL \
 	  CHAT_SQL_FLAGS="$$CHAT_SQL_FLAGS" CHAT_EXTRA_ENV="$$CHAT_EXTRA_ENV" \
-	  GENERATOR_MODEL=$(GENERATOR_MODEL) RAG_MODEL_BASE=$(RAG_MODEL_BASE) ROUTING=$(ROUTING) MODEL_BACKEND=$(MODEL_BACKEND) ARMOR=$(ARMOR) SEMANTIC_CACHE=$(SEMANTIC_CACHE) \
+	  LANE_MODEL=$(LANE_MODEL) GENERATOR_MODEL=$(GENERATOR_MODEL) RAG_MODEL_BASE=$(RAG_MODEL_BASE) ROUTING=$(ROUTING) MODEL_BACKEND=$(MODEL_BACKEND) ARMOR=$(ARMOR) SEMANTIC_CACHE=$(SEMANTIC_CACHE) \
   RETRIEVAL_CURRENT_ONLY=$(RETRIEVAL_CURRENT_ONLY) RETRIEVAL_GRAPH=$(RETRIEVAL_GRAPH) \
 	  GRAPH_BACKEND=$(GRAPH_BACKEND) SPANNER_INSTANCE=$(SPANNER_INSTANCE) SPANNER_DATABASE=$(SPANNER_DATABASE) \
 	  BATCH_JOB_NAME=$(if $(filter true,$(BATCH_JOB)),documind-ingest-batch,) MAX_INLINE_PAGES=$(MAX_INLINE_PAGES) \

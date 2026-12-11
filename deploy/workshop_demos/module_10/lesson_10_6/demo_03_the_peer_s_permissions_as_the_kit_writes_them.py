@@ -36,7 +36,7 @@ def step_01_the_peer_s_permissions_as_the_kit_writes_t(session):
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
     Observe: documind-agent, as commands/lesson-8.4.sh deploys it:
-      runs as documind-agent-sa  model gemini-3.6-flash  knows one URL: MCP_URL
+      runs as documind-agent-sa  model ${LANE_MODEL:-gemini-3.6-flash}  knows one URL: MCP_URL
       who may call it: documind-ui-sa, documind-chat-sa
       documind-agent-sa may call documind-mcp: True
       its project roles: aiplatform.user, logging.logWriter, cloudtrace.agent

@@ -5,7 +5,7 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_11.7_Production_Gotchas_WIX.html",
-  "source_sha": "462fd813c45477853424026726aa336e92c111ac",
+  "source_sha": "4c928c041a138563c6001a287b79ca9d88fc1997",
   "shared_setup_windows": [
     1
   ],
@@ -309,7 +309,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
-        642
+        644
       ],
       "offline": true,
       "live_verified": false,
@@ -320,12 +320,12 @@
           "subheading": "Do it: what each routine deploy writes",
           "purpose": "The cell loads the kit's own reader of the deploy scripts, the one the drills and the detectors use, and prints what each deploy writes. It reads the scripts and the Makefile, and calls nothing.",
           "label": "bash — run in the operator shell, in the kit (the kit's own reader of the deploy scripts; no lane, no cost)",
-          "expected": "make deploy-services runs 7 deploy scripts, and each sets its service's whole environment:\n  documind-ingest  commands/lesson-12.5.sh    --set-env-vars, 14 variables\n  documind-api     commands/lesson-12.2.sh    --set-env-vars, 29 variables\n  documind-admin   commands/lesson-12.3.sh    --set-env-vars, 4 variables\n  documind-ui      commands/lesson-12.4.sh    --set-env-vars, 19 variables\n  documind-chat    commands/lesson-12.8.sh    --set-env-vars, 10 variables\n  documind-mcp     commands/lesson-7.2.sh     --set-env-vars, 6 variables\n  documind-agent   commands/lesson-8.4.sh     --set-env-vars, 8 variables\ndocumind-chat's list: AUDIT_BUCKET, DOCUMIND_BRAIN, DOCUMIND_PROFILE, GOOGLE_CLOUD_LOCATION, GOOGLE_CLOUD_PROJECT, GOOGLE_GENAI_USE_VERTEXAI, IAP_AUDIENCE, RAG_API_URL, RAG_TIMEOUT_S, SELF_URL\nCHAT_MAX_MODEL_CALLS in it: False\nthe script's hook for more: CHAT_EXTRA_ENV, which make deploy-services sets to ''\nthe switches it passes, each back to the Makefile's default unless you pass it: ADMIN_EMAILS=admin@documind.example.com, ARMOR=off, BUDGET_USD=100, GENERATOR_MODEL=gemini-3.6-flash, GRAPH_BACKEND=firestore, MANAGED_MIRROR=both, MIN_INSTANCES=0, MODEL_BACKEND=vertex, RAG_LOCATION=us-central1, RAG_MODEL_BASE=gemini-3.6-flash, RESIDENCY=us, RETRIEVAL_CURRENT_ONLY=off, RETRIEVAL_GRAPH=off, ROUTING=off, SEMANTIC_CACHE=off, SPANNER_DATABASE=documind, SPANNER_INSTANCE=documind-graph",
+          "expected": "make deploy-services runs 7 deploy scripts, and each sets its service's whole environment:\n  documind-ingest  commands/lesson-12.5.sh    --set-env-vars, 15 variables\n  documind-api     commands/lesson-12.2.sh    --set-env-vars, 29 variables\n  documind-admin   commands/lesson-12.3.sh    --set-env-vars, 4 variables\n  documind-ui      commands/lesson-12.4.sh    --set-env-vars, 19 variables\n  documind-chat    commands/lesson-12.8.sh    --set-env-vars, 12 variables\n  documind-mcp     commands/lesson-7.2.sh     --set-env-vars, 6 variables\n  documind-agent   commands/lesson-8.4.sh     --set-env-vars, 8 variables\ndocumind-chat's list: AUDIT_BUCKET, CHAT_MODEL, DESK_AGENT_MODEL, DOCUMIND_BRAIN, DOCUMIND_PROFILE, GOOGLE_CLOUD_LOCATION, GOOGLE_CLOUD_PROJECT, GOOGLE_GENAI_USE_VERTEXAI, IAP_AUDIENCE, RAG_API_URL, RAG_TIMEOUT_S, SELF_URL\nCHAT_MAX_MODEL_CALLS in it: False\nthe script's hook for more: CHAT_EXTRA_ENV, which make deploy-services sets to ''\nthe switches it passes, each back to the Makefile's default unless you pass it: ADMIN_EMAILS=admin@documind.example.com, ARMOR=off, BUDGET_USD=100, GENERATOR_MODEL=gemini-3.6-flash, GRAPH_BACKEND=firestore, MANAGED_MIRROR=both, MIN_INSTANCES=0, MODEL_BACKEND=vertex, RAG_LOCATION=us-central1, RAG_MODEL_BASE=gemini-3.6-flash, RESIDENCY=us, RETRIEVAL_CURRENT_ONLY=off, RETRIEVAL_GRAPH=off, ROUTING=off, SEMANTIC_CACHE=off, SPANNER_DATABASE=documind, SPANNER_INSTANCE=documind-graph",
           "adaptations": [],
           "id": "source_18",
           "function": "step_01_what_each_routine_deploy_writes",
           "window": 18,
-          "source_line": 642,
+          "source_line": 644,
           "manual_checkpoint": null
         }
       ],
@@ -353,9 +353,9 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
-        733,
-        763,
-        791
+        735,
+        765,
+        793
       ],
       "offline": false,
       "live_verified": false,
@@ -371,7 +371,7 @@
           "id": "source_21",
           "function": "step_01_pinned_traffic",
           "window": 21,
-          "source_line": 733,
+          "source_line": 735,
           "manual_checkpoint": null
         },
         {
@@ -384,7 +384,7 @@
           "id": "source_23",
           "function": "step_02_a_routine_deploy_drops_a_hotfix",
           "window": 23,
-          "source_line": 763,
+          "source_line": 765,
           "manual_checkpoint": null
         },
         {
@@ -397,7 +397,7 @@
           "id": "source_25",
           "function": "step_03_every_offline_drill",
           "window": 25,
-          "source_line": 791,
+          "source_line": 793,
           "manual_checkpoint": null
         }
       ],
@@ -423,7 +423,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
-        848
+        850
       ],
       "offline": false,
       "live_verified": false,
@@ -439,7 +439,7 @@
           "id": "source_27",
           "function": "step_01_the_two_services_before_the_drills",
           "window": 27,
-          "source_line": 848,
+          "source_line": 850,
           "manual_checkpoint": null
         }
       ],
@@ -467,9 +467,9 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
-        923,
-        969,
-        984
+        925,
+        971,
+        986
       ],
       "offline": false,
       "live_verified": false,
@@ -485,7 +485,7 @@
           "id": "source_30",
           "function": "step_01_pinned_traffic_on_your_lane",
           "window": 30,
-          "source_line": 923,
+          "source_line": 925,
           "manual_checkpoint": null
         },
         {
@@ -498,7 +498,7 @@
           "id": "source_33",
           "function": "step_02_a_routine_deploy_drops_a_hotfix_on_your_la",
           "window": 33,
-          "source_line": 969,
+          "source_line": 971,
           "manual_checkpoint": null
         },
         {
@@ -511,7 +511,7 @@
           "id": "source_35",
           "function": "step_03_the_chat_on_every_brain",
           "window": 35,
-          "source_line": 984,
+          "source_line": 986,
           "manual_checkpoint": null
         }
       ],
@@ -537,7 +537,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
-        1006
+        1008
       ],
       "offline": false,
       "live_verified": false,
@@ -555,7 +555,7 @@
           "id": "source_37",
           "function": "step_01_every_detector",
           "window": 37,
-          "source_line": 1006,
+          "source_line": 1008,
           "manual_checkpoint": null
         }
       ],
@@ -582,8 +582,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
-        1032,
-        1079
+        1034,
+        1081
       ],
       "offline": false,
       "live_verified": false,
@@ -599,7 +599,7 @@
           "id": "source_40",
           "function": "step_01_the_release_no_gate_judged",
           "window": 40,
-          "source_line": 1032,
+          "source_line": 1034,
           "manual_checkpoint": null
         },
         {
@@ -614,7 +614,7 @@
           "id": "source_42",
           "function": "step_02_change_it_a_gotcha_with_no_detector",
           "window": 42,
-          "source_line": 1079,
+          "source_line": 1081,
           "manual_checkpoint": null
         }
       ],
@@ -745,133 +745,133 @@
       "label": "Makefile - make deploy-services: CHAT_EXTRA_ENV, emptied for every deploy",
       "heading": "The lines the two drills rest on",
       "anchor": "s4",
-      "line": 601
+      "line": 603
     },
     {
       "window": 15,
       "label": "services/chat/limits.py and agent.py - the cap, read once when a revision starts, and what /health publishes",
       "heading": "The lines the two drills rest on",
       "anchor": "s4",
-      "line": 610
+      "line": 612
     },
     {
       "window": 16,
       "label": "commands/limits-drill.sh - latest_takes_all(): a change that must serve needs the latest revision to take the traffic",
       "heading": "The lines the two drills rest on",
       "anchor": "s4",
-      "line": 627
+      "line": 629
     },
     {
       "window": 17,
       "label": "commands/gotchas.py - follows_latest(): the same check, on the same JSON",
       "heading": "The lines the two drills rest on",
       "anchor": "s4",
-      "line": 635
+      "line": 637
     },
     {
       "window": 19,
       "label": "expected (this cell run on the kit when the page was built)",
       "heading": "The lines the two drills rest on",
       "anchor": "s4",
-      "line": 661
+      "line": 663
     },
     {
       "window": 20,
       "label": "commands/gotchas.py - drill_pinned(): the drill, offline on the stand-in and live on your lane",
       "heading": "Every offline drill, on a stand-in of Cloud Run",
       "anchor": "s5",
-      "line": 694
+      "line": 696
     },
     {
       "window": 22,
       "label": "expected (this drill run on the kit's stand-in of Cloud Run when the page was built: its project, region and revision names are the stand-in's)",
       "heading": "Every offline drill, on a stand-in of Cloud Run",
       "anchor": "s5",
-      "line": 735
+      "line": 737
     },
     {
       "window": 24,
       "label": "expected (this drill run on the kit's stand-in of Cloud Run when the page was built: its project, region and revision names are the stand-in's)",
       "heading": "Every offline drill, on a stand-in of Cloud Run",
       "anchor": "s5",
-      "line": 765
+      "line": 767
     },
     {
       "window": 26,
       "label": "expected (every offline drill run on the kit when the page was built, filtered as the cell filters it)",
       "heading": "Every offline drill, on a stand-in of Cloud Run",
       "anchor": "s5",
-      "line": 793
+      "line": 795
     },
     {
       "window": 28,
       "label": "expected (the author's lane, recorded: your revision names, image tag and times are yours)",
       "heading": "Your two services, as Cloud Run's API returns them",
       "anchor": "s6",
-      "line": 885
+      "line": 887
     },
     {
       "window": 29,
       "label": "commands/gotchas.py - restore(): what the finally block runs, and what it says when it cannot",
       "heading": "The two drills on your lane",
       "anchor": "s7",
-      "line": 901
+      "line": 903
     },
     {
       "window": 31,
       "label": "expected (the author's lane, recorded: your revision names, image tag and times are yours)",
       "heading": "The two drills on your lane",
       "anchor": "s7",
-      "line": 925
+      "line": 927
     },
     {
       "window": 32,
       "label": "commands/gotchas.py - drill_deploy_drop(): the four refusals before anything changes",
       "heading": "The two drills on your lane",
       "anchor": "s7",
-      "line": 941
+      "line": 943
     },
     {
       "window": 34,
       "label": "expected (the author's lane, recorded: your revision names, image tag and times are yours)",
       "heading": "The two drills on your lane",
       "anchor": "s7",
-      "line": 971
+      "line": 973
     },
     {
       "window": 36,
       "label": "expected (the author's lane, recorded: your revision names, image tag and times are yours)",
       "heading": "The two drills on your lane",
       "anchor": "s7",
-      "line": 986
+      "line": 988
     },
     {
       "window": 38,
       "label": "expected (the author's lane, recorded: your revision names, image tag and times are yours)",
       "heading": "The detectors: what your lane shows now",
       "anchor": "s8",
-      "line": 1008
+      "line": 1010
     },
     {
       "window": 39,
       "label": "Makefile - make up deploys every service, and SCRIPTS' default holds the API's script",
       "heading": "The release no gate judged, loud against silent, and what the kit does not do yet",
       "anchor": "s9",
-      "line": 1024
+      "line": 1026
     },
     {
       "window": 41,
       "label": "expected (this drill run on the kit's stand-in of Cloud Run when the page was built: its project, region and revision names are the stand-in's)",
       "heading": "The release no gate judged, loud against silent, and what the kit does not do yet",
       "anchor": "s9",
-      "line": 1034
+      "line": 1036
     },
     {
       "window": 43,
       "label": "expected (this cell run on a copy of the kit's registry when the page was built)",
       "heading": "The release no gate judged, loud against silent, and what the kit does not do yet",
       "anchor": "s9",
-      "line": 1098
+      "line": 1100
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

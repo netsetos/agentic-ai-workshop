@@ -24,13 +24,13 @@
 <p>The shell is a different caller. The setup block's <code>tok</code> function mints a token for <code>documind-ui-sa</code>, the UI's own service account, which <code>make roster</code> put on all three golden rosters. That is why a shell call may name any of the three tenants, and it is also why the shell must name one: the account belongs to three, and nothing guesses which. Step 6 shows what happens when the smoke names none.</p>
 
 <!-- ============================ STEP 4 ============================ -->
-<div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 3 &middot; The kit</span><h3>make preflight: what the lane stands on</h3><p>%%N_PREFLIGHT%% checks, read-only, each one naming its own fix.</p></div></div>
+<div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 3 &middot; The kit</span><h3>make preflight: what the lane stands on</h3><p>%%N_PREFLIGHT%% checks that create nothing, each one naming its own fix.</p></div></div>
 
 <p><code>make preflight</code> is one line of the Makefile: it hands four variables to a shell script and runs it.</p>
 
 @@mk_preflight@@
 
-<p>The script is short enough to read whole. It checks the tools (<code>gcloud</code>, <code>terraform</code>, <code>make</code>, <code>python</code>), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that %%N_APIS%% APIs are enabled, and that the one Python package <code>make roster</code> needs is importable. Every check is a read, and every <code>MISS</code> line carries the command that fixes it.</p>
+<p>The script is short enough to read whole. It checks the tools (<code>gcloud</code>, <code>terraform</code>, <code>make</code>, <code>python</code>), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that %%N_APIS%% APIs are enabled, that the one Python package <code>make roster</code> needs is importable, and that the lane's model answers on your project. That last check is one call of a few tokens; every other check is a read. Every <code>MISS</code> line carries the command that fixes it.</p>
 
 @@preflight_sh@@
 
@@ -81,6 +81,8 @@
 %%OUT_GREEN%%
 
 <p>Read it top to bottom. Each <code>[PASS]</code> line is one check, with the evidence beside it: the bodies of <code>/health</code> and <code>/ready</code>, the start of the cited answer, how many chunks the index supplied, and the status the anonymous call received. A <code>[ -- ]</code> line is a check that did not apply and says why: the semantic cache is off on the lane, so there is nothing to assert. The <code>[info]</code> lines are BigQuery counts the script prints and never asserts. The summary counts passes and failures, and the script exits 0 only with no failure, so <code>make</code> reports nothing after it.</p>
+
+<p>One failure belongs to a new lane. <code>[FAIL] query</code> with <code>status=500</code>, on a lane that has never answered, is nearly always the model: the lane was built on one its project cannot call. Step 4's last line names it, and lesson 0.3's step 3 has the way out: name the model once, then <code>make plan</code> and <code>make up</code> again.</p>
 
 <h4>Now the admin dashboard's usage views</h4>
 <p>The smoke's questions were the lane's first usage rows. The admin dashboard's Usage tab reads BigQuery views over those rows, and <code>make up</code> skips building them while the rows do not exist yet, so build them now:</p>

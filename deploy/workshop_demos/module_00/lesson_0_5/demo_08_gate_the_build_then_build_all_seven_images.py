@@ -3,10 +3,10 @@
 The kit's own regression tests, before anything is built. Run the regression tests that ship with the pinned commit against the local source. Stop if the task-type, carry-over or repair tests fail. Seven images, all tagged with the same GIT_SHA. First prepare the build-source bucket. On an existing demo the bucket is reused; it is only created when the lookup says it does not exist. First prepare the build-source bucket. On an existing demo the bucket is reused; it is only created when the lookup says it does not exist. Then prepare a fresh temporary build context from the original source directories and cloudbuild.yaml. It excludes Terraform state, providers and plan files. Rerun this block whenever any source file changes. Then prepare a fresh temporary build context from the original source directories and cloudbuild.yaml. It excludes Terraform state, providers and plan files. Rerun this block whenever any source file changes. Build the images. The helper submits one build; the chain runs them in order and stops at the first build that does not report SUCCESS. The UI is built from its own directory because its Dockerfile expects requirements.txt at the context root.
 
 Run order inside this file:
-1. Build gate: regression tests and shared imports (source window 34)
-2. F3. Build all seven images (source window 35)
-3. F3. Build all seven images (source window 36)
-4. F3. Build all seven images (source window 37)
+1. Build gate: regression tests and shared imports (source window 36)
+2. F3. Build all seven images (source window 37)
+3. F3. Build all seven images (source window 38)
+4. F3. Build all seven images (source window 39)
 
 Prerequisites: demo_07_restore_the_shell_pin_git_sha_export_the_runtime_settings_and_prepare_the_secret.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -192,10 +192,10 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_34', step_01_build_gate_regression_tests_and_shared_imp),
-        ('source_35', step_02_f3_build_all_seven_images),
-        ('source_36', step_03_f3_build_all_seven_images),
-        ('source_37', step_04_f3_build_all_seven_images),
+        ('source_36', step_01_build_gate_regression_tests_and_shared_imp),
+        ('source_37', step_02_f3_build_all_seven_images),
+        ('source_38', step_03_f3_build_all_seven_images),
+        ('source_39', step_04_f3_build_all_seven_images),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

@@ -71,7 +71,7 @@ Expected shape, not a promised result:
 
 ```text
 documind-agent, as commands/lesson-8.4.sh deploys it:
-  runs as documind-agent-sa  model gemini-3.6-flash  knows one URL: MCP_URL
+  runs as documind-agent-sa  model ${LANE_MODEL:-gemini-3.6-flash}  knows one URL: MCP_URL
   who may call it: documind-ui-sa, documind-chat-sa
   documind-agent-sa may call documind-mcp: True
   its project roles: aiplatform.user, logging.logWriter, cloudtrace.agent
@@ -181,6 +181,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_10.6_A2A_Peer_WIX.html`. All 19 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `198a39c4324f3bc579cba2d462e705ee3292516e`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_10.6_A2A_Peer_WIX.html`. All 19 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `d3809938dc8e3e1506b1bbe33c6b8d2a32d1b7ec`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

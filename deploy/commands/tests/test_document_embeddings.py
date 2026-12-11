@@ -221,5 +221,17 @@ class DocumentEmbeddingTests(unittest.TestCase):
         self.assertNotIn('embedding_task_type', db.rows['2'])
 
 
+class EmbeddingRequestsAreRetried(unittest.TestCase):
+    """11 December 2026: a 429 on a new project's embedding quota is waited out, not turned into a failed document."""
+
+    def test_the_embedding_client_retries_with_backoff(self):
+        self.assertEqual(indexer.EMBED_RETRY, {"attempts": 6, "initial_delay": 2.0, "max_delay": 40.0, "exp_base": 2.0})
+        made = [call.kwargs for call in genai.Client.call_args_list if call.kwargs.get("location") == "us-central1"]
+        self.assertIn({"retry_options": indexer.EMBED_RETRY}, [kwargs.get("http_options") for kwargs in made])
+        retry = indexer.EMBED_RETRY
+        waits = [min(retry["initial_delay"] * retry["exp_base"] ** n, retry["max_delay"]) for n in range(retry["attempts"] - 1)]
+        self.assertGreaterEqual(sum(waits), 60)                    # a per-minute quota has its minute to refill
+
+
 if __name__ == '__main__':
     unittest.main()

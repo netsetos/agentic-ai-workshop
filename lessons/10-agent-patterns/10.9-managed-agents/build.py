@@ -159,7 +159,7 @@ MK_GRANT = re.search(r"^MANAGED_PEER_GRANT_ROLE \?= (roles/\S+)$", mk, re.M).gro
 PEER_REGION = "asia-south1" if MK_REGION == "$(REGION)" else MK_REGION      # the course's lane runs in asia-south1
 REGION_TEXT = "your <code>REGION</code> by default" if MK_REGION == "$(REGION)" else f"<code>{html.escape(MK_REGION)}</code> by default"
 assert re.search(r"^AIPLATFORM_PIN \?=$", mk, re.M), "step 9's gap and step 5's prose say aiplatform is unpinned"
-for needle in ("MANAGED_PEER = $(if $(DRY_RUN),$(PY) commands/managed_peer.py,",
+for needle in ("MANAGED_PEER = $(if $(DRY_RUN),LANE_MODEL=$(LANE_MODEL) $(PY) commands/managed_peer.py,",   # the lane's model
                "--project $(or $(PROJECT),documind-ai-YOUR-ID) --region $(MANAGED_PEER_REGION)",
                "--services-region $(REGION) --grant-role $(MANAGED_PEER_GRANT_ROLE)", "$(if $(DRY_RUN),--dry-run,)",
                "--tenant $(TENANT) $(if $(Q),--question \"$(Q)\",) $(if $(HOST),--host $(HOST),)",

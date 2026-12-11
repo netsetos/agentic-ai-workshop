@@ -561,6 +561,14 @@ ENABLE = re.search(r"^# ---- ENABLE_APIS ----$(.*?)^# ---- APPLY ----$", kit("co
 APIS = re.findall(r"([a-z0-9]+)\.googleapis\.com", ENABLE)
 assert len(APIS) == len(set(APIS))
 PREFLIGHT = kit("smoke/preflight.sh")
+# the lane's model: mk/lane.mk's default, the one preflight calls, and the one its MISS line names for a project it is closed to
+LANE_MODEL = re.search(r"^LANE_MODEL \?= (\S+)$", kit("mk/lane.mk"), re.M).group(1)
+assert f'MODEL="${{LANE_MODEL:-{LANE_MODEL}}}"' in PREFLIGHT, "preflight's default model is not mk/lane.mk's"
+MISS_MODEL = re.search(r'closed\)\s+miss "([^"]+)" ;;', PREFLIGHT).group(1)
+LANE_FALLBACK = re.search(r"export LANE_MODEL=([\w.-]+)", MISS_MODEL).group(1)
+MODEL_PRICES = {m: (float(a), float(b)) for m, a, b in
+                re.findall(r'"(gemini-[\w.-]+)": \(([\d.]+), ([\d.]+)\)', kit("shared/prices.py"))}
+assert {LANE_MODEL, LANE_FALLBACK} <= set(MODEL_PRICES), MODEL_PRICES
 CHECKED = re.search(r"for api in ((?:[a-z]+\s*\\?\s*)+); do", PREFLIGHT).group(1).replace("\\", " ").split()
 assert set(CHECKED) <= set(APIS), set(CHECKED) - set(APIS)
 
@@ -585,7 +593,7 @@ ok_lines = []
 for m in re.finditer(r'ok "([^"]+)"', PREFLIGHT):
     t = m.group(1)
     t = (t.replace("$tool", "{tool}").replace("$tfv", "VERSION").replace("$acct", ME).replace("$PROJECT", PROJ)
-          .replace("$TFSTATE_BUCKET", TFSTATE_DEFAULT.replace("${PROJECT}", PROJ)))
+          .replace("$TFSTATE_BUCKET", TFSTATE_DEFAULT.replace("${PROJECT}", PROJ)).replace("$MODEL", LANE_MODEL))
     if "{tool}" in t:
         ok_lines += ["  ok    " + t.format(tool=x) for x in re.search(r"for tool in ([a-z ]+); do", PREFLIGHT).group(1).split()]
     else:
@@ -593,6 +601,11 @@ for m in re.finditer(r'ok "([^"]+)"', PREFLIGHT):
 PREFLIGHT_EXPECTED = "\n".join(ok_lines + ["", re.search(r'echo "(preflight clean[^"]*)"', PREFLIGHT).group(1),
                                            re.search(r'echo "(not checkable from here[^"]*)"', PREFLIGHT).group(1)])
 assert "$" not in PREFLIGHT_EXPECTED, PREFLIGHT_EXPECTED
+# the same run on a project Google has not opened the lane's model to: the last check's MISS line and the script's verdict
+PREFLIGHT_MISS = "\n".join(["  MISS  " + MISS_MODEL.replace("$MODEL", LANE_MODEL), "",
+                            re.search(r'echo "(preflight: fix the MISS lines[^"]*)"', PREFLIGHT).group(1),
+                            re.search(r'echo "(not checkable from here[^"]*)"', PREFLIGHT).group(1)])
+assert "$" not in PREFLIGHT_MISS, PREFLIGHT_MISS
 
 # ====================================================================== what bills by the hour, in rupees
 # The standing cost is shared with 0.1 and 0.4, so the three pages state one figure: lessons/00-setup/standing_cost.py
@@ -1078,6 +1091,8 @@ EXCERPTS = {
     "mk_bq_views": ("the kit's Makefile - the bq-views target", block("Makefile", "# The SQL that terraform does not own.", n=7)),
     "mk_batch_ceiling": ("deploy/mk/lane.mk - the inline ceiling the worker gets once the batch job is declared",
                          block("mk/lane.mk", "# The ingest worker's inline ceiling", n=4)),
+    "mk_lane_model": ("deploy/mk/lane.mk - the lane's model: one name, kept by the apply",
+                      block("mk/lane.mk", "# The lane's model (11 December 2026)", n=8)),
     "ui_admin_url": ("services/frontend/admin_dashboard.py - the UI's Admin page: one link, to ADMIN_URL",
                      block("services/frontend/admin_dashboard.py", "    if ADMIN_URL:", n=4)),
 }
@@ -1158,6 +1173,11 @@ T = {
     "OUT_TYPES": output("text - the instances terraform/*.tf declares for a blank lane, by type (computed from the files at build time)", TYPE_TEXT),
     "OUT_PREPARE": output("expected - the two lines prepare prints (your repository, its id and your home directory)", PREPARE_EXPECTED),
     "OUT_PREFLIGHT": output("expected - make preflight on a project ready for make plan", PREFLIGHT_EXPECTED),
+    "OUT_PREFLIGHT_MISS": output("expected - make preflight on a project Google has not opened the model to", PREFLIGHT_MISS),
+    "LANE_MODEL": LANE_MODEL, "LANE_FALLBACK": LANE_FALLBACK,
+    "FLASH_IN": f"{MODEL_PRICES[LANE_MODEL][0]:.2f}", "FLASH_OUT": f"{MODEL_PRICES[LANE_MODEL][1]:.2f}",
+    "LITE_IN": f"{MODEL_PRICES[LANE_FALLBACK][0]:.2f}", "LITE_OUT": f"{MODEL_PRICES[LANE_FALLBACK][1]:.2f}",
+    "N_ACME_FILES": str(sum(1 for f in CORPUS_FILES if f.parent.name == "acme")),
     "OUT_ROSTER_DRY": output("expected - the dry run, computed from commands/lane.py at build time", ROSTER_DRY),
     "REC_PLAN": output("output - make plan on a blank project, the summary lines (the author's run)", REC["make_plan_summary"]),
     "REC_PLAN_TYPES": output("output - the saved plan, counted by type (the author's run)", REC["plan_by_type"]),

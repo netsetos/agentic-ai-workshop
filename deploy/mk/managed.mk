@@ -14,7 +14,8 @@ MANAGED_PEER_REGION ?= $(REGION)
 MANAGED_PEER_GRANT_ROLE ?= roles/iam.serviceAccountTokenCreator
 # empty: google-cloud-aiplatform unpinned, in the venv and in the runtime's image, as ADK's deploy leaves it (fact 11)
 AIPLATFORM_PIN ?=
-MANAGED_PEER = $(if $(DRY_RUN),$(PY) commands/managed_peer.py,PY=$(PY) AIPLATFORM_PIN=$(AIPLATFORM_PIN) bash commands/managed-peer.sh)
+# LANE_MODEL (mk/lane.mk) is the model the managed peer is deployed with, as the Cloud Run peer is (commands/lesson-8.4.sh).
+MANAGED_PEER = $(if $(DRY_RUN),LANE_MODEL=$(LANE_MODEL) $(PY) commands/managed_peer.py,PY=$(PY) LANE_MODEL=$(LANE_MODEL) AIPLATFORM_PIN=$(AIPLATFORM_PIN) bash commands/managed-peer.sh)
 MANAGED_PEER_FLAGS = --project $(or $(PROJECT),documind-ai-YOUR-ID) --region $(MANAGED_PEER_REGION) \
   --services-region $(REGION) --grant-role $(MANAGED_PEER_GRANT_ROLE) $(if $(AIPLATFORM_PIN),--aiplatform-pin $(AIPLATFORM_PIN),) \
   $(if $(DRY_RUN),--dry-run,) $(if $(JSON),--json,) $(if $(ASKER),--as $(ASKER),) $(if $(WAIT),--wait $(WAIT),)

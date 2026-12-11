@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_0.4_Prove_Switch_Off_WIX.html`, reviewed at blob `4c538871a74d3081c7030e30dd015ccf0b68b84c`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_0.4_Prove_Switch_Off_WIX.html`, reviewed at blob `cb452cf18c020a72f14e17dd9f2232dd48113d10`. Learners read that page on the course site; this guide keeps its prose.
 
 Your lane has been up since lesson 0.3. This lesson proves it works from the outside, the way a caller meets it: the kit's preflight, its smoke test, and the three URLs the API answers without a question. Then you break the smoke once, on purpose, and follow the failure to the line of code that printed it and the line that refused. You save the session so the next one starts with one command, switch the lane off, and prove it is off from the instance count Google keeps.
 
@@ -120,11 +120,11 @@ The shell is a different caller. The setup block's `tok` function mints a token 
 
 ### make preflight: what the lane stands on
 
-11 checks, read-only, each one naming its own fix.
+12 checks that create nothing, each one naming its own fix.
 
 `make preflight` is one line of the Makefile: it hands four variables to a shell script and runs it.
 
-The script is short enough to read whole. It checks the tools (`gcloud`, `terraform`, `make`, `python`), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that 22 APIs are enabled, and that the one Python package `make roster` needs is importable. Every check is a read, and every `MISS` line carries the command that fixes it.
+The script is short enough to read whole. It checks the tools (`gcloud`, `terraform`, `make`, `python`), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that 22 APIs are enabled, that the one Python package `make roster` needs is importable, and that the lane's model answers on your project. That last check is one call of a few tokens; every other check is a read. Every `MISS` line carries the command that fixes it.
 
 Run it with your state bucket. The Makefile and the script both default to the bucket named after the project, `-tfstate`, the one lesson 0.3 created, and the cell exports that name unless you have already exported another: step 8 reads the state through it.
 
@@ -153,6 +153,8 @@ The last required check asks the same question with no token at all. A service t
 Run it with the three variables, the tenant included. `API`, `PROJECT` and `TENANT` come from the setup block; `TENANT` is acme.
 
 Read it top to bottom. Each `[PASS]` line is one check, with the evidence beside it: the bodies of `/health` and `/ready`, the start of the cited answer, how many chunks the index supplied, and the status the anonymous call received. A `[ -- ]` line is a check that did not apply and says why: the semantic cache is off on the lane, so there is nothing to assert. The `[info]` lines are BigQuery counts the script prints and never asserts. The summary counts passes and failures, and the script exits 0 only with no failure, so `make` reports nothing after it.
+
+One failure belongs to a new lane. `[FAIL] query` with `status=500`, on a lane that has never answered, is nearly always the model: the lane was built on one its project cannot call. Step 4's last line names it, and lesson 0.3's step 3 has the way out: name the model once, then `make plan` and `make up` again.
 
 #### Now the admin dashboard's usage views
 

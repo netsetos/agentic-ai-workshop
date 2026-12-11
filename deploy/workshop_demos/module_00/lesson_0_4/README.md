@@ -85,11 +85,11 @@ https://documind-ui-NUMBER.asia-south1.run.app
 
 ### demo_04_make_preflight_what_the_lane_stands_on.py
 
-The script is short enough to read whole. It checks the tools (gcloud, terraform, make, python), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that 22 APIs are enabled, and that the one Python package make roster needs is importable. Every check is a read, and every MISS line carries the command that fixes it. Run it with your state bucket. The Makefile and the script both default to the bucket named after the project, <project>-tfstate, the one lesson 0.3 created, and the cell exports that name unless you have already exported another: step 8 reads the state through it.
+The script is short enough to read whole. It checks the tools (gcloud, terraform, make, python), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that 22 APIs are enabled, that the one Python package make roster needs is importable, and that the lane's model answers on your project. That last check is one call of a few tokens; every other check is a read. Every MISS line carries the command that fixes it. Run it with your state bucket. The Makefile and the script both default to the bucket named after the project, <project>-tfstate, the one lesson 0.3 created, and the cell exports that name unless you have already exported another: step 8 reads the state through it.
 
 **`step_01_make_preflight_what_the_lane_stands_on(session)` — make preflight: what the lane stands on / make preflight: what the lane stands on**
 
-The script is short enough to read whole. It checks the tools (gcloud, terraform, make, python), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that 22 APIs are enabled, and that the one Python package make roster needs is importable. Every check is a read, and every MISS line carries the command that fixes it. Run it with your state bucket. The Makefile and the script both default to the bucket named after the project, <project>-tfstate, the one lesson 0.3 created, and the cell exports that name unless you have already exported another: step 8 reads the state through it.
+The script is short enough to read whole. It checks the tools (gcloud, terraform, make, python), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that 22 APIs are enabled, that the one Python package make roster needs is importable, and that the lane's model answers on your project. That last check is one call of a few tokens; every other check is a read. Every MISS line carries the command that fixes it. Run it with your state bucket. The Makefile and the script both default to the bucket named after the project, <project>-tfstate, the one lesson 0.3 created, and the cell exports that name unless you have already exported another: step 8 reads the state through it.
 
 Operation: bash — run in the operator shell, in the kit (read-only; creates nothing; under a minute).
 
@@ -367,6 +367,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_0.4_Prove_Switch_Off_WIX.html`. All 78 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `4c538871a74d3081c7030e30dd015ccf0b68b84c`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_0.4_Prove_Switch_Off_WIX.html`. All 78 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `cb452cf18c020a72f14e17dd9f2232dd48113d10`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.
