@@ -349,7 +349,7 @@ def arguments(argv=None):
 
 
 # What the last apply was made with (11 December 2026): the switches above as Terraform names them, and the image a
-# switch's resources run once it is on, kept beside the state in terraform/lane-switches.mk, which the Makefile reads
+# switch's resources run once it is on, kept beside the state in terraform/lane-switches.mk, which mk/lane.mk reads
 # last. Before it, every later make plan had to repeat each switch by hand or inspect_plan refused it for the deletes;
 # now a lane keeps what it was applied with until a switch is given on the command line.
 SWITCH_VARS = {"DESK_JOB": "desk_job", "RECONCILE_JOB": "reconcile_job", "BATCH_JOB": "batch_job",
@@ -380,7 +380,7 @@ def write_switches(directory, switches):
         path.unlink(missing_ok=True)
         return path
     head = ["# Written by commands/infrastructure.py after the last apply on this checkout's lane: the switches it was",
-            "# applied with, which the Makefile reads last, so the next make plan keeps them. A switch given on the",
+            "# applied with, which make reads last (mk/lane.mk), so the next make plan keeps them. A switch given on the",
             "# command line still wins; delete this file to go back to the Makefile's defaults. Not committed.", ""]
     path.write_text("\n".join(head + [f"{k} = {v}" for k, v in sorted(switches.items())]) + "\n")
     return path

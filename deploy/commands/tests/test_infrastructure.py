@@ -315,9 +315,9 @@ class LaneSwitchesAreKept(unittest.TestCase):
             infra.write_switches(directory, {})
             self.assertFalse(path.exists())
 
-    def test_the_makefile_reads_it_last_and_git_ignores_it(self):
+    def test_make_reads_it_last_and_git_ignores_it(self):
         kit = Path(__file__).resolve().parents[2]
-        self.assertTrue((kit / "Makefile").read_text().rstrip().endswith("-include $(TF_DIR)/lane-switches.mk"))
+        self.assertTrue((kit / "mk" / "lane.mk").read_text().rstrip().endswith("-include $(TF_DIR)/lane-switches.mk"))
         self.assertIn("terraform/lane-switches.mk", (kit / ".gitignore").read_text().splitlines())
 
 

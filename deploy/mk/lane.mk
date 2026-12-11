@@ -14,3 +14,13 @@ bq-views-when-ready: guard-project
 # make down's region, checked against the one this clone prepared PROJECT's lane in, before anything is deleted.
 down-region: guard-project
 	@PROJECT=$(PROJECT) REGION=$(REGION) PY=$(PY) TF_DIR=$(TF_DIR) bash commands/down-region.sh
+
+# The ingest worker's inline ceiling (11 December 2026; services/ingest/main.py MAX_INLINE_PAGES, which
+# deploy-services passes to commands/lesson-12.5.sh): with the batch job declared, the corpus's long Acts take the
+# batch lane instead of timing out inline at 600 s; without it, 250 as before.
+MAX_INLINE_PAGES ?= $(if $(filter true,$(BATCH_JOB)),60,250)
+
+# The switches the last apply on this checkout's lane was made with, and the Case Room's image once it is on
+# (commands/infrastructure.py writes the file after every apply): read last, so the next make plan keeps them and the
+# plan check has nothing to refuse. A switch given on the command line still wins. Keep it last here: mk/lane.mk is included after agents.mk and casework.mk.
+-include $(TF_DIR)/lane-switches.mk

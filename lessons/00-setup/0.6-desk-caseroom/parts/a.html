@@ -1,0 +1,74 @@
+<div class="hero"><div class="hero-inner">
+<div class="hero-crumb">Module 0 &middot; Setup &middot; Lesson 0.6</div>
+<h1>Switch on the Desk and the Case Room: <span>case queues, roles, three people and the casework worker</span></h1>
+<p>Lessons 0.3 to 0.5 left a lane that answers questions with citations. This lesson gives it the rest of its job. The Desk sends what needs a person to the team your company names. The Case Room works out a leaver's full and final settlement with a team of agents, and a second payroll person signs before anything is handed over. Everything below is the kit's own targets, run as they are, and every switch you turn on stays on for the rest of the course.</p>
+<div class="hero-chips"><div class="hero-chip">Case queues from a file</div><div class="hero-chip">Roles, set exactly</div><div class="hero-chip">Two more Google accounts</div><div class="hero-chip">CASEWORK=true, kept</div><div class="hero-chip">make casework-switch</div><div class="hero-chip">One case, three people</div></div>
+</div></div>
+
+<div class="content">
+
+<div class="toc"><div class="toc-title">On this page</div>
+<ol>
+<li><a href="#s1">What the Desk and the Case Room need</a></li>
+<li><a href="#s2">The words: queue, role, roster, switch, sign-off</a></li>
+<li><a href="#setup">Before you run anything: set up the shell</a></li>
+<li><a href="#s3">The case queues: who receives each kind of case</a></li>
+<li><a href="#s4">Roles, and the two other people a case needs</a></li>
+<li><a href="#s5">The Case Room's worker: CASEWORK=true, planned and brought up</a></li>
+<li><a href="#s6">The switch: the worker on acme's roster, then on</a></li>
+<li><a href="#s7">One case end to end, as three people</a></li>
+<li><a href="#s8">Optional: Ask the Desk</a></li>
+<li><a href="#s9">Verify it yourself: the checklist</a></li>
+</ol></div>
+
+<div class="box box-teal"><div class="box-title">In this lesson</div>
+<p>You give acme its case queues and yourself the roles that read them, add two Google accounts as the other people a settlement needs, bring the Case Room's worker up, switch it on, and carry one leaver's dues case from the Desk to a signed hand-over.</p></div>
+
+<!-- ============================ STEP 1 ============================ -->
+<div class="step" id="s1"><div class="step-n">1</div><div><span class="kicker">Level 0 &middot; Theory</span><h3>What the Desk and the Case Room need</h3><p>Two parts of DocuMind that a deploy alone does not finish: both act on behalf of people, so they need to know who the people are.</p></div></div>
+
+<p>A question about the handbook needs only documents. A grievance, a request for your personal data or a leaver's unpaid dues needs a person: someone in the company who must receive it, by name, within a date the law or the company sets. The Desk is the part of DocuMind that sends those to the right people, and it cannot do that until the company has said who they are. That is the case queues, one company setting written from a file.</p>
+<p>People act on a case through their roles. A payroll person sees the payroll queue's cases and may move them along; a member of the Grievance Redressal Committee sees grievances; each office's Internal Committee members see that office's POSH cases and nobody else does. The lane starts with everyone as a plain employee, so the roles are yours to give.</p>
+<p>The Case Room is the part that works out a leaver's settlement: notice, leave encashment, gratuity, final wages and any deduction, each figure tied to the handbook clause or the section of law behind it. It runs as its own worker, off unless the lane is planned with it, and it is careful about people. The payroll person who starts a case cannot be the leaver, and a second payroll person must sign before the case is handed over. A contested deduction also waits for a ruling from a committee member. So a case needs three different people at least, and that is why you will add two Google accounts.</p>
+
+<div class="analogy"><div class="analogy-icon">&#127970;</div><div>
+<p><strong>A company's front office and back office.</strong> The reception desk keeps a list of which department takes which kind of request (the case queues). Staff badges open only the doors their job needs (the roles). In the back office, an accountant prepares a leaver's final settlement from the file and the rule book (the Case Room), and a second accountant countersigns the cheque before it goes out (the sign-off). The building itself was ready yesterday; today the company fills in the list, hands out the badges and opens the back office.</p></div></div>
+
+<div class="diagram"><div class="dg-title">What each part needs, in the order this lesson gives it</div>
+<div class="cd">
+<div class="lane"><div class="lane-h">The Desk</div>
+<div class="node code"><b>Case queues</b>acme's %%N_KINDS%% kinds, from <code>evals/desk/queues.acme.json</code> with your address in it (step 3)</div>
+<div class="node"><b>Roles</b>yours set exactly: <code>%%LEARNER_ROLES%%</code> (step 4)</div>
+</div>
+<div class="cd-arrow" aria-hidden="true">&#8594;</div>
+<div class="lane"><div class="lane-h">The Case Room</div>
+<div class="node hub"><b>The worker</b><code>CASEWORK=true</code> on a plan and an apply: %%N_CASEWORK%% resources, kept for every later plan (step 5)</div>
+<div class="node"><b>The switch</b>the worker's account on acme's roster, then <code>casework</code> on (step 6)</div>
+</div>
+<div class="cd-arrow" aria-hidden="true">&#8594;</div>
+<div class="lane"><div class="lane-h">A case</div>
+<div class="node"><b>The leaver</b>raises the dues case on the Desk</div>
+<div class="node"><b>You, payroll</b>start the Case Room with the facts</div>
+<div class="node"><b>A second payroll person</b>signs before the hand-over (step 7)</div>
+</div>
+</div>
+<p class="dg-cap">The left column is the Desk's, the middle the Case Room's, the right the people a settlement needs. Nothing on the right works until the middle is done, and nothing in the middle works until the left is done: the Case Room only takes a case that reached the payroll queue.</p></div>
+
+<!-- ============================ STEP 2 ============================ -->
+<div class="step" id="s2"><div class="step-n">2</div><div><span class="kicker">Level 1 &middot; Definitions</span><h3>The words: queue, role, roster, switch, sign-off</h3><p>Nine words this lesson uses in one sense each.</p></div></div>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>Word</th><th>What it is here</th><th>Where it lives</th></tr></thead>
+<tbody>
+<tr><td><strong>Case queue</strong></td><td data-label="What it is here">The team that receives one kind of case, with its contacts: the POSH committees by office, the Grievance Redressal Committee, privacy, payroll, the People team</td><td data-label="Where it lives"><code>tenant_settings/acme.case_queues</code>, written by <code>make desk-queues</code></td></tr>
+<tr><td><strong>Role</strong></td><td data-label="What it is here">What a person may do in one tenant: read a queue, move its cases, start the Case Room</td><td data-label="Where it lives">Firestore, written by <code>make roles</code>, one audit event per grant</td></tr>
+<tr><td><strong>Roster</strong></td><td data-label="What it is here">Which tenant a signed-in person or account may read at all. Signing in is not membership</td><td data-label="Where it lives"><code>tenants/acme/members/{email}</code>, written by <code>make roster</code></td></tr>
+<tr><td><strong>Exit-dues case</strong></td><td data-label="What it is here">A leaver's "money owed to me after leaving": salary, leave or gratuity. It goes to payroll</td><td data-label="Where it lives">the Desk, raised by the leaver</td></tr>
+<tr><td><strong>The Case Room</strong></td><td data-label="What it is here">A team of agents that works out the settlement for an exit-dues case and hands it over to payroll once two people have signed</td><td data-label="Where it lives">the <code>documind-casework</code> worker on Cloud Run</td></tr>
+<tr><td><strong><code>CASEWORK</code></strong></td><td data-label="What it is here">The plan's switch that declares the worker, its accounts, its topic and its subscription</td><td data-label="Where it lives"><code>make plan CASEWORK=true</code>, then kept in <code>terraform/lane-switches.mk</code></td></tr>
+<tr><td><strong>The casework switch</strong></td><td data-label="What it is here">Whether the Case Room takes acme's cases: <code>off</code>, <code>shadow</code> (works them, hands nothing over) or <code>on</code></td><td data-label="Where it lives"><code>tenant_settings/acme.casework</code>, written by <code>make casework-switch</code></td></tr>
+<tr><td><strong>Sign-off</strong></td><td data-label="What it is here">A second payroll person reads the worked settlement and signs it; only then is it handed over</td><td data-label="Where it lives">the payroll inbox on the Desk</td></tr>
+<tr><td><strong>Ruling</strong></td><td data-label="What it is here">A committee member's decision on a contested point, such as a deduction the leaver disputes</td><td data-label="Where it lives">Rulings, for a <code>grc_member</code></td></tr>
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+%%SETUP%%

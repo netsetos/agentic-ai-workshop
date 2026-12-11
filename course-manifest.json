@@ -4,7 +4,7 @@
   "platform": "Netsetos (netsetos.com)",
   "location": "Hyderabad, India",
   "total_modules": 14,
-  "total_lessons": 97,
+  "total_lessons": 98,
   "default_sdk": "google-genai",
   "default_model": "gemini-3.6-flash",
   "default_region": "us-central1",
@@ -99,6 +99,13 @@
           "slug": "setup-cloud",
           "topic_filename": "Setup_Cloud",
           "proof": "a saved plan applied with nothing left to change; seven images on one GIT_SHA; seven services Ready behind IAP; you and the services on the rosters; a cited answer in the UI",
+          "status": "Drafted"
+        },
+        "0.6": {
+          "name": "Switch on the Desk and the Case Room: case queues, roles, three people and the casework worker",
+          "slug": "desk-caseroom",
+          "topic_filename": "Desk_Case_Room",
+          "proof": "acme's case queues stored and read back; your roles set with payroll; a second payroll person and a leaver signed in; the Case Room's worker Ready and kept in terraform/lane-switches.mk; casework on for acme; one exit-dues case handed over after a second payroll person's signature",
           "status": "Drafted"
         }
       }

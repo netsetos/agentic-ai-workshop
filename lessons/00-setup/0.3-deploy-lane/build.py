@@ -1076,8 +1076,8 @@ EXCERPTS = {
     "roster_plan": ("commands/lane.py - roster_plan(): the memberships and policies make roster writes", block("commands/lane.py", "    sa = lambda name:", n=7)),
     "chat_gate": ("services/frontend/chat.py - what the UI shows a signed-in person", block("services/frontend/chat.py", "def chat_page(user):", n=9)),
     "mk_bq_views": ("the kit's Makefile - the bq-views target", block("Makefile", "# The SQL that terraform does not own.", n=7)),
-    "mk_batch_ceiling": ("the kit's Makefile - the inline ceiling the worker gets once the batch job is declared",
-                         block("Makefile", "# The ingest worker's inline ceiling", n=4)),
+    "mk_batch_ceiling": ("deploy/mk/lane.mk - the inline ceiling the worker gets once the batch job is declared",
+                         block("mk/lane.mk", "# The ingest worker's inline ceiling", n=4)),
     "ui_admin_url": ("services/frontend/admin_dashboard.py - the UI's Admin page: one link, to ADMIN_URL",
                      block("services/frontend/admin_dashboard.py", "    if ADMIN_URL:", n=4)),
 }
@@ -1119,7 +1119,7 @@ assert "a .md whose .pdf twin exists stays home" in kit("evals/upload.sh"), "upl
 CORPUS_FILES = [f for d in sorted((KIT / "evals" / "corpus").iterdir()) if d.is_dir() for f in uploaded(d)]
 CORPUS_PDF = {f: len(PdfReader(str(f)).pages) for f in CORPUS_FILES if f.suffix == ".pdf"}
 BATCH_CEILING = int(re.search(r"^MAX_INLINE_PAGES \?= \$\(if \$\(filter true,\$\(BATCH_JOB\)\),(\d+),\d+\)$",
-                              kit("Makefile"), re.M).group(1))
+                              kit("mk/lane.mk"), re.M).group(1))
 LONG_PDF = sorted(n for n in CORPUS_PDF.values() if n > BATCH_CEILING)
 assert {86, 116, 236} <= set(LONG_PDF), LONG_PDF          # the three Acts the 9 December run measured past 600 s
 

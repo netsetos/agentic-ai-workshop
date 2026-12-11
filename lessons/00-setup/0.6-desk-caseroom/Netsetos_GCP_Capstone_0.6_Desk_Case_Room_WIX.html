@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Lesson 0.6 Switch on the Desk and the Case Room: case queues, roles, three people and the casework worker | Netsetos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+/* ---------- 0. config: every size the tiers change lives here ---------- */
+:root{
+  color-scheme:light;
+  --navy:#0f1729;--teal:#0d9488;--teal-dark:#065f46;--teal-light:#f0fdfa;--cyan:#0891b2;--slate:#334155;--slate-light:#94a3b8;--bg:#fafaf9;--card:#fff;--border:#e7e5e4;--code-bg:#0f172a;--code-text:#e2e8f0;
+  --font:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:'Playfair Display',Georgia,serif;
+  --measure:720px;--pad-x:32px;--pad-top:40px;--pad-bottom:80px;
+  --body-size:18px;--body-lh:1.65;--list-size:17px;--h2-size:26px;--h3-size:18px;--hero-lede:16.5px;--small-size:14px;--chip-size:12px;--kicker-size:10.5px;
+  --code-size:14px;--code-lh:1.5;--code-pad:16px 18px;--inline-code:14px;
+  --card-pad:18px 22px;--gap:14px;--step-size:48px;
+  --w-media:840px;--media-gutter:24px;--touch:0px;--hint-clear:36px;--footer-bottom:28px;
+  --cd-cols:minmax(0,1fr) 28px minmax(0,1.3fr) 28px minmax(0,1fr);--arrow-top:28px;
+  --band-cols:repeat(auto-fit,minmax(170px,1fr));--fs-cols:minmax(0,1.5fr) minmax(0,1fr);
+  --exercise-cols:repeat(auto-fill,minmax(280px,1fr));--table-size:12.5px;
+}
+/* ---------- 0b. global discipline (every width) ---------- */
+*{box-sizing:border-box;margin:0;padding:0;}
+html{background:transparent;-webkit-text-size-adjust:100%;max-width:100%;}
+body{font-family:var(--font);background:transparent;color:var(--slate);font-size:var(--body-size);line-height:var(--body-lh);max-width:100%;overflow-x:clip;display:flow-root;}
+@supports not (overflow:clip){body{overflow-x:hidden;}}
+img,svg,video,canvas{max-width:100%;height:auto;}
+iframe{max-width:100%;}
+table{max-width:100%;}
+code:not(pre code){overflow-wrap:anywhere;}
+a{overflow-wrap:break-word;color:var(--teal);}
+h2,h3{scroll-margin-top:24px;text-wrap:balance;}
+p,li{text-wrap:pretty;}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:5px;}
+pre{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
+/* ---------- 0c. the two-width breakout: no media query, vw is the embed ---------- */
+.content > .cw,.content > .tw,.content > .diagram{width:min(100vw - 2 * var(--media-gutter),var(--w-media));margin-inline:calc(50% - min(50vw - var(--media-gutter),var(--w-media) / 2));}
+/* ---------- components ---------- */
+.hero{background:linear-gradient(135deg,#042f2e,#065f46 30%,#0d9488 50%,var(--navy));padding:60px var(--pad-x) 56px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-40%;right:-15%;width:500px;height:500px;background:radial-gradient(circle,rgba(13,148,136,.22),transparent 70%);border-radius:50%;animation:float 8s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-25px)}}
+.hero-inner{max-width:min(100%,var(--measure));margin:0 auto;position:relative;z-index:1;}
+.hero-crumb{color:#5eead4;font-size:var(--chip-size);font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.hero h1{font-family:var(--display);color:#fff;font-size:clamp(26px,5vw,40px);line-height:1.18;margin-bottom:14px;}
+.hero h1 span{background:linear-gradient(90deg,#2dd4bf,#5eead4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{color:#cbd5e1;font-size:var(--hero-lede);line-height:1.75;max-width:66ch;}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+.hero-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:4px 14px;font-size:var(--chip-size);color:#e2e8f0;}
+.content{max-width:min(100%,var(--measure));margin:0 auto;padding:var(--pad-top) max(var(--pad-x),env(safe-area-inset-right)) var(--pad-bottom) max(var(--pad-x),env(safe-area-inset-left));}
+h2{font-family:var(--display);font-size:var(--h2-size);color:var(--navy);margin:52px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--teal);}
+h3{font-size:var(--h3-size);color:var(--navy);margin:28px 0 10px;font-weight:700;}
+h4{font-size:var(--list-size);color:var(--navy);margin:22px 0 8px;font-weight:700;}
+p{margin-bottom:14px;}
+strong{color:var(--navy);}
+code:not(pre code){font-family:var(--mono);font-size:var(--inline-code);background:var(--teal-light);padding:2px 6px;border-radius:4px;color:var(--teal);}
+ol,ul{margin:0 0 14px;padding-left:22px;font-size:var(--list-size);}
+li{margin-bottom:6px;}
+.kicker{display:block;font-family:var(--mono);font-size:var(--kicker-size);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:4px;}
+.toc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:var(--card-pad);margin:0 0 10px;}
+.toc-title{font-family:var(--mono);font-size:var(--kicker-size);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+.toc ol{margin:0;padding-left:22px;font-size:var(--small-size);}
+.toc a{color:var(--navy);text-decoration:none;display:inline-block;min-height:var(--touch);line-height:1.5;padding:4px 0;}
+.step{display:flex;gap:14px;margin:44px 0 10px;align-items:center;}
+.step-n{min-width:var(--step-size);width:var(--step-size);height:var(--step-size);background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:var(--h3-size);flex-shrink:0;box-shadow:0 4px 14px rgba(13,148,136,.3);}
+.step h3{margin:0;font-size:var(--h2-size);font-family:var(--display);}
+.step p{margin:2px 0 0;font-size:var(--small-size);color:var(--slate-light);}
+.box{border-radius:12px;padding:var(--card-pad);margin:20px 0;font-size:var(--small-size);line-height:1.7;}
+.box-title{font-weight:700;margin-bottom:6px;}
+.box-teal{background:var(--teal-light);border-left:4px solid var(--teal);}.box-teal .box-title{color:#134e4a;}
+.box-amber{background:#fffbeb;border-left:4px solid #f59e0b;}.box-amber .box-title{color:#92400e;}
+.box-red{background:#fef2f2;border-left:4px solid #ef4444;}.box-red .box-title{color:#991b1b;}
+.box p{margin:0 0 8px;font-size:var(--small-size);}
+.box ul,.box ol{margin:6px 0 0;padding-left:18px;font-size:var(--small-size);}
+.analogy{display:flex;gap:14px;padding:var(--card-pad);background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border:1px solid #99f6e4;border-radius:14px;margin:20px 0;font-size:var(--small-size);}
+.analogy-icon{font-size:28px;flex-shrink:0;}
+.analogy p{margin:0 0 6px;line-height:1.65;color:#134e4a;font-size:var(--small-size);}
+.analogy strong{color:#065f46;}
+.wjh{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #bbf7d0;border-radius:12px;padding:var(--card-pad);margin:18px 0;font-size:var(--small-size);line-height:1.7;}
+.wjh-title{font-weight:700;color:#166534;margin-bottom:6px;}
+.wjh p{margin:0 0 6px;font-size:var(--small-size);}
+/* code windows: the rounded shell and the scroller are two elements */
+.cw{position:relative;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid #1e293b;background:var(--code-bg);}
+.ch-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1e293b;padding:7px 14px;font-family:var(--mono);font-size:var(--chip-size);color:var(--slate-light);}
+.ch-bar span{overflow-wrap:anywhere;min-width:0;}.ch-bar .ro{flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;}
+.cp{background:0;border:1px solid #475569;color:#94a3b8;padding:3px 10px;border-radius:5px;font-family:var(--mono);font-size:var(--chip-size);cursor:pointer;min-height:max(34px,var(--touch));min-width:max(34px,var(--touch));-webkit-tap-highlight-color:transparent;flex-shrink:0;}
+.cp.copied{background:var(--teal-dark);border-color:var(--teal);color:#fff;}
+.cp:active{transform:scale(.96);}
+.cw pre{background:var(--code-bg);color:var(--code-text);padding:var(--code-pad);font-family:var(--mono);font-size:var(--code-size);line-height:var(--code-lh);margin:0;}
+.cw.is-scroll > pre{padding-bottom:var(--hint-clear);}
+.scroll-hint{position:absolute;right:10px;bottom:8px;z-index:2;pointer-events:none;font-family:var(--mono);font-size:var(--kicker-size);font-weight:700;letter-spacing:.8px;background:rgba(15,23,41,.86);color:#a5f3fc;padding:3px 8px;border-radius:20px;opacity:0;transition:opacity .3s;}
+.is-scroll > .scroll-hint{opacity:1;}
+.is-scroll.scrolled > .scroll-hint{opacity:0;}
+.kw{color:#c084fc;}.fn{color:#67e8f9;}.st{color:#86efac;}.cm{color:#94a3b8;font-style:italic;}.nu{color:#93c5fd;}
+/* tables: a scroll wrapper on wide screens, cards on phones */
+.tw{position:relative;margin:20px 0;}
+.tw-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--border);background:var(--card);}
+.tw.is-scroll .tw-scroll{padding-bottom:var(--hint-clear);}
+.comp-table{width:100%;border-collapse:collapse;font-size:var(--table-size);}
+.comp-table thead{background:var(--navy);color:#fff;}
+.comp-table th,.comp-table td{padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5;}
+.comp-table tbody tr:nth-child(even){background:var(--teal-light);}
+.comp-table tbody td{border-bottom:1px solid var(--border);}
+.comp-table code:not(pre code){font-size:var(--table-size);padding:1px 5px;}
+/* diagrams: DOM boxes, so they re-stack on a phone instead of shrinking */
+.diagram{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:var(--card-pad);margin:24px 0;}
+.dg-title{font-family:var(--mono);font-size:var(--kicker-size);letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:12px;}
+.dg-cap{font-size:var(--small-size);color:var(--slate);margin:12px 0 0;line-height:1.6;}
+.cd{display:grid;grid-template-columns:var(--cd-cols);gap:var(--gap);align-items:start;}
+.lane{display:flex;flex-direction:column;gap:8px;}
+.lane-h{font-size:var(--kicker-size);font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;font-family:var(--mono);}
+.node{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:var(--small-size);line-height:1.5;}
+.node b{display:block;color:var(--navy);font-family:var(--mono);font-size:var(--small-size);}
+.node.code{border-color:#99f6e4;background:var(--teal-light);}
+.node.hub{border:2px solid var(--teal);background:var(--card);box-shadow:0 6px 18px rgba(13,148,136,.15);}
+.node.job{border-style:dashed;}
+.cd-arrow{display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:24px;font-weight:700;padding-top:var(--arrow-top);}
+.cd-wide{grid-column:1 / -1;}
+.band{display:grid;grid-template-columns:var(--band-cols);gap:8px;}
+.down{display:flex;justify-content:center;color:var(--teal);font-size:24px;font-weight:700;margin:6px 0;}
+.spine{display:flex;flex-direction:column;gap:8px;}
+.fs{display:grid;grid-template-columns:var(--fs-cols);gap:8px;align-items:start;}
+.fs-main{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:var(--small-size);line-height:1.5;}
+.fs-n{flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--mono);font-size:var(--small-size);}
+.fs-branch{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:var(--small-size);line-height:1.5;color:#78350f;}
+.fs-branch b{color:#92400e;}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:var(--small-size);margin-top:12px;}
+.legend span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--border);background:var(--card);}
+.legend .l-code::before{background:var(--teal-light);border-color:#99f6e4;}
+.legend .l-job::before{border-style:dashed;}
+.legend .l-branch::before{background:#fffbeb;border-color:#fde68a;}
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:var(--card-pad);margin:18px 0;}
+.quiz-q{font-weight:700;color:var(--navy);margin-bottom:10px;font-size:var(--list-size);}
+.quiz-opts{display:grid;gap:8px;}
+.quiz-opt{text-align:left;font:inherit;font-size:var(--small-size);line-height:1.45;padding:11px 13px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--slate);cursor:pointer;min-height:var(--touch);}
+.quiz-opt:active{transform:scale(.99);}
+.quiz-opt.ok{background:#dcfce7;border-color:#16a34a;color:#166534;}
+.quiz-opt.no{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+.quiz-opt:disabled{cursor:default;}
+.quiz-fb{margin-top:10px;font-size:var(--small-size);color:var(--teal-dark);line-height:1.6;}
+/* exercises */
+.exercise-grid{display:grid;grid-template-columns:var(--exercise-cols);gap:var(--gap);margin:18px 0;}
+.exercise-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:var(--card-pad);}
+.exercise-diff{font-size:var(--kicker-size);font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:2px 8px;border-radius:5px;display:inline-block;margin-bottom:8px;}
+.d-easy{background:#d1fae5;color:#065f46;}.d-med{background:#fef3c7;color:#92400e;}.d-hard{background:#fce7f3;color:#9d174d;}
+.exercise-card h4{margin:0 0 6px;font-size:var(--small-size);}
+.exercise-card p{font-size:var(--small-size);margin:0;}
+.footer{text-align:center;padding:28px var(--pad-x) var(--footer-bottom);color:var(--slate-light);font-size:var(--chip-size);border-top:1px solid var(--border);margin-top:36px;}
+/* ---------- 1. the phone tier: same names, phone values, then structure only ---------- */
+@media (max-width: 640px){
+  :root{--measure:100%;--pad-x:14px;--pad-top:22px;--pad-bottom:34px;
+    --body-size:17px;--body-lh:1.68;--list-size:16px;--h2-size:20px;--h3-size:16px;--hero-lede:15px;--small-size:14px;--chip-size:12.5px;--kicker-size:11px;
+    --code-size:13px;--code-lh:1.55;--code-pad:12px 13px;--inline-code:13.5px;
+    --card-pad:14px 15px;--gap:12px;--step-size:40px;
+    --w-media:100vw;--media-gutter:0px;--touch:44px;--hint-clear:36px;--footer-bottom:104px;
+    --cd-cols:minmax(0,1fr);--arrow-top:0px;--band-cols:minmax(0,1fr);--fs-cols:minmax(0,1fr);--exercise-cols:minmax(0,1fr);--table-size:13px;}
+  *{min-width:0;}
+  .hero::before{display:none;}
+  .hero h1{font-size:clamp(21px,6.3vw,26px);line-height:1.22;}
+  .hero p{max-width:100%;}
+  .step{flex-direction:column;align-items:flex-start;gap:8px;}
+  .cd-arrow{transform:rotate(90deg);}
+  .cd-wide{grid-column:auto;}
+  .tw-scroll{overflow:visible;border:0;border-radius:0;background:transparent;}
+  .comp-table,.comp-table thead,.comp-table tbody,.comp-table tr,.comp-table th,.comp-table td{display:block;}
+  .comp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+  .comp-table tbody tr{border:1px solid var(--border);border-radius:10px;margin:0 0 10px;background:var(--card);padding:4px 0;}
+  .comp-table tbody tr:nth-child(even){background:var(--card);}
+  .comp-table tbody td{border-bottom:1px dashed var(--border);}
+  .comp-table tbody td:last-child{border-bottom:0;}
+  .comp-table tbody td::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:var(--kicker-size);font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#0e7490;margin-bottom:3px;}
+  .comp-table tbody td:first-child::before{display:none;}
+  .comp-table tbody td:first-child{font-weight:700;color:var(--navy);}
+  input,select,textarea{font-size:16px;}
+}
+/* mobile-patch-v1 - small phones: config nudges only, no new structure */
+@media (max-width: 380px){
+  :root{--pad-x:11px;--h2-size:18.5px;--code-size:12.5px;--code-pad:10px 11px;--step-size:36px;--table-size:12.5px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
+}
+/* hover only where a real pointer exists: a tapped option must not latch */
+@media (hover:hover) and (pointer:fine){
+  .cp:hover{background:#334155;color:#e2e8f0;}
+  .quiz-opt:hover:not(:disabled){background:var(--teal-light);border-color:var(--teal);}
+  .exercise-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
+  .toc a:hover{text-decoration:underline;}
+}
+@media (hover:none){
+  button,summary,a,.quiz-opt{-webkit-tap-highlight-color:rgba(13,148,136,.18);}
+}
+@media (forced-colors: active){
+  .hero h1 span{-webkit-text-fill-color:currentColor;background:none;color:CanvasText;}
+  .cp,.node,.quiz-opt,.exercise-card,.fs-main,.fs-branch{border:1px solid CanvasText;}
+}
+@media print{
+  .scroll-hint,.cp,.toc{display:none!important;}
+  .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .content{max-width:100%;padding:0;}
+  pre{white-space:pre-wrap;word-break:break-word;font-size:9px;}
+  .node,.quiz,.exercise-card,.comp-table tr,.fs,.box,.wjh{break-inside:avoid;}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:8px;color:#555;}
+}
+/* the embed never shows its own vertical scrollbar: the host sizes the frame from the height handshake, and if it does not, the content still scrolls by wheel and touch without a bar */
+html,body{scrollbar-width:none;-ms-overflow-style:none;}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none;}
+.ro{font-family:var(--mono);font-size:var(--chip-size);color:#fcd34d;border:1px dashed #475569;padding:3px 10px;border-radius:5px;white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<div class="hero"><div class="hero-inner">
+<div class="hero-crumb">Module 0 &middot; Setup &middot; Lesson 0.6</div>
+<h1>Switch on the Desk and the Case Room: <span>case queues, roles, three people and the casework worker</span></h1>
+<p>Lessons 0.3 to 0.5 left a lane that answers questions with citations. This lesson gives it the rest of its job. The Desk sends what needs a person to the team your company names. The Case Room works out a leaver's full and final settlement with a team of agents, and a second payroll person signs before anything is handed over. Everything below is the kit's own targets, run as they are, and every switch you turn on stays on for the rest of the course.</p>
+<div class="hero-chips"><div class="hero-chip">Case queues from a file</div><div class="hero-chip">Roles, set exactly</div><div class="hero-chip">Two more Google accounts</div><div class="hero-chip">CASEWORK=true, kept</div><div class="hero-chip">make casework-switch</div><div class="hero-chip">One case, three people</div></div>
+</div></div>
+
+<div class="content">
+
+<div class="toc"><div class="toc-title">On this page</div>
+<ol>
+<li><a href="#s1">What the Desk and the Case Room need</a></li>
+<li><a href="#s2">The words: queue, role, roster, switch, sign-off</a></li>
+<li><a href="#setup">Before you run anything: set up the shell</a></li>
+<li><a href="#s3">The case queues: who receives each kind of case</a></li>
+<li><a href="#s4">Roles, and the two other people a case needs</a></li>
+<li><a href="#s5">The Case Room's worker: CASEWORK=true, planned and brought up</a></li>
+<li><a href="#s6">The switch: the worker on acme's roster, then on</a></li>
+<li><a href="#s7">One case end to end, as three people</a></li>
+<li><a href="#s8">Optional: Ask the Desk</a></li>
+<li><a href="#s9">Verify it yourself: the checklist</a></li>
+</ol></div>
+
+<div class="box box-teal"><div class="box-title">In this lesson</div>
+<p>You give acme its case queues and yourself the roles that read them, add two Google accounts as the other people a settlement needs, bring the Case Room's worker up, switch it on, and carry one leaver's dues case from the Desk to a signed hand-over.</p></div>
+
+<!-- ============================ STEP 1 ============================ -->
+<div class="step" id="s1"><div class="step-n">1</div><div><span class="kicker">Level 0 &middot; Theory</span><h3>What the Desk and the Case Room need</h3><p>Two parts of DocuMind that a deploy alone does not finish: both act on behalf of people, so they need to know who the people are.</p></div></div>
+
+<p>A question about the handbook needs only documents. A grievance, a request for your personal data or a leaver's unpaid dues needs a person: someone in the company who must receive it, by name, within a date the law or the company sets. The Desk is the part of DocuMind that sends those to the right people, and it cannot do that until the company has said who they are. That is the case queues, one company setting written from a file.</p>
+<p>People act on a case through their roles. A payroll person sees the payroll queue's cases and may move them along; a member of the Grievance Redressal Committee sees grievances; each office's Internal Committee members see that office's POSH cases and nobody else does. The lane starts with everyone as a plain employee, so the roles are yours to give.</p>
+<p>The Case Room is the part that works out a leaver's settlement: notice, leave encashment, gratuity, final wages and any deduction, each figure tied to the handbook clause or the section of law behind it. It runs as its own worker, off unless the lane is planned with it, and it is careful about people. The payroll person who starts a case cannot be the leaver, and a second payroll person must sign before the case is handed over. A contested deduction also waits for a ruling from a committee member. So a case needs three different people at least, and that is why you will add two Google accounts.</p>
+
+<div class="analogy"><div class="analogy-icon">&#127970;</div><div>
+<p><strong>A company's front office and back office.</strong> The reception desk keeps a list of which department takes which kind of request (the case queues). Staff badges open only the doors their job needs (the roles). In the back office, an accountant prepares a leaver's final settlement from the file and the rule book (the Case Room), and a second accountant countersigns the cheque before it goes out (the sign-off). The building itself was ready yesterday; today the company fills in the list, hands out the badges and opens the back office.</p></div></div>
+
+<div class="diagram"><div class="dg-title">What each part needs, in the order this lesson gives it</div>
+<div class="cd">
+<div class="lane"><div class="lane-h">The Desk</div>
+<div class="node code"><b>Case queues</b>acme's 6 kinds, from <code>evals/desk/queues.acme.json</code> with your address in it (step 3)</div>
+<div class="node"><b>Roles</b>yours set exactly: <code>employee,payroll,grc_member,ic_member:hyderabad,ic_member:pune</code> (step 4)</div>
+</div>
+<div class="cd-arrow" aria-hidden="true">&#8594;</div>
+<div class="lane"><div class="lane-h">The Case Room</div>
+<div class="node hub"><b>The worker</b><code>CASEWORK=true</code> on a plan and an apply: 14 resources, kept for every later plan (step 5)</div>
+<div class="node"><b>The switch</b>the worker's account on acme's roster, then <code>casework</code> on (step 6)</div>
+</div>
+<div class="cd-arrow" aria-hidden="true">&#8594;</div>
+<div class="lane"><div class="lane-h">A case</div>
+<div class="node"><b>The leaver</b>raises the dues case on the Desk</div>
+<div class="node"><b>You, payroll</b>start the Case Room with the facts</div>
+<div class="node"><b>A second payroll person</b>signs before the hand-over (step 7)</div>
+</div>
+</div>
+<p class="dg-cap">The left column is the Desk's, the middle the Case Room's, the right the people a settlement needs. Nothing on the right works until the middle is done, and nothing in the middle works until the left is done: the Case Room only takes a case that reached the payroll queue.</p></div>
+
+<!-- ============================ STEP 2 ============================ -->
+<div class="step" id="s2"><div class="step-n">2</div><div><span class="kicker">Level 1 &middot; Definitions</span><h3>The words: queue, role, roster, switch, sign-off</h3><p>Nine words this lesson uses in one sense each.</p></div></div>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>Word</th><th>What it is here</th><th>Where it lives</th></tr></thead>
+<tbody>
+<tr><td><strong>Case queue</strong></td><td data-label="What it is here">The team that receives one kind of case, with its contacts: the POSH committees by office, the Grievance Redressal Committee, privacy, payroll, the People team</td><td data-label="Where it lives"><code>tenant_settings/acme.case_queues</code>, written by <code>make desk-queues</code></td></tr>
+<tr><td><strong>Role</strong></td><td data-label="What it is here">What a person may do in one tenant: read a queue, move its cases, start the Case Room</td><td data-label="Where it lives">Firestore, written by <code>make roles</code>, one audit event per grant</td></tr>
+<tr><td><strong>Roster</strong></td><td data-label="What it is here">Which tenant a signed-in person or account may read at all. Signing in is not membership</td><td data-label="Where it lives"><code>tenants/acme/members/{email}</code>, written by <code>make roster</code></td></tr>
+<tr><td><strong>Exit-dues case</strong></td><td data-label="What it is here">A leaver's "money owed to me after leaving": salary, leave or gratuity. It goes to payroll</td><td data-label="Where it lives">the Desk, raised by the leaver</td></tr>
+<tr><td><strong>The Case Room</strong></td><td data-label="What it is here">A team of agents that works out the settlement for an exit-dues case and hands it over to payroll once two people have signed</td><td data-label="Where it lives">the <code>documind-casework</code> worker on Cloud Run</td></tr>
+<tr><td><strong><code>CASEWORK</code></strong></td><td data-label="What it is here">The plan's switch that declares the worker, its accounts, its topic and its subscription</td><td data-label="Where it lives"><code>make plan CASEWORK=true</code>, then kept in <code>terraform/lane-switches.mk</code></td></tr>
+<tr><td><strong>The casework switch</strong></td><td data-label="What it is here">Whether the Case Room takes acme's cases: <code>off</code>, <code>shadow</code> (works them, hands nothing over) or <code>on</code></td><td data-label="Where it lives"><code>tenant_settings/acme.casework</code>, written by <code>make casework-switch</code></td></tr>
+<tr><td><strong>Sign-off</strong></td><td data-label="What it is here">A second payroll person reads the worked settlement and signs it; only then is it handed over</td><td data-label="Where it lives">the payroll inbox on the Desk</td></tr>
+<tr><td><strong>Ruling</strong></td><td data-label="What it is here">A committee member's decision on a contested point, such as a deduction the leaver disputes</td><td data-label="Where it lives">Rulings, for a <code>grc_member</code></td></tr>
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<h3 id="setup">Before you run anything: set up the shell</h3>
+<p>You need three things open: the DocuMind UI at <code>https://documind-ui-NUMBER.REGION.run.app</code> signed in as a roster member, the operator shell you set up in Module 0 (the <code>rag-shell-venv</code> environment, the kit at <code>$DEMO_ROOT</code> as a clone of the public learner repository, and the restart helper), and a Python cell in that same shell or in Colab with <code>google-cloud-firestore</code> installed and Application Default Credentials. Every command on this page is one you run; every output shown is what the lane prints. Where a value belongs to your lane (a project number, a hash), it is written as <code>NUMBER</code> or shortened with <code>...</code>.</p>
+
+<p>Set up the shell once per session. The block below works on any machine with <code>git</code> and <code>gcloud</code> signed in. The first time, it clones the kit from the public learner repository, <code>netsetos/agents_workshop_learner</code>, into <code>~/deploy_module_rag</code>; every session after, it pulls the latest kit. Then it reads your project from the gcloud configuration (so there is nothing to type), moves into the kit, builds the API URL from the project number, and defines two small functions that mint identity tokens. The last line proves the API answers.</p>
+
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, once per session</span><button class="cp" type="button">copy</button></div><pre tabindex="0">export DEMO_ROOT="${DEMO_ROOT:-$HOME/deploy_module_rag}" KIT_REPO=https://github.com/netsetos/agents_workshop_learner.git
+if [ ! -d "$DEMO_ROOT" ]; then git clone -q "$KIT_REPO" "$DEMO_ROOT"      <span class="cm"># a new machine: the kit is one clone</span>
+elif [ ! -d "$DEMO_ROOT/.git" ]; then                                     <span class="cm"># a kit copied file by file: keep a copy, make it a clone</span>
+  tar -czf "$DEMO_ROOT-before-git.tgz" --exclude=.terraform -C "$(dirname "$DEMO_ROOT")" "$(basename "$DEMO_ROOT")" \
+  &amp;&amp; git -C "$DEMO_ROOT" init -q &amp;&amp; git -C "$DEMO_ROOT" remote add origin "$KIT_REPO" \
+  &amp;&amp; git -C "$DEMO_ROOT" fetch -q origin main &amp;&amp; git -C "$DEMO_ROOT" checkout -q -f -B main --track origin/main
+else git -C "$DEMO_ROOT" pull -q --ff-only; fi                             <span class="cm"># every session after: the latest kit</span>
+cd "$DEMO_ROOT" &amp;&amp; git log -1 --format='kit %h, %cd' --date=short
+source "$HOME/rag-shell-venv/bin/activate"   # Module 0's venv: pip and make then use its python; the prompt gains (rag-shell-venv)
+export PROJECT="$(gcloud config get-value project 2&gt;/dev/null)" REGION=asia-south1 TENANT=acme
+export ME="$(gcloud config get-value account 2&gt;/dev/null)"
+export NUMBER="$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')"
+python -m pip install -q google-cloud-firestore   <span class="cm"># Module 0's full install covers this; harmless if already present</span>
+python - &lt;&lt;'PY'   <span class="cm"># Python's own sign-in (ADC), which make and the Python cells use: one Firestore read, no retries</span>
+import os, warnings; warnings.filterwarnings("ignore")
+from google.cloud import firestore
+try: firestore.Client(project=os.environ["PROJECT"]).document("tenant_settings/acme").get(retry=None, timeout=15); print("adc ok")
+except Exception as e: print(f"adc NOT ok ({str(e)[:90]}) - run: gcloud auth application-default login --no-launch-browser")
+PY
+export API="https://documind-api-$NUMBER.$REGION.run.app"
+tok()  { gcloud auth print-identity-token --include-email --audiences="$1" \
+         --impersonate-service-account="documind-ui-sa@$PROJECT.iam.gserviceaccount.com"; }
+otok() { gcloud auth print-identity-token --include-email --audiences="$API" \
+         --impersonate-service-account="documind-outsider-sa@$PROJECT.iam.gserviceaccount.com"; }
+echo "PROJECT=$PROJECT ME=$ME API=$API"; pwd
+curl -s "$API/health" -H "Authorization: Bearer $(tok "$API")"</pre></div>
+
+<div class="cw"><div class="ch-bar"><span>expected</span><span class="ro">read only</span></div><pre tabindex="0">kit COMMIT, YYYY-MM-DD
+adc ok
+PROJECT=your-project-id ME=you@your-company.com API=https://documind-api-NUMBER.asia-south1.run.app
+/home/you/deploy_module_rag
+{"status":"ok"}</pre></div>
+
+<div class="box box-amber"><div class="box-title">If a line fails</div>
+<p><code>PROJECT=</code> empty means gcloud has no default project on this machine: run <code>gcloud config set project YOUR-PROJECT-ID</code> with your real id, then the block again. <code>ME=</code> empty means gcloud is not signed in: <code>gcloud auth login</code> first. A <code>ModuleNotFoundError: No module named 'google'</code> from any <code>make</code> target or Python cell, or an <code>externally-managed-environment</code> error from the pip line, means this shell is not inside the venv: the prompt should start with <code>(rag-shell-venv)</code>, so run the <code>source</code> line of the block again. If that line says the file is missing, the environment was never made on this machine: Module 0's install is <code>python -m pip install -r shared/requirements.txt -r services/ingest/requirements.txt -r services/rag-api/requirements.txt -r services/mcp/requirements.txt</code>, run inside <code>rag-shell-venv</code>; the setup block installs the one package this lesson needs. <code>adc NOT ok</code> means Python's own sign-in, Application Default Credentials, cannot read Firestore. The Python cells and every <code>make</code> target that reads Firestore use it, and gcloud's sign-in does not cover it. <code>Reauthentication is needed</code> in the message means the credentials file is there but your organisation's session rules have expired it; a <code>make</code> target reports the same as <code>RetryError: Timeout of 60.0s exceeded</code> after a minute of retries. <code>insufficient authentication scopes</code> or <code>credentials were not found</code> means there is no file, and Python fell back to the machine's own service-account token, which covers the bucket but not Firestore. Either way, run <code>gcloud auth application-default login --no-launch-browser</code>, open the link it prints, sign in as the account you use on this lane, paste the code back, and run the block again. A fresh workstation instance (the hostname changes) needs this again, as it needs the venv again. If <code>gcloud</code> itself asks you to reauthenticate, run <code>gcloud auth login</code>: the two sign-ins are separate, and each can expire on its own. <code>git clone</code> failing means this machine cannot reach GitHub. <code>git pull</code> refusing with <em>Your local changes would be overwritten</em> means a kit file was edited on this machine: <code>git -C "$DEMO_ROOT" status</code> names it, and <code>git -C "$DEMO_ROOT" stash</code> sets the edit aside. On a machine where Module 0 copied the kit file by file, the first run keeps that copy as <code>~/deploy_module_rag-before-git.tgz</code> and turns the folder into a clone; untracked files, <code>.terraform</code> and saved <code>.tfvars</code> stay where they are. If your kit lives somewhere else, set <code>DEMO_ROOT</code> before the block. A <code>403</code> from <code>print-identity-token</code> means your account lacks the Service Account Token Creator role on the two accounts; Module 0 granted it to the operator. If your machine has the restart helper from Module 0 (<code>commands/session-restart.sh</code> in the kit), <code>source</code> it and run <code>rag_resume</code> in place of the <code>export PROJECT</code> and <code>export ME</code> lines: it restores the same values from your saved session and also sets <code>API_URL</code>, which you then copy into <code>API</code>.</p></div>
+
+<h4>Three kinds of code window on this page</h4>
+<p>Every window has a label. A label that starts with <strong>bash</strong> is a block to paste into the operator shell, whole, and press Enter; the Python cells are wrapped in <code>python - &lt;&lt;'PY' ... PY</code> so they paste into the same shell like any other command (in Colab, paste only the lines between the two <code>PY</code> markers). A label that names a file, or says <em>expected</em> or <em>log</em>, is text to read: it is the kit's own code or the output you should see, and it has no copy button.</p>
+
+<h4>make, or the command it runs</h4>
+<p>Every <code>make</code> target on these pages is a one-line entry in the kit's <code>mk/ingestion.mk</code> or <code>mk/lifecycle.mk</code>. The entry runs a script under <code>commands/</code> or the kit's own Python, and you can run that directly: the same code, the same output, no make. <code>PROJECT</code> comes from the setup block above.</p>
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>make</th><th>The same without make</th></tr></thead>
+<tbody>
+<tr><td><code>make ingest-one FILE=&hellip; TENANT=acme</code></td><td data-label="Without make"><code>TENANT=acme FILE=&hellip; bash commands/ingest-one.sh</code></td></tr>
+<tr><td><code>make poison</code> / <code>make dlq</code></td><td data-label="Without make"><code>TENANT=acme bash commands/poison.sh</code> / the <code>gcloud pubsub subscriptions pull ingest-dlq-sub</code> line in lesson 1.5</td></tr>
+<tr><td><code>make reindex FILE=&hellip; NAME=&hellip;</code></td><td data-label="Without make"><code>TENANT=acme FILE=&hellip; NAME=&hellip; bash commands/reindex.sh</code></td></tr>
+<tr><td><code>make roster MEMBERS=&hellip;</code></td><td data-label="Without make"><code>python commands/lane.py roster --tenant acme --members &hellip;</code> (<code>--dry-run</code> prints the plan)</td></tr>
+<tr><td><code>make tenant-backend TENANT=acme RETRIEVAL_BACKEND=vector</code></td><td data-label="Without make"><code>python commands/lane.py tenant-backend acme vector</code></td></tr>
+<tr><td><code>make sources</code> / <code>make queued</code></td><td data-label="Without make"><code>python commands/lane.py sources --tenant acme</code> / <code>python commands/lane.py queued</code></td></tr>
+<tr><td><code>make backfill-vectors TENANT_ONLY=acme</code></td><td data-label="Without make"><code>python commands/lane.py backfill-vectors --tenant acme</code> (the plan; <code>--apply</code> repairs)</td></tr>
+<tr><td><code>make vector-status</code> / <code>make wait-vectors WANT=n</code></td><td data-label="Without make"><code>python commands/lane.py vector-status</code> / <code>WANT=n bash commands/wait-vectors.sh</code></td></tr>
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<h4>Which store answers acme? Pin it to the kit's own index for this lesson</h4>
+<p>DocuMind can answer a tenant's questions from four stores: its own Vector Search index (the ANN tier), the Firestore rung beneath it, or two managed mirrors, Vertex AI RAG Engine and Vertex AI Search. <code>make up</code> pins acme to RAG Engine and zeta to Vertex AI Search so every store the course teaches is exercised. A managed store holds the text of every current version, but not the kit's addresses: its citations come back with ids like <code>acme:acme_497809ff...#rag-532341da71fe</code>, a <code>page</code> of <code>null</code> even for a PDF, and <code>stages.retrieval_backend: rag_engine</code>. This lesson is about the kit's own rows, so point acme at them for the duration and put the pin back at the end. Module 2 compares the four stores; Module 7 studies the mirrors.</p>
+
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell now, before the lesson's first step</span><button class="cp" type="button">copy</button></div><pre tabindex="0"><span class="cm"># for this lesson: acme answers from the kit's Vector Search index</span>
+make tenant-backend PROJECT=$PROJECT TENANT=acme RETRIEVAL_BACKEND=vector</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected</span><span class="ro">read only</span></div><pre tabindex="0">acme: retrieval_backend=vector</pre></div>
+
+<p>The pin back is a separate window on purpose: pasted together with the line above, it would put acme straight back on RAG Engine before the lesson began. Leave it until the lesson's last step is done.</p>
+
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell when you finish the lesson, not now</span><button class="cp" type="button">copy</button></div><pre tabindex="0"><span class="cm"># when you finish the lesson: back to the managed store make up chose</span>
+make tenant-backend PROJECT=$PROJECT TENANT=acme RETRIEVAL_BACKEND=rag_engine</pre></div>
+
+<p>How to tell which store answered any call: read <code>stages.retrieval_backend</code> on the response and <code>stages.vector_chunks</code> beside it. With the pin on <code>vector</code>, the backend says <code>vector</code> and <code>vector_chunks</code> equals the pool. The stamp behind that count, <code>found_by</code>, sits on each chunk inside the API and is not a field of a citation; lesson 2.3 shows how to join it to one. The chunk ids are the kit's <code>tenant:sha256#position</code> form with the page on every PDF citation.</p>
+
+<div class="box box-amber"><div class="box-title">Two identities you will use</div>
+<p>Calls from the shell impersonate <code>documind-ui-sa</code>, the UI's own account, which <code>make roster</code> put on the three golden tenants (acme, zeta, globex). That is why a shell call can name any of the three. <code>otok</code> mints a token for <code>documind-outsider-sa</code>, an account IAM admits into the service and no roster lists. Tokens last about an hour; the functions mint a fresh one on every call. Your browser session is different: IAP signs you in as yourself, and the roster maps your email to exactly one tenant. Keep the two apart in your head; step 3 makes the difference visible.</p></div>
+
+
+
+<!-- ============================ STEP 3 ============================ -->
+<div class="step" id="s3"><div class="step-n">3</div><div><span class="kicker">Level 2 &middot; The kit</span><h3>The case queues: who receives each kind of case</h3><p>acme's queues from the kit's file, with your address where the file says <code>you@example.com</code>.</p></div></div>
+
+<p>The kit ships acme's queues as a file, <code>evals/desk/queues.acme.json</code>, with 6 kinds in it: <code>posh</code>, <code>grc</code>, <code>privacy</code>, <code>payroll</code>, <code>people</code>, <code>clause_prefixes</code>. The POSH section names each office, hyderabad and pune, with its Internal Committee and the district's Local Committee, because the POSH Act gives every office its own committee. The file names you as <code>you@example.com</code> in 6 places, so copy it into your home folder with your own address instead. The target checks the whole file and refuses it whole when anything is wrong, and <code>DRY_RUN=1</code> checks it without writing:</p>
+<div class="cw"><div class="ch-bar"><span>deploy/mk/agents.mk - desk-queues: a tenant&#x27;s case queues from a file, checked whole</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm"># TENANT&#x27;s case queues from FILE (evals/desk/queues.acme.json is the synthetic tenant&#x27;s): the POSH units with their</span>
+<span class="cm"># Internal Committees and Local Committees, the Grievance Redressal Committee, privacy, payroll, the People team and</span>
+<span class="cm"># the clause-prefix map, into tenant_settings/{TENANT}.case_queues. The file is checked and refused whole when anything</span>
+<span class="cm"># is wrong; DRY_RUN=1 checks it and writes nothing. Without FILE it prints what is stored and what POSH lacks. Either</span>
+<span class="cm"># way it lists who could read no case here yet (not_readers): give them their roles with make roles.</span>
+desk-queues: guard-project
+	@GOOGLE_CLOUD_PROJECT=$(PROJECT) $(PY) commands/desk_ops.py --project $(PROJECT) queues --tenant $(TENANT) $(<span class="kw">if</span> $(FILE),--file <span class="st">&quot;$(FILE)&quot;</span>,) $(<span class="kw">if</span> $(DRY_RUN),--dry-run,)</pre></div>
+
+
+<div class="cw"><div class="ch-bar"><span>bash - run in the operator shell, from the kit root</span><button class="cp" type="button">copy</button></div><pre tabindex="0">cd "$DEMO_ROOT"
+sed "s/you@example.com/$ME/g" evals/desk/queues.acme.json &gt; "$HOME/queues.acme.json"
+make desk-queues PROJECT="$PROJECT" TENANT=acme FILE="$HOME/queues.acme.json" DRY_RUN=1   <span class="cm"># checked, nothing written</span>
+make desk-queues PROJECT="$PROJECT" TENANT=acme FILE="$HOME/queues.acme.json"             <span class="cm"># written</span>
+make desk-queues PROJECT="$PROJECT" TENANT=acme                                           <span class="cm"># read back, and who reads nothing yet</span></pre></div>
+
+<div class="cw"><div class="ch-bar"><span>output - desk queues (the author&#x27;s run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/desk_queues.txt]</pre></div>
+
+
+<p>The last command prints what is stored and ends with <code>not_readers</code>: the people a queue names who hold no role that reads it yet. Right now your own address is among them, because the lane made you a plain employee. The next step fixes that.</p>
+
+<!-- ============================ STEP 4 ============================ -->
+<div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 2 &middot; The kit</span><h3>Roles, and the two other people a case needs</h3><p>Your roles set exactly, then a second payroll person and a leaver: two more Google accounts of your own.</p></div></div>
+
+<p>These are the roles the kit knows, and the desks the two base roles open:</p>
+<div class="cw"><div class="ch-bar"><span>deploy/shared/roles.py - the roles there are, and the desks each base role opens</span><span class="ro">read only</span></div><pre tabindex="0">EMPLOYEE, LEAVER = <span class="st">&quot;employee&quot;</span>, <span class="st">&quot;leaver&quot;</span>
+ROLES = (EMPLOYEE, LEAVER, <span class="st">&quot;people_ops&quot;</span>, <span class="st">&quot;payroll&quot;</span>, <span class="st">&quot;grc_member&quot;</span>, <span class="st">&quot;privacy&quot;</span>, <span class="st">&quot;desk_eval&quot;</span>, <span class="st">&quot;doc_approver&quot;</span>)
+RESERVED = (<span class="st">&quot;desk_reviewer&quot;</span>, <span class="st">&quot;desk_pilot&quot;</span>)
+IC_ROLE = re.compile(r<span class="st">&quot;^ic_member:([a-z0-9_-]{1,40})$&quot;</span>)
+UNREAD = <span class="st">&quot;unread&quot;</span>            <span class="cm"># what a failed read returns; never written</span>
+ANSWER_DESKS = (<span class="st">&quot;handbook&quot;</span>, <span class="st">&quot;statute&quot;</span>, <span class="st">&quot;clarify&quot;</span>, <span class="st">&quot;out_of_scope&quot;</span>)
+DESKS: dict[str, tuple[str, ...]] = {EMPLOYEE: ANSWER_DESKS + (<span class="st">&quot;case&quot;</span>,), LEAVER: (<span class="st">&quot;case&quot;</span>,), UNREAD: (<span class="st">&quot;case&quot;</span>,)}</pre></div>
+
+<p><code>make roles</code> sets a person's roles <em>exactly</em>: the list you give replaces the list they had. So give yourself every role this course uses at once. <code>payroll</code> reads and moves payroll's cases and starts the Case Room; <code>grc_member</code> reads grievances and gives rulings; <code>ic_member:hyderabad</code> and <code>ic_member:pune</code> make you each office's Internal Committee member, so the POSH cases you raise while testing reach you. Lessons 5.6 and 5.8 set your roles again, with <code>payroll</code> still in the list.</p>
+<div class="cw"><div class="ch-bar"><span>deploy/mk/agents.mk - roles: a person&#x27;s roles in a tenant, set exactly</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm"># The case queue (workshop lesson 5.6): shared/roles.py, shared/cases.py, and the routes on the chat service.</span>
+<span class="cm"># A person&#x27;s roles in TENANT: ROLES=employee,grc_member sets exactly those; REVOKE=grc_member (or all: an employee</span>
+<span class="cm"># again) takes some away; EMAIL alone prints that person&#x27;s roles; neither lists the tenant&#x27;s role documents. The person</span>
+<span class="cm"># must be on the roster first (make roster). Each grant and each revoke is an audit event (role.grant, role.revoke).</span>
+<span class="cm"># While DESK_ROUTE is on or single, a change that would leave a POSH unit unread is refused.</span>
+roles: guard-project
+	@GOOGLE_CLOUD_PROJECT=$(PROJECT) $(PY) commands/desk_ops.py --project $(PROJECT) roles --tenant $(TENANT) $(<span class="kw">if</span> $(EMAIL),--email <span class="st">&quot;$(EMAIL)&quot;</span>,) $(<span class="kw">if</span> $(ROLES),--set <span class="st">&quot;$(ROLES)&quot;</span>,) $(<span class="kw">if</span> $(REVOKE),--revoke <span class="st">&quot;$(REVOKE)&quot;</span>,)</pre></div>
+
+
+<div class="cw"><div class="ch-bar"><span>bash - run in the operator shell</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$ME" ROLES=employee,payroll,grc_member,ic_member:hyderabad,ic_member:pune
+make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$ME"            <span class="cm"># read back</span></pre></div>
+
+<div class="cw"><div class="ch-bar"><span>output - roles me (the author&#x27;s run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/roles_me.txt]</pre></div>
+
+
+<h4>The second payroll person and the leaver</h4>
+<p>A case needs a leaver who raises it, a payroll person who starts the Case Room and is not the leaver, and a second payroll person who signs. You are the first payroll person. For the other two, use two more Google accounts you control; free Gmail accounts are fine. Each needs three things: IAP's permission to open the UI, a place on acme's roster, and roles. Neither goes into <code>ADMIN_EMAILS</code>, which would also make them administrators and admit them to the admin dashboard.</p>
+
+<div class="cw"><div class="ch-bar"><span>bash - run in the operator shell, with your two other addresses</span><button class="cp" type="button">copy</button></div><pre tabindex="0">SECOND="second.payroll@example.com"   <span class="cm"># replace: a second Google account of yours, the payroll person who signs</span>
+LEAVER="the.leaver@example.com"       <span class="cm"># replace: a third, the employee who leaves</span>
+for who in "$SECOND" "$LEAVER"; do
+  gcloud iap web add-iam-policy-binding --project="$PROJECT" \
+    --resource-type=cloud-run --service=documind-ui --region="$REGION" \
+    --member="user:$who" --role=roles/iap.httpsResourceAccessor --format=none
+done
+make roster PROJECT="$PROJECT" TENANT=acme MEMBERS="$SECOND $LEAVER"
+make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$SECOND" ROLES=employee,payroll
+make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$LEAVER" ROLES=employee</pre></div>
+
+<div class="cw"><div class="ch-bar"><span>output - people (the author&#x27;s run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/people.txt]</pre></div>
+
+
+<div class="box box-amber"><div class="box-title">If the other accounts cannot sign in</div>
+<p>On a project without an organization, the UI's sign-in uses your own OAuth client from lesson 0.3. While its consent screen is in testing, it admits only the test users it lists, and IAP's permission alone does not get past it. Add both addresses as test users on the consent screen (Google Auth Platform, Audience), then sign in again.</p></div>
+
+<p>Sign in to the UI as each of the three in turn, each in its own browser profile or a private window, and open the Desk. You see your inbox, with the payroll, grievance and POSH queues. The second payroll person sees the payroll inbox. The leaver sees no inbox at all, only Tell the Desk, Raise a case and Your cases.</p>
+
+<!-- ============================ STEP 5 ============================ -->
+<div class="step" id="s5"><div class="step-n">5</div><div><span class="kicker">Level 3 &middot; The plan</span><h3>The Case Room's worker: CASEWORK=true, planned and brought up</h3><p>Its image first, then a plan with the switch on, the apply, and the memory that keeps the switch on.</p></div></div>
+
+<p>The worker is declared only when a plan asks for it. Its image is built first, because the apply creates the Cloud Run service from it, and every agent in it calls one model, <code>CASEWORK_MODEL</code> (<code>gemini-3.6-flash</code> unless you give another):</p>
+<div class="cw"><div class="ch-bar"><span>deploy/mk/casework.mk - the worker is off unless asked for, and what it runs</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm"># The casework worker on the lane (terraform/casework.tf: its accounts, its topic and push subscription, its Cloud Run</span>
+<span class="cm"># service) is off unless asked for: CASEWORK=true on make plan and make up, with CASEWORK_IMAGE built first by</span>
+<span class="cm"># make build SERVICES=casework, as DESK_JOB&#x27;s chat image is; then CASEWORK=true on every later plan. CASEWORK_MODEL is</span>
+<span class="cm"># the model every role calls (the worker&#x27;s DESK_AGENT_MODEL): gemini-3.1-flash-lite on a project that answers</span>
+<span class="cm"># gemini-3.6-flash with a 404.</span>
+CASEWORK ?= false
+CASEWORK_IMAGE ?= $(IMAGE_REPO)/casework:$(GIT_SHA)
+CASEWORK_MODEL ?= gemini-<span class="nu">3.6</span>-flash
+TF_EXTRA_VARS += -var casework=$(CASEWORK) -var casework_image=$(CASEWORK_IMAGE) -var casework_model=$(CASEWORK_MODEL)</pre></div>
+
+<p>With <code>CASEWORK=true</code> the plan adds 14 resources from <code>terraform/casework.tf</code>: the worker's two accounts (one it runs as, one Pub/Sub delivers with) and their narrow grants, the topic the Desk publishes a case to with its push subscription, and the Cloud Run service with the one grant that lets Pub/Sub's account call it. Read the plan as in lesson 0.3: only <code>create</code>, and nothing to destroy. Then apply it with <code>make up</code>, which also builds and deploys the seven services again. That takes a while, and it is what binds the worker as one of the API's callers, because the API's deploy script names the worker's account and binds it once the account exists:</p>
+<div class="cw"><div class="ch-bar"><span>deploy/commands/lesson-12.2.sh - the API&#x27;s callers, the Case Room&#x27;s worker bound once it exists</span><span class="ro">read only</span></div><pre tabindex="0"><span class="kw">for</span> who <span class="kw">in</span> documind-ui-sa documind-chat-sa documind-mcp-sa documind-outsider-sa documind-casework-sa; do
+  gcloud iam service-accounts describe <span class="st">&quot;$who@$PROJECT.iam.gserviceaccount.com&quot;</span> --project=$PROJECT &gt;/dev/null <span class="nu">2</span>&gt;&amp;<span class="nu">1</span> \
+    || { echo <span class="st">&quot;&gt;&gt; $who does not exist yet (documind-casework-sa only with CASEWORK=true) - not bound&quot;</span>; <span class="kw">continue</span>; }
+  gcloud run services add-iam-policy-binding documind-api \
+    --region=${REGION:-us-central1} --project=$PROJECT \
+    --member=<span class="st">&quot;serviceAccount:$who@$PROJECT.iam.gserviceaccount.com&quot;</span> --role=roles/run.invoker --quiet
+done</pre></div>
+
+
+<div class="cw"><div class="ch-bar"><span>bash - run in the operator shell, from the kit root</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make build SERVICES=casework PROJECT="$PROJECT" REGION="$REGION"
+make plan PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS" CASEWORK=true
+make up PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS" 2&gt;&amp;1 | tee "$HOME/up-casework.log"
+cat terraform/lane-switches.mk                       # BATCH_JOB = true, CASEWORK = true and the worker's image
+gcloud run services describe documind-casework --region="$REGION" --project="$PROJECT" --format='value(status.conditions[0].status)'</pre></div>
+
+<div class="cw"><div class="ch-bar"><span>output - plan casework (the author&#x27;s run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/plan_casework.txt]</pre></div>
+
+<div class="cw"><div class="ch-bar"><span>output - up casework (the author&#x27;s run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/up_casework.txt]</pre></div>
+
+
+<p>The apply wrote <code>terraform/lane-switches.mk</code>. The Makefile reads it last, so every later <code>make plan</code>, in this lesson's shell or a new one, keeps the batch job from lesson 0.3 and the worker from this step, pinned to the image you just built. Without it, a later plan that forgot <code>CASEWORK=true</code> would want to delete the worker, and the kit's plan check would refuse it. A switch given on the command line still wins over the file.</p>
+<div class="cw"><div class="ch-bar"><span>deploy/commands/infrastructure.py - lane_switches(): what an apply was made with, kept for the next plan</span><span class="ro">read only</span></div><pre tabindex="0"><span class="kw">def</span> <span class="fn">lane_switches</span>(plan):
+    <span class="st">&quot;&quot;&quot;The switches a saved plan sets true, by their Makefile names, with the image each pins: {} when none is on.&quot;&quot;&quot;</span>
+    values = plan.get(<span class="st">&quot;variables&quot;</span>, {})
+    out = {}
+    <span class="kw">for</span> name <span class="kw">in</span> SWITCHES:
+        value = values.get(SWITCH_VARS[name], {}).get(<span class="st">&quot;value&quot;</span>)
+        <span class="kw">if</span> value <span class="kw">is</span> <span class="kw">True</span> <span class="kw">or</span> str(value).lower() == <span class="st">&quot;true&quot;</span>:
+            out[name] = <span class="st">&quot;true&quot;</span>
+            image = SWITCH_IMAGES.get(name)
+            <span class="kw">if</span> image <span class="kw">and</span> values.get(image[<span class="nu">1</span>], {}).get(<span class="st">&quot;value&quot;</span>):
+                out[image[<span class="nu">0</span>]] = str(values[image[<span class="nu">1</span>]][<span class="st">&quot;value&quot;</span>])
+    <span class="kw">return</span> out</pre></div>
+
+
+<!-- ============================ STEP 6 ============================ -->
+<div class="step" id="s6"><div class="step-n">6</div><div><span class="kicker">Level 4 &middot; The switch</span><h3>The switch: the worker on acme's roster, then on</h3><p>One target, two writes: the roster first, so the switch never turns on for a worker the API would refuse.</p></div></div>
+
+<p>The worker searches the handbook and the law through the API, as its own account. The API admits a caller only if it may invoke the service, which step 5's deploy granted, and only if it is on the tenant's roster. <code>make casework-switch</code> puts the worker's account on acme's roster and then writes acme's casework switch, the way the Desk's own switches are written, with who set it and when:</p>
+<div class="cw"><div class="ch-bar"><span>deploy/mk/casework.mk - casework-switch</span><span class="ro">read only</span></div><pre tabindex="0">casework-switch: guard-project
+	@GOOGLE_CLOUD_PROJECT=$(PROJECT) $(PY) commands/casework_switch.py --project $(PROJECT) --tenant $(TENANT) $(<span class="kw">if</span> $(filter undefined,$(origin MODE)),--mode on,$(<span class="kw">if</span> $(MODE),--mode $(MODE),))</pre></div>
+
+<div class="cw"><div class="ch-bar"><span>deploy/commands/casework_switch.py - switch(): the roster first, then the switch</span><span class="ro">read only</span></div><pre tabindex="0"><span class="kw">def</span> <span class="fn">switch</span>(db, tenant: str, project: str, mode: str, by: str, add_member, at=<span class="kw">None</span>) -&gt; dict:
+    <span class="st">&quot;&quot;&quot;The switch set to `mode`, after the worker&#x27;s account is put on the roster for on and shadow (add_member:
+    shared.tenancy.add_member). Refuses a value the switch does not have: a typo must never read as off.&quot;&quot;&quot;</span>
+    mode = (mode <span class="kw">or</span> <span class="st">&quot;&quot;</span>).strip().lower()
+    <span class="kw">if</span> mode <span class="kw">not</span> <span class="kw">in</span> case_board.MODES:
+        <span class="kw">raise</span> ValueError(f<span class="st">&quot;MODE={mode!r}: one of {&#x27;|&#x27;.join(case_board.MODES)}&quot;</span>)
+    <span class="kw">if</span> mode != <span class="st">&quot;off&quot;</span>:
+        add_member(tenant, account(project))
+    <span class="kw">if</span> at <span class="kw">is</span> <span class="kw">None</span>:
+        <span class="kw">from</span> google.cloud <span class="kw">import</span> firestore
+        at = firestore.SERVER_TIMESTAMP
+    update = {case_board.SWITCH: mode, f<span class="st">&quot;{case_board.SWITCH}_set_by&quot;</span>: by, f<span class="st">&quot;{case_board.SWITCH}_set_at&quot;</span>: at}
+    db.collection(<span class="st">&quot;tenant_settings&quot;</span>).document(tenant).set(update, merge=<span class="kw">True</span>)
+    <span class="kw">return</span> update</pre></div>
+
+
+<div class="cw"><div class="ch-bar"><span>bash - run in the operator shell</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make casework-switch PROJECT="$PROJECT" TENANT=acme</pre></div>
+
+<div class="cw"><div class="ch-bar"><span>output - the switch and the roster, as the code prints them</span><span class="ro">read only</span></div><pre tabindex="0">acme: casework=on; documind-casework-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on the roster</pre></div>
+
+
+<p><code>MODE=shadow</code> runs a case and hands nothing over, which is how a company would try it first; <code>MODE=off</code> stops new cases and drains an open one at its next step; <code>MODE=</code> with nothing after it only prints the state. The Desk reads the switch to decide whether to offer the Case Room at all:</p>
+<div class="cw"><div class="ch-bar"><span>deploy/services/frontend/desk.py - who is offered Start the Case Room, and when</span><span class="ro">read only</span></div><pre tabindex="0">        <span class="kw">if</span> (PAYROLL <span class="kw">in</span> held <span class="kw">and</span> switch == <span class="st">&quot;on&quot;</span> <span class="kw">and</span> _word(case.get(<span class="st">&quot;status&quot;</span>)) <span class="kw">in</span> ACTIVE
+                <span class="kw">and</span> str(case.get(<span class="st">&quot;requester&quot;</span>) <span class="kw">or</span> <span class="st">&quot;&quot;</span>).lower() != email):
+            start_form(case)
+        <span class="kw">return</span></pre></div>
+
+
+<!-- ============================ STEP 7 ============================ -->
+<div class="step" id="s7"><div class="step-n">7</div><div><span class="kicker">Level 5 &middot; The UI</span><h3>One case end to end, as three people</h3><p>The leaver raises it, you start it, the second payroll person signs it, and the leaver sees the hand-over.</p></div></div>
+
+<p>Keep three browser profiles open, one per account. Each step below says whose it is.</p>
+<ol>
+<li><strong>The leaver.</strong> On the Desk, tell it <em>My final salary has not been paid since I left.</em> The fixed reply quotes the Code on Wages and offers <strong>Ask about money owed after leaving</strong>. Take it, write what is owed in your own words, give the last working day, check the draft (it goes to Payroll, with the company's target date) and send it. Note the reference.</li>
+<li><strong>You, payroll.</strong> Open Your inbox and the case. Move it to <strong>Acknowledged</strong>, then open <strong>Start the Case Room on this case</strong>. Confirm every fact it asks for: what ended the employment, the last working day (already filled in), the day the resignation was acknowledged, the grade as the handbook names it (for example <code>E3</code>), the state, the monthly wage, the years and months of service, the leave balance, and whether the leaver was confirmed, on probation, a manager or on a fixed term. Start it.</li>
+<li><strong>Wait.</strong> The case shows <em>Being worked out</em>, then, after a few minutes, <em>Waiting for a second payroll person to sign</em>. The worker's lead agent planned the work, two scouts found the handbook clauses and the sections of law, the reckoner worked out each figure with calculators, the auditor and the clock keeper checked them in code, and the composer and the Advocate wrote the statement and its notes.</li>
+<li><strong>The second payroll person.</strong> Open the inbox and the case. Read the statement: each figure with the clause or section behind it, what is paid now, what waits for a ruling, and any finding that blocks the hand-over. Sign it.</li>
+<li><strong>The leaver.</strong> Under Your cases, the case now says it was handed over to payroll, with the payroll case's reference.</li>
+</ol>
+
+<div class="cw"><div class="ch-bar"><span>bash - run in the operator shell: the same cases, from the shell</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make cases PROJECT="$PROJECT" TENANT=acme</pre></div>
+
+<div class="cw"><div class="ch-bar"><span>output - case run (the author&#x27;s run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/case_run.txt]</pre></div>
+
+
+<p>You started the case, so you cannot sign it, and the leaver can neither start nor sign their own: the Desk does not offer the buttons to the wrong person, and the service refuses them anyway. A case with a contested deduction also waits for a ruling, which your <code>grc_member</code> role lets you give under Rulings. Lesson 10.12 opens the Case Room up agent by agent, with its trace and its cost.</p>
+
+<!-- ============================ STEP 8 ============================ -->
+<div class="step" id="s8"><div class="step-n">8</div><div><span class="kicker">Optional</span><h3>Optional: Ask the Desk</h3><p>A router that sends each question to the handbook desk, the law desk or a person. Lesson 10.4 builds it; this is how to switch it on now.</p></div></div>
+
+<p>Ask the Desk needs acme's documents labelled by class (handbook, statute, guidance and the rest), a small index of example questions per route, and its switch. It is off by default, and nothing in Module 1 needs it:</p>
+
+<div class="cw"><div class="ch-bar"><span>bash - run in the operator shell, only if you want Ask the Desk now</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make doc-types PROJECT="$PROJECT" TENANT=acme SEED=manifest APPLY=1   # each document's class, from the corpus manifest
+make route-index PROJECT="$PROJECT" TENANT=acme                       <span class="cm"># the example questions per route, embedded once</span>
+make desk PROJECT="$PROJECT" TENANT=acme DESK_ROUTE=on                <span class="cm"># off again: DESK_ROUTE=off</span></pre></div>
+
+
+<!-- ============================ STEP 9 ============================ -->
+<div class="step" id="s9"><div class="step-n">9</div><div><span class="kicker">Check</span><h3>Verify it yourself: the checklist</h3><p>Each claim this page makes, the command or screen that shows it, and what a pass looks like.</p></div></div>
+
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>#</th><th>Claim</th><th>The check</th><th>Pass looks like</th></tr></thead>
+<tbody>
+<tr><td>1</td><td data-label="Claim">acme has its case queues</td><td data-label="The check"><code>make desk-queues TENANT=acme</code></td><td data-label="Pass looks like">the 6 kinds, with your address where the file had <code>you@example.com</code></td></tr>
+<tr><td>2</td><td data-label="Claim">Your roles are set exactly</td><td data-label="The check"><code>make roles TENANT=acme EMAIL="$ME"</code></td><td data-label="Pass looks like"><code>employee,payroll,grc_member,ic_member:hyderabad,ic_member:pune</code></td></tr>
+<tr><td>3</td><td data-label="Claim">The other two people are in</td><td data-label="The check">their own sign-ins, on the Desk</td><td data-label="Pass looks like">the payroll inbox for the second payroll person; no inbox for the leaver</td></tr>
+<tr><td>4</td><td data-label="Claim">The worker is up</td><td data-label="The check"><code>gcloud run services describe documind-casework</code></td><td data-label="Pass looks like"><code>True</code></td></tr>
+<tr><td>5</td><td data-label="Claim">The worker may call the API</td><td data-label="The check"><code>gcloud run services get-iam-policy documind-api</code></td><td data-label="Pass looks like"><code>documind-casework-sa</code> among the <code>roles/run.invoker</code> members</td></tr>
+<tr><td>6</td><td data-label="Claim">The switches are kept</td><td data-label="The check"><code>cat terraform/lane-switches.mk</code></td><td data-label="Pass looks like"><code>BATCH_JOB = true</code>, <code>CASEWORK = true</code> and the worker's image</td></tr>
+<tr><td>7</td><td data-label="Claim">The Case Room is on for acme</td><td data-label="The check"><code>make casework-switch TENANT=acme MODE=</code></td><td data-label="Pass looks like"><code>casework=on</code>, the worker on the roster</td></tr>
+<tr><td>8</td><td data-label="Claim">A case went end to end</td><td data-label="The check">the leaver's Your cases</td><td data-label="Pass looks like">handed over to payroll, with a payroll case reference</td></tr>
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<div class="box box-teal"><div class="box-title">What changed on your lane</div>
+<p>acme has its case queues, with your address as each queue's contact. You hold the roles <code>employee,payroll,grc_member,ic_member:hyderabad,ic_member:pune</code>. Two more people can open the UI through IAP, sit on acme's roster and hold their roles: a second payroll person and a leaver. The Case Room's 14 resources exist, including its worker on Cloud Run, and <code>terraform/lane-switches.mk</code> keeps them, and the batch job, in every later plan. The API admits the worker's account, acme's roster lists it, and acme's casework switch is on. One exit-dues case and its signed hand-over sit in Firestore.</p></div>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* copy buttons */
+  Array.prototype.forEach.call(document.querySelectorAll('.cp'), function(btn){
+    btn.addEventListener('click', function(){
+      var cw = btn.closest('.cw'), pre = cw && cw.querySelector('pre');
+      if(!pre) return;
+      var text = pre.innerText;
+      function done(){ btn.textContent = 'copied'; btn.classList.add('copied');
+        setTimeout(function(){ btn.textContent = 'copy'; btn.classList.remove('copied'); }, reduce ? 1 : 1400); }
+      function fallback(){ var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); }
+      else fallback();
+    });
+  });
+
+  /* quizzes: one answer per question, announced */
+  Array.prototype.forEach.call(document.querySelectorAll('.quiz'), function(q){
+    var opts = q.querySelectorAll('.quiz-opt'), fb = q.querySelector('.quiz-fb'), answered = false;
+    Array.prototype.forEach.call(opts, function(opt){
+      opt.addEventListener('click', function(){
+        if(answered) return; answered = true;
+        var ok = opt.getAttribute('data-ok') === '1';
+        opt.classList.add(ok ? 'ok' : 'no');
+        Array.prototype.forEach.call(opts, function(o){ if(o.getAttribute('data-ok') === '1') o.classList.add('ok'); o.disabled = true; });
+        fb.textContent = (ok ? 'Correct. ' : 'Not quite. ') + (opt.getAttribute('data-fb') || '');
+      });
+    });
+  });
+
+  /* SWIPE hints: only on real overflow, retired once used */
+  var boxes = document.querySelectorAll('.cw, .tw');
+  function wire(box){
+    var sc = box.classList.contains('cw') ? box.querySelector('pre') : box.querySelector('.tw-scroll');
+    if(!sc) return;
+    box._sync = function(){ box.classList.remove('is-scroll', 'scrolled');
+      if(sc.scrollWidth - sc.clientWidth > 12) box.classList.add('is-scroll'); };
+    sc.addEventListener('scroll', function(){ box.classList.add('scrolled'); }, {passive:true});
+    box._sync();
+  }
+  Array.prototype.forEach.call(boxes, wire);
+  function resync(){ Array.prototype.forEach.call(boxes, function(b){ if(b._sync) b._sync(); }); }
+
+  /* the host scrolls; the embed cannot. Anchors and keyboard focus ask it to. */
+  function hostScrollTo(el){
+    if(!el || self === top) return;
+    try{ parent.postMessage({type:'netsetos-scroll-to', top: el.getBoundingClientRect().top + (window.pageYOffset || 0)}, '*'); }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if(el) setTimeout(function(){ hostScrollTo(el); }, 30);
+  }, true);
+  document.addEventListener('focusin', function(e){
+    if(e.target && e.target.getBoundingClientRect && e.target !== document.body) hostScrollTo(e.target);
+  }, true);
+
+  /* auto-height handshake: measure the body box, overshoot, debounce, post to the host */
+  var lastH = 0, lastW = window.innerWidth;
+  function post(h){ if(self !== top){ try{ parent.postMessage({type:'netsetos-embed-height', height:h}, '*'); }catch(e){} } }
+  function ph(){
+    var b = document.body, cs = getComputedStyle(b);
+    var h = Math.ceil(b.getBoundingClientRect().height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0)) + 4;
+    if(!(h > 0) || Math.abs(h - lastH) < 2) return;
+    lastH = h; post(h);
+  }
+  window.addEventListener('load', function(){ resync(); ph(); });
+  window.addEventListener('resize', function(){
+    if(window.innerWidth !== lastW){ lastW = window.innerWidth; resync(); }   /* the Android URL bar fires resize with no width change */
+    ph();
+  }, {passive:true});
+  window.addEventListener('orientationchange', function(){ setTimeout(function(){ resync(); ph(); }, 260); });
+  document.addEventListener('click', function(){ setTimeout(ph, 140); }, true);
+  if(window.ResizeObserver) new ResizeObserver(ph).observe(document.body); else setInterval(ph, 1500);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ resync(); ph(); });
+  [120, 400, 1000, 2500].forEach(function(t){ setTimeout(ph, t); });
+  if(document.readyState !== 'loading') ph(); else document.addEventListener('DOMContentLoaded', ph);
+})();
+</script>
+</body>
+</html>

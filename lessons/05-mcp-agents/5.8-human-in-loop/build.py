@@ -718,7 +718,7 @@ OUT["wired_check"] = "\n".join(re.sub(r"^Ran (\d+) tests in [\d.]+s$", r"Ran \1 
 SA_FN = 'sa() { echo "documind-$1-sa@$PROJECT.iam.gserviceaccount.com"; }'
 ETOK_FN = ('etok() { gcloud auth print-identity-token --include-email --audiences="$CHAT" \\\n'
            '         --impersonate-service-account="$(sa "$1")"; }')
-ROLES_SET = "employee,grc_member,ic_member:hyderabad,ic_member:pune,people_ops"
+ROLES_SET = "employee,grc_member,ic_member:hyderabad,ic_member:pune,payroll,people_ops"
 CALL_FN = '''def call(path, body=None):
     """One call to the chat service as documind-evalacme-sa: the status and the JSON it answers."""
     req = urllib.request.Request(os.environ["CHAT"] + path, method="GET" if body is None else "POST",
@@ -883,7 +883,7 @@ ROSTER = {ME: "acme", EVALACME: "acme", UI_SA: "acme", EVALZETA: "zeta"}      # 
 for email, tenant in ROSTER.items():
     db.collection("tenants").document(tenant).collection("members").document(email).set({"email": email})
 db.collection("tenant_settings").document("acme").set({"case_queues": tc.queues_file("acme")})
-roles.set_roles(db, "acme", ME, ["employee", "grc_member", "ic_member:hyderabad", "ic_member:pune"], ME, audit=False)   # 5.6's
+roles.set_roles(db, "acme", ME, ["employee", "payroll", "grc_member", "ic_member:hyderabad", "ic_member:pune"], ME, audit=False)   # 0.6's and 5.6's
 EVENTS, ROWS = [], []
 
 
@@ -1156,7 +1156,7 @@ CELL_LABELS = {
     "ask": "run in the operator shell, in the kit (a clarifying question, answered only by the person who asked)",
     "twice": "run in the operator shell, in the kit (defines twice108, then runs it on the kit as it is)",
     "move": "run in the operator shell, in the kit (the Change-it: one line moved, twice108 again, then the kit restored)",
-    "roles": "run in the operator shell, in the kit (the names the lane steps use, then people_ops beside your four roles)",
+    "roles": "run in the operator shell, in the kit (the names the lane steps use, then people_ops beside your five roles)",
     "escalate": "run in the operator shell, in the kit (a request for a person and a near miss, as documind-evalacme-sa; then the case)",
     "clarify": "run in the operator shell, in the kit (a question, the reply on the same session, the reply in a new session)",
     "rows": "run in the operator shell, in the kit (the chat service's chat and desk_gate rows since step 3; reads only)",

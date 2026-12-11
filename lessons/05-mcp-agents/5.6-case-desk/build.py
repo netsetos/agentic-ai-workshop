@@ -559,7 +559,7 @@ assert (c1, c2) == (0, 0) and json.loads(o2)["desk_gate"] == "rules" and "desk_g
 assert "ic hyderabad: " in o1 and "ic pune: " in o1                               # nobody reads POSH cases yet
 OUT["queues"] = o1 + o2
 o3, c3 = ops("roles", "--tenant", "acme", "--email", sa("evalgrc"), "--set", "grc_member")
-o4, c4 = ops("roles", "--tenant", "acme", "--email", ME, "--set", "employee,grc_member,ic_member:hyderabad,ic_member:pune")
+o4, c4 = ops("roles", "--tenant", "acme", "--email", ME, "--set", "employee,payroll,grc_member,ic_member:hyderabad,ic_member:pune")
 assert (c3, c4) == (0, 0) and "no employee or leaver role" in o3
 assert {"ic_member:hyderabad", "ic_member:pune"} <= set(json.loads(o4)["after"])
 OUT["roles"] = o3 + o4
@@ -851,7 +851,7 @@ CELLS = {
                'make desk-queues PROJECT="$PROJECT" TENANT=acme FILE="$HOME/queues.acme.json"\n'
                'make desk PROJECT="$PROJECT" TENANT=acme   # the switch as it stands: no DESK_GATE, so nothing is written'),
     "roles": ('make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$(sa evalgrc)" ROLES=grc_member\n'
-              'make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$ME" ROLES=employee,grc_member,ic_member:hyderabad,ic_member:pune'),
+              'make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$ME" ROLES=employee,payroll,grc_member,ic_member:hyderabad,ic_member:pune'),
     "page": ('python -c "from smoke.smoke_cases import POSH; print(POSH)"     # the words to paste into Tell the Desk\n'
              'echo "$UI   <- open it signed in as $ME, then choose Desk"'),
     "offline": heredoc(OFFLINE_PY),

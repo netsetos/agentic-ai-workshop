@@ -1,0 +1,53 @@
+
+<!-- ============================ STEP 3 ============================ -->
+<div class="step" id="s3"><div class="step-n">3</div><div><span class="kicker">Level 2 &middot; The kit</span><h3>The case queues: who receives each kind of case</h3><p>acme's queues from the kit's file, with your address where the file says <code>you@example.com</code>.</p></div></div>
+
+<p>The kit ships acme's queues as a file, <code>evals/desk/queues.acme.json</code>, with %%N_KINDS%% kinds in it: %%KINDS%%. The POSH section names each office, %%UNITS%%, with its Internal Committee and the district's Local Committee, because the POSH Act gives every office its own committee. The file names you as <code>you@example.com</code> in %%N_YOU%% places, so copy it into your home folder with your own address instead. The target checks the whole file and refuses it whole when anything is wrong, and <code>DRY_RUN=1</code> checks it without writing:</p>
+@@mk_desk_queues@@
+
+<!--BASH bash - run in the operator shell, from the kit root-->
+cd "$DEMO_ROOT"
+sed "s/you@example.com/$ME/g" evals/desk/queues.acme.json > "$HOME/queues.acme.json"
+make desk-queues PROJECT="$PROJECT" TENANT=acme FILE="$HOME/queues.acme.json" DRY_RUN=1   # checked, nothing written
+make desk-queues PROJECT="$PROJECT" TENANT=acme FILE="$HOME/queues.acme.json"             # written
+make desk-queues PROJECT="$PROJECT" TENANT=acme                                           # read back, and who reads nothing yet
+<!--/BASH-->
+%%REC_DESK_QUEUES%%
+
+<p>The last command prints what is stored and ends with <code>not_readers</code>: the people a queue names who hold no role that reads it yet. Right now your own address is among them, because the lane made you a plain employee. The next step fixes that.</p>
+
+<!-- ============================ STEP 4 ============================ -->
+<div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 2 &middot; The kit</span><h3>Roles, and the two other people a case needs</h3><p>Your roles set exactly, then a second payroll person and a leaver: two more Google accounts of your own.</p></div></div>
+
+<p>These are the roles the kit knows, and the desks the two base roles open:</p>
+@@roles_list@@
+<p><code>make roles</code> sets a person's roles <em>exactly</em>: the list you give replaces the list they had. So give yourself every role this course uses at once. <code>payroll</code> reads and moves payroll's cases and starts the Case Room; <code>grc_member</code> reads grievances and gives rulings; <code>ic_member:hyderabad</code> and <code>ic_member:pune</code> make you each office's Internal Committee member, so the POSH cases you raise while testing reach you. Lessons 5.6 and 5.8 set your roles again, with <code>payroll</code> still in the list.</p>
+@@mk_roles@@
+
+<!--BASH bash - run in the operator shell-->
+make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$ME" ROLES=%%LEARNER_ROLES%%
+make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$ME"            # read back
+<!--/BASH-->
+%%REC_ROLES_ME%%
+
+<h4>The second payroll person and the leaver</h4>
+<p>A case needs a leaver who raises it, a payroll person who starts the Case Room and is not the leaver, and a second payroll person who signs. You are the first payroll person. For the other two, use two more Google accounts you control; free Gmail accounts are fine. Each needs three things: IAP's permission to open the UI, a place on acme's roster, and roles. Neither goes into <code>ADMIN_EMAILS</code>, which would also make them administrators and admit them to the admin dashboard.</p>
+
+<!--BASH bash - run in the operator shell, with your two other addresses-->
+SECOND="second.payroll@example.com"   # replace: a second Google account of yours, the payroll person who signs
+LEAVER="the.leaver@example.com"       # replace: a third, the employee who leaves
+for who in "$SECOND" "$LEAVER"; do
+  gcloud iap web add-iam-policy-binding --project="$PROJECT" \
+    --resource-type=cloud-run --service=documind-ui --region="$REGION" \
+    --member="user:$who" --role=roles/iap.httpsResourceAccessor --format=none
+done
+make roster PROJECT="$PROJECT" TENANT=acme MEMBERS="$SECOND $LEAVER"
+make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$SECOND" ROLES=employee,payroll
+make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$LEAVER" ROLES=employee
+<!--/BASH-->
+%%REC_PEOPLE%%
+
+<div class="box box-amber"><div class="box-title">If the other accounts cannot sign in</div>
+<p>On a project without an organization, the UI's sign-in uses your own OAuth client from lesson 0.3. While its consent screen is in testing, it admits only the test users it lists, and IAP's permission alone does not get past it. Add both addresses as test users on the consent screen (Google Auth Platform, Audience), then sign in again.</p></div>
+
+<p>Sign in to the UI as each of the three in turn, each in its own browser profile or a private window, and open the Desk. You see your inbox, with the payroll, grievance and POSH queues. The second payroll person sees the payroll inbox. The leaver sees no inbox at all, only Tell the Desk, Raise a case and Your cases.</p>
