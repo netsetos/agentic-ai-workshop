@@ -3,8 +3,8 @@
 The check reads Terraform's machine-readable plan, not the text you scroll through. It refuses an incomplete plan, inputs that differ from the confirmed ones, any change to the existing CI trust, and any delete: a replacement is a delete followed by a create, so it is refused too. On a blank project nothing exists to delete, and the check passes. It earns its place on every plan after this one. Run it now. Terraform prints the whole plan, one block per resource, so the block keeps a copy in ~/plan.log and then prints only the lines that summarize it. The plan file is binary; Terraform turns it into JSON on request. The cell below counts what the plan would create, by type, in the same format as the count this page made from the kit's files, so the two can be read side by side. Run it before make up: the apply consumes the selection record that names the file.
 
 Run order inside this file:
-1. make plan: a saved plan, checked before you apply it (source window 35)
-2. Every resource, counted from the saved plan (source window 37)
+1. make plan: a saved plan, checked before you apply it (source window 38)
+2. Every resource, counted from the saved plan (source window 40)
 
 Prerequisites: demo_03_a_blank_project_made_ready_for_a_plan.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -87,8 +87,8 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_35', step_01_make_plan_a_saved_plan_checked_before_you),
-        ('source_37', step_02_every_resource_counted_from_the_saved_plan),
+        ('source_38', step_01_make_plan_a_saved_plan_checked_before_you),
+        ('source_40', step_02_every_resource_counted_from_the_saved_plan),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

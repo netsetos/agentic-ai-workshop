@@ -356,13 +356,21 @@ SWITCH_VARS = {"DESK_JOB": "desk_job", "RECONCILE_JOB": "reconcile_job", "BATCH_
                "DESK_ROUTER_ALERTS": "desk_router_alerts", "DESK_GATE_ALERTS": "desk_gate_alerts",
                "GCHAT_DOOR": "gchat_door", "CASEWORK": "casework"}
 SWITCH_IMAGES = {"CASEWORK": ("CASEWORK_IMAGE", "casework_image")}
+# The lane's model (mk/lane.mk): kept when the plan names one that is not the kit's own, so a project that cannot call
+# gemini-3.6-flash names its model once. A switch's own model is kept only when it was given apart from the lane's.
+LANE_MODEL = ("LANE_MODEL", "lane_model", "gemini-3.6-flash")
+SWITCH_MODELS = {"CASEWORK": ("CASEWORK_MODEL", "casework_model")}
 SWITCHES_FILE = "lane-switches.mk"
 
 
 def lane_switches(plan):
-    """The switches a saved plan sets true, by their Makefile names, with the image each pins: {} when none is on."""
+    """What a saved plan was made with, by Makefile names: the lane's model when it is not the kit's own, the switches
+    set true, the image each pins and a model given apart from the lane's. {} when there is nothing to keep."""
     values = plan.get("variables", {})
     out = {}
+    lane = str(values.get(LANE_MODEL[1], {}).get("value") or LANE_MODEL[2])
+    if lane != LANE_MODEL[2]:
+        out[LANE_MODEL[0]] = lane
     for name in SWITCHES:
         value = values.get(SWITCH_VARS[name], {}).get("value")
         if value is True or str(value).lower() == "true":
@@ -370,6 +378,9 @@ def lane_switches(plan):
             image = SWITCH_IMAGES.get(name)
             if image and values.get(image[1], {}).get("value"):
                 out[image[0]] = str(values[image[1]]["value"])
+            model = SWITCH_MODELS.get(name)
+            if model and str(values.get(model[1], {}).get("value") or lane) != lane:
+                out[model[0]] = str(values[model[1]]["value"])
     return out
 
 
@@ -379,8 +390,8 @@ def write_switches(directory, switches):
     if not switches:
         path.unlink(missing_ok=True)
         return path
-    head = ["# Written by commands/infrastructure.py after the last apply on this checkout's lane: the switches it was",
-            "# applied with, which make reads last (mk/lane.mk), so the next make plan keeps them. A switch given on the",
+    head = ["# Written by commands/infrastructure.py after the last apply on this checkout's lane: the switches and the model",
+            "# it was applied with, which make reads last (mk/lane.mk), so the next make plan keeps them. One given on the",
             "# command line still wins; delete this file to go back to the Makefile's defaults. Not committed.", ""]
     path.write_text("\n".join(head + [f"{k} = {v}" for k, v in sorted(switches.items())]) + "\n")
     return path

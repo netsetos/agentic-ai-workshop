@@ -84,8 +84,33 @@ def rs(x: float) -> str:
     return f"{x:,.2f}"
 
 
+# the lane's model (11 December 2026): mk/lane.mk's default, the one preflight names for a project it is closed to, the
+# kit's prices for both, and every by-hand deploy in Phase 3 carrying the name the kit's own deploy blocks carry
+KIT_DIR = Path(__file__).resolve().parents[3] / "deploy"
+LANE_MODEL = re.search(r"^LANE_MODEL \?= (\S+)$", (KIT_DIR / "mk/lane.mk").read_text(encoding="utf-8"), re.M).group(1)
+PREFLIGHT = (KIT_DIR / "smoke/preflight.sh").read_text(encoding="utf-8")
+assert f'MODEL="${{LANE_MODEL:-{LANE_MODEL}}}"' in PREFLIGHT and 'ok "model $MODEL answers on this project"' in PREFLIGHT
+LANE_FALLBACK = re.search(r"miss \"model \$MODEL is not open to this project \(404\)\. export LANE_MODEL=([\w.-]+),", PREFLIGHT).group(1)
+MODEL_PRICES = {m: (float(a), float(b)) for m, a, b in re.findall(
+    r'"(gemini-[\w.-]+)": \(([\d.]+), ([\d.]+)\)', (KIT_DIR / "shared/prices.py").read_text(encoding="utf-8"))}
+PHASE3 = (Path(__file__).resolve().parent / "parts" / "3-build-and-deploy.html").read_text(encoding="utf-8")
+for script, names in (("lesson-12.5.sh", ("GEN_MODEL",)), ("lesson-12.8.sh", ("CHAT_MODEL", "DESK_AGENT_MODEL")),
+                      ("lesson-8.4.sh", ("AGENT_MODEL",)), ("lesson-12.4.sh", ("RAG_MODEL",))):
+    kit_script = (KIT_DIR / "commands" / script).read_text(encoding="utf-8")
+    for name in names:
+        assert f"|{name}=${{LANE_MODEL:-{LANE_MODEL}}}" in kit_script and f"|{name}=$LANE_MODEL" in PHASE3, (script, name)
+
+# acme's files as make ingest-corpus uploads them (evals/upload.sh: a .md whose .pdf or .mp4 twin exists stays home, and so
+# does *.segments.json), the count make sources should show once the batch lane has finished
+assert "a .md whose .pdf twin exists stays home" in (KIT_DIR / "evals/upload.sh").read_text(encoding="utf-8")
+N_ACME_FILES = sum(1 for f in (KIT_DIR / "evals/corpus/acme").iterdir() if f.is_file() and not f.name.endswith(".segments.json")
+                   and not (f.suffix == ".md" and (f.with_suffix(".pdf").exists() or f.with_suffix(".mp4").exists())))
+
 NUMBERS = {
-    "N_SERVICES": str(len(SERVICES)),
+    "N_SERVICES": str(len(SERVICES)), "N_ACME_FILES": str(N_ACME_FILES),
+    "LANE_MODEL": LANE_MODEL, "LANE_FALLBACK": LANE_FALLBACK,
+    "FLASH_IN": f"{MODEL_PRICES[LANE_MODEL][0]:.2f}", "FLASH_OUT": f"{MODEL_PRICES[LANE_MODEL][1]:.2f}",
+    "LITE_IN": f"{MODEL_PRICES[LANE_FALLBACK][0]:.2f}", "LITE_OUT": f"{MODEL_PRICES[LANE_FALLBACK][1]:.2f}",
     "HOUR_SMALL": rs(sc.HOURLY["small"] * sc.USD_INR), "HOUR_MEDIUM": rs(sc.HOURLY["medium"] * sc.USD_INR),
     "DAY_SMALL": f"{sc.PER_DAY['small']:,}", "DAY_MEDIUM": f"{sc.PER_DAY['medium']:,}",
 }

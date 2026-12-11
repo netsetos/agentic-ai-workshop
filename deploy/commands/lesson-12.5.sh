@@ -21,6 +21,8 @@
 # empty until make deploy-services BATCH_JOB=true, and then the hourly schedule alone drains the queue. With the job,
 # make deploy-services also passes MAX_INLINE_PAGES=60 (11 December 2026), so the corpus's long Acts take the batch
 # lane instead of timing out inline at 600 s (services/ingest/main.py); without it, 250 as before.
+# GEN_MODEL (11 December 2026) is the lane's model, LANE_MODEL in mk/lane.mk: the caption an image, a clip or a
+# recording gets. A project Google has not opened gemini-3.6-flash to answers it with a 404 and every image fails.
 # P9 (13 September 2026): MANAGED_MIRROR is the managed mirror - the version the worker swaps current copied into
 # the tenant's RAG Engine corpus (4.3) and / or Vertex AI Search data store (4.4), managed.py. make deploy-services
 # passes the Makefile's (MANAGED_MIRROR ?= both, 13 October 2026); run by hand, this script's own default is off.
@@ -35,7 +37,7 @@ gcloud run deploy documind-ingest \
   --min-instances=0 --max-instances=30 \
   --execution-environment=gen2 \
   --service-account=documind-ingest-sa@$PROJECT.iam.gserviceaccount.com \
-  --set-env-vars="^|^GOOGLE_CLOUD_PROJECT=$PROJECT|RESIDENCY=${RESIDENCY:-us}|DOCAI_PROCESSOR_ID=$DOCAI_PROCESSOR_ID|AUDIT_BUCKET=$PROJECT-audit|VECTOR_INDEX_NAME=$VECTOR_INDEX_NAME|BQ_CHUNK_TABLE=$BQ_CHUNK_TABLE|RETENTION_DAYS=${RETENTION_DAYS-30}|EMBEDDING_MODEL=${EMBEDDING_MODEL-text-embedding-005}|EMBEDDING_VERSION=${EMBEDDING_VERSION-1}|REGION=${REGION:-us-central1}|BATCH_JOB=${BATCH_JOB_NAME-}|MAX_INLINE_PAGES=${MAX_INLINE_PAGES:-250}|MANAGED_MIRROR=${MANAGED_MIRROR-off}|RAG_LOCATION=${RAG_LOCATION-us-central1}"
+  --set-env-vars="^|^GOOGLE_CLOUD_PROJECT=$PROJECT|RESIDENCY=${RESIDENCY:-us}|DOCAI_PROCESSOR_ID=$DOCAI_PROCESSOR_ID|AUDIT_BUCKET=$PROJECT-audit|VECTOR_INDEX_NAME=$VECTOR_INDEX_NAME|BQ_CHUNK_TABLE=$BQ_CHUNK_TABLE|RETENTION_DAYS=${RETENTION_DAYS-30}|EMBEDDING_MODEL=${EMBEDDING_MODEL-text-embedding-005}|EMBEDDING_VERSION=${EMBEDDING_VERSION-1}|REGION=${REGION:-us-central1}|BATCH_JOB=${BATCH_JOB_NAME-}|MAX_INLINE_PAGES=${MAX_INLINE_PAGES:-250}|GEN_MODEL=${LANE_MODEL:-gemini-3.6-flash}|MANAGED_MIRROR=${MANAGED_MIRROR-off}|RAG_LOCATION=${RAG_LOCATION-us-central1}"
 
 # Pub/Sub calls the worker AS the ingest service account; the account has to be allowed in.
 # The subscription already exists, pointing at this service's deterministic URL.

@@ -2,15 +2,15 @@
 <!-- ============================ STEP 5 ============================ -->
 <div class="step" id="s5"><div class="step-n">5</div><div><span class="kicker">Level 3 &middot; The plan</span><h3>The Case Room's worker: CASEWORK=true, planned and brought up</h3><p>Its image first, then a plan with the switch on, the apply, and the memory that keeps the switch on.</p></div></div>
 
-<p>The worker is declared only when a plan asks for it. Its image is built first, because the apply creates the Cloud Run service from it, and every agent in it calls one model, <code>CASEWORK_MODEL</code> (<code>%%CASEWORK_MODEL%%</code> unless you give another):</p>
+<p>The worker is declared only when a plan asks for it. Its image is built first, because the apply creates the Cloud Run service from it, and every agent in it calls one model: the lane's, which is <code>%%CASEWORK_MODEL%%</code> or the <code>LANE_MODEL</code> lesson 0.3 had you name, unless you give <code>CASEWORK_MODEL</code> another:</p>
 @@mk_casework@@
 <p>With <code>CASEWORK=true</code> the plan adds %%N_CASEWORK%% resources from <code>terraform/casework.tf</code>: the worker's two accounts (one it runs as, one Pub/Sub delivers with) and their narrow grants, the topic the Desk publishes a case to with its push subscription, and the Cloud Run service with the one grant that lets Pub/Sub's account call it. Read the plan as in lesson 0.3: only <code>create</code>, and nothing to destroy. Then apply it with <code>make up</code>, which also builds and deploys the seven services again. That takes a while, and it is what binds the worker as one of the API's callers, because the API's deploy script names the worker's account and binds it once the account exists:</p>
 @@api_callers@@
 
 <!--BASH bash - run in the operator shell, from the kit root-->
 make build SERVICES=casework PROJECT="$PROJECT" REGION="$REGION"
-make plan PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS" CASEWORK=true
-make up PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS" 2>&1 | tee "$HOME/up-casework.log"
+make plan PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ME" CASEWORK=true
+make up PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ME" 2>&1 | tee "$HOME/up-casework.log"
 cat terraform/lane-switches.mk                       # BATCH_JOB = true, CASEWORK = true and the worker's image
 gcloud run services describe documind-casework --region="$REGION" --project="$PROJECT" --format='value(status.conditions[0].status)'
 <!--/BASH-->

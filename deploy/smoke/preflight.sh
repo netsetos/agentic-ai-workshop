@@ -52,6 +52,28 @@ done
 python -c 'import google.cloud.firestore' 2>/dev/null && ok "google-cloud-firestore for make roster" \
   || miss "pip install --user google-cloud-firestore==2.30.0 (make roster runs shared/tenancy.py)"
 
+# The lane's model must answer on this project (11 December 2026). Google answers gemini-3.6-flash with a 404 on a
+# project it has not opened the model to; that lane deploys cleanly and then cannot answer a question. One call of a
+# few tokens. Without google-genai or credentials in this shell the line says "not checked" and is no MISS.
+MODEL="${LANE_MODEL:-gemini-3.6-flash}"
+answer=$(PROJECT="$PROJECT" MODEL="$MODEL" python - 2>/dev/null <<'PY'
+import os, warnings
+warnings.filterwarnings("ignore")
+try:
+    from google import genai
+    client = genai.Client(vertexai=True, project=os.environ["PROJECT"], location="global")
+    client.models.generate_content(model=os.environ["MODEL"], contents="ok")
+    print("answers")
+except Exception as e:
+    print("closed" if "404" in str(e) else "unknown: " + " ".join(str(e).split())[:90])
+PY
+)
+case "$answer" in
+  answers) ok "model $MODEL answers on this project" ;;
+  closed)  miss "model $MODEL is not open to this project (404). export LANE_MODEL=gemini-3.1-flash-lite, run make preflight again, then make plan in the same shell: the apply keeps the name for every later plan and deploy" ;;
+  *)       printf '  --    model %s not checked (%s)\n' "$MODEL" "${answer:-python or google-genai is missing}" ;;
+esac
+
 echo
 if [ "$bad" = 0 ]; then
   echo "preflight clean - next: make plan, then make up"

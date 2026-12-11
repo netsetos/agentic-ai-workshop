@@ -1,6 +1,6 @@
 """Lesson 0.5: Prepare the project and the shell: the project, the sign-in, the variables, the tools
 
-The account every later command runs as. One set of variables, checked, then saved for new terminals. Change PROJECT to your project ID. The block stops at the first failed check. Ends with PASS: project <id> (<number>) is active, billed, operator <email>. Write the helper that saves your settings for new terminals, then save. It now also keeps GIT_SHA, the source snapshot your images are built from (pinned in Phase 3). Terraform 1.9 or newer, git, jq, make and file. Terraform v1.9.0 or newer and no MISSING lines: skip to S5. Otherwise run the matching install below. Install Terraform (only if missing or older than 1.9.0). First the utilities for HashiCorp's signed repository: Install Terraform (only if missing or older than 1.9.0). First the utilities for HashiCorp's signed repository: The fingerprint identifies HashiCorp's package-signing key. Do not continue if the download or conversion failed. The last command prints Terraform v1.9.0 or newer. Only if terraform still isn't found, or an older binary shadows it: Packages installed outside your home directory may need reinstalling after a Cloud Shell VM reset. Never loosen required_version or provider constraints, and never use insecure TLS or unsigned-package flags. Install git, jq, make or file (only if one is missing):
+The account every later command runs as. One set of variables, checked, then saved for new terminals. Change PROJECT to your project ID. The block stops at the first failed check. Ends with PASS: project <id> (<number>) is active, billed, operator <email>. Write the helper that saves your settings for new terminals, then save. It now also keeps GIT_SHA, the source snapshot your images are built from (pinned in Phase 3), and LANE_MODEL, the model your lane's services call (checked in Phase 3). Terraform 1.9 or newer, git, jq, make and file. Terraform v1.9.0 or newer and no MISSING lines: skip to S5. Otherwise run the matching install below. Install Terraform (only if missing or older than 1.9.0). First the utilities for HashiCorp's signed repository: Install Terraform (only if missing or older than 1.9.0). First the utilities for HashiCorp's signed repository: The fingerprint identifies HashiCorp's package-signing key. Do not continue if the download or conversion failed. The last command prints Terraform v1.9.0 or newer. Only if terraform still isn't found, or an older binary shadows it: Packages installed outside your home directory may need reinstalling after a Cloud Shell VM reset. Never loosen required_version or provider constraints, and never use insecure TLS or unsigned-package flags. Install git, jq, make or file (only if one is missing):
 
 Run order inside this file:
 1. S2. Sign in the gcloud CLI (source window 2)
@@ -110,7 +110,7 @@ cat > "$HOME/rag-save-env.sh" <<'RAG_SAVE'
   umask 077
   for v in PROJECT REGION RESIDENCY OPERATOR_EMAIL PROJECT_NUMBER DEMO_ROOT \\
            TFSTATE_BUCKET TFSTATE_PREFIX BUILD_SOURCE_BUCKET BILLING_ACCOUNT_ID BILLING_ACCOUNT_NAME \\
-           GIT_SHA ADMIN_EMAILS \\
+           GIT_SHA ADMIN_EMAILS LANE_MODEL \\
            $(compgen -v TF_VAR_); do
     if [ -n "${!v+x}" ]; then printf 'export %s=%q\\n' "$v" "${!v}"; fi
   done > "$HOME/rag-env.sh"
@@ -128,7 +128,7 @@ fi
 def step_03_s3_set_the_project_and_session_variables(session):
     """Run S3. Set the project and session variables at this checkpoint.
 
-    Ends with PASS: project <id> (<number>) is active, billed, operator <email>. Write the helper that saves your settings for new terminals, then save. It now also keeps GIT_SHA, the source snapshot your images are built from (pinned in Phase 3).
+    Ends with PASS: project <id> (<number>) is active, billed, operator <email>. Write the helper that saves your settings for new terminals, then save. It now also keeps GIT_SHA, the source snapshot your images are built from (pinned in Phase 3), and LANE_MODEL, the model your lane's services call (checked in Phase 3).
 
     Args: session is the active lesson run, with validated settings and saved prerequisites.
     Operations: bash - Save settings.

@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_0.3_Deploy_Lane_WIX.html`, reviewed at blob `912851ea9705e296afcaf3d006a98a97d22d184c`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_0.3_Deploy_Lane_WIX.html`, reviewed at blob `219c46262f763fc252b4b74bf90270b08b3c8157`. Learners read that page on the course site; this guide keeps its prose.
 
 Lesson 0.2 left you with an operator shell and a lane that runs on your laptop for nothing. This lesson builds the real one in your Google Cloud project, and reads it before it exists: the accounts the kit creates and what each of them may touch, the stores it declares, the switches that would add more, and the items that bill by the hour whether anyone uses them or not. Then you run one `make plan`, read it, let the kit's guard check it, and run one `make up` from a blank project: images built, every service deployed as its own account, the UI behind Google's sign-in, and your address on the roster.
 
@@ -166,7 +166,17 @@ The settings file shape and the redirect URI are Google's, from the IAP guide Co
 
 #### 5. Ask the kit whether the project is ready
 
-`make preflight` reads, and creates nothing: the four tools on `PATH` and Terraform's version, your sign-in, the project and its billing, the state bucket, 22 of the APIs, and the one Python package `make roster` needs. A line that starts with `MISS` carries the command that fixes it.
+`make preflight` creates nothing. It reads the four tools on `PATH` and Terraform's version, your sign-in, the project and its billing, the state bucket, 22 of the APIs and the one Python package `make roster` needs, and it calls the lane's model once, for a few tokens. A line that starts with `MISS` carries the command that fixes it.
+
+#### If the last line is a MISS: the model your project can call
+
+Every service on the lane that calls Gemini calls one model, `gemini-3.6-flash` unless the lane names another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered `gemini-3.6-flash` with a 404, while `gemini-3.1-flash-lite` answered on both. A lane built on a model its project cannot call deploys without an error and then fails every question, so preflight's last check asks the model before anything is built. On such a project it prints:
+
+Name the model that line gives, once, in this shell, and ask again. Every line should now read `ok`:
+
+`LANE_MODEL` is one setting. The API, chat, the Desk's agents, the ingest worker's captions, the A2A peer and the Case Room all follow it:
+
+`make plan` in step 6 reads the name from this shell and the plan carries it. The apply in step 7 writes it into `terraform/lane-switches.mk`, so every later plan and deploy keeps it, in any shell, and you do not export it again. One consequence for the rest of the course: the kit prices `gemini-3.1-flash-lite` at USD 0.25 in and 1.50 out per million tokens, against 1.50 and 7.50 for `gemini-3.6-flash` (`shared/prices.py`). The rupee figures on later pages are computed for `gemini-3.6-flash`, so they read high against a lane on `gemini-3.1-flash-lite`.
 
 ### Identities: 19 accounts, seven of them running a service
 
@@ -266,9 +276,11 @@ Three narrow grants: read access to its own source bucket only, push access to t
 
 `make up` builds every store and leaves every one of them empty. No document is uploaded, so the UI has nothing to answer from, lesson 0.4's smoke would be refused, and Module 1 would find no rows to read. The kit's corpus goes in with one target, `make ingest-corpus`: 31 files under `evals/corpus/` for acme, zeta and globex, 20 of them PDFs with 1,065 pages between them. Every PDF page goes through Document AI once, and that is nearly all of the cost; lesson 1.2 prices a full parse page by page.
 
-Turn one switch on first. The worker reads a PDF inline, inside the 600 seconds a push delivery allows, and five of the Acts run past 60 pages. On 9 December 2026 the 86-, 116- and 236-page Acts were cut off at 600 seconds and delivered again, each time paying Document AI again. The batch lane takes them instead: `make batch-job` declares the job with a plan and an apply, the apply records the switch in `terraform/lane-switches.mk` so every later plan keeps it, and deploying the worker again gives it the job's name and a 60-page ceiling.
+Turn one switch on first. The worker reads a PDF inline, inside the 600 seconds a push delivery allows, and five of the Acts run past 60 pages. On 9 December 2026 the 86-, 116- and 236-page Acts were cut off at 600 seconds and delivered again, each time paying Document AI again. The batch lane takes them instead: `make batch-job` declares the job with a plan and an apply, the apply records the switch in `terraform/lane-switches.mk` so every later plan keeps it, and deploying the services again gives the worker the job's name and a 60-page ceiling. `make deploy-services` deploys every service, not one: allow about ten minutes.
 
-The inline documents are indexed within minutes of the upload; the batch job takes the long ones in one run. `make sources` should list every acme document as current, with a chunk count each. A document still `queued` after `make batch` finished is one the job has not reached: run `make batch` again. Lesson 1.5 opens both lanes up.
+The upload returns in seconds and the work happens behind it. Each object is one message to the worker. A short document is parsed, embedded and written inside its own request: on the author's lane on 11 December 2026 the last of them was indexed nine minutes after the upload. A PDF over the ceiling is not parsed there. The worker queues it and starts the batch job itself, one execution for each document it queues, so there is nothing for you to start. The 86- and 116-page Acts took 12 to 19 minutes each, and the 236-page Act about half an hour. When no execution is still running, read the ledger:
+
+`make sources` should list all 21 of acme's files as `indexed`, each with a chunk count. Two things can leave a file out. An execution with a number under `FAILED` met an error after it parsed its document, and the batch lane does not take a failed document again by itself. A file that `make dlq` lists was refused by the worker on every delivery, which is what a model the project cannot call does to the three images. The way back is the same for both: put the cause right, then run `make ingest-corpus` again. The worker skips every document it has already indexed, as a duplicate, and gives the rest a new delivery. Lesson 1.5 opens both lanes up.
 
 ### Seven services, and the account each runs as
 

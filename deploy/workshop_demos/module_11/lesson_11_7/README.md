@@ -155,14 +155,14 @@ Expected shape, not a promised result:
 
 ```text
 make deploy-services runs 7 deploy scripts, and each sets its service's whole environment:
-  documind-ingest  commands/lesson-12.5.sh    --set-env-vars, 14 variables
+  documind-ingest  commands/lesson-12.5.sh    --set-env-vars, 15 variables
   documind-api     commands/lesson-12.2.sh    --set-env-vars, 29 variables
   documind-admin   commands/lesson-12.3.sh    --set-env-vars, 4 variables
   documind-ui      commands/lesson-12.4.sh    --set-env-vars, 19 variables
-  documind-chat    commands/lesson-12.8.sh    --set-env-vars, 10 variables
+  documind-chat    commands/lesson-12.8.sh    --set-env-vars, 12 variables
   documind-mcp     commands/lesson-7.2.sh     --set-env-vars, 6 variables
   documind-agent   commands/lesson-8.4.sh     --set-env-vars, 8 variables
-documind-chat's list: AUDIT_BUCKET, DOCUMIND_BRAIN, DOCUMIND_PROFILE, GOOGLE_CLOUD_LOCATION, GOOGLE_CLOUD_PROJECT, GOOGLE_GENAI_USE_VERTEXAI, IAP_AUDIENCE, RAG_API_URL, RAG_TIMEOUT_S, SELF_URL
+documind-chat's list: AUDIT_BUCKET, CHAT_MODEL, DESK_AGENT_MODEL, DOCUMIND_BRAIN, DOCUMIND_PROFILE, GOOGLE_CLOUD_LOCATION, GOOGLE_CLOUD_PROJECT, GOOGLE_GENAI_USE_VERTEXAI, IAP_AUDIENCE, RAG_API_URL, RAG_TIMEOUT_S, SELF_URL
 CHAT_MAX_MODEL_CALLS in it: False
 the script's hook for more: CHAT_EXTRA_ENV, which make deploy-services sets to ''
 the switches it passes, each back to the Makefile's default unless you pass it: ADMIN_EMAILS=admin@documind.example.com, ARMOR=off, BUDGET_USD=100, GENERATOR_MODEL=gemini-3.6-flash, GRAPH_BACKEND=firestore, MANAGED_MIRROR=both, MIN_INSTANCES=0, MODEL_BACKEND=vertex, RAG_LOCATION=us-central1, RAG_MODEL_BASE=gemini-3.6-flash, RESIDENCY=us, RETRIEVAL_CURRENT_ONLY=off, RETRIEVAL_GRAPH=off, ROUTING=off, SEMANTIC_CACHE=off, SPANNER_DATABASE=documind, SPANNER_INSTANCE=documind-graph
@@ -396,6 +396,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_11.7_Production_Gotchas_WIX.html`. All 43 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `462fd813c45477853424026726aa336e92c111ac`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_11.7_Production_Gotchas_WIX.html`. All 43 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `4c928c041a138563c6001a287b79ca9d88fc1997`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

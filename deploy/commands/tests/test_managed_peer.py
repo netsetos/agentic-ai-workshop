@@ -287,8 +287,8 @@ class TheWiring(unittest.TestCase):
         self.assertIn("MANAGED_PEER_REGION ?= $(REGION)", managed)
         self.assertIn("MANAGED_PEER_GRANT_ROLE ?= roles/iam.serviceAccountTokenCreator", managed)
         self.assertRegex(managed, r"(?m)^AIPLATFORM_PIN \?=$")
-        self.assertIn("MANAGED_PEER = $(if $(DRY_RUN),$(PY) commands/managed_peer.py,PY=$(PY) "
-                      "AIPLATFORM_PIN=$(AIPLATFORM_PIN) bash commands/managed-peer.sh)", managed)
+        self.assertIn("MANAGED_PEER = $(if $(DRY_RUN),LANE_MODEL=$(LANE_MODEL) $(PY) commands/managed_peer.py,PY=$(PY) "
+                      "LANE_MODEL=$(LANE_MODEL) AIPLATFORM_PIN=$(AIPLATFORM_PIN) bash commands/managed-peer.sh)", managed)
         flags = re.search(r"(?ms)^MANAGED_PEER_FLAGS = (.*?)\n\n", managed).group(1)
         for needle in ("--project $(or $(PROJECT),documind-ai-YOUR-ID)", "--region $(MANAGED_PEER_REGION)",
                        "--services-region $(REGION)", "--grant-role $(MANAGED_PEER_GRANT_ROLE)", "$(if $(DRY_RUN),--dry-run,)",

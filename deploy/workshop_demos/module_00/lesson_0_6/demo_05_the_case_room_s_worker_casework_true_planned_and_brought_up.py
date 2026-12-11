@@ -1,6 +1,6 @@
 """Lesson 0.6: The Case Room's worker: CASEWORK=true, planned and brought up
 
-The worker is declared only when a plan asks for it. Its image is built first, because the apply creates the Cloud Run service from it, and every agent in it calls one model, CASEWORK_MODEL (gemini-3.6-flash unless you give another): With CASEWORK=true the plan adds 14 resources from terraform/casework.tf: the worker's two accounts (one it runs as, one Pub/Sub delivers with) and their narrow grants, the topic the Desk publishes a case to with its push subscription, and the Cloud Run service with the one grant that lets Pub/Sub's account call it. Read the plan as in lesson 0.3: only create, and nothing to destroy. Then apply it with make up, which also builds and deploys the seven services again. That takes a while, and it is what binds the worker as one of the API's callers, because the API's deploy script names the worker's account and binds it once the account exists:
+The worker is declared only when a plan asks for it. Its image is built first, because the apply creates the Cloud Run service from it, and every agent in it calls one model: the lane's, which is gemini-3.6-flash or the LANE_MODEL lesson 0.3 had you name, unless you give CASEWORK_MODEL another: With CASEWORK=true the plan adds 14 resources from terraform/casework.tf: the worker's two accounts (one it runs as, one Pub/Sub delivers with) and their narrow grants, the topic the Desk publishes a case to with its push subscription, and the Cloud Run service with the one grant that lets Pub/Sub's account call it. Read the plan as in lesson 0.3: only create, and nothing to destroy. Then apply it with make up, which also builds and deploys the seven services again. That takes a while, and it is what binds the worker as one of the API's callers, because the API's deploy script names the worker's account and binds it once the account exists:
 
 Run order inside this file:
 1. The Case Room's worker: CASEWORK=true, planned and brought up (source window 17)
@@ -26,8 +26,8 @@ RETRY_FAILED_STEP = False
 
 # Original CLI workflow for step_01_the_case_room_s_worker_casework_true_plann.
 COMMANDS_01 = """make build SERVICES=casework PROJECT="$PROJECT" REGION="$REGION"
-make plan PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS" CASEWORK=true
-make up PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS" 2>&1 | tee "$HOME/up-casework.log"
+make plan PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ME" CASEWORK=true
+make up PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ME" 2>&1 | tee "$HOME/up-casework.log"
 cat terraform/lane-switches.mk                       # BATCH_JOB = true, CASEWORK = true and the worker's image
 gcloud run services describe documind-casework --region="$REGION" --project="$PROJECT" --format='value(status.conditions[0].status)'
 
@@ -36,7 +36,7 @@ gcloud run services describe documind-casework --region="$REGION" --project="$PR
 def step_01_the_case_room_s_worker_casework_true_plann(session):
     """Run The Case Room's worker: CASEWORK=true, planned and brought up at this checkpoint.
 
-    The worker is declared only when a plan asks for it. Its image is built first, because the apply creates the Cloud Run service from it, and every agent in it calls one model, CASEWORK_MODEL (gemini-3.6-flash unless you give another): With CASEWORK=true the plan adds 14 resources from terraform/casework.tf: the worker's two accounts (one it runs as, one Pub/Sub delivers with) and their narrow grants, the topic the Desk publishes a case to with its push subscription, and the Cloud Run service with the one grant that lets Pub/Sub's account call it. Read the plan as in lesson 0.3: only create, and nothing to destroy. Then apply it with make up, which also builds and deploys the seven services again. That takes a while, and it is what binds the worker as one of the API's callers, because the API's deploy script names the worker's account and binds it once the account exists:
+    The worker is declared only when a plan asks for it. Its image is built first, because the apply creates the Cloud Run service from it, and every agent in it calls one model: the lane's, which is gemini-3.6-flash or the LANE_MODEL lesson 0.3 had you name, unless you give CASEWORK_MODEL another: With CASEWORK=true the plan adds 14 resources from terraform/casework.tf: the worker's two accounts (one it runs as, one Pub/Sub delivers with) and their narrow grants, the topic the Desk publishes a case to with its push subscription, and the Cloud Run service with the one grant that lets Pub/Sub's account call it. Read the plan as in lesson 0.3: only create, and nothing to destroy. Then apply it with make up, which also builds and deploys the seven services again. That takes a while, and it is what binds the worker as one of the API's callers, because the API's deploy script names the worker's account and binds it once the account exists:
 
     Args: session is the active lesson run, with validated settings and saved prerequisites.
     Operations: bash - run in the operator shell, from the kit root.

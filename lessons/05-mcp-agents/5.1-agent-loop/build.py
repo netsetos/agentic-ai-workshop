@@ -145,7 +145,8 @@ assert "return limits.timed_tool_call(request, handler)" in br_src and "middlewa
 assert 'g.add_node("tools", ToolNode(TOOLS, wrap_tool_call=limits.timed_tool_call))' in br_src
 assert "tools=[FunctionTool(limits.timed_adk(f)) for f in for_adk()]," in br_src
 assert "        _number(out[\"citations\"], cited)" in ct_src and ct_src.count("_number(") == 2      # the one ledger, written in search() only
-assert 'MODEL = os.environ.get("CHAT_MODEL", "gemini-3.6-flash")' in br_src and "CHAT_MODEL" not in chat_sh   # the live cell's model
+# the live cell's model: the chat's deploy names the lane's (mk/lane.mk LANE_MODEL), the kit's own unless the lane names another
+assert 'MODEL = os.environ.get("CHAT_MODEL", "gemini-3.6-flash")' in br_src and "|CHAT_MODEL=${LANE_MODEL:-gemini-3.6-flash}|" in chat_sh
 assert 'return ChatGoogleGenerativeAI(model=os.environ.get("CHAT_MODEL", "gemini-3.6-flash"),' in (KIT / "shared/profile.py").read_text(encoding="utf-8")
 reqs = dict(re.findall(r"^([a-z-]+)==([\d.]+)$", (KIT / "services/chat/requirements.txt").read_text(encoding="utf-8"), re.M))
 PINS = {k: reqs[k] for k in ("langchain", "langchain-core", "langgraph", "requests", "google-auth", "google-genai", "langchain-google-genai")}

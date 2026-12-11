@@ -21,6 +21,8 @@ gcloud builds submit --config=cloudbuild.yaml \
 #    URL and no assertion, shared/iap.identity verifies it, and the roster still decides.
 #    RAG_TIMEOUT_S=90 is 7.2's finding - a cold API takes longer than the tool layer's default.
 #    DOCUMIND_BRAIN is the default brain; GOOGLE_GENAI_USE_VERTEXAI is for the ADK brain.
+#    CHAT_MODEL and DESK_AGENT_MODEL (11 December 2026) are the lane's model, LANE_MODEL in mk/lane.mk: every brain's
+#    and the Desk agents'. A project Google has not opened gemini-3.6-flash to answers it with a 404.
 gcloud run deploy documind-chat \
   --image=${REGION:-us-central1}-docker.pkg.dev/$PROJECT/documind/chat:$GIT_SHA \
   --region=${REGION:-us-central1} --platform=managed \
@@ -29,7 +31,7 @@ gcloud run deploy documind-chat \
   --min-instances=0 --max-instances=10 \
   --service-account=documind-chat-sa@$PROJECT.iam.gserviceaccount.com \
   ${CHAT_SQL_FLAGS---add-cloudsql-instances=$PROJECT:${REGION:-us-central1}:documind-checkpoint --set-secrets=CHECKPOINT_DSN=documind-checkpoint-dsn:latest} \
-  --set-env-vars="^|^GOOGLE_CLOUD_PROJECT=$PROJECT|DOCUMIND_PROFILE=gcp|RAG_API_URL=https://documind-api-$PROJECT_NUMBER.${REGION:-us-central1}.run.app|SELF_URL=https://documind-chat-$PROJECT_NUMBER.${REGION:-us-central1}.run.app|RAG_TIMEOUT_S=90|DOCUMIND_BRAIN=langchain|GOOGLE_GENAI_USE_VERTEXAI=1|GOOGLE_CLOUD_LOCATION=global|AUDIT_BUCKET=$PROJECT-audit|IAP_AUDIENCE=/projects/$PROJECT_NUMBER/locations/${REGION:-us-central1}/services/documind-chat,/projects/$PROJECT_NUMBER/locations/${REGION:-us-central1}/services/documind-ui${CHAT_EXTRA_ENV-}"
+  --set-env-vars="^|^GOOGLE_CLOUD_PROJECT=$PROJECT|DOCUMIND_PROFILE=gcp|RAG_API_URL=https://documind-api-$PROJECT_NUMBER.${REGION:-us-central1}.run.app|SELF_URL=https://documind-chat-$PROJECT_NUMBER.${REGION:-us-central1}.run.app|RAG_TIMEOUT_S=90|DOCUMIND_BRAIN=langchain|GOOGLE_GENAI_USE_VERTEXAI=1|GOOGLE_CLOUD_LOCATION=global|AUDIT_BUCKET=$PROJECT-audit|IAP_AUDIENCE=/projects/$PROJECT_NUMBER/locations/${REGION:-us-central1}/services/documind-chat,/projects/$PROJECT_NUMBER/locations/${REGION:-us-central1}/services/documind-ui|CHAT_MODEL=${LANE_MODEL:-gemini-3.6-flash}|DESK_AGENT_MODEL=${LANE_MODEL:-gemini-3.6-flash}${CHAT_EXTRA_ENV-}"
 
 # 2b. Who may call it (12 September 2026): the UI's account - the brain radio on the chat page posts here as
 #     ui-sa with the person's assertion (12.4) - and the eval gate's outsider, which make smoke-chat sends to

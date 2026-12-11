@@ -101,10 +101,20 @@ gcloud iap settings set "$HOME/iap-oauth.yaml" --project="$PROJECT" &amp;&amp; r
 <p>The settings file shape and the redirect URI are Google's, from the IAP guide <a href="https://docs.cloud.google.com/iap/docs/custom-oauth-configuration" target="_blank" rel="noopener">Configure IAP with a custom OAuth client</a>. The kit itself never sees the client: <code>terraform/secrets.tf</code> declares empty <code>oauth-client-id</code> and <code>oauth-client-secret</code> holders, and nothing in the kit reads them.</p>
 
 <h4>5. Ask the kit whether the project is ready</h4>
-<p><code>make preflight</code> reads, and creates nothing: the four tools on <code>PATH</code> and Terraform's version, your sign-in, the project and its billing, the state bucket, %%N_APIS_CHECKED%% of the APIs, and the one Python package <code>make roster</code> needs. A line that starts with <code>MISS</code> carries the command that fixes it.</p>
+<p><code>make preflight</code> creates nothing. It reads the four tools on <code>PATH</code> and Terraform's version, your sign-in, the project and its billing, the state bucket, %%N_APIS_CHECKED%% of the APIs and the one Python package <code>make roster</code> needs, and it calls the lane's model once, for a few tokens. A line that starts with <code>MISS</code> carries the command that fixes it.</p>
 @@mk_preflight@@
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make preflight PROJECT="$PROJECT" TFSTATE_BUCKET="$TFSTATE_BUCKET" REGION="$REGION"</pre></div>
 %%OUT_PREFLIGHT%%
+
+<h4>If the last line is a MISS: the model your project can call</h4>
+<p>Every service on the lane that calls Gemini calls one model, <code>%%LANE_MODEL%%</code> unless the lane names another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered <code>%%LANE_MODEL%%</code> with a 404, while <code>%%LANE_FALLBACK%%</code> answered on both. A lane built on a model its project cannot call deploys without an error and then fails every question, so preflight's last check asks the model before anything is built. On such a project it prints:</p>
+%%OUT_PREFLIGHT_MISS%%
+<p>Name the model that line gives, once, in this shell, and ask again. Every line should now read <code>ok</code>:</p>
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, only if preflight printed that MISS</span><button class="cp" type="button">copy</button></div><pre tabindex="0">export LANE_MODEL=%%LANE_FALLBACK%%
+make preflight PROJECT="$PROJECT" TFSTATE_BUCKET="$TFSTATE_BUCKET" REGION="$REGION"</pre></div>
+<p><code>LANE_MODEL</code> is one setting. The API, chat, the Desk's agents, the ingest worker's captions, the A2A peer and the Case Room all follow it:</p>
+@@mk_lane_model@@
+<p><code>make plan</code> in step 6 reads the name from this shell and the plan carries it. The apply in step 7 writes it into <code>terraform/lane-switches.mk</code>, so every later plan and deploy keeps it, in any shell, and you do not export it again. One consequence for the rest of the course: the kit prices <code>%%LANE_FALLBACK%%</code> at USD %%LITE_IN%% in and %%LITE_OUT%% out per million tokens, against %%FLASH_IN%% and %%FLASH_OUT%% for <code>%%LANE_MODEL%%</code> (<code>shared/prices.py</code>). The rupee figures on later pages are computed for <code>%%LANE_MODEL%%</code>, so they read high against a lane on <code>%%LANE_FALLBACK%%</code>.</p>
 
 <!-- ============================ STEP 4 ============================ -->
 <div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 3 &middot; The kit's Terraform</span><h3>Identities: %%N_SA%% accounts, %%N_SERVICES_WORD%% of them running a service</h3><p>Who each account is, who may become it, and who may call what.</p></div></div>

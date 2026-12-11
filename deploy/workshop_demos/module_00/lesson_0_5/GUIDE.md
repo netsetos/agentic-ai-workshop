@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_0.5_Setup_Cloud_WIX.html`, reviewed at blob `502a038eeedd62290b00684f796af3b559acafbd`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_0.5_Setup_Cloud_WIX.html`, reviewed at blob `4f96becea77c01a53caf521c55a37f5e89226b0f`. Learners read that page on the course site; this guide keeps its prose.
 
 One runbook, in order, from an empty browser tab to a working DocuMind in your own Google Cloud project. Phase 1 prepares Cloud Shell: the project, the tools, Python 3.12 and the kit from `main`. Phase 2 creates the infrastructure with one reviewed Terraform plan. Phase 3 pins the commit you build from, builds 7 images, deploys every service and the UI behind Google sign-in, and puts you and the services on the tenant rosters so the UI answers.
 
@@ -108,7 +108,7 @@ Change `PROJECT` to your project ID. The block stops at the first failed check.
 
 Ends with `PASS: project () is active, billed, operator `.
 
-Write the helper that saves your settings for new terminals, then save. It now also keeps `GIT_SHA`, the source snapshot your images are built from (pinned in Phase 3).
+Write the helper that saves your settings for new terminals, then save. It now also keeps `GIT_SHA`, the source snapshot your images are built from (pinned in Phase 3), and `LANE_MODEL`, the model your lane's services call (checked in Phase 3).
 
 Prints `PASS: settings saved to ~/rag-env.sh`.
 
@@ -274,6 +274,14 @@ F1 prints PASS and the guard prints every value with no error.
 
 `RETRIEVAL_CURRENT_ONLY=on` deliberately differs from the upstream Makefile default; an older corpus needs a backfill review first. Keep graph retrieval off for the first vector proof.
 
+#### The model this project can call
+
+Every service that calls Gemini calls one model, `LANE_MODEL`: `gemini-3.6-flash` unless you name another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered `gemini-3.6-flash` with a 404, while `gemini-3.1-flash-lite` answered on both. A lane deployed on a model its project cannot call builds without an error and then fails every question. The kit's preflight asks the model once, for a few tokens, and its last check is the one that matters here:
+
+`ok model gemini-3.6-flash answers on this project`, then `preflight clean`. If the line reads `MISS model gemini-3.6-flash is not open to this project (404)`, run the next block; otherwise skip it.
+
+F1 ran again, so `GENERATOR_MODEL` and `RAG_MODEL_BASE` carry the name, and every deploy below passes `LANE_MODEL` to its service. `~/rag-env.sh` keeps it for new terminals. The kit prices `gemini-3.1-flash-lite` at USD 0.25 in and 1.50 out per million tokens, against 1.50 and 7.50 for `gemini-3.6-flash` (`shared/prices.py`). The rupee figures on later pages are computed for `gemini-3.6-flash`, so they read high against a lane on `gemini-3.1-flash-lite`.
+
 ### F2. Prepare cookie-secret and the checkpoint DSN
 
 The UI's cookie secret and the chat checkpoint DSN.
@@ -392,9 +400,11 @@ Four remain, and they are the kit's targets, run as they are. `wait-index` block
 
 `>> indexes READY`, then `>> managed stores ready: corpora for acme zeta; acme reads rag_engine, zeta vertex_search, globex the kit's rows`, then `>> bq-views deferred: the log sink's table appears after the API's first answer` on a new lane (or the view statements' results, once it has answered), and the index's vector count, 0.
 
-Then the documents. Nothing above uploads any, so every store is still empty. First switch on the batch lane: the corpus's 86-, 116- and 236-page Acts would otherwise time out inside the worker's 600-second push window and be parsed again on every redelivery. `make batch-job` plans and applies the job and records the switch in `terraform/lane-switches.mk`, so every later plan keeps it. Deploying the worker again gives it the job's name and a 60-page inline ceiling. Then upload the corpus and let the job take the long documents:
+Then the documents. Nothing above uploads any, so every store is still empty. First switch on the batch lane: the corpus's 86-, 116- and 236-page Acts would otherwise time out inside the worker's 600-second push window and be parsed again on every redelivery. `make batch-job` plans and applies the job and records the switch in `terraform/lane-switches.mk`, so every later plan keeps it. Deploying the services again through the kit gives the worker the job's name and a 60-page inline ceiling; `make deploy-services` deploys every service, not one, so allow about ten minutes. Then upload the corpus:
 
-`make sources` lists every acme document as current, each with a chunk count, and none still `queued`. If one is queued, the job has not reached it: run `make batch` again. Lesson 1.5 explains both lanes.
+The upload returns in seconds and the work happens behind it. A short document is parsed, embedded and written inside its own request, within about ten minutes of the upload. A PDF over the ceiling is not parsed there: the worker queues it and starts the batch job itself, one execution for each document it queues, so there is nothing for you to start. On the author's lane on 11 December 2026 the 86- and 116-page Acts took 12 to 19 minutes each, and the 236-page Act about half an hour. When no execution is still running, read the ledger:
+
+`make sources` lists all 21 of acme's files as `indexed`, each with a chunk count, and `make dlq` lists nothing. An execution with a number under `FAILED` met an error after it parsed its document, and the batch lane does not take a failed document again by itself; a file `make dlq` lists was refused by the worker on every delivery. For both, put the cause right and run `make ingest-corpus` again: the worker skips what it has already indexed and gives the rest a new delivery. Lesson 1.5 explains both lanes.
 
 RAG Engine corpora are not Terraform's to destroy: `make down` runs `managed-stores-down` before its destroy, and so must you if you take the lane apart by hand.
 

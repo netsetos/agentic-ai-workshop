@@ -378,7 +378,8 @@ class DeployReaderTests(unittest.TestCase):
         s = gotchas.deploy_specs()[CHAT]
         self.assertEqual(set(s.writes()), {"GOOGLE_CLOUD_PROJECT", "DOCUMIND_PROFILE", "RAG_API_URL", "SELF_URL",
                                            "RAG_TIMEOUT_S", "DOCUMIND_BRAIN", "GOOGLE_GENAI_USE_VERTEXAI",
-                                           "GOOGLE_CLOUD_LOCATION", "AUDIT_BUCKET", "IAP_AUDIENCE"})
+                                           "GOOGLE_CLOUD_LOCATION", "AUDIT_BUCKET", "IAP_AUDIENCE",
+                                           "CHAT_MODEL", "DESK_AGENT_MODEL"})      # the lane's model (mk/lane.mk)
         self.assertNotIn(CAP, s.writes())
         self.assertEqual(s.hooks, ["CHAT_EXTRA_ENV"])
         self.assertEqual(s.writes({"CHAT_EXTRA_ENV": f"|{CAP}=8"})[CAP], "8")

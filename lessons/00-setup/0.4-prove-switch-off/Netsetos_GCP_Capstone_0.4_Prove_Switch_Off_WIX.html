@@ -238,7 +238,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none;}
 <h1>Prove the lane, break it once, and switch it off: <span>a green smoke, one refusal read to its source, and the bill that zero instances leaves</span></h1>
 <p>Your lane has been up since lesson 0.3. This lesson proves it works from the outside, the way a caller meets it: the kit's preflight, its smoke test, and the three URLs the API answers without a question. Then you break the smoke once, on purpose, and follow the failure to the line of code that printed it and the line that refused. You save the session so the next one starts with one command, switch the lane off, and prove it is off from the instance count Google keeps.</p>
 <p>The last part answers the question every learner asks a week later: what does a lane cost when nobody is using it? Zero instances turns out not to be zero cost, and the kit's own teardown has a limit you should know before you rely on it.</p>
-<div class="hero-chips"><div class="hero-chip">make preflight: 11 checks</div><div class="hero-chip">make smoke</div><div class="hero-chip">403: not a member of this tenant</div><div class="hero-chip">/health, /ready, /version</div><div class="hero-chip">rag-resume.env</div><div class="hero-chip">make off: four floors</div><div class="hero-chip">zero instances</div><div class="hero-chip">six lines still billing</div><div class="hero-chip">make down, then the project</div></div>
+<div class="hero-chips"><div class="hero-chip">make preflight: 12 checks</div><div class="hero-chip">make smoke</div><div class="hero-chip">403: not a member of this tenant</div><div class="hero-chip">/health, /ready, /version</div><div class="hero-chip">rag-resume.env</div><div class="hero-chip">make off: four floors</div><div class="hero-chip">zero instances</div><div class="hero-chip">six lines still billing</div><div class="hero-chip">make down, then the project</div></div>
 </div></div>
 
 <div class="content">
@@ -309,7 +309,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none;}
 <div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
 <thead><tr><th>Word</th><th>Meaning</th><th>On your lane</th></tr></thead>
 <tbody>
-<tr><td><strong>Preflight</strong></td><td data-label="Meaning">A read-only check of everything <code>make up</code> needs: the tools, your sign-in, the project, billing, the state bucket, the APIs and one Python package. It creates nothing and prints one line per check, <code>ok</code> or <code>MISS</code>, with the fix beside every miss.</td><td data-label="On your lane"><code>make preflight</code> runs <code>smoke/preflight.sh</code>: 11 lines, then <code>preflight clean</code>.</td></tr>
+<tr><td><strong>Preflight</strong></td><td data-label="Meaning">A check of everything <code>make up</code> needs: the tools, your sign-in, the project, billing, the state bucket, the APIs, one Python package and the lane's model. It creates nothing and prints one line per check, <code>ok</code> or <code>MISS</code>, with the fix beside every miss.</td><td data-label="On your lane"><code>make preflight</code> runs <code>smoke/preflight.sh</code>: 12 lines, then <code>preflight clean</code>.</td></tr>
 <tr><td><strong>Smoke test</strong></td><td data-label="Meaning">A short end-to-end run against the deployed service, from outside, as a caller. It proves the service does its job, and that it refuses what it must refuse.</td><td data-label="On your lane"><code>make smoke</code> runs <code>smoke/smoke.py</code>: <code>/health</code>, <code>/ready</code>, a cited answer to golden row lk-16, the vector tier, and the same question with no token.</td></tr>
 <tr><td><strong>/health, /ready, /version</strong></td><td data-label="Meaning">Three GETs on the API. <code>/health</code>: the process answers. <code>/ready</code>: it can build its clients and reach its index. <code>/version</code>: what is serving.</td><td data-label="On your lane"><code>{"status":"ok"}</code>, <code>{"status":"ready"}</code>, then the model, prompt, backend, embedding and commit.</td></tr>
 <tr><td><strong>Roster</strong></td><td data-label="Meaning">Firestore's list of who may read a tenant's documents, one document per member at <code>tenants/{tenant}/members/{email}</code>. The API reads it before it does anything with a question.</td><td data-label="On your lane"><code>make roster</code> put <code>documind-ui-sa</code> on acme, zeta and globex. Nobody is on <code>tenant-smoke</code>.</td></tr>
@@ -440,17 +440,17 @@ make tenant-backend PROJECT=$PROJECT TENANT=acme RETRIEVAL_BACKEND=rag_engine</p
 
 <!-- ============================ STEP 4 ============================ -->
 <div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 3 &middot; The kit</span><h3>make preflight: what the lane stands on</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_04_make_preflight_what_the_lane_stands_on.py" target="_blank" rel="noopener"><code>demo_04_make_preflight_what_the_lane_stands_on.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
-<p>11 checks, read-only, each one naming its own fix.</p></div></div>
+<p>12 checks that create nothing, each one naming its own fix.</p></div></div>
 
 <p><code>make preflight</code> is one line of the Makefile: it hands four variables to a shell script and runs it.</p>
 
 <div class="cw"><div class="ch-bar"><span>Makefile - make preflight: read-only, one shell script</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm"># Read-only: is everything `make up` needs in place? Tools, sign-in, project, billing, the state</span>
-<span class="cm"># bucket, the APIs, the one local Python package. Creates nothing; says what to run for a MISS.</span>
+<span class="cm"># bucket, the APIs, the one local Python package, the lane&#x27;s model. Creates nothing; says what to run for a MISS.</span>
 preflight: guard-project
-	@PROJECT=$(PROJECT) TFSTATE_BUCKET=$(TFSTATE_BUCKET) REGION=$(REGION) sh smoke/preflight.sh</pre></div>
+	@PROJECT=$(PROJECT) TFSTATE_BUCKET=$(TFSTATE_BUCKET) REGION=$(REGION) LANE_MODEL=$(LANE_MODEL) sh smoke/preflight.sh</pre></div>
 
 
-<p>The script is short enough to read whole. It checks the tools (<code>gcloud</code>, <code>terraform</code>, <code>make</code>, <code>python</code>), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that 22 APIs are enabled, and that the one Python package <code>make roster</code> needs is importable. Every check is a read, and every <code>MISS</code> line carries the command that fixes it.</p>
+<p>The script is short enough to read whole. It checks the tools (<code>gcloud</code>, <code>terraform</code>, <code>make</code>, <code>python</code>), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that 22 APIs are enabled, that the one Python package <code>make roster</code> needs is importable, and that the lane's model answers on your project. That last check is one call of a few tokens; every other check is a read. Every <code>MISS</code> line carries the command that fixes it.</p>
 
 <div class="cw"><div class="ch-bar"><span>smoke/preflight.sh - the whole script</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm">#!/usr/bin/env sh</span>
 <span class="cm"># Read-only. Everything `make up` will need, checked before anything is created:</span>
@@ -505,6 +505,28 @@ done
 
 python -c <span class="st">&#x27;import google.cloud.firestore&#x27;</span> <span class="nu">2</span>&gt;/dev/null &amp;&amp; ok <span class="st">&quot;google-cloud-firestore for make roster&quot;</span> \
   || miss <span class="st">&quot;pip install --user google-cloud-firestore==2.30.0 (make roster runs shared/tenancy.py)&quot;</span>
+
+<span class="cm"># The lane&#x27;s model must answer on this project (11 December 2026). Google answers gemini-3.6-flash with a 404 on a</span>
+<span class="cm"># project it has not opened the model to; that lane deploys cleanly and then cannot answer a question. One call of a</span>
+<span class="cm"># few tokens. Without google-genai or credentials in this shell the line says &quot;not checked&quot; and is no MISS.</span>
+MODEL=<span class="st">&quot;${LANE_MODEL:-gemini-3.6-flash}&quot;</span>
+answer=$(PROJECT=<span class="st">&quot;$PROJECT&quot;</span> MODEL=<span class="st">&quot;$MODEL&quot;</span> python - <span class="nu">2</span>&gt;/dev/null &lt;&lt;<span class="st">&#x27;PY&#x27;</span>
+<span class="kw">import</span> os, warnings
+warnings.filterwarnings(<span class="st">&quot;ignore&quot;</span>)
+<span class="kw">try</span>:
+    <span class="kw">from</span> google <span class="kw">import</span> genai
+    client = genai.Client(vertexai=<span class="kw">True</span>, project=os.environ[<span class="st">&quot;PROJECT&quot;</span>], location=<span class="st">&quot;global&quot;</span>)
+    client.models.generate_content(model=os.environ[<span class="st">&quot;MODEL&quot;</span>], contents=<span class="st">&quot;ok&quot;</span>)
+    print(<span class="st">&quot;answers&quot;</span>)
+<span class="kw">except</span> Exception <span class="kw">as</span> e:
+    print(<span class="st">&quot;closed&quot;</span> <span class="kw">if</span> <span class="st">&quot;404&quot;</span> <span class="kw">in</span> str(e) <span class="kw">else</span> <span class="st">&quot;unknown: &quot;</span> + <span class="st">&quot; &quot;</span>.join(str(e).split())[:<span class="nu">90</span>])
+PY
+)
+case <span class="st">&quot;$answer&quot;</span> <span class="kw">in</span>
+  answers) ok <span class="st">&quot;model $MODEL answers on this project&quot;</span> ;;
+  closed)  miss <span class="st">&quot;model $MODEL is not open to this project (404). export LANE_MODEL=gemini-3.1-flash-lite, run make preflight again, then make plan in the same shell: the apply keeps the name for every later plan and deploy&quot;</span> ;;
+  *)       printf <span class="st">&#x27;  --    model %s not checked (%s)\n&#x27;</span> <span class="st">&quot;$MODEL&quot;</span> <span class="st">&quot;${answer:-python or google-genai is missing}&quot;</span> ;;
+esac
 
 echo
 <span class="kw">if</span> [ <span class="st">&quot;$bad&quot;</span> = <span class="nu">0</span> ]; then
@@ -685,6 +707,8 @@ exit 2</pre></div>
 
 
 <p>Read it top to bottom. Each <code>[PASS]</code> line is one check, with the evidence beside it: the bodies of <code>/health</code> and <code>/ready</code>, the start of the cited answer, how many chunks the index supplied, and the status the anonymous call received. A <code>[ -- ]</code> line is a check that did not apply and says why: the semantic cache is off on the lane, so there is nothing to assert. The <code>[info]</code> lines are BigQuery counts the script prints and never asserts. The summary counts passes and failures, and the script exits 0 only with no failure, so <code>make</code> reports nothing after it.</p>
+
+<p>One failure belongs to a new lane. <code>[FAIL] query</code> with <code>status=500</code>, on a lane that has never answered, is nearly always the model: the lane was built on one its project cannot call. Step 4's last line names it, and lesson 0.3's step 3 has the way out: name the model once, then <code>make plan</code> and <code>make up</code> again.</p>
 
 <h4>Now the admin dashboard's usage views</h4>
 <p>The smoke's questions were the lane's first usage rows. The admin dashboard's Usage tab reads BigQuery views over those rows, and <code>make up</code> skips building them while the rows do not exist yet, so build them now:</p>
@@ -1386,7 +1410,7 @@ down-services: guard-project down-region
 <thead><tr><th>#</th><th>Claim</th><th>The check</th><th>Pass looks like</th></tr></thead>
 <tbody>
 <tr><td>0</td><td data-label="Claim">acme answers from the kit's index during the lesson</td><td data-label="The check">the setup section's pin</td><td data-label="Pass looks like"><code>acme: retrieval_backend=vector</code>, and the smoke's vector-tier line passes</td></tr>
-<tr><td>1</td><td data-label="Claim">The lane stands on what <code>make up</code> needed</td><td data-label="The check"><code>make preflight</code>, step 4</td><td data-label="Pass looks like">11 <code>ok</code> lines and <code>preflight clean</code></td></tr>
+<tr><td>1</td><td data-label="Claim">The lane stands on what <code>make up</code> needed</td><td data-label="The check"><code>make preflight</code>, step 4</td><td data-label="Pass looks like">12 <code>ok</code> lines and <code>preflight clean</code></td></tr>
 <tr><td>2</td><td data-label="Claim">The UI answers the smoke's question</td><td data-label="The check">the browser, step 3</td><td data-label="Pass looks like">Tenant: acme; <em>five years</em> in the answer; the Gratuity Act among the sources</td></tr>
 <tr><td>3</td><td data-label="Claim">The smoke is green</td><td data-label="The check"><code>make smoke</code> with the tenant, step 5</td><td data-label="Pass looks like">every required check <code>[PASS]</code>, <code>0 fail</code>, no <code>make</code> error</td></tr>
 <tr><td>4</td><td data-label="Claim">A tenant nobody lists is refused, with the API's reason</td><td data-label="The check">the smoke without the tenant, step 6</td><td data-label="Pass looks like"><code>[FAIL] query</code>, <code>status=403</code>, <code>not a member of this tenant</code>; one fail; <code>exit status: 2</code></td></tr>

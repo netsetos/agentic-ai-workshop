@@ -417,7 +417,7 @@ state: gs://documind-ai-YOUR-ID-tfstate/documind/documind-ai-YOUR-ID</pre></div>
 </tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
 
 <!-- ============================ STEP 3 ============================ -->
-<div class="step" id="s3"><div class="step-n">3</div><div><span class="kicker">Level 2 &middot; The project</span><h3>A blank project, made ready for a plan</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/demo_03_a_blank_project_made_ready_for_a_plan.py" target="_blank" rel="noopener"><code>demo_03_a_blank_project_made_ready_for_a_plan.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s3"><div class="step-n">3</div><div><span class="kicker">Level 2 &middot; The project</span><h3>A blank project, made ready for a plan</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/demo_03_a_blank_project_made_ready_for_a_plan.py" target="_blank" rel="noopener"><code>demo_03_a_blank_project_made_ready_for_a_plan.py</code></a>.</li><li>Recovery only: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/recovery/demo_03_a_blank_project_made_ready_for_a_plan.py" target="_blank" rel="noopener"><code>recovery/demo_03_a_blank_project_made_ready_for_a_plan.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>The APIs, a state bucket of your own, the one repository you trust, and the sign-in screen IAP will show.</p></div></div>
 
 <p>"Blank" here means the project from lesson 0.1 with billing linked and a budget on it, and nothing of the kit's yet: no Terraform state, no accounts, no services. Four things should exist before <code>make plan</code> and <code>make up</code> run, and the plan itself makes none of them: it reads the project, it never prepares it. Each takes a minute, and the kit's preflight then says whether the project is ready.</p>
@@ -495,11 +495,11 @@ gcloud iap settings set "$HOME/iap-oauth.yaml" --project="$PROJECT" &amp;&amp; r
 <p>The settings file shape and the redirect URI are Google's, from the IAP guide <a href="https://docs.cloud.google.com/iap/docs/custom-oauth-configuration" target="_blank" rel="noopener">Configure IAP with a custom OAuth client</a>. The kit itself never sees the client: <code>terraform/secrets.tf</code> declares empty <code>oauth-client-id</code> and <code>oauth-client-secret</code> holders, and nothing in the kit reads them.</p>
 
 <h4>5. Ask the kit whether the project is ready</h4>
-<p><code>make preflight</code> reads, and creates nothing: the four tools on <code>PATH</code> and Terraform's version, your sign-in, the project and its billing, the state bucket, 22 of the APIs, and the one Python package <code>make roster</code> needs. A line that starts with <code>MISS</code> carries the command that fixes it.</p>
+<p><code>make preflight</code> creates nothing. It reads the four tools on <code>PATH</code> and Terraform's version, your sign-in, the project and its billing, the state bucket, 22 of the APIs and the one Python package <code>make roster</code> needs, and it calls the lane's model once, for a few tokens. A line that starts with <code>MISS</code> carries the command that fixes it.</p>
 <div class="cw"><div class="ch-bar"><span>the kit&#x27;s Makefile - the preflight target</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm"># Read-only: is everything `make up` needs in place? Tools, sign-in, project, billing, the state</span>
-<span class="cm"># bucket, the APIs, the one local Python package. Creates nothing; says what to run for a MISS.</span>
+<span class="cm"># bucket, the APIs, the one local Python package, the lane&#x27;s model. Creates nothing; says what to run for a MISS.</span>
 preflight: guard-project
-	@PROJECT=$(PROJECT) TFSTATE_BUCKET=$(TFSTATE_BUCKET) REGION=$(REGION) sh smoke/preflight.sh</pre></div>
+	@PROJECT=$(PROJECT) TFSTATE_BUCKET=$(TFSTATE_BUCKET) REGION=$(REGION) LANE_MODEL=$(LANE_MODEL) sh smoke/preflight.sh</pre></div>
 
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make preflight PROJECT="$PROJECT" TFSTATE_BUCKET="$TFSTATE_BUCKET" REGION="$REGION"</pre></div>
 <div class="cw"><div class="ch-bar"><span>expected - make preflight on a project ready for make plan</span><span class="ro">read only</span></div><pre tabindex="0">  ok    gcloud on PATH
@@ -513,10 +513,33 @@ preflight: guard-project
   ok    state bucket gs://documind-ai-YOUR-ID-tfstate
   ok    APIs enabled
   ok    google-cloud-firestore for make roster
+  ok    model gemini-3.6-flash answers on this project
 
 preflight clean - next: make plan, then make up
 not checkable from here: the OAuth consent screen (Google Auth Platform &gt; Branding) - IAP needs it</pre></div>
 
+
+<h4>If the last line is a MISS: the model your project can call</h4>
+<p>Every service on the lane that calls Gemini calls one model, <code>gemini-3.6-flash</code> unless the lane names another. Google does not open every model to every project. On 9 and 11 December 2026 the author's two new projects answered <code>gemini-3.6-flash</code> with a 404, while <code>gemini-3.1-flash-lite</code> answered on both. A lane built on a model its project cannot call deploys without an error and then fails every question, so preflight's last check asks the model before anything is built. On such a project it prints:</p>
+<div class="cw"><div class="ch-bar"><span>expected - make preflight on a project Google has not opened the model to</span><span class="ro">read only</span></div><pre tabindex="0">  MISS  model gemini-3.6-flash is not open to this project (404). export LANE_MODEL=gemini-3.1-flash-lite, run make preflight again, then make plan in the same shell: the apply keeps the name for every later plan and deploy
+
+preflight: fix the MISS lines above, then re-run
+not checkable from here: the OAuth consent screen (Google Auth Platform &gt; Branding) - IAP needs it</pre></div>
+
+<p>Name the model that line gives, once, in this shell, and ask again. Every line should now read <code>ok</code>:</p>
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, only if preflight printed that MISS</span><button class="cp" type="button">copy</button></div><pre tabindex="0">export LANE_MODEL=gemini-3.1-flash-lite
+make preflight PROJECT="$PROJECT" TFSTATE_BUCKET="$TFSTATE_BUCKET" REGION="$REGION"</pre></div>
+<p><code>LANE_MODEL</code> is one setting. The API, chat, the Desk's agents, the ingest worker's captions, the A2A peer and the Case Room all follow it:</p>
+<div class="cw"><div class="ch-bar"><span>deploy/mk/lane.mk - the lane&#x27;s model: one name, kept by the apply</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm"># The lane&#x27;s model (11 December 2026): the one name every service calls on location global. deploy-services hands it</span>
+<span class="cm"># to chat and the Desk&#x27;s agents (CHAT_MODEL, DESK_AGENT_MODEL), the ingest worker&#x27;s captions (GEN_MODEL) and the A2A</span>
+<span class="cm"># peer (AGENT_MODEL). Google answers gemini-3.6-flash with a 404 on a project it has not opened the model to, and</span>
+<span class="cm"># that lane deploys cleanly and cannot answer a question: make preflight calls the model once and says so. Plan such</span>
+<span class="cm"># a lane with LANE_MODEL=gemini-3.1-flash-lite; the apply keeps the name in terraform/lane-switches.mk, read below,</span>
+<span class="cm"># and make up deploys every service with it. No resource reads terraform&#x27;s lane_model: the plan carries it to the apply.</span>
+LANE_MODEL ?= gemini-<span class="nu">3.6</span>-flash
+TF_EXTRA_VARS += -var lane_model=$(LANE_MODEL)</pre></div>
+
+<p><code>make plan</code> in step 6 reads the name from this shell and the plan carries it. The apply in step 7 writes it into <code>terraform/lane-switches.mk</code>, so every later plan and deploy keeps it, in any shell, and you do not export it again. One consequence for the rest of the course: the kit prices <code>gemini-3.1-flash-lite</code> at USD 0.25 in and 1.50 out per million tokens, against 1.50 and 7.50 for <code>gemini-3.6-flash</code> (<code>shared/prices.py</code>). The rupee figures on later pages are computed for <code>gemini-3.6-flash</code>, so they read high against a lane on <code>gemini-3.1-flash-lite</code>.</p>
 
 <!-- ============================ STEP 4 ============================ -->
 <div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 3 &middot; The kit's Terraform</span><h3>Identities: 19 accounts, seven of them running a service</h3><p>Who each account is, who may become it, and who may call what.</p></div></div>
@@ -1204,7 +1227,7 @@ gcloud projects add-iam-policy-binding "$PROJECT" --member="$BUILDER" --role=rol
 
 <h4>Then the documents: make up loads none</h4>
 <p><code>make up</code> builds every store and leaves every one of them empty. No document is uploaded, so the UI has nothing to answer from, lesson 0.4's smoke would be refused, and Module 1 would find no rows to read. The kit's corpus goes in with one target, <code>make ingest-corpus</code>: 31 files under <code>evals/corpus/</code> for acme, zeta and globex, 20 of them PDFs with 1,065 pages between them. Every PDF page goes through Document AI once, and that is nearly all of the cost; lesson 1.2 prices a full parse page by page.</p>
-<p>Turn one switch on first. The worker reads a PDF inline, inside the 600 seconds a push delivery allows, and five of the Acts run past 60 pages. On 9 December 2026 the 86-, 116- and 236-page Acts were cut off at 600 seconds and delivered again, each time paying Document AI again. The batch lane takes them instead: <code>make batch-job</code> declares the job with a plan and an apply, the apply records the switch in <code>terraform/lane-switches.mk</code> so every later plan keeps it, and deploying the worker again gives it the job's name and a 60-page ceiling.</p>
+<p>Turn one switch on first. The worker reads a PDF inline, inside the 600 seconds a push delivery allows, and five of the Acts run past 60 pages. On 9 December 2026 the 86-, 116- and 236-page Acts were cut off at 600 seconds and delivered again, each time paying Document AI again. The batch lane takes them instead: <code>make batch-job</code> declares the job with a plan and an apply, the apply records the switch in <code>terraform/lane-switches.mk</code> so every later plan keeps it, and deploying the services again gives the worker the job's name and a 60-page ceiling. <code>make deploy-services</code> deploys every service, not one: allow about ten minutes.</p>
 <div class="cw"><div class="ch-bar"><span>deploy/mk/lane.mk - the inline ceiling the worker gets once the batch job is declared</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm"># The ingest worker&#x27;s inline ceiling (11 December 2026; services/ingest/main.py MAX_INLINE_PAGES, which</span>
 <span class="cm"># deploy-services passes to commands/lesson-12.5.sh): with the batch job declared, the corpus&#x27;s long Acts take the</span>
 <span class="cm"># batch lane instead of timing out inline at 600 s; without it, 250 as before.</span>
@@ -1212,15 +1235,16 @@ MAX_INLINE_PAGES ?= $(<span class="kw">if</span> $(filter true,$(BATCH_JOB)),<sp
 
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make batch-job PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS"   <span class="cm"># a plan and an apply: the job, its hourly schedule</span>
 cat terraform/lane-switches.mk                     <span class="cm"># BATCH_JOB = true, kept for every later make plan</span>
-make deploy-services SERVICES=ingest PROJECT="$PROJECT" REGION="$REGION"   <span class="cm"># the worker learns the job's name and the ceiling</span>
-make ingest-corpus PROJECT="$PROJECT"              <span class="cm"># evals/upload.sh: every tenant's corpus into the uploads bucket</span>
-make queued PROJECT="$PROJECT"                     <span class="cm"># the long documents, waiting for the batch job</span>
-make batch PROJECT="$PROJECT" REGION="$REGION"     <span class="cm"># run the job now rather than wait for the hour</span>
-make wait-vectors PROJECT="$PROJECT" REGION="$REGION"   <span class="cm"># until the index holds every current chunk</span>
-make sources PROJECT="$PROJECT" TENANT=acme        <span class="cm"># every acme document and its state</span></pre></div>
+make deploy-services PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS"   <span class="cm"># every service again: the worker learns the job's name and the ceiling</span>
+make ingest-corpus PROJECT="$PROJECT"              <span class="cm"># evals/upload.sh: every tenant's corpus into the uploads bucket</span></pre></div>
+<p>The upload returns in seconds and the work happens behind it. Each object is one message to the worker. A short document is parsed, embedded and written inside its own request: on the author's lane on 11 December 2026 the last of them was indexed nine minutes after the upload. A PDF over the ceiling is not parsed there. The worker queues it and starts the batch job itself, one execution for each document it queues, so there is nothing for you to start. The 86- and 116-page Acts took 12 to 19 minutes each, and the 236-page Act about half an hour. When no execution is still running, read the ledger:</p>
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, once the batch executions have finished</span><button class="cp" type="button">copy</button></div><pre tabindex="0">gcloud run jobs executions list --job=documind-ingest-batch --region="$REGION" --project="$PROJECT" \
+  --format='table(name,status.completionTime.date("%H:%M"),status.succeededCount,status.failedCount,status.runningCount)'
+make sources PROJECT="$PROJECT" TENANT_ONLY=acme   <span class="cm"># every acme document, its state and its chunk count</span>
+make dlq PROJECT="$PROJECT"                        <span class="cm"># uploads the worker gave up on: none on a healthy lane</span></pre></div>
 <div class="cw"><div class="ch-bar"><span>output - the batch lane, the corpus and acme's sources (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/make_corpus.txt]</pre></div>
 
-<p>The inline documents are indexed within minutes of the upload; the batch job takes the long ones in one run. <code>make sources</code> should list every acme document as current, with a chunk count each. A document still <code>queued</code> after <code>make batch</code> finished is one the job has not reached: run <code>make batch</code> again. Lesson 1.5 opens both lanes up.</p>
+<p><code>make sources</code> should list all 21 of acme's files as <code>indexed</code>, each with a chunk count. Two things can leave a file out. An execution with a number under <code>FAILED</code> met an error after it parsed its document, and the batch lane does not take a failed document again by itself. A file that <code>make dlq</code> lists was refused by the worker on every delivery, which is what a model the project cannot call does to the three images. The way back is the same for both: put the cause right, then run <code>make ingest-corpus</code> again. The worker skips every document it has already indexed, as a duplicate, and gives the rest a new delivery. Lesson 1.5 opens both lanes up.</p>
 
 <!-- ============================ STEP 8 ============================ -->
 <div class="step" id="s8"><div class="step-n">8</div><div><span class="kicker">Level 5 &middot; The live lane</span><h3>Seven services, and the account each runs as</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/demo_08_seven_services_and_the_account_each_runs_as.py" target="_blank" rel="noopener"><code>demo_08_seven_services_and_the_account_each_runs_as.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
@@ -1446,7 +1470,7 @@ resource <span class="st">&quot;google_spanner_instance&quot;</span> <span class
 <tr><td>10</td><td data-label="Claim">The UI is behind IAP</td><td data-label="The check">the <code>curl</code> in step 9</td><td data-label="Pass looks like"><code>302</code> to <code>accounts.google.com</code></td></tr>
 <tr><td>11</td><td data-label="Claim">Only <code>ADMIN_EMAILS</code> may pass</td><td data-label="The check">IAP's policy in step 9, then a stranger's sign-in</td><td data-label="Pass looks like">your address under <code>roles/iap.httpsResourceAccessor</code>; the stranger turned away by IAP</td></tr>
 <tr><td>12</td><td data-label="Claim">The roster decides what you see</td><td data-label="The check"><code>make roster</code> and your own sign-in in step 9</td><td data-label="Pass looks like">11 lines of the form <code>... is on acme</code>, three <code>data_region</code> lines; <em>Tenant: acme</em> in your sidebar</td></tr>
-<tr><td>13</td><td data-label="Claim">The corpus is indexed, the long Acts through the batch lane</td><td data-label="The check"><code>make sources TENANT=acme</code> after <code>make batch</code>, in step 7</td><td data-label="Pass looks like">every acme document current, with a chunk count; none still <code>queued</code></td></tr>
+<tr><td>13</td><td data-label="Claim">The corpus is indexed, the long Acts through the batch lane</td><td data-label="The check"><code>make sources TENANT_ONLY=acme</code> in step 7, once no batch execution is running</td><td data-label="Pass looks like">all 21 acme files <code>indexed</code>, each with a chunk count; <code>make dlq</code> lists none</td></tr>
 <tr><td>14</td><td data-label="Claim">The admin dashboard admits you</td><td data-label="The check">its address from step 9, in a browser signed in with your <code>ADMIN_EMAILS</code> account</td><td data-label="Pass looks like">the dashboard's tabs; Usage reports a missing view until lesson 0.4 runs <code>make bq-views</code></td></tr>
 </tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
 

@@ -25,10 +25,15 @@ EMBEDDING_VERSION = os.environ.get("EMBEDDING_VERSION", "1")
 EMBEDDING_TASK_TYPE = "RETRIEVAL_DOCUMENT"
 EMBEDDING_DIMENSIONS = 768
 
+# A new project's embedding quota is small and a long Act asks for a dozen requests in half a minute. On 11 December
+# 2026 the 236-page Act was parsed for 26 minutes and then lost to one 429, and the batch lane does not take a failed
+# document again (batch.py). The client now waits and asks again: six attempts, 2 s doubling to 40 s, about a minute.
+EMBED_RETRY = {"attempts": 6, "initial_delay": 2.0, "max_delay": 40.0, "exp_base": 2.0}
 _embed = genai.Client(
     enterprise=True,
     project=os.environ["GOOGLE_CLOUD_PROJECT"],
     location="us-central1",
+    http_options={"retry_options": EMBED_RETRY},
 )
 
 

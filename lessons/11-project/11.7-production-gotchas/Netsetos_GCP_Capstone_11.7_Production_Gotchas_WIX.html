@@ -576,7 +576,7 @@ environment-without-reviewers   silent  live           open     11.1            
 
 
 <h4>What a deploy writes</h4>
-<p>The chat's deploy script sets the service's whole environment with <code>--set-env-vars</code>: 10 variables, then <code>${CHAT_EXTRA_ENV-}</code> at the end, the script's hook for more. <code>make deploy-services</code> sets that hook to the empty string for every deploy. A variable the list does not name is gone after the deploy.</p>
+<p>The chat's deploy script sets the service's whole environment with <code>--set-env-vars</code>: 12 variables, then <code>${CHAT_EXTRA_ENV-}</code> at the end, the script's hook for more. <code>make deploy-services</code> sets that hook to the empty string for every deploy. A variable the list does not name is gone after the deploy.</p>
 <div class="cw"><div class="ch-bar"><span>commands/lesson-12.8.sh - the chat&#x27;s deploy: its whole environment, with --set-env-vars</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm"># 2. The service. The Makefile fills two variables (deploy-services), and the expansions below are ${VAR-default}</span>
 <span class="cm">#    rather than ${VAR:-default} so a value set to the empty string stays empty:</span>
 <span class="cm">#    CHAT_SQL_FLAGS  --add-cloudsql-instances + --set-secrets mount the DSN Terraform wrote (cloudsql.tf) - the</span>
@@ -591,6 +591,8 @@ environment-without-reviewers   silent  live           open     11.1            
 <span class="cm">#    URL and no assertion, shared/iap.identity verifies it, and the roster still decides.</span>
 <span class="cm">#    RAG_TIMEOUT_S=90 is 7.2&#x27;s finding - a cold API takes longer than the tool layer&#x27;s default.</span>
 <span class="cm">#    DOCUMIND_BRAIN is the default brain; GOOGLE_GENAI_USE_VERTEXAI is for the ADK brain.</span>
+<span class="cm">#    CHAT_MODEL and DESK_AGENT_MODEL (11 December 2026) are the lane&#x27;s model, LANE_MODEL in mk/lane.mk: every brain&#x27;s</span>
+<span class="cm">#    and the Desk agents&#x27;. A project Google has not opened gemini-3.6-flash to answers it with a 404.</span>
 gcloud run deploy documind-chat \
   --image=${REGION:-us-central1}-docker.pkg.dev/$PROJECT/documind/chat:$GIT_SHA \
   --region=${REGION:-us-central1} --platform=managed \
@@ -599,7 +601,7 @@ gcloud run deploy documind-chat \
   --min-instances=<span class="nu">0</span> --max-instances=<span class="nu">10</span> \
   --service-account=documind-chat-sa@$PROJECT.iam.gserviceaccount.com \
   ${CHAT_SQL_FLAGS---add-cloudsql-instances=$PROJECT:${REGION:-us-central1}:documind-checkpoint --set-secrets=CHECKPOINT_DSN=documind-checkpoint-dsn:latest} \
-  --set-env-vars=<span class="st">&quot;^|^GOOGLE_CLOUD_PROJECT=$PROJECT|DOCUMIND_PROFILE=gcp|RAG_API_URL=https://documind-api-$PROJECT_NUMBER.${REGION:-us-central1}.run.app|SELF_URL=https://documind-chat-$PROJECT_NUMBER.${REGION:-us-central1}.run.app|RAG_TIMEOUT_S=90|DOCUMIND_BRAIN=langchain|GOOGLE_GENAI_USE_VERTEXAI=1|GOOGLE_CLOUD_LOCATION=global|AUDIT_BUCKET=$PROJECT-audit|IAP_AUDIENCE=/projects/$PROJECT_NUMBER/locations/${REGION:-us-central1}/services/documind-chat,/projects/$PROJECT_NUMBER/locations/${REGION:-us-central1}/services/documind-ui${CHAT_EXTRA_ENV-}&quot;</span></pre></div>
+  --set-env-vars=<span class="st">&quot;^|^GOOGLE_CLOUD_PROJECT=$PROJECT|DOCUMIND_PROFILE=gcp|RAG_API_URL=https://documind-api-$PROJECT_NUMBER.${REGION:-us-central1}.run.app|SELF_URL=https://documind-chat-$PROJECT_NUMBER.${REGION:-us-central1}.run.app|RAG_TIMEOUT_S=90|DOCUMIND_BRAIN=langchain|GOOGLE_GENAI_USE_VERTEXAI=1|GOOGLE_CLOUD_LOCATION=global|AUDIT_BUCKET=$PROJECT-audit|IAP_AUDIENCE=/projects/$PROJECT_NUMBER/locations/${REGION:-us-central1}/services/documind-chat,/projects/$PROJECT_NUMBER/locations/${REGION:-us-central1}/services/documind-ui|CHAT_MODEL=${LANE_MODEL:-gemini-3.6-flash}|DESK_AGENT_MODEL=${LANE_MODEL:-gemini-3.6-flash}${CHAT_EXTRA_ENV-}&quot;</span></pre></div>
 
 <div class="cw"><div class="ch-bar"><span>Makefile - make deploy-services: CHAT_EXTRA_ENV, emptied for every deploy</span><span class="ro">read only</span></div><pre tabindex="0">	CHAT_SQL_FLAGS=<span class="st">&quot;--add-cloudsql-instances=$(PROJECT):$(REGION):documind-checkpoint --set-secrets=CHECKPOINT_DSN=documind-checkpoint-dsn:latest&quot;</span>; \
 	CHAT_EXTRA_ENV=; \
@@ -662,14 +664,14 @@ print("the switches it passes, each back to the Makefile's default unless you pa
 PY</pre></div>
 
 <div class="cw"><div class="ch-bar"><span>expected (this cell run on the kit when the page was built)</span><span class="ro">read only</span></div><pre tabindex="0">make deploy-services runs 7 deploy scripts, and each sets its service's whole environment:
-  documind-ingest  commands/lesson-12.5.sh    --set-env-vars, 14 variables
+  documind-ingest  commands/lesson-12.5.sh    --set-env-vars, 15 variables
   documind-api     commands/lesson-12.2.sh    --set-env-vars, 29 variables
   documind-admin   commands/lesson-12.3.sh    --set-env-vars, 4 variables
   documind-ui      commands/lesson-12.4.sh    --set-env-vars, 19 variables
-  documind-chat    commands/lesson-12.8.sh    --set-env-vars, 10 variables
+  documind-chat    commands/lesson-12.8.sh    --set-env-vars, 12 variables
   documind-mcp     commands/lesson-7.2.sh     --set-env-vars, 6 variables
   documind-agent   commands/lesson-8.4.sh     --set-env-vars, 8 variables
-documind-chat's list: AUDIT_BUCKET, DOCUMIND_BRAIN, DOCUMIND_PROFILE, GOOGLE_CLOUD_LOCATION, GOOGLE_CLOUD_PROJECT, GOOGLE_GENAI_USE_VERTEXAI, IAP_AUDIENCE, RAG_API_URL, RAG_TIMEOUT_S, SELF_URL
+documind-chat's list: AUDIT_BUCKET, CHAT_MODEL, DESK_AGENT_MODEL, DOCUMIND_BRAIN, DOCUMIND_PROFILE, GOOGLE_CLOUD_LOCATION, GOOGLE_CLOUD_PROJECT, GOOGLE_GENAI_USE_VERTEXAI, IAP_AUDIENCE, RAG_API_URL, RAG_TIMEOUT_S, SELF_URL
 CHAT_MAX_MODEL_CALLS in it: False
 the script's hook for more: CHAT_EXTRA_ENV, which make deploy-services sets to ''
 the switches it passes, each back to the Makefile's default unless you pass it: ADMIN_EMAILS=admin@documind.example.com, ARMOR=off, BUDGET_USD=100, GENERATOR_MODEL=gemini-3.6-flash, GRAPH_BACKEND=firestore, MANAGED_MIRROR=both, MIN_INSTANCES=0, MODEL_BACKEND=vertex, RAG_LOCATION=us-central1, RAG_MODEL_BASE=gemini-3.6-flash, RESIDENCY=us, RETRIEVAL_CURRENT_ONLY=off, RETRIEVAL_GRAPH=off, ROUTING=off, SEMANTIC_CACHE=off, SPANNER_DATABASE=documind, SPANNER_INSTANCE=documind-graph</pre></div>
@@ -678,7 +680,7 @@ the switches it passes, each back to the Makefile's default unless you pass it: 
 <div class="wjh"><div class="wjh-title">What just happened</div>
 <ul>
 <li><strong>Every one of the 7 deploys sets its service's whole environment</strong> with <code>--set-env-vars</code>. Every hand-set variable on every service is one routine deploy away from gone.</li>
-<li><strong>documind-chat's list has 10 names, and <code>CHAT_MAX_MODEL_CALLS</code> is not one of them.</strong> A cap set by hand is dropped, and the default, 12, comes back.</li>
+<li><strong>documind-chat's list has 12 names, and <code>CHAT_MAX_MODEL_CALLS</code> is not one of them.</strong> A cap set by hand is dropped, and the default, 12, comes back.</li>
 <li><strong>The switches the recipe passes go back to the Makefile's defaults</strong> unless you pass them again, <code>ADMIN_EMAILS</code> among them. Step 8's detector finds that one on every lane deployed with your own address.</li>
 </ul></div>
 

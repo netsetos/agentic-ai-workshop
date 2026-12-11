@@ -36,14 +36,14 @@ def step_01_what_each_routine_deploy_writes(session):
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
     Observe: make deploy-services runs 7 deploy scripts, and each sets its service's whole environment:
-      documind-ingest  commands/lesson-12.5.sh    --set-env-vars, 14 variables
+      documind-ingest  commands/lesson-12.5.sh    --set-env-vars, 15 variables
       documind-api     commands/lesson-12.2.sh    --set-env-vars, 29 variables
       documind-admin   commands/lesson-12.3.sh    --set-env-vars, 4 variables
       documind-ui      commands/lesson-12.4.sh    --set-env-vars, 19 variables
-      documind-chat    commands/lesson-12.8.sh    --set-env-vars, 10 variables
+      documind-chat    commands/lesson-12.8.sh    --set-env-vars, 12 variables
       documind-mcp     commands/lesson-7.2.sh     --set-env-vars, 6 variables
       documind-agent   commands/lesson-8.4.sh     --set-env-vars, 8 variables
-    documind-chat's list: AUDIT_BUCKET, DOCUMIND_BRAIN, DOCUMIND_PROFILE, GOOGLE_CLOUD_LOCA
+    documind-chat's list: AUDIT_BUCKET, CHAT_MODEL, DESK_AGENT_MODEL, DOCUMIND_BRAIN, DOCUM
     """
     import importlib.util, warnings
     warnings.filterwarnings("ignore", category=UserWarning)

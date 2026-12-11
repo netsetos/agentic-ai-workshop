@@ -161,13 +161,14 @@ TF = {p: (KIT / "terraform" / p).read_text(encoding="utf-8") for p in ("vector.t
 MK = src["Makefile"] + "".join(p.read_text(encoding="utf-8") for p in sorted((KIT / "mk").glob("*.mk")))
 recipe = lambda name: MK[MK.index(f"\n{name}:") + 1:].split("\n\n", 1)[0]      # noqa: E731
 
-# preflight: eleven checks, read-only
+# preflight: twelve checks, eleven reads and one call of the lane's model (11 December 2026)
 P = src[PRE]
 TOOLS = re.search(r"for tool in ([\w ]+); do", P).group(1).split()
 APIS = re.search(r"for api in (.*?); do", P, re.S).group(1).replace("\\", " ").split()
 OK_LINES = [line for line in P.splitlines() if re.search(r'(^|&& |\s)ok "', line)]
 N_PREFLIGHT = len(TOOLS) + len(OK_LINES) - 1                         # the tools line runs once per tool
-assert TOOLS == ["gcloud", "terraform", "make", "python"] and len(APIS) == 22 and N_PREFLIGHT == 11, (TOOLS, len(APIS), N_PREFLIGHT)
+assert TOOLS == ["gcloud", "terraform", "make", "python"] and len(APIS) == 22 and N_PREFLIGHT == 12, (TOOLS, len(APIS), N_PREFLIGHT)
+assert 'answers) ok "model $MODEL answers on this project" ;;' in P and 'MODEL="${LANE_MODEL:-gemini-3.6-flash}"' in P
 assert "Read-only. Everything `make up` will need, checked before anything is created:" in P and "Creates nothing." in P
 assert 'echo "preflight clean - next: make plan, then make up"' in P and "exit $bad" in P
 assert "TFSTATE_BUCKET=documind-ai-live-0910-tfstate" in P            # the usage line: the bucket named after the project

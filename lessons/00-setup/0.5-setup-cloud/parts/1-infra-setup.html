@@ -150,7 +150,7 @@ echo "PASS: project $PROJECT ($PROJECT_NUMBER) is active, billed, operator $OPER
 <div class="box box-teal"><div class="box-title">Checkpoint</div>
 <p>Ends with <code>PASS: project &lt;id&gt; (&lt;number&gt;) is active, billed, operator &lt;email&gt;</code>.</p></div>
 
-<p>Write the helper that saves your settings for new terminals, then save. It now also keeps <code>GIT_SHA</code>, the source snapshot your images are built from (pinned in Phase 3).</p>
+<p>Write the helper that saves your settings for new terminals, then save. It now also keeps <code>GIT_SHA</code>, the source snapshot your images are built from (pinned in Phase 3), and <code>LANE_MODEL</code>, the model your lane's services call (checked in Phase 3).</p>
 
 <!--BASH bash - Save settings-->
 # Writes ~/rag-save-env.sh, which saves your settings for new terminals.
@@ -159,7 +159,7 @@ cat > "$HOME/rag-save-env.sh" <<'RAG_SAVE'
   umask 077
   for v in PROJECT REGION RESIDENCY OPERATOR_EMAIL PROJECT_NUMBER DEMO_ROOT \
            TFSTATE_BUCKET TFSTATE_PREFIX BUILD_SOURCE_BUCKET BILLING_ACCOUNT_ID BILLING_ACCOUNT_NAME \
-           GIT_SHA ADMIN_EMAILS \
+           GIT_SHA ADMIN_EMAILS LANE_MODEL \
            $(compgen -v TF_VAR_); do
     if [ -n "${!v+x}" ]; then printf 'export %s=%q\n' "$v" "${!v}"; fi
   done > "$HOME/rag-env.sh"

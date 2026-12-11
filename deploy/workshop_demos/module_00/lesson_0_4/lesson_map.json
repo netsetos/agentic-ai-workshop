@@ -5,7 +5,7 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_0.4_Prove_Switch_Off_WIX.html",
-  "source_sha": "4c538871a74d3081c7030e30dd015ccf0b68b84c",
+  "source_sha": "cb452cf18c020a72f14e17dd9f2232dd48113d10",
   "shared_setup_windows": [
     1
   ],
@@ -221,7 +221,7 @@
         "demo_03_the_ui_the_smoke_s_question_asked_by_you"
       ],
       "heading": "make preflight: what the lane stands on",
-      "purpose": "The script is short enough to read whole. It checks the tools (gcloud, terraform, make, python), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that 22 APIs are enabled, and that the one Python package make roster needs is importable. Every check is a read, and every MISS line carries the command that fixes it. Run it with your state bucket. The Makefile and the script both default to the bucket named after the project, <project>-tfstate, the one lesson 0.3 created, and the cell exports that name unless you have already exported another: step 8 reads the state through it.",
+      "purpose": "The script is short enough to read whole. It checks the tools (gcloud, terraform, make, python), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that 22 APIs are enabled, that the one Python package make roster needs is importable, and that the lane's model answers on your project. That last check is one call of a few tokens; every other check is a read. Every MISS line carries the command that fixes it. Run it with your state bucket. The Makefile and the script both default to the bucket named after the project, <project>-tfstate, the one lesson 0.3 created, and the cell exports that name unless you have already exported another: step 8 reads the state through it.",
       "anchor": "s4",
       "anchors": [
         "s4"
@@ -232,7 +232,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        518
+        540
       ],
       "offline": false,
       "live_verified": false,
@@ -241,14 +241,14 @@
         {
           "heading": "make preflight: what the lane stands on",
           "subheading": "make preflight: what the lane stands on",
-          "purpose": "The script is short enough to read whole. It checks the tools (gcloud, terraform, make, python), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that 22 APIs are enabled, and that the one Python package make roster needs is importable. Every check is a read, and every MISS line carries the command that fixes it. Run it with your state bucket. The Makefile and the script both default to the bucket named after the project, <project>-tfstate, the one lesson 0.3 created, and the cell exports that name unless you have already exported another: step 8 reads the state through it.",
+          "purpose": "The script is short enough to read whole. It checks the tools (gcloud, terraform, make, python), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that 22 APIs are enabled, that the one Python package make roster needs is importable, and that the lane's model answers on your project. That last check is one call of a few tokens; every other check is a read. Every MISS line carries the command that fixes it. Run it with your state bucket. The Makefile and the script both default to the bucket named after the project, <project>-tfstate, the one lesson 0.3 created, and the cell exports that name unless you have already exported another: step 8 reads the state through it.",
           "label": "bash — run in the operator shell, in the kit (read-only; creates nothing; under a minute)",
           "expected": "[awaiting the author's run: data/preflight.txt]",
           "adaptations": [],
           "id": "source_11",
           "function": "step_01_make_preflight_what_the_lane_stands_on",
           "window": 11,
-          "source_line": 518,
+          "source_line": 540,
           "manual_checkpoint": null
         }
       ],
@@ -276,9 +276,9 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        553,
-        678,
-        695
+        575,
+        700,
+        719
       ],
       "offline": false,
       "live_verified": false,
@@ -296,7 +296,7 @@
           "id": "source_15",
           "function": "step_01_make_smoke_one_line_per_check",
           "window": 15,
-          "source_line": 553,
+          "source_line": 575,
           "manual_checkpoint": null
         },
         {
@@ -309,7 +309,7 @@
           "id": "source_21",
           "function": "step_02_make_smoke_one_line_per_check",
           "window": 21,
-          "source_line": 678,
+          "source_line": 700,
           "manual_checkpoint": null
         },
         {
@@ -322,7 +322,7 @@
           "id": "source_24",
           "function": "step_03_now_the_admin_dashboard_s_usage_views",
           "window": 24,
-          "source_line": 695,
+          "source_line": 719,
           "manual_checkpoint": null
         }
       ],
@@ -350,9 +350,9 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        704,
-        759,
-        779
+        728,
+        783,
+        803
       ],
       "offline": false,
       "live_verified": false,
@@ -370,7 +370,7 @@
           "id": "source_25",
           "function": "step_01_break_it_once_a_tenant_nobody_lists",
           "window": 25,
-          "source_line": 704,
+          "source_line": 728,
           "manual_checkpoint": null
         },
         {
@@ -383,7 +383,7 @@
           "id": "source_31",
           "function": "step_02_break_it_once_a_tenant_nobody_lists",
           "window": 31,
-          "source_line": 759,
+          "source_line": 783,
           "manual_checkpoint": null
         },
         {
@@ -396,7 +396,7 @@
           "id": "source_33",
           "function": "step_03_break_it_once_a_tenant_nobody_lists",
           "window": 33,
-          "source_line": 779,
+          "source_line": 803,
           "manual_checkpoint": null
         }
       ],
@@ -422,7 +422,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        794
+        818
       ],
       "offline": false,
       "live_verified": false,
@@ -438,7 +438,7 @@
           "id": "source_35",
           "function": "step_01_rest_health_ready_and_version_by_hand",
           "window": 35,
-          "source_line": 794,
+          "source_line": 818,
           "manual_checkpoint": null
         }
       ],
@@ -465,8 +465,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        886,
-        996
+        910,
+        1020
       ],
       "offline": false,
       "live_verified": false,
@@ -482,7 +482,7 @@
           "id": "source_43",
           "function": "step_01_the_saved_inputs_beside_the_terraform",
           "window": 43,
-          "source_line": 886,
+          "source_line": 910,
           "manual_checkpoint": null
         },
         {
@@ -495,7 +495,7 @@
           "id": "source_50",
           "function": "step_02_the_session_keys_in_your_home_directory",
           "window": 50,
-          "source_line": 996,
+          "source_line": 1020,
           "manual_checkpoint": null
         }
       ],
@@ -519,7 +519,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        986
+        1010
       ],
       "offline": false,
       "live_verified": false,
@@ -535,7 +535,7 @@
           "id": "source_49",
           "function": "step_01_the_session_keys_in_your_home_directory",
           "window": 49,
-          "source_line": 986,
+          "source_line": 1010,
           "manual_checkpoint": null
         }
       ],
@@ -562,8 +562,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        1038,
-        1060
+        1062,
+        1084
       ],
       "offline": false,
       "live_verified": false,
@@ -579,7 +579,7 @@
           "id": "source_54",
           "function": "step_01_make_off_and_zero_instances",
           "window": 54,
-          "source_line": 1038,
+          "source_line": 1062,
           "manual_checkpoint": null
         },
         {
@@ -592,7 +592,7 @@
           "id": "source_58",
           "function": "step_02_make_off_and_zero_instances",
           "window": 58,
-          "source_line": 1060,
+          "source_line": 1084,
           "manual_checkpoint": null
         }
       ],
@@ -618,7 +618,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        1220
+        1244
       ],
       "offline": false,
       "live_verified": false,
@@ -634,7 +634,7 @@
           "id": "source_66",
           "function": "step_01_the_arithmetic",
           "window": 66,
-          "source_line": 1220,
+          "source_line": 1244,
           "manual_checkpoint": null
         }
       ],
@@ -660,7 +660,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        1241
+        1265
       ],
       "offline": false,
       "live_verified": false,
@@ -676,7 +676,7 @@
           "id": "source_68",
           "function": "step_01_next_session_a_restored_shell",
           "window": 68,
-          "source_line": 1241,
+          "source_line": 1265,
           "manual_checkpoint": null
         }
       ],
@@ -702,7 +702,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        1364
+        1388
       ],
       "offline": false,
       "live_verified": false,
@@ -720,7 +720,7 @@
           "id": "source_77",
           "function": "step_01_make_down_and_what_only_deleting_the_proje",
           "window": 77,
-          "source_line": 1364,
+          "source_line": 1388,
           "manual_checkpoint": null
         }
       ],
@@ -837,364 +837,364 @@
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "make preflight: what the lane stands on",
       "anchor": "s4",
-      "line": 521
+      "line": 543
     },
     {
       "window": 13,
       "label": "Makefile - the header's example, and make smoke itself",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 531
+      "line": 553
     },
     {
       "window": 14,
       "label": "smoke/smoke.py - what it reads from the environment",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 539
+      "line": 561
     },
     {
       "window": 16,
       "label": "expected (smoke.py run here on the kit at build time, with no network)",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 555
+      "line": 577
     },
     {
       "window": 17,
       "label": "smoke/smoke.py - checks 1 and 2: /health and /ready",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 595
+      "line": 617
     },
     {
       "window": 18,
       "label": "smoke/smoke.py - check 3: a question the corpus answers, cited",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 614
+      "line": 636
     },
     {
       "window": 19,
       "label": "smoke/smoke.py - check 3a: the ANN tier, asserted only on vector",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 644
+      "line": 666
     },
     {
       "window": 20,
       "label": "smoke/smoke.py - check 3b: the same question with no token",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 667
+      "line": 689
     },
     {
       "window": 22,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 680
+      "line": 702
     },
     {
       "window": 23,
       "label": "the kit's Makefile - the bq-views target",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 687
+      "line": 711
     },
     {
       "window": 26,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "Break it once: a tenant nobody lists",
       "anchor": "s6",
-      "line": 707
+      "line": 731
     },
     {
       "window": 27,
       "label": "services/rag-api/main.py - /v1/query asks the roster first",
       "heading": "Break it once: a tenant nobody lists",
       "anchor": "s6",
-      "line": 716
+      "line": 740
     },
     {
       "window": 28,
       "label": "services/rag-api/auth.py - enforce_membership(): the 403 and its words",
       "heading": "Break it once: a tenant nobody lists",
       "anchor": "s6",
-      "line": 720
+      "line": 744
     },
     {
       "window": 29,
       "label": "smoke/smoke.py - the docstring's identity paragraph",
       "heading": "Break it once: a tenant nobody lists",
       "anchor": "s6",
-      "line": 734
+      "line": 758
     },
     {
       "window": 30,
       "label": "commands/lane.py - roster_plan(): who make roster puts on which roster",
       "heading": "Break it once: a tenant nobody lists",
       "anchor": "s6",
-      "line": 742
+      "line": 766
     },
     {
       "window": 32,
       "label": "expected (lane.py's dry run, run here on the kit at build time; documind-ai-YOUR-ID and the email stand for yours)",
       "heading": "Break it once: a tenant nobody lists",
       "anchor": "s6",
-      "line": 761
+      "line": 785
     },
     {
       "window": 34,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "Break it once: a tenant nobody lists",
       "anchor": "s6",
-      "line": 781
+      "line": 805
     },
     {
       "window": 36,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "REST: /health, /ready and /version by hand",
       "anchor": "s7",
-      "line": 797
+      "line": 821
     },
     {
       "window": 37,
       "label": "services/rag-api/main.py - /health and /version",
       "heading": "REST: /health, /ready and /version by hand",
       "anchor": "s7",
-      "line": 802
+      "line": 826
     },
     {
       "window": 38,
       "label": "services/rag-api/main.py - /ready: the clients built, the index endpoint reached",
       "heading": "REST: /health, /ready and /version by hand",
       "anchor": "s7",
-      "line": 828
+      "line": 852
     },
     {
       "window": 39,
       "label": "Makefile - where the Terraform state lives",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 851
+      "line": 875
     },
     {
       "window": 40,
       "label": "commands/infrastructure.py - the two files it keeps beside the Terraform",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 860
+      "line": 884
     },
     {
       "window": 41,
       "label": "commands/infrastructure.py - saved_inputs(): a different project or region is refused",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 865
+      "line": 889
     },
     {
       "window": 42,
       "label": "commands/infrastructure.py - apply(): the checked plan is consumed",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 876
+      "line": 900
     },
     {
       "window": 44,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 889
+      "line": 913
     },
     {
       "window": 45,
       "label": "commands/session-restart.sh - _rag_session_keys(): the names it saves",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 897
+      "line": 921
     },
     {
       "window": 46,
       "label": "commands/session-restart.sh - rag_save_session()",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 915
+      "line": 939
     },
     {
       "window": 47,
       "label": "commands/session-restart.sh - _rag_verify_base_snapshot(): what a save and a resume require",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 956
+      "line": 980
     },
     {
       "window": 48,
       "label": "commands/git-source.sh - the source session file's format",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 978
+      "line": 1002
     },
     {
       "window": 51,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 1001
+      "line": 1025
     },
     {
       "window": 52,
       "label": "Makefile - make off: four floors, the GKE workload, then the floors printed",
       "heading": "make off, and zero instances",
       "anchor": "s9",
-      "line": 1011
+      "line": 1035
     },
     {
       "window": 53,
       "label": "terraform/off.tf - the same switches at 23:00 IST, every night",
       "heading": "make off, and zero instances",
       "anchor": "s9",
-      "line": 1027
+      "line": 1051
     },
     {
       "window": 55,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "make off, and zero instances",
       "anchor": "s9",
-      "line": 1040
+      "line": 1064
     },
     {
       "window": 56,
       "label": "terraform/alerts.tf - instance_count, the gauge the zero read uses",
       "heading": "make off, and zero instances",
       "anchor": "s9",
-      "line": 1045
+      "line": 1069
     },
     {
       "window": 57,
       "label": "Makefile - the floor make up deploys with",
       "heading": "make off, and zero instances",
       "anchor": "s9",
-      "line": 1054
+      "line": 1078
     },
     {
       "window": 59,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "make off, and zero instances",
       "anchor": "s9",
-      "line": 1087
+      "line": 1111
     },
     {
       "window": 60,
       "label": "terraform/vector.tf - the deployed index: one replica, billed while it serves",
       "heading": "What still bills when nothing runs",
       "anchor": "s10",
-      "line": 1100
+      "line": 1124
     },
     {
       "window": 61,
       "label": "terraform/vector.tf - the machine follows the index's shard size",
       "heading": "What still bills when nothing runs",
       "anchor": "s10",
-      "line": 1125
+      "line": 1149
     },
     {
       "window": 62,
       "label": "terraform/spanner.tf - Enterprise, 100 processing units, by the hour",
       "heading": "What still bills when nothing runs",
       "anchor": "s10",
-      "line": 1138
+      "line": 1162
     },
     {
       "window": 63,
       "label": "terraform/cloudsql.tf - the kit's own price for a db-f1-micro",
       "heading": "What still bills when nothing runs",
       "anchor": "s10",
-      "line": 1156
+      "line": 1180
     },
     {
       "window": 64,
       "label": "terraform/gke.tf - the cluster is regional, and its one lab node",
       "heading": "What still bills when nothing runs",
       "anchor": "s10",
-      "line": 1164
+      "line": 1188
     },
     {
       "window": 65,
       "label": "terraform/network.tf - the VPC connector: never fewer than two instances",
       "heading": "What still bills when nothing runs",
       "anchor": "s10",
-      "line": 1184
+      "line": 1208
     },
     {
       "window": 67,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "What still bills when nothing runs",
       "anchor": "s10",
-      "line": 1231
+      "line": 1255
     },
     {
       "window": 69,
       "label": "commands/session-restart.sh - rag_resume(): the saved names back, then the project's settings",
       "heading": "Next session: a restored shell",
       "anchor": "s11",
-      "line": 1247
+      "line": 1271
     },
     {
       "window": 70,
       "label": "commands/session-restart.sh - rag_resume(): the last lines",
       "heading": "Next session: a restored shell",
       "anchor": "s11",
-      "line": 1266
+      "line": 1290
     },
     {
       "window": 71,
       "label": "commands/session-restart.sh - rag_check_resumed_api(): the three GETs",
       "heading": "Next session: a restored shell",
       "anchor": "s11",
-      "line": 1278
+      "line": 1302
     },
     {
       "window": 72,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "Next session: a restored shell",
       "anchor": "s11",
-      "line": 1288
+      "line": 1312
     },
     {
       "window": 73,
       "label": "Makefile - make down: the services first, then terraform destroy, then the list",
       "heading": "make down, and what only deleting the project removes",
       "anchor": "s12",
-      "line": 1299
+      "line": 1323
     },
     {
       "window": 74,
       "label": "Makefile - down-services: what terraform destroy does not own",
       "heading": "make down, and what only deleting the project removes",
       "anchor": "s12",
-      "line": 1324
+      "line": 1348
     },
     {
       "window": 75,
       "label": "terraform/managed.tf - the two Vertex AI Search data stores: no guard against the destroy",
       "heading": "make down, and what only deleting the project removes",
       "anchor": "s12",
-      "line": 1347
+      "line": 1371
     },
     {
       "window": 76,
       "label": "Makefile - the switch that declares them, and the variable destroy passes",
       "heading": "make down, and what only deleting the project removes",
       "anchor": "s12",
-      "line": 1355
+      "line": 1379
     },
     {
       "window": 78,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "make down, and what only deleting the project removes",
       "anchor": "s12",
-      "line": 1366
+      "line": 1390
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

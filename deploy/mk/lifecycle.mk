@@ -80,8 +80,8 @@ batch-job: guard-project tf-backend
 	$(INFRA) plan $(INFRA_FLAGS) $(INFRA_VARS)
 	$(INFRA) apply $(INFRA_FLAGS)
 	@echo ">> documind-ingest-batch declared on $(RECONCILE_IMAGE) and scheduled hourly (batch.tf); the worker starts it as it queues once"
-	@echo ">> make deploy-services BATCH_JOB=true tells the worker the job's name (BATCH_JOB in commands/lesson-12.5.sh)"
-	@echo ">> keep BATCH_JOB=true on every later make plan, make up, make desk-job and make reconcile-job: without it their plan would delete the job and its schedule, and the guard refuses it"
+	@echo ">> make deploy-services tells the worker the job's name and its 60-page ceiling (BATCH_JOB and MAX_INLINE_PAGES in commands/lesson-12.5.sh)"
+	@echo ">> the apply kept BATCH_JOB = true in terraform/lane-switches.mk, which every later make plan, make up, make desk-job and make reconcile-job reads; without it their plan would delete the job and its schedule, and the guard refuses it"
 
 batch: guard-project
 	gcloud run jobs execute documind-ingest-batch --region $(REGION) --project $(PROJECT) --wait

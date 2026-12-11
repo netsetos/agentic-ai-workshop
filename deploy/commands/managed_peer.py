@@ -60,6 +60,7 @@ import datetime as dt
 import hashlib
 import json
 import logging
+import os
 import re
 import shutil
 import statistics
@@ -256,13 +257,13 @@ def cloud_run_settings() -> dict:
     def flag(name: str) -> str:
         m = re.search(rf"--{name}=(?:\$\{{\w+:-)?([\w.@$-]+)", block)
         return m.group(1) if m else ""
-    model = re.search(r"\bAGENT_MODEL=([\w.-]+)", block)
+    model = re.search(r"\bAGENT_MODEL=(?:\$\{LANE_MODEL:-)?([\w.-]+)", block)      # the lane's model, or the kit's own
     loop = re.search(r"for sa in ([^;\n]+); do", block)
     if not model:
         raise Stop("commands/lesson-8.4.sh sets no AGENT_MODEL")
     return {"min_instances": int(flag("min-instances") or 0), "max_instances": int(flag("max-instances") or 0),
             "concurrency": int(flag("concurrency") or 0), "timeout_s": int(flag("timeout") or 0),
-            "memory": flag("memory"), "cpu": flag("cpu"), "model": model.group(1),
+            "memory": flag("memory"), "cpu": flag("cpu"), "model": os.environ.get("LANE_MODEL") or model.group(1),
             "account": flag("service-account").split("@", 1)[0], "invokers": loop.group(1).split() if loop else []}
 
 

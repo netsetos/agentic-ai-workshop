@@ -3,10 +3,10 @@
 So a visitor meets up to three checks, and each kind of visitor stops at a different one: The first two rows can be checked from the shell. A request with no sign-in should come back as a redirect to Google's accounts page (the block cuts the redirect at its query string, which carries the OAuth client's id), and IAP's policy on the service should list your address with the accessor role. The first two rows can be checked from the shell. A request with no sign-in should come back as a redirect to Google's accounts page (the block cuts the redirect at its query string, which carries the OAuth client's id), and IAP's policy on the service should list your address with the accessor role. The last two rows need a browser. Open the address the first line below prints, sign in as yourself, and look at the sidebar. Then open it in a private window and sign in with a Google account that is not in ADMIN_EMAILS. make roster ran inside make up, after the indexes were ready. It puts every member of MEMBERS, which defaults to ADMIN_EMAILS, on TENANT's roster; the UI's, the MCP server's and the chat service's accounts on all three golden tenants, because each calls the API as itself; the A2A peer's on acme only; and it records where each tenant's text may be held. Lesson 1.1 reads these documents in Firestore, and lesson 4.6 follows one request through every check that reads them. Its dry run prints the plan and writes nothing, so it can be read before it is trusted. This one was computed from commands/lane.py when this page was built, with your placeholders: The dashboard is its own service, documind-admin, behind IAP like the UI and admitting the same addresses in ADMIN_EMAILS. Its address follows the same pattern as every service's. The UI's Admin page links to it, because the UI's deploy sets ADMIN_URL:
 
 Run order inside this file:
-1. The UI behind IAP, and the roster behind the UI (source window 60)
-2. The UI behind IAP, and the roster behind the UI (source window 63)
-3. The roster make up wrote (source window 67)
-4. The admin dashboard, the platform team's view (source window 71)
+1. The UI behind IAP, and the roster behind the UI (source window 64)
+2. The UI behind IAP, and the roster behind the UI (source window 67)
+3. The roster make up wrote (source window 71)
+4. The admin dashboard, the platform team's view (source window 75)
 
 Prerequisites: demo_08_seven_services_and_the_account_each_runs_as.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -129,10 +129,10 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_60', step_01_the_ui_behind_iap_and_the_roster_behind_th),
-        ('source_63', step_02_the_ui_behind_iap_and_the_roster_behind_th),
-        ('source_67', step_03_the_roster_make_up_wrote),
-        ('source_71', step_04_the_admin_dashboard_the_platform_team_s_vi),
+        ('source_64', step_01_the_ui_behind_iap_and_the_roster_behind_th),
+        ('source_67', step_02_the_ui_behind_iap_and_the_roster_behind_th),
+        ('source_71', step_03_the_roster_make_up_wrote),
+        ('source_75', step_04_the_admin_dashboard_the_platform_team_s_vi),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 
