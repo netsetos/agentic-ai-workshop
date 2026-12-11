@@ -59,26 +59,28 @@ def adapt_window(lesson, window, code, body):
     changes = []
     # These bodies wrap the page's shell in session.shell(repr(...)), which hides the gcloud and $API the live check
     # looks for; classified offline, demo 03 never exported API and stopped at "run the shell setup first" (21 Oct 2026).
-    if lesson == "1.8" and window["window"] in {10, 44}:
+    if lesson == "1.8" and window["window"] in {10, 53}:
         window["offline_override"] = False
     if lesson == "1.8" and window["window"] == 10:
         body = 'session.state["backend_restore_required"] = True\nsession.save()\nsession.shell(' + repr(code) + ')'
         changes.append("Persist that backend cleanup is required even if baseline preparation fails.")
-    if lesson == "1.8" and window["window"] == 44:
+    if lesson == "1.8" and window["window"] == 53:
         start = code.index("ch44_restore_backend()")
         # The page pins vector only after backend-before.txt is saved and non-empty, so a missing file means the pin
         # never changed: nothing to restore. Without this check a demo 03 that failed early left the run unfinishable
-        # ("cat: /backend-before.txt: No such file", then start_new_session refused) - 21 October 2026.
+        # ("cat: /backend-before.txt: No such file", then start_new_session refused) - 21 October 2026. The file is saved
+        # once under DEMO_BASE, every run's parent, since 11 December 2026: a rerun used to save the vector pin as the
+        # original. The story's last state is its own cleanup function before this one, so this restore runs even when
+        # that observation fails (run_steps attempts every cleanup function).
         body = ('import os\nfrom pathlib import Path\n'
-                'baseline = Path(os.environ.get("DEMO_DIR") or "/nonexistent", "backend-before.txt")\n'
+                'baseline = Path(os.environ.get("DEMO_BASE") or "/nonexistent", "backend-before.txt")\n'
                 'if not baseline.is_file() or not baseline.read_text().strip():\n'
                 '    print("No saved baseline: the backend was never pinned in this run, so there is nothing to restore.")\n'
                 '    session.state["backend_restore_required"] = False\n    session.save()\n'
                 'else:\n'
-                '    try:\n        session.shell("ch44_source && ch44_plan clean")\n    finally:\n'
-                '        session.shell(' + repr(code[start:]) + ')\n'
-                '        session.state["backend_restore_required"] = False\n        session.save()')
-        changes.append("Restore the saved backend in finally even when the final observation fails; the failed observation remains a failure. With no saved baseline the pin was never changed, so the restore is skipped and the run can finish.")
+                '    session.shell(' + repr(code[start:]) + ')\n'
+                '    session.state["backend_restore_required"] = False\n    session.save()')
+        changes.append("Restore the backend saved before the chapter's first run, attempted even when an earlier cleanup function failed; the failed function remains a failure. With no saved baseline the pin was never changed, so the restore is skipped and the run can finish.")
     if lesson == "1.8" and window["window"] == 42:
         body = ('session.shell("make retire PROJECT=$PROJECT SOURCE=acme/smoke_note_v1.md")\n'
                 'try:\n    session.shell("make smoke-reindex PROJECT=$PROJECT")\n'

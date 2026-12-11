@@ -95,7 +95,7 @@ documind-reconcile
 @@smoke_doc@@
 @@mk_smoke@@
 <div class="cw"><div class="ch-bar"><span>bash &mdash; optional module smoke; retain its exit status and inspect any failure</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make smoke-reindex PROJECT="$PROJECT" TENANT=acme</pre></div>
-<p>The smoke leaves its own fixture indexed. That does not demonstrate that <code>$SOURCE</code> was retired or restored. Count embedding work from the worker's actual events; a refused undo can require fresh embeddings, while a successful reactivation reuses retained vectors.</p>
+<p>The smoke leaves its own fixture indexed, <code>acme/smoke_note.md</code>, until step 12 takes it out. That does not demonstrate that <code>$SOURCE</code> was retired or restored. Count embedding work from the worker's actual events; a refused undo can require fresh embeddings, while a successful reactivation reuses retained vectors.</p>
 <div class="box box-amber"><div class="box-title">If check 1 fails with "no worker line in time"</div>
 <p>Two causes, told apart by one log read. A kit older than 23 September 2026 waits for a worker line carrying <code>jsonPayload.tenant</code>, and the line the worker writes for the unchanged fixture bytes, <code>ingest_duplicate</code>, carries only the document key, so the smoke waits its five minutes for a match that cannot come. The setup block pulls the latest kit every session; on a clone, one pull is the fix, after putting back any copy of the smoke file made by hand, and the count on the second line must be at least 1 afterwards. If the read shows nothing at all, the event never reached the worker, and the push subscription's endpoint is the place to look: it must be the worker's URL.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT (the worker's lines for the smoke's uploads; the kit pulled; the subscription's endpoint)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="documind-ingest" AND (jsonPayload.tenant="acme" OR jsonPayload.doc_key:"acme_")' \
@@ -107,7 +107,7 @@ gcloud pubsub subscriptions describe documind-ingest-push --project "$PROJECT" -
 https://documind-ingest-NUMBER.asia-south1.run.app</pre></div></div>
 
 <div class="box box-amber"><div class="box-title">If "answer moved" fails with an answer that also names bay 4</div>
-<p>The check wants the answer to say bay 7 and not bay 4. Lesson 1.4's note, <code>acme/smoke_note_v1.md</code>, which step 5 restored, carries the same clause with bay 4 and no date, so with it current the model reads two sources that disagree; rule six tells it to follow the dated one and say from when it applies, and an answer that mentions the old bay fails the check although it is right. Withdraw the note for the smoke and restore it after: both are the kit's own targets from lesson 1.7, and the restore embeds nothing.</p>
+<p>The check wants the answer to say bay 7 and not bay 4. Lesson 1.4's note, <code>acme/smoke_note_v1.md</code>, which lesson 1.7 restored, carries the same clause with bay 4 and no date, so with it current the model reads two sources that disagree; rule six tells it to follow the dated one and say from when it applies, and an answer that mentions the old bay fails the check although it is right. Withdraw the note for the smoke and restore it after: both are the kit's own targets from lesson 1.7, and the restore embeds nothing.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT (the note withdrawn, the smoke, the note restored)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make retire PROJECT=$PROJECT SOURCE=acme/smoke_note_v1.md
 make smoke-reindex PROJECT=$PROJECT
 make restore PROJECT=$PROJECT SOURCE=acme/smoke_note_v1.md</pre></div>
@@ -115,7 +115,7 @@ make restore PROJECT=$PROJECT SOURCE=acme/smoke_note_v1.md</pre></div>
   ...
   6 pass · 0 fail
 {"event": "reconcile_restored", "gcs_uri": "gs://documind-ai-YOUR-ID-uploads/acme/smoke_note_v1.md", "generation": "...", ...}</pre></div></div>
-<div class="step" id="s12"><div class="step-n">12</div><div><span class="kicker">Level 5 &middot; Verify</span><h3>Verify the story and restore the original backend</h3><p>Use the state transition and the exact evidence, then return the tenant to its saved configuration.</p></div></div>
+<div class="step" id="s12"><div class="step-n">12</div><div><span class="kicker">Level 5 &middot; Verify</span><h3>Verify the story, clean up and restore the original backend</h3><p>Use the state transition and the exact evidence, take out what the chapter put in, then return the tenant to its saved configuration.</p></div></div>
 <div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table"><thead><tr><th>Checkpoint</th><th>Cloud file</th><th>Source ledger</th><th>Proof</th></tr></thead><tbody>
 <tr><td>Working</td><td data-label="Cloud file">Present</td><td data-label="Source ledger">Indexed at the new generation</td><td data-label="Proof">Correct answer cites the exact fixture; N recorded; clean plan.</td></tr>
 <tr><td>Stale after deletion</td><td data-label="Cloud file">Absent</td><td data-label="Source ledger">Still indexed until reconciliation</td><td data-label="Proof">Fixture remains cited, unless a scheduled reconciliation already acted.</td></tr>
@@ -124,19 +124,56 @@ make restore PROJECT=$PROJECT SOURCE=acme/smoke_note_v1.md</pre></div>
 <tr><td>Restored</td><td data-label="Cloud file">Original bytes, new generation</td><td data-label="Source ledger">Indexed</td><td data-label="Proof">Matching version and generation; reused N, embedded 0; cited answer returns.</td></tr>
 <tr><td>Queued exception</td><td data-label="Cloud file">Present</td><td data-label="Source ledger">May be absent</td><td data-label="Proof">A matching queued claim; no drift contribution and no rewrite by reconciliation.</td></tr>
 </tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
-<p>Before reporting the chapter complete, check the final source and plan. If the optional incomplete-undo variation was run, record its fresh ingestion separately from the successful reuse in step 8. Leave the verified fixture and local original available for the audience to inspect.</p>
-<div class="cw"><div class="ch-bar"><span>bash &mdash; finish the demo, then restore the pin saved before it began</span><button class="cp" type="button">copy</button></div><pre tabindex="0">ch44_source &amp;&amp; ch44_plan clean
+<p>Before reporting the chapter complete, check the final source and plan. If the optional incomplete-undo variation was run, record its fresh ingestion separately from the successful reuse in step 8. If the audience wants to inspect the fixture or the local original, do it now: the blocks after this one take both away.</p>
+<div class="cw"><div class="ch-bar"><span>bash &mdash; the story's last state: the exact source and a clean plan</span><button class="cp" type="button">copy</button></div><pre tabindex="0">ch44_source &amp;&amp; ch44_plan clean</pre></div>
 
-ch44_restore_backend() {
+<h4>Take out what the chapter put in</h4>
+<p>Each run of this chapter leaves one document in acme, <code>acme/lesson44_&lt;run-id&gt;.md</code>: indexed, in the bucket, copied into acme's managed stores, and carried by every later walk. A rerun leaves another beside it. The block withdraws every such document the ledger still calls indexed, this run's and any earlier run's, with lesson 1.7's <code>make retire</code> (the rows retired, the datapoints and the managed copies out, the ledger row <code>withdrawn</code>), deletes every such object, and plans the walk once more, read-only. It needs only the shell setup, so it also clears a stopped run's fixture before a new run's step 3. A withdrawn row whose object is gone is not drift: the plan names it and leaves it, as it names lesson 1.1's withdrawn amendment, whose object stays.</p>
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT (every acme/lesson44_ fixture withdrawn and its object deleted, then a read-only plan)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">ch44_cleanup() {
+  local names s
+  names="$(curl -fsS "$API/v1/sources?tenant_id=acme" -H "Authorization: Bearer $(tok "$API")" \
+      | python -c "import json,sys; [print(r['name']) for r in json.load(sys.stdin)['sources'] if r['name'].startswith('acme/lesson44_') and r['status'] == 'indexed']")" || return
+  for s in $names; do
+    make retire PROJECT="$PROJECT" SOURCE="$s" || return
+  done
+  for OBJ in $(gcloud storage ls "gs://$PROJECT-uploads/acme/lesson44_*.md" 2&gt;/dev/null); do
+    gcloud storage rm "$OBJ" || return
+  done
+  make -s reconcile PROJECT="$PROJECT" TENANT_ONLY=acme   # -s: the plan's lines, without make's echo of the command
+}
+ch44_cleanup</pre></div>
+%%CLEANUP_EXPECTED%%
+<p>If you ran step 11, its smoke left its own fixture current as well: <code>acme/smoke_note.md</code>, version 1 of the warehouse note. Take it out the way the main demonstration did, by deleting the object and letting the walk retire the source, and not with <code>make retire</code>: a withdrawn source refuses its own bytes, and lesson 3.4 uploads this fixture's two versions under the same name again. A retired source takes them back, reactivated inside the thirty days or indexed afresh after them.</p>
+<div class="cw"><div class="ch-bar"><span>bash &mdash; only if you ran step 11: the smoke's fixture out of the bucket, then the walk retires it (exactly that one repair, checked before the apply)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">gcloud storage rm "gs://$PROJECT-uploads/acme/smoke_note.md" &amp;&amp;
+  ch44_plan retire acme/smoke_note.md &amp;&amp;
+  make reconcile PROJECT="$PROJECT" TENANT_ONLY=acme APPLY=1 &amp;&amp;
+  ch44_plan clean</pre></div>
+%%SMOKE_EXPECTED%%
+
+<h4>Before the pin back: acme's managed stores against the ledger</h4>
+<p>Every state of the fixture reached acme's managed stores: its first ingest copied its text into the RAG Engine corpus and the Vertex AI Search data store, the walk's retirement took it out, the undo put it back, and the clean-up took it out again. A copy that fails is one log line, <code>mirror_failed</code>, never a failed ingest or a failed walk (<code>services/ingest/managed.py</code>), and nothing puts it back on its own: one 429 from RAG Engine once left acme's corpus without its handbook while acme was pinned to it. If the pin step 3 saved is <code>rag_engine</code>, make up's choice, the last block sends acme's questions to that corpus again, so hold both stores against the ledger first. The check only reads.</p>
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT, before the pin back (read-only)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make -s managed-status PROJECT=$PROJECT TENANT_ONLY=acme   <span class="cm"># -s: the stores' lines, without make's echo of the command</span></pre></div>
+%%MANAGED_STATUS%%
+<p>Read <code>drift</code> with care. The check holds each store against every version the ledger calls current, and the mirror copies text only, so the corpus's %%N_PICTURES%% pictures are missing from both stores for good (lesson 7.3 shows why). The stores are whole when <code>missing</code> is %%N_PICTURES%%, the keys it lists are the pictures' above, and <code>orphans</code> is 0; a fixture still listed among the orphans is a copy the clean-up's delete did not reach. A larger <code>missing</code> is a text version a store lacks: the block below uploads every such version through the worker's own mirror, counts the pictures it leaves, and reads the stores again. A Vertex AI Search import takes minutes, so a version missing from <code>vertex_search</code> alone just after a change may still be on its way: read the stores again a few minutes later before you sync. <code>orphans</code> above 0 is the other kind of drift, a version a store still holds after the ledger stopped calling it current; <code>make managed-sync</code> removes nothing, so leave acme on the kit's own index until lesson 7.3.</p>
+<div class="cw"><div class="ch-bar"><span>bash &mdash; only if a store is missing more than the pictures (uploads what it lacks, then the check again)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make -s managed-sync PROJECT=$PROJECT TENANT_ONLY=acme
+make -s managed-status PROJECT=$PROJECT TENANT_ONLY=acme</pre></div>
+%%MANAGED_SYNC%%
+
+<h4>Put the pin back, and the chapter's local state away</h4>
+<p>The pin comes from the file step 3 saved before the chapter's first run, so a rerun still restores the pin acme had before it. Then the chapter's local state goes: <code>.lesson44/</code> holds that file and every run's note, checksum, query and saved responses, and it is an untracked folder in your clone of the kit. Copy anything you want to keep before you run the block.</p>
+<div class="cw"><div class="ch-bar"><span>bash &mdash; finish the demo: restore the pin saved before it began, then remove the chapter's local state</span><button class="cp" type="button">copy</button></div><pre tabindex="0">ch44_restore_backend() {
   local previous
-  previous="$(cat "$DEMO_DIR/backend-before.txt")" || return
+  previous="$(cat "$DEMO_BASE/backend-before.txt")" || return
   case "$previous" in
     vector|firestore|rag_engine|vertex_search|default) ;;
     *) echo "STOP: saved backend is missing or invalid."; return 1 ;;
   esac
   make tenant-backend PROJECT="$PROJECT" TENANT=acme RETRIEVAL_BACKEND="$previous"
 }
-ch44_restore_backend</pre></div>
-<div class="box box-teal"><div class="box-title">What changed on your lane</div><p>One fresh chapter fixture was indexed, deleted, retired by reconciliation and restored from verified original bytes. Its new generation and exact citation proved the return. The original tenant backend was restored from the saved value, and unrelated batch work stayed separate. %%NEXT%%</p></div>
+ch44_restore_backend &amp;&amp;
+  rm -rf "${DEMO_BASE:?}" &amp;&amp; echo "removed: $DEMO_BASE"</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (make up's pin; a lane that began the chapter on another pin prints that one)</span><span class="ro">read only</span></div><pre tabindex="0">acme: retrieval_backend=rag_engine
+removed: /home/you/deploy_module_rag/.lesson44</pre></div>
+<div class="box box-teal"><div class="box-title">What changed on your lane</div><p>One fresh chapter fixture was indexed, deleted, retired by reconciliation and restored from verified original bytes; its new generation and exact citation proved the return. Then it was withdrawn with every other fixture the chapter had left in acme, its object deleted and its managed copies gone: the ledger keeps a <code>withdrawn</code> row for each, with retired rows that expire in thirty days. If you ran step 11, the smoke's fixture was deleted and retired by the walk, so lesson 3.4 can bring it back. Before the pin went back, acme's managed stores were held against the ledger; the pin is the one acme had before the chapter's first run, <code>.lesson44/</code> is gone from the kit, and unrelated batch work stayed separate. %%NEXT%%</p></div>
 </div>
 <div class="footer"><p><strong>Netsetos GenAI on GCP</strong> &middot; Module 1 RAG foundation &middot; Lesson 1.8 Restore documents and reconcile index differences &middot; v5.0</p><p>Next: Lesson 2.1 Apply query embeddings and authorized filters.</p></div>

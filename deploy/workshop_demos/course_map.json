@@ -75,9 +75,9 @@
     {
       "lesson": "1.1",
       "title": "Understand source, tenant, page and chunk contracts",
-      "source_sha": "7277054b97dddc272a1b324797d585f81fb07401",
+      "source_sha": "848a920e5a9ded2b6525cd0e67eb1ae8b996dcd1",
       "source_kind": "main_html",
-      "demos": 8
+      "demos": 9
     },
     {
       "lesson": "1.2",
@@ -96,37 +96,37 @@
     {
       "lesson": "1.4",
       "title": "Write, inspect and verify indexed records",
-      "source_sha": "2f5efe45e2ad0f47f4e30cf4cb9f732e3bf58f91",
+      "source_sha": "d6f184311b255487fa70b8217c9dd4093284001a",
       "source_kind": "main_html",
       "demos": 9
     },
     {
       "lesson": "1.5",
       "title": "Follow upload events, retries, dead-letter handling and the batch lane",
-      "source_sha": "c13c10b9db2e1fdf0b526e9a1ea8969bdb645a7e",
+      "source_sha": "aa831a4e54d52c7f37063e107a75aed6035866d8",
       "source_kind": "main_html",
-      "demos": 10
+      "demos": 11
     },
     {
       "lesson": "1.6",
       "title": "Reindex a changed section and measure embedding reuse",
-      "source_sha": "ef37aacb077a5f65a22e00add4f5966dda56c163",
+      "source_sha": "b70f0f68cd46d2144d33f729918b720d7da624c0",
       "source_kind": "main_html",
-      "demos": 8
+      "demos": 10
     },
     {
       "lesson": "1.7",
       "title": "Publish versions, retire documents and reject stale events",
-      "source_sha": "9d9079026f91a68b0b2e43907d5109b3a5aaf36e",
+      "source_sha": "ca09b60335e1491ee2b58719afcc955b8981ca06",
       "source_kind": "main_html",
-      "demos": 9
+      "demos": 11
     },
     {
       "lesson": "1.8",
       "title": "Restore documents and reconcile index differences",
-      "source_sha": "1071cdd21108fa3390a4d88102c100d4069b8275",
+      "source_sha": "20864f903bb640ceaccbf7f1471afd38133c1a40",
       "source_kind": "main_html",
-      "demos": 14
+      "demos": 16
     },
     {
       "lesson": "2.1",

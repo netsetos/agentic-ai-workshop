@@ -95,7 +95,7 @@ make eval-live PROJECT=$PROJECT SOURCE=hr_policy_2026.md</pre></div>
 <tr><td>Revision 3's embeddings</td><td data-label="Costs">453 characters at the rate lesson 1.3 quoted</td><td data-label="On your lane">about a hundredth of a paisa</td></tr>
 <tr><td>The live gate</td><td data-label="Costs">one generation per row, ten rows, the model priced per token</td><td data-label="On your lane">a few rupees, twice</td></tr>
 <tr><td>The undo</td><td data-label="Costs">nothing: no parse, no embedding</td><td data-label="On your lane"><code>embedded 0</code></td></tr>
-<tr><td>Storage</td><td data-label="Costs">three versions' rows for thirty days, then the policy removes the retired ones</td><td data-label="On your lane">849 rows for one document until late October</td></tr>
+<tr><td>Storage</td><td data-label="Costs">three versions' rows for thirty days, then the policy removes the retired ones</td><td data-label="On your lane">849 rows for one document; the 566 retired ones go thirty days after the undo that retired them</td></tr>
 </tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
 
 <!-- ============================ STEP 9 ============================ -->
@@ -115,8 +115,17 @@ make eval-live PROJECT=$PROJECT SOURCE=hr_policy_2026.md</pre></div>
 <tr><td>9</td><td data-label="Claim">The undo restores the gate</td><td data-label="The check">the second live run in step 7</td><td data-label="Pass looks like"><code>All thresholds met.</code></td></tr>
 </tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
 
+<h4>Before the pin back: acme's managed stores against the ledger</h4>
+<p>Each swap on this page reached past the kit's own rows. Revision 3's text went into acme's RAG Engine corpus and Vertex AI Search data store while version 1 left them, and the undo copied version 1's text back from its own rows while revision 3 left. A copy that fails is one log line, <code>mirror_failed</code>, never a failed ingest (<code>services/ingest/managed.py</code>), and nothing puts it back on its own: on the author's lane a handbook undo like step 7's met one 429 from RAG Engine's own embedding calls and left acme's corpus with no handbook at all while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads.</p>
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT, before the pin back (read-only)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make -s managed-status PROJECT=$PROJECT TENANT_ONLY=acme   <span class="cm"># -s: the stores' lines, without make's echo of the command</span></pre></div>
+%%MANAGED_STATUS%%
+<p>Read <code>drift</code> with care. The check holds each store against every version the ledger calls current, and the mirror copies text only, so the corpus's %%N_PICTURES%% pictures are missing from both stores for good (lesson 7.3 shows why). The stores are whole when <code>missing</code> is %%N_PICTURES%%, the keys it lists are the pictures' above, and <code>orphans</code> is 0. A larger <code>missing</code> is a text version a store lacks, the handbook after a failed undo among them: the block below uploads every such version through the worker's own mirror, counts the pictures it leaves, and reads the stores again. A Vertex AI Search import takes minutes, so a version missing from <code>vertex_search</code> alone just after a change may still be on its way: read the stores again a few minutes later before you sync. <code>orphans</code> above 0 is the other kind of drift, a version a store still holds after the ledger stopped calling it current, such as revision 3 with its 90 days; <code>make managed-sync</code> removes nothing, so leave acme on the kit's own index until lesson 7.3. Then put the pin back with the setup section's last block.</p>
+<div class="cw"><div class="ch-bar"><span>bash &mdash; only if a store is missing more than the pictures (uploads what it lacks, then the check again)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make -s managed-sync PROJECT=$PROJECT TENANT_ONLY=acme
+make -s managed-status PROJECT=$PROJECT TENANT_ONLY=acme</pre></div>
+%%MANAGED_SYNC%%
+
 <div class="box box-teal"><div class="box-title">What changed on your lane</div>
-<p>The handbook went to revision 3 and back to version 1. Revision 3's 283 rows are retired with their two fresh vectors and expire with the policy in thirty days; version 1 is current again, reactivated a second time. The golden set in your checkout is unchanged. Lesson 1.7 stays with these records and asks what "current" means when three versions exist: how the swap publishes one, how a person retires a document by hand, and why an event for an older generation is refused.</p></div>
+<p>The handbook went to revision 3 and back to version 1. Revision 3's 283 rows are retired with their two fresh vectors and expire with the policy in thirty days; version 1 is current again, reactivated a second time. The golden set in your checkout is unchanged. Before the pin went back, acme's managed stores were held against the ledger, and filled by <code>make managed-sync</code> if the undo's copy had failed. Lesson 1.7 stays with these records and asks what "current" means when three versions exist: how the swap publishes one, how a person retires a document by hand, and why an event for an older generation is refused.</p></div>
 
 </div>
 

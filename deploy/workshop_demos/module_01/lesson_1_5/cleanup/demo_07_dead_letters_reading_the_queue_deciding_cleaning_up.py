@@ -3,7 +3,7 @@
 At lesson end: This dead letter deserves the second choice: the object was never meant to be indexed. Acknowledge the message to remove it from the queue, and delete the empty object from the bucket, because an object with no ledger row is exactly what the nightly walk of lesson 1.8 looks for, and it would rewrite the object onto itself and send the same poison round again every night. Both commands change your lane; both act only on the drill's own artefacts.
 
 Run order inside this file:
-1. Decide, then clean up (source window 37)
+1. Decide, then clean up (source window 42)
 
 Prerequisites: workshop setup; see this lesson README.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -48,7 +48,7 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_37', step_01_decide_then_clean_up),
+        ('source_42', step_01_decide_then_clean_up),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=True, finalize=False)
 
 

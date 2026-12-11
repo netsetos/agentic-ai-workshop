@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_1.1_Contracts_WIX.html`, reviewed at blob `7277054b97dddc272a1b324797d585f81fb07401`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_1.1_Contracts_WIX.html`, reviewed at blob `848a920e5a9ded2b6525cd0e67eb1ae8b996dcd1`. Learners read that page on the course site; this guide keeps its prose.
 
 Your DocuMind is deployed. The sidebar says Tenant: acme, the Documents page lists your documents with a chunk count each, and an answer in Chat cites a page. Each of those is a contract: an agreed shape of data that the ingest worker writes and every other part of the system trusts. This lesson starts with what ingestion is, names the four contracts, and then proves each one on your own lane - in the UI, in the function that enforces it, in a REST call you make, and in the Firestore row you read.
 
@@ -244,13 +244,19 @@ A document can say when it applies from, and the pipeline never guesses it. Eith
 
 Every ingest ends on one log line, and after this lesson you can read all of it:
 
-`tenant` came from the path. `lane` says the push path handled it (files over 250 pages take the batch lane, Module 1). `doc_key` is the tenant and the hash of the bytes. `generation` is the bucket's version number for that object; the source itself is on the claim and the ledger row, not on this line. `chunks` is how many rows now carry `acme:5b62d236d87a...#0` to `#2`, and `kinds` says they are text, not figures or clips. `pages` is null because a Markdown file has no pages to count. `effective_from` is null because the file declares no date. `fingerprint` is the tenant's new corpus fingerprint, the one the Documents caption shows. The next three lessons are about `reused`, `embedded` and `retired`.
+`tenant` came from the path. `lane` says the push path handled it (a PDF over the worker's page ceiling takes the batch lane: 60 pages on the lane Module 0 deployed, lesson 1.5). `doc_key` is the tenant and the hash of the bytes. `generation` is the bucket's version number for that object; the source itself is on the claim and the ledger row, not on this line. `chunks` is how many rows now carry `acme:5b62d236d87a...#0` to `#2`, and `kinds` says they are text, not figures or clips. `pages` is null because a Markdown file has no pages to count. `effective_from` is null because the file declares no date. `fingerprint` is the tenant's new corpus fingerprint, the one the Documents caption shows. The next three lessons are about `reused`, `embedded` and `retired`.
 
 ### Verify it yourself: the checklist
 
-Eight checks, each one command, each with the value that proves the contract held on your lane.
+Eight checks, each one command, each with the value that proves the contract held on your lane; then the two things this lesson must not leave behind.
 
-Two new versions: `acme/gratuity_amendment_2026.md` and `zeta/gratuity_amendment_2026.md`, three chunks each (the notification's preamble, then its two sections, whose headings carry no clause code and so get the locators `s1` and `s2`), and a new fingerprint on both tenants' ledgers. Everything else is exactly as Module 0 left it. Lesson 1.2 opens the parser and the chunker that turned those bytes into three rows, and shows why the boundary of a chunk decides what a question can find.
+#### Put the lane back: the rehearsal amendment withdrawn, the root object removed
+
+Two things from this lesson must not stay. The file from step 5 is a rehearsal, not a real notification: it substitutes "six years" for "five years" in the gratuity rule from 1 October 2026, and while it is current, a gratuity question in either tenant can be answered from it. The question Module 0's smoke asks is golden row lk-16, and lk-16 and jn-10 both expect five years. So withdraw it in both tenants with the kit's own target, `make retire`, which lesson 1.7 takes apart: every current row of the source retired with a thirty-day expiry, its datapoints out of the index, its copies out of the tenant's managed stores, the ledger row set to `withdrawn` and the fingerprint moved. The object stays in the bucket on purpose, and the nightly walk leaves it there. The object from checklist row 2 has no tenant folder, so no tenant owns it; removing it stops nothing already in flight (its message is still refused twelve times and then waits in the dead-letter queue lesson 1.5 reads), but it leaves nothing at the bucket's root.
+
+Then put the pin back with the setup section's last block. To repeat this lesson later, bring the file back before step 5 with `make restore SOURCE=acme/gratuity_amendment_2026.md` and the same for zeta: a withdrawn source refuses its own bytes, which is lesson 1.7's tombstone at work.
+
+Two versions came and went: `acme/gratuity_amendment_2026.md` and `zeta/gratuity_amendment_2026.md`, three chunks each (the notification's preamble, then its two sections, whose headings carry no clause code and so get the locators `s1` and `s2`), indexed in step 5 and withdrawn at the end. Their objects stay in the bucket and their ledger rows say `withdrawn`; their rows are retired, to expire in thirty days, and their datapoints and managed copies are gone, so the gratuity answers say five years again. Both tenants' fingerprints moved twice. The object at the bucket's root is gone, though its message runs out its twelve refusals into the dead-letter queue. Everything else is exactly as Module 0 left it, the pin included once you run the setup section's last block. Lesson 1.2 opens the parser and the chunker that turned those bytes into three rows, and shows why the boundary of a chunk decides what a question can find.
 
 Netsetos GenAI on GCP · Module 1 RAG foundation · Lesson 1.1 Understand source, tenant, page and chunk contracts · v5.0
 

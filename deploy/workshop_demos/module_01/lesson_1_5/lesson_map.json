@@ -5,11 +5,11 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_5/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_1.5_Upload_Events_WIX.html",
-  "source_sha": "c13c10b9db2e1fdf0b526e9a1ea8969bdb645a7e",
+  "source_sha": "aa831a4e54d52c7f37063e107a75aed6035866d8",
   "shared_setup_windows": [
     1
   ],
-  "source_window_count": 42,
+  "source_window_count": 49,
   "persist_variables": [
     "ACK",
     "API",
@@ -17,13 +17,16 @@
     "BATCH_JOB",
     "DATA",
     "LINE",
+    "MAX_INLINE_PAGES",
     "ME",
     "NUMBER",
+    "OBJ",
     "POISON_SINCE",
     "PROJECT",
     "REGION",
     "SINCE",
-    "TENANT"
+    "TENANT",
+    "sources"
   ],
   "headings": [
     {
@@ -108,7 +111,7 @@
     },
     {
       "level": 3,
-      "heading": "The batch lane: the 250-page decision, the queued claim, the job"
+      "heading": "The batch lane: the page ceiling, the queued claim, the job"
     },
     {
       "level": 4,
@@ -161,6 +164,10 @@
     {
       "level": 3,
       "heading": "Verify it yourself: the checklist"
+    },
+    {
+      "level": 4,
+      "heading": "Before you leave: the drill's empty object, whatever step 7 did"
     }
   ],
   "demos": [
@@ -171,7 +178,7 @@
       "category": "required",
       "requires": [],
       "heading": "Before you run anything: set up the shell",
-      "purpose": "DocuMind can answer a tenant's questions from four stores: its own Vector Search index (the ANN tier), the Firestore rung beneath it, or two managed mirrors, Vertex AI RAG Engine and Vertex AI Search. make up pins acme to RAG Engine and zeta to Vertex AI Search so every store the course teaches is exercised. A managed store holds the text of every current version, but not the kit's addresses: its citations come back with ids like acme:acme_497809ff...#rag-532341da71fe, a page of null even for a PDF, and stages.retrieval_backend: rag_engine. This lesson is about the kit's own rows, so point acme at them for the duration and put the pin back at the end. Module 2 compares the four stores; Module 7 studies the mirrors. Calls from the shell impersonate documind-ui-sa, the UI's own account, which make roster put on the three golden tenants (acme, zeta, globex). That is why a shell call can name any of the three. otok mints a token for documind-outsider-sa, an account IAM admits into the service and no roster lists. Tokens last about an hour; the functions mint a fresh one on every call. Your browser session is different: IAP signs you in as yourself, and the roster maps your email to exactly one tenant. Keep the two apart in your head; step 3 makes the difference visible. Whether the batch job is declared on your lane is a fact the worker carries in its environment as BATCH_JOB. Read it once; step 6 uses it.",
+      "purpose": "DocuMind can answer a tenant's questions from four stores: its own Vector Search index (the ANN tier), the Firestore rung beneath it, or two managed mirrors, Vertex AI RAG Engine and Vertex AI Search. make up pins acme to RAG Engine and zeta to Vertex AI Search so every store the course teaches is exercised. A managed store holds the text of every current version, but not the kit's addresses: its citations come back with ids like acme:acme_497809ff...#rag-532341da71fe, a page of null even for a PDF, and stages.retrieval_backend: rag_engine. This lesson is about the kit's own rows, so point acme at them for the duration and put the pin back at the end. Module 2 compares the four stores; Module 7 studies the mirrors. Calls from the shell impersonate documind-ui-sa, the UI's own account, which make roster put on the three golden tenants (acme, zeta, globex). That is why a shell call can name any of the three. otok mints a token for documind-outsider-sa, an account IAM admits into the service and no roster lists. Tokens last about an hour; the functions mint a fresh one on every call. Your browser session is different: IAP signs you in as yourself, and the roster maps your email to exactly one tenant. Keep the two apart in your head; step 3 makes the difference visible. The batch lane is two facts in the worker's environment: BATCH_JOB, the job it starts as it queues a document, and MAX_INLINE_PAGES, the page count above which it queues one. Module 0 declared the job before it loaded the corpus and deployed the worker again, which gave it both. Read them once; step 6 uses them.",
       "anchor": "setup",
       "anchors": [
         "setup"
@@ -208,9 +215,9 @@
         {
           "heading": "Before you run anything: set up the shell",
           "subheading": "Which store answers acme? Pin it to the kit's own index for this lesson",
-          "purpose": "Calls from the shell impersonate documind-ui-sa, the UI's own account, which make roster put on the three golden tenants (acme, zeta, globex). That is why a shell call can name any of the three. otok mints a token for documind-outsider-sa, an account IAM admits into the service and no roster lists. Tokens last about an hour; the functions mint a fresh one on every call. Your browser session is different: IAP signs you in as yourself, and the roster maps your email to exactly one tenant. Keep the two apart in your head; step 3 makes the difference visible. Whether the batch job is declared on your lane is a fact the worker carries in its environment as BATCH_JOB. Read it once; step 6 uses it.",
+          "purpose": "Calls from the shell impersonate documind-ui-sa, the UI's own account, which make roster put on the three golden tenants (acme, zeta, globex). That is why a shell call can name any of the three. otok mints a token for documind-outsider-sa, an account IAM admits into the service and no roster lists. Tokens last about an hour; the functions mint a fresh one on every call. Your browser session is different: IAP signs you in as yourself, and the roster maps your email to exactly one tenant. Keep the two apart in your head; step 3 makes the difference visible. The batch lane is two facts in the worker's environment: BATCH_JOB, the job it starts as it queues a document, and MAX_INLINE_PAGES, the page count above which it queues one. Module 0 declared the job before it loaded the corpus and deployed the worker again, which gave it both. Read them once; step 6 uses them.",
           "label": "bash — run in the operator shell, once per shell",
-          "expected": "batch job declared: no (BATCH_JOB is empty)",
+          "expected": "batch job declared: documind-ingest-batch\ninline page ceiling: 60",
           "adaptations": [],
           "id": "source_6",
           "function": "step_02_which_store_answers_acme_pin_it_to_the_kit",
@@ -241,7 +248,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_5/GUIDE.md",
       "source_lines": [
-        454
+        456
       ],
       "offline": false,
       "live_verified": false,
@@ -257,7 +264,7 @@
           "id": "source_10",
           "function": "step_01_off_the_platform",
           "window": 10,
-          "source_line": 454,
+          "source_line": 456,
           "manual_checkpoint": null
         }
       ],
@@ -283,7 +290,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_5/GUIDE.md",
       "source_lines": [
-        570
+        572
       ],
       "offline": false,
       "live_verified": false,
@@ -299,7 +306,7 @@
           "id": "source_17",
           "function": "step_01_read_the_two_records_your_1_4_upload_left",
           "window": 17,
-          "source_line": 570,
+          "source_line": 572,
           "manual_checkpoint": null
         }
       ],
@@ -326,8 +333,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_5/GUIDE.md",
       "source_lines": [
-        615,
-        624
+        617,
+        626
       ],
       "offline": false,
       "live_verified": false,
@@ -345,7 +352,7 @@
           "id": "source_20",
           "function": "step_01_start_the_drill_then_watch_the_first_retri",
           "window": 20,
-          "source_line": 615,
+          "source_line": 617,
           "manual_checkpoint": null
         },
         {
@@ -360,91 +367,121 @@
           "id": "source_22",
           "function": "step_02_start_the_drill_then_watch_the_first_retri",
           "window": 22,
-          "source_line": 624,
+          "source_line": 626,
           "manual_checkpoint": "The poison retries are asynchronous. Wait a few minutes after the drill, then type done to read its retry records. This does not prove a dead letter has arrived."
         }
       ],
-      "next": "demo_06_the_batch_lane_the_250_page_decision_the_queued_claim_the_job.py"
+      "next": "demo_06_the_batch_lane_the_page_ceiling_the_queued_claim_the_job.py"
     },
     {
-      "id": "demo_06_the_batch_lane_the_250_page_decision_the_queued_claim_the_job",
+      "id": "demo_06_the_batch_lane_the_page_ceiling_the_queued_claim_the_job",
       "lesson": "1.5",
-      "file": "demo_06_the_batch_lane_the_250_page_decision_the_queued_claim_the_job.py",
+      "file": "demo_06_the_batch_lane_the_page_ceiling_the_queued_claim_the_job.py",
       "category": "required",
       "requires": [
         "demo_05_poison_a_message_that_can_never_succeed_and_the_retries_you_can_watch"
       ],
-      "heading": "The batch lane: the 250-page decision, the queued claim, the job",
-      "purpose": "The queue is a Firestore query the kit prints for you. The job and its schedule exist only if BATCH_JOB was set when the lane was deployed; the box above the setup read it off the worker.",
+      "heading": "The batch lane: the page ceiling, the queued claim, the job",
+      "purpose": "The queue is a Firestore query the kit prints for you. The job and its schedule exist because Module 0 declared them with make batch-job before it loaded the corpus; the box above read the job's name off the worker. The queue is a Firestore query the kit prints for you. The job and its schedule exist because Module 0 declared them with make batch-job before it loaded the corpus; the box above read the job's name off the worker. The job keeps its own log. Its ingest_ok lines are the documents it indexed, and on your lane those are Module 0's corpus load: the 236-, 116- and 86-page Acts in acme and the 116- and 86-page ones in zeta, each line with lane: batch where the worker's say push.",
       "anchor": "s6",
       "anchors": [
         "s6"
       ],
       "section_number": 6,
       "windows": [
-        28
+        29,
+        32
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_5/GUIDE.md",
       "source_lines": [
-        716
+        728,
+        758
       ],
       "offline": false,
       "live_verified": false,
       "implementation": "mixed_python_and_kit_cli",
       "steps": [
         {
-          "heading": "The batch lane: the 250-page decision, the queued claim, the job",
+          "heading": "The batch lane: the page ceiling, the queued claim, the job",
           "subheading": "Read the lane, Rs 0",
-          "purpose": "The queue is a Firestore query the kit prints for you. The job and its schedule exist only if BATCH_JOB was set when the lane was deployed; the box above the setup read it off the worker.",
+          "purpose": "The queue is a Firestore query the kit prints for you. The job and its schedule exist because Module 0 declared them with make batch-job before it loaded the corpus; the box above read the job's name off the worker.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (read-only)",
-          "expected": "0 queued document(s)\nno batch job on this lane: a queued claim waits until make batch-job declares it (BATCH_JOB=true, a Terraform plan and apply)",
+          "expected": "0 queued document(s)\ntaskCount: 1\nmaxRetries: 0\ntimeoutSeconds: 7200s\nimage: asia-south1-docker.pkg.dev/documind-ai-YOUR-ID/documind/ingest:COMMIT\nargs: ['batch.py', '--project', 'documind-ai-YOUR-ID']\n15 * * * *\tAsia/Kolkata\tENABLED",
           "adaptations": [],
-          "id": "source_28",
+          "id": "source_29",
           "function": "step_01_read_the_lane_rs_0",
-          "window": 28,
-          "source_line": 716,
+          "window": 29,
+          "source_line": 728,
+          "manual_checkpoint": null
+        },
+        {
+          "heading": "The batch lane: the page ceiling, the queued claim, the job",
+          "subheading": "Read the lane, Rs 0",
+          "purpose": "The queue is a Firestore query the kit prints for you. The job and its schedule exist because Module 0 declared them with make batch-job before it loaded the corpus; the box above read the job's name off the worker. The job keeps its own log. Its ingest_ok lines are the documents it indexed, and on your lane those are Module 0's corpus load: the 236-, 116- and 86-page Acts in acme and the 116- and 86-page ones in zeta, each line with lane: batch where the worker's say push.",
+          "label": "bash — run in the operator shell (read-only; the job's lines of the last thirty days)",
+          "expected": "[awaiting the author's run: data/batch_ingest_ok.txt]",
+          "adaptations": [],
+          "id": "source_32",
+          "function": "step_02_read_the_lane_rs_0",
+          "window": 32,
+          "source_line": 758,
           "manual_checkpoint": null
         }
       ],
       "next": "demo_07_dead_letters_reading_the_queue_deciding_cleaning_up.py"
     },
     {
-      "id": "optional_demo_06_the_batch_lane_the_250_page_decision_the_queued_claim_the_job",
+      "id": "optional_demo_06_the_batch_lane_the_page_ceiling_the_queued_claim_the_job",
       "lesson": "1.5",
-      "file": "optional/demo_06_the_batch_lane_the_250_page_decision_the_queued_claim_the_job.py",
+      "file": "optional/demo_06_the_batch_lane_the_page_ceiling_the_queued_claim_the_job.py",
       "category": "optional",
       "requires": [
-        "demo_06_the_batch_lane_the_250_page_decision_the_queued_claim_the_job"
+        "demo_06_the_batch_lane_the_page_ceiling_the_queued_claim_the_job"
       ],
-      "heading": "The batch lane: the 250-page decision, the queued claim, the job",
-      "purpose": "Optional, and it costs money (the page's own box): join the CGST and IT Acts into a 270-page PDF and upload it to acme. The worker queues it for the batch lane. Where the batch job is declared it parses all 270 pages at once: about Rs 34 on the OCR processor or Rs 230 on the Layout Parser, plus embeddings. The page leaves the PDF in acme's uploads. Decide before you run it.",
+      "heading": "The batch lane: the page ceiling, the queued claim, the job",
+      "purpose": "Optional, and it costs money (the page's own box): join the CGST and IT Acts into a 270-page PDF and upload it to acme. The worker queues it for the batch lane. Where the batch job is declared, as Module 0 declares it, it parses all 270 pages at once: about Rs 34 on the OCR processor or Rs 230 on the Layout Parser, plus embeddings. The second function waits for the job, withdraws the bundle and deletes every generation of its object, so no duplicate of the two Acts stays in acme. Decide before you run it.",
       "anchor": "s6",
       "anchors": [
         "s6"
       ],
       "section_number": 6,
       "windows": [
-        31
+        34,
+        36
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_5/GUIDE.md",
       "source_lines": [
-        747
+        764,
+        789
       ],
       "offline": false,
       "live_verified": false,
       "implementation": "mixed_python_and_kit_cli",
       "steps": [
         {
-          "heading": "The batch lane: the 250-page decision, the queued claim, the job",
+          "heading": "The batch lane: the page ceiling, the queued claim, the job",
           "subheading": "Read the lane, Rs 0",
-          "purpose": "The queue is a Firestore query the kit prints for you. The job and its schedule exist only if BATCH_JOB was set when the lane was deployed; the box above the setup read it off the worker. The corpus has no PDF over 250 pages, so the drill makes one: the CGST Act (236 pages) and the IT Act (34) joined with pypdf on your machine, at no cost. Uploading it costs nothing either, and that is the point of the first half: the worker counts 270 pages, writes the queued claim, answers 200, and no page has been sent to Document AI. The second half is where the money goes. When the job is declared, the worker starts it at once and it parses all 270 pages: about Rs 34 on the OCR processor, about Rs 230 on the Layout Parser (at the list prices lesson 1.2 quoted and Rs 85 to the dollar), plus a few rupees of embeddings for roughly six hundred windows. When the job is not declared, the claim simply waits, and make queued shows it. Decide before you upload.",
+          "purpose": "The job keeps its own log. Its ingest_ok lines are the documents it indexed, and on your lane those are Module 0's corpus load: the 236-, 116- and 86-page Acts in acme and the 116- and 86-page ones in zeta, each line with lane: batch where the worker's say push. Module 0's corpus load already sent five PDFs down this lane. To watch the hand-off as it happens, the drill makes one more: the CGST Act (236 pages) and the IT Act (34) joined with pypdf on your machine, at no cost. Uploading it costs nothing either, and that is the point of the first half: the worker counts 270 pages, writes the queued claim, answers 200, and no page has been sent to Document AI. The second half is where the money goes. With the job declared, as on your lane, the worker starts it at once and it parses all 270 pages: about Rs 34 on the OCR processor, about Rs 230 on the Layout Parser (at the list prices lesson 1.2 quoted and Rs 85 to the dollar), plus a few rupees of embeddings for roughly six hundred windows. On a lane without the job, the claim simply waits, and make queued shows it. Either way the bundle is a second copy of two Acts acme already holds, so the drill ends by taking it out again, with the block after it. Decide before you upload.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (the join is free; the upload starts the paid parse if the job is declared)",
           "expected": "bundle pages: 270\n>> queued: pages, consumer: 270\tdocumind-ingest-batch started (run requested); the hourly schedule backstops it\n1 queued document(s)\n  acme_3ff3f2ac3237...  gs://documind-ai-YOUR-ID-uploads/acme/cgst_it_bundle.pdf  pages=270  generation=1758543112345678",
           "adaptations": [],
-          "id": "source_31",
+          "id": "source_34",
           "function": "step_01_read_the_lane_rs_0",
-          "window": 31,
-          "source_line": 747,
+          "window": 34,
+          "source_line": 764,
+          "manual_checkpoint": null
+        },
+        {
+          "heading": "The batch lane: the page ceiling, the queued claim, the job",
+          "subheading": "Read the lane, Rs 0",
+          "purpose": "With the job declared, the queue empties within minutes and the worker's usual records appear for the bundle, this time with lane: batch on the ingest_ok line and a batch_run line from the job. Without it, the claim stays queued; make batch-job declares and schedules the job with a plan through make plan's guard, then its apply (keep BATCH_JOB=true on every later make plan or make up, or the guard refuses the plan that would delete the job), and make batch starts a run and waits for it. Then take the bundle out. Left in place, it answers acme's questions as a second copy of the CGST and IT Acts beside the real ones, and on a lane without the job its queued claim waits for the first batch run to index it. The block waits while the job is still busy with the bundle, then withdraws what the job indexed with make retire (lesson 1.7's target: the rows retired, the datapoints and the managed copies out, the ledger row withdrawn) and deletes every generation of the object, so no later event or batch run can read those bytes again. A queued claim on a lane without the job is recorded as gone by the first run that reaches it.",
+          "label": "bash — run in the operator shell, in $DEMO_ROOT, only if you uploaded the bundle (waits for the job, withdraws the bundle, deletes its object)",
+          "expected": "the bundle's claim: {'acme_3ff3f2ac3237...': 'indexed'}\n{\"event\": \"reconcile_withdrawn\", \"gcs_uri\": \"gs://documind-ai-YOUR-ID-uploads/acme/cgst_it_bundle.pdf\", \"fingerprint\": \"...\", \"retired_doc_keys\": [\"acme_3ff3f2ac3237...\"], \"retired_ids\": [\"acme:3ff3f2ac3237...#0\", ...], \"retired_chunks\": N, \"datapoints_removed\": N, \"note\": \"a tombstone: the object is kept and nothing automatic re-ingests it; make restore SOURCE= does\"}\nRemoving gs://documind-ai-YOUR-ID-uploads/acme/cgst_it_bundle.pdf#GENERATION...\n0 queued document(s)",
+          "adaptations": [],
+          "id": "source_36",
+          "function": "step_02_read_the_lane_rs_0",
+          "window": 36,
+          "source_line": 789,
           "manual_checkpoint": null
         }
       ],
@@ -456,7 +493,7 @@
       "file": "demo_07_dead_letters_reading_the_queue_deciding_cleaning_up.py",
       "category": "required",
       "requires": [
-        "demo_06_the_batch_lane_the_250_page_decision_the_queued_claim_the_job"
+        "demo_06_the_batch_lane_the_page_ceiling_the_queued_claim_the_job"
       ],
       "heading": "Dead letters: reading the queue, deciding, cleaning up",
       "purpose": "The poison message from step 5 reaches the queue about an hour after its first refusal. Run the first line then; an empty listing earlier is the retries still running, not a fault. The second read decodes the message's own record, the same JSON the worker refused, to see the size of zero with your own eyes.",
@@ -466,11 +503,11 @@
       ],
       "section_number": 7,
       "windows": [
-        35
+        40
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_5/GUIDE.md",
       "source_lines": [
-        799
+        848
       ],
       "offline": false,
       "live_verified": false,
@@ -486,10 +523,10 @@
             "Use a unique saved empty-object name and generation; inspect/acknowledge only its exact dead letter and delete only its owned object. Time-window retry logs alone cannot identify that object.",
             "Pause before this cell for the page's manual step, a browser action or a wait (the README's Manual action). Type done to continue, or stop and rerun later. The cell then runs as the page gives it, unless another adaptation here says otherwise."
           ],
-          "id": "source_35",
+          "id": "source_40",
           "function": "step_01_when_it_has_landed",
-          "window": 35,
-          "source_line": 799,
+          "window": 40,
+          "source_line": 848,
           "manual_checkpoint": "Dead-letter delivery can take about an hour. Inspect the drill's dead letter only once it has landed. Stop here and rerun this demo later; the steps already completed will not run again."
         }
       ],
@@ -509,11 +546,11 @@
       ],
       "section_number": 7,
       "windows": [
-        37
+        42
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_5/GUIDE.md",
       "source_lines": [
-        811
+        860
       ],
       "offline": false,
       "live_verified": false,
@@ -528,10 +565,50 @@
           "adaptations": [
             "Use a unique saved empty-object name and generation; inspect/acknowledge only its exact dead letter and delete only its owned object. Time-window retry logs alone cannot identify that object."
           ],
-          "id": "source_37",
+          "id": "source_42",
           "function": "step_01_decide_then_clean_up",
-          "window": 37,
-          "source_line": 811,
+          "window": 42,
+          "source_line": 860,
+          "manual_checkpoint": null
+        }
+      ],
+      "next": "See README: optional choices, then setup/finish.py if listed."
+    },
+    {
+      "id": "cleanup_demo_09_verify_it_yourself_the_checklist",
+      "lesson": "1.5",
+      "file": "cleanup/demo_09_verify_it_yourself_the_checklist.py",
+      "category": "cleanup",
+      "requires": [],
+      "heading": "Verify it yourself: the checklist",
+      "purpose": "At lesson end: Step 7 deletes the drill's empty object once its dead letter has landed, about an hour after step 5. If you leave before then, delete it now. The worker refuses the message at the contract and never reads the object, so the retries run to the twelfth and the dead letter lands just the same; but an object with no ledger row is exactly what lesson 1.8's walk plans to rewrite onto itself, and that lesson's clean baseline would refuse to start with it there. The block deletes every drill object still in acme, and nothing else, then lists the batch queue, which should be empty.",
+      "anchor": "s9",
+      "anchors": [
+        "s9"
+      ],
+      "section_number": 9,
+      "windows": [
+        48
+      ],
+      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_5/GUIDE.md",
+      "source_lines": [
+        954
+      ],
+      "offline": false,
+      "live_verified": false,
+      "implementation": "mixed_python_and_kit_cli",
+      "steps": [
+        {
+          "heading": "Verify it yourself: the checklist",
+          "subheading": "Before you leave: the drill's empty object, whatever step 7 did",
+          "purpose": "Step 7 deletes the drill's empty object once its dead letter has landed, about an hour after step 5. If you leave before then, delete it now. The worker refuses the message at the contract and never reads the object, so the retries run to the twelfth and the dead letter lands just the same; but an object with no ledger row is exactly what lesson 1.8's walk plans to rewrite onto itself, and that lesson's clean baseline would refuse to start with it there. The block deletes every drill object still in acme, and nothing else, then lists the batch queue, which should be empty.",
+          "label": "bash — run in the operator shell, in $DEMO_ROOT, before you leave this lesson (deletes only the drill's empty objects)",
+          "expected": "Removing gs://documind-ai-YOUR-ID-uploads/acme/poison-1758542871.pdf...\n0 queued document(s)",
+          "adaptations": [],
+          "id": "source_48",
+          "function": "step_01_before_you_leave_the_drill_s_empty_object",
+          "window": 48,
+          "source_line": 954,
           "manual_checkpoint": null
         }
       ],
@@ -617,199 +694,227 @@
     },
     {
       "window": 7,
-      "label": "expected on a lane deployed with the defaults",
+      "label": "expected on the lane Module 0 deployed (without the job: no, and the kit's default of 250)",
       "heading": "Before you run anything: set up the shell",
       "anchor": "setup",
-      "line": 385
+      "line": 386
     },
     {
       "window": 8,
       "label": "terraform/eventarc.tf - the topics, the grant, and the bucket notification",
       "heading": "The plumbing: read the notification, the topic and the subscription off your lane",
       "anchor": "s3",
-      "line": 394
+      "line": 396
     },
     {
       "window": 9,
       "label": "terraform/eventarc.tf - the push subscription: the token, the policy, the ceiling",
       "heading": "The plumbing: read the notification, the topic and the subscription off your lane",
       "anchor": "s3",
-      "line": 413
+      "line": 415
     },
     {
       "window": 11,
       "label": "expected (your numbers differ; the shape and the settings are the point)",
       "heading": "The plumbing: read the notification, the topic and the subscription off your lane",
       "anchor": "s3",
-      "line": 464
+      "line": 466
     },
     {
       "window": 12,
       "label": "services/ingest/main.py - push(): the envelope, the contract, and the 400",
       "heading": "The verdicts: the HTTP-code rule, and your last upload's request log",
       "anchor": "s4",
-      "line": 502
+      "line": 504
     },
     {
       "window": 13,
       "label": "services/ingest/main.py - push(): a processing claim, asked for its lease",
       "heading": "The verdicts: the HTTP-code rule, and your last upload's request log",
       "anchor": "s4",
-      "line": 515
+      "line": 517
     },
     {
       "window": 14,
       "label": "services/ingest/main.py - push(): the acknowledged verdicts after a lost claim",
       "heading": "The verdicts: the HTTP-code rule, and your last upload's request log",
       "anchor": "s4",
-      "line": 526
+      "line": 528
     },
     {
       "window": 15,
       "label": "services/ingest/main.py - push(): the only 500",
       "heading": "The verdicts: the HTTP-code rule, and your last upload's request log",
       "anchor": "s4",
-      "line": 536
+      "line": 538
     },
     {
       "window": 16,
       "label": "services/ingest/contracts.py - IngestMessage: the fields, and what makes a message poison",
       "heading": "The verdicts: the HTTP-code rule, and your last upload's request log",
       "anchor": "s4",
-      "line": 541
+      "line": 543
     },
     {
       "window": 18,
       "label": "expected (your times and keys differ; widen the window if 1.4 was longer ago)",
       "heading": "The verdicts: the HTTP-code rule, and your last upload's request log",
       "anchor": "s4",
-      "line": 576
+      "line": 578
     },
     {
       "window": 19,
       "label": "commands/poison.sh - what make poison runs",
       "heading": "Poison: a message that can never succeed, and the retries you can watch",
       "anchor": "s5",
-      "line": 593
+      "line": 595
     },
     {
       "window": 21,
       "label": "expected",
       "heading": "Poison: a message that can never succeed, and the retries you can watch",
       "anchor": "s5",
-      "line": 618
+      "line": 620
     },
     {
       "window": 23,
       "label": "expected, about five minutes in (newest first; your seconds differ)",
       "heading": "Poison: a message that can never succeed, and the retries you can watch",
       "anchor": "s5",
-      "line": 629
+      "line": 631
     },
     {
       "window": 24,
-      "label": "services/ingest/main.py - index_document(): the decision, before Document AI",
-      "heading": "The batch lane: the 250-page decision, the queued claim, the job",
+      "label": "services/ingest/main.py - MAX_INLINE_PAGES: the ceiling, and the lane that measured it",
+      "heading": "The batch lane: the page ceiling, the queued claim, the job",
       "anchor": "s6",
-      "line": 649
+      "line": 651
     },
     {
       "window": 25,
-      "label": "services/ingest/main.py - _enqueue_batch(): the two records and the hand-off",
-      "heading": "The batch lane: the 250-page decision, the queued claim, the job",
+      "label": "services/ingest/main.py - index_document(): the decision, before Document AI",
+      "heading": "The batch lane: the page ceiling, the queued claim, the job",
       "anchor": "s6",
-      "line": 659
+      "line": 661
     },
     {
       "window": 26,
-      "label": "services/ingest/idempotency.py - take_batch(): the job takes a queued claim in a transaction",
-      "heading": "The batch lane: the 250-page decision, the queued claim, the job",
+      "label": "services/ingest/main.py - _enqueue_batch(): the two records and the hand-off",
+      "heading": "The batch lane: the page ceiling, the queued claim, the job",
       "anchor": "s6",
-      "line": 676
+      "line": 671
     },
     {
       "window": 27,
-      "label": "terraform/batch.tf - the job: the ingest image, a different command, no platform retries",
-      "heading": "The batch lane: the 250-page decision, the queued claim, the job",
+      "label": "services/ingest/idempotency.py - take_batch(): the job takes a queued claim in a transaction",
+      "heading": "The batch lane: the page ceiling, the queued claim, the job",
       "anchor": "s6",
-      "line": 698
+      "line": 688
     },
     {
-      "window": 29,
-      "label": "expected on a lane without the job (the default; a Firestore UserWarning line may precede the count)",
-      "heading": "The batch lane: the 250-page decision, the queued claim, the job",
+      "window": 28,
+      "label": "terraform/batch.tf - the job: the ingest image, a different command, no platform retries",
+      "heading": "The batch lane: the page ceiling, the queued claim, the job",
       "anchor": "s6",
-      "line": 734
+      "line": 710
     },
     {
       "window": 30,
-      "label": "expected on a lane where make batch-job has run",
-      "heading": "The batch lane: the 250-page decision, the queued claim, the job",
+      "label": "expected on the lane Module 0 deployed (a Firestore UserWarning line may precede the count)",
+      "heading": "The batch lane: the page ceiling, the queued claim, the job",
       "anchor": "s6",
-      "line": 737
+      "line": 746
     },
     {
-      "window": 32,
-      "label": "expected (the consumer line depends on BATCH_JOB)",
-      "heading": "The batch lane: the 250-page decision, the queued claim, the job",
+      "window": 31,
+      "label": "expected on a lane without the job",
+      "heading": "The batch lane: the page ceiling, the queued claim, the job",
       "anchor": "s6",
-      "line": 766
+      "line": 754
     },
     {
       "window": 33,
-      "label": "mk/ingestion.mk - dlq: a peek, not a pull",
-      "heading": "Dead letters: reading the queue, deciding, cleaning up",
-      "anchor": "s7",
+      "label": "expected on the lane Module 0 deployed (newest first; your times and chunk counts differ)",
+      "heading": "The batch lane: the page ceiling, the queued claim, the job",
+      "anchor": "s6",
+      "line": 760
+    },
+    {
+      "window": 35,
+      "label": "expected (the consumer line depends on BATCH_JOB)",
+      "heading": "The batch lane: the page ceiling, the queued claim, the job",
+      "anchor": "s6",
       "line": 783
     },
     {
-      "window": 34,
-      "label": "terraform/eventarc.tf - where the dead letters are read from",
-      "heading": "Dead letters: reading the queue, deciding, cleaning up",
-      "anchor": "s7",
-      "line": 786
-    },
-    {
-      "window": 36,
-      "label": "expected (your ids and times differ; the last column is this subscription's own count, not the twelve)",
-      "heading": "Dead letters: reading the queue, deciding, cleaning up",
-      "anchor": "s7",
-      "line": 805
+      "window": 37,
+      "label": "expected on your lane, once the job is done with the bundle (your keys, counts and generation differ)",
+      "heading": "The batch lane: the page ceiling, the queued claim, the job",
+      "anchor": "s6",
+      "line": 815
     },
     {
       "window": 38,
-      "label": "expected (your ack id differs)",
+      "label": "mk/ingestion.mk - dlq: a peek, not a pull",
       "heading": "Dead letters: reading the queue, deciding, cleaning up",
       "anchor": "s7",
-      "line": 817
+      "line": 832
     },
     {
       "window": 39,
-      "label": "services/ingest/idempotency.py - claim(): why a transaction",
-      "heading": "At-least-once, and what it costs",
-      "anchor": "s8",
+      "label": "terraform/eventarc.tf - where the dead letters are read from",
+      "heading": "Dead letters: reading the queue, deciding, cleaning up",
+      "anchor": "s7",
       "line": 835
     },
     {
-      "window": 40,
+      "window": 41,
+      "label": "expected (your ids and times differ; the last column is this subscription's own count, not the twelve)",
+      "heading": "Dead letters: reading the queue, deciding, cleaning up",
+      "anchor": "s7",
+      "line": 854
+    },
+    {
+      "window": 43,
+      "label": "expected (your ack id differs)",
+      "heading": "Dead letters: reading the queue, deciding, cleaning up",
+      "anchor": "s7",
+      "line": 866
+    },
+    {
+      "window": 44,
+      "label": "services/ingest/idempotency.py - claim(): why a transaction",
+      "heading": "At-least-once, and what it costs",
+      "anchor": "s8",
+      "line": 884
+    },
+    {
+      "window": 45,
       "label": "commands/lesson-12.5.sh - the worker's own limits: one request per instance, 600 seconds, thirty instances",
       "heading": "At-least-once, and what it costs",
       "anchor": "s8",
-      "line": 845
+      "line": 894
     },
     {
-      "window": 41,
+      "window": 46,
       "label": "services/ingest/idempotency.py - the claim's lease: the ack deadline and a minute (13 October 2026)",
       "heading": "At-least-once, and what it costs",
       "anchor": "s8",
-      "line": 858
+      "line": 907
     },
     {
-      "window": 42,
+      "window": 47,
       "label": "terraform/batch.tf - two hours, and the claim carries the retry",
       "heading": "At-least-once, and what it costs",
       "anchor": "s8",
-      "line": 870
+      "line": 919
+    },
+    {
+      "window": 49,
+      "label": "expected if step 7 has not run (no Removing line once it has)",
+      "heading": "Verify it yourself: the checklist",
+      "anchor": "s9",
+      "line": 956
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

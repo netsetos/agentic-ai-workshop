@@ -1,6 +1,6 @@
 """Lesson 1.8: Credentials, backend and a clean baseline
 
-Do this before presenting. Stop at an error; do not paste the next stage until its checkpoint passes. Use the same operator shell and virtual environment throughout. Create a chapter directory before changing the backend, save its original pin, and run the offline planner check. These files are local demo state; keep them out of commits.
+Do this before presenting. Stop at an error; do not paste the next stage until its checkpoint passes. Use the same operator shell and virtual environment throughout. Create a chapter directory before changing the backend, save acme's original pin, and run the offline planner check. The pin is saved once, under .lesson44/ in the kit: a second run of this block keeps the first value, because by then acme reads vector, the pin this block itself sets, and step 12 must put back the one acme had before the chapter. Everything here is local demo state; keep it out of commits, and step 12 removes it.
 
 Run order inside this file:
 1. Credentials, backend and a clean baseline (source window 10)
@@ -27,7 +27,7 @@ RETRY_FAILED_STEP = False
 def step_01_credentials_backend_and_a_clean_baseline(session):
     """Run Credentials, backend and a clean baseline at this checkpoint.
 
-    Do this before presenting. Stop at an error; do not paste the next stage until its checkpoint passes. Use the same operator shell and virtual environment throughout. Create a chapter directory before changing the backend, save its original pin, and run the offline planner check. These files are local demo state; keep them out of commits.
+    Do this before presenting. Stop at an error; do not paste the next stage until its checkpoint passes. Use the same operator shell and virtual environment throughout. Create a chapter directory before changing the backend, save acme's original pin, and run the offline planner check. The pin is saved once, under .lesson44/ in the kit: a second run of this block keeps the first value, because by then acme reads vector, the pin this block itself sets, and step 12 must put back the one acme had before the chapter. Everything here is local demo state; keep it out of commits, and step 12 removes it.
 
     Args: session is the active lesson run, with validated settings and saved prerequisites.
     Operations: bash — run in the operator shell, in $DEMO_ROOT; prepare once per demonstration.
@@ -39,7 +39,7 @@ def step_01_credentials_backend_and_a_clean_baseline(session):
     """
     session.state["backend_restore_required"] = True
     session.save()
-    session.shell(': "${PROJECT:?run the shell setup first}"\n: "${API:?run the shell setup first}"\nexport RUN_ID="$(python -c \'import uuid; print(uuid.uuid4().hex[:10])\')"\nexport DEMO_DIR="$PWD/.lesson44/$RUN_ID"\nmkdir -p "$DEMO_DIR"\n\nch44_prepare() {\n  GOOGLE_CLOUD_PROJECT="$PROJECT" python - <<\'PY\' > "$DEMO_DIR/backend-before.txt"\nimport warnings\nwarnings.filterwarnings("ignore", category=UserWarning)\nfrom shared.tenancy import backend_for\nprint(backend_for("acme") or "default")\nPY\n  [ "$?" -eq 0 ] && [ -s "$DEMO_DIR/backend-before.txt" ] || return 1\n  make tenant-backend PROJECT="$PROJECT" TENANT=acme RETRIEVAL_BACKEND=vector || return\n  python services/ingest/reconcile.py --selftest || return\n  make reconcile PROJECT="$PROJECT" TENANT_ONLY=acme\n}\nch44_prepare')
+    session.shell(': "${PROJECT:?run the shell setup first}"\n: "${API:?run the shell setup first}"\nexport RUN_ID="$(python -c \'import uuid; print(uuid.uuid4().hex[:10])\')"\nexport DEMO_BASE="$PWD/.lesson44"                 # every run\'s local state, and the pin saved before the first\nexport DEMO_DIR="$DEMO_BASE/$RUN_ID"\nmkdir -p "$DEMO_DIR"\n\nch44_prepare() {\n  if [ ! -s "$DEMO_BASE/backend-before.txt" ]; then   # once: a rerun would read the vector pin set below\n    GOOGLE_CLOUD_PROJECT="$PROJECT" python - <<\'PY\' > "$DEMO_BASE/backend-before.tmp"\nimport warnings\nwarnings.filterwarnings("ignore", category=UserWarning)\nfrom shared.tenancy import backend_for\nprint(backend_for("acme") or "default")\nPY\n    [ "$?" -eq 0 ] && [ -s "$DEMO_BASE/backend-before.tmp" ] || return 1\n    mv "$DEMO_BASE/backend-before.tmp" "$DEMO_BASE/backend-before.txt"\n  fi\n  echo "acme\'s pin before this chapter, which step 12 puts back: $(cat "$DEMO_BASE/backend-before.txt")"\n  make tenant-backend PROJECT="$PROJECT" TENANT=acme RETRIEVAL_BACKEND=vector || return\n  python services/ingest/reconcile.py --selftest || return\n  make reconcile PROJECT="$PROJECT" TENANT_ONLY=acme\n}\nch44_prepare')
 
 def demonstrate(session):
     """Run this section in source order, saving each function's outcome.

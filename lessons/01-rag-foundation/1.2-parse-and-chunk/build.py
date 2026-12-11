@@ -118,7 +118,9 @@ ING, PAR, CON, IDEM, MK = ((KIT / p).read_text(encoding="utf-8") for p in (
 assert 'raise ValueError("object is not under a tenant prefix")' in CON                        # refused: no tenant folder
 assert '"event":"ingest_duplicate"' in IDEM                                                     # the same bytes: no new work
 assert 'if content_type.startswith("text/"):' in ING and "Plain text needs no processor" in ING   # text is read as it is
-assert "MAX_INLINE_PAGES = 250" in ING and "ONLINE_PAGE_LIMIT = 15" in PAR and "CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200" in ING
+# the inline ceiling is a setting since 9 December 2026 (MAX_INLINE_PAGES on the worker); the kit's default is still 250
+assert re.search(r'^MAX_INLINE_PAGES = int\(os\.environ\.get\("MAX_INLINE_PAGES", "250"\)\)$', ING, re.M)
+assert "ONLINE_PAGE_LIMIT = 15" in PAR and "CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200" in ING
 assert ('MEDIA_TYPES = {"image/png": "figure", "image/jpeg": "figure",\n'
         '               "video/mp4": "segment", "audio/mpeg": "segment"}') in ING                  # Gemini describes media
 IDX = ING[ING.index("def index_document("):]
