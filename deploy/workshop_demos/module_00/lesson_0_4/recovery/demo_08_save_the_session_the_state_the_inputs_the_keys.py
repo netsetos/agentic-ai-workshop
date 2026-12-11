@@ -3,7 +3,7 @@
 It refuses to save without PROJECT, REGION and DEMO_ROOT, which the setup block sets. Then it checks the source session, the record of which commit of the kit the lane was deployed from, and the resume checks it again: If ~/rag-source-session.env does not exist, the save stops with STOP: Missing rag-source-session.env; restore the original source setup. The kit's commands/git-source.sh writes that file for a source repository that keeps the kit under deploy/; your clone keeps it at the root, so if the save stops on it, write the file once yourself, in the same format, from your clone's current commit:
 
 Run order inside this file:
-1. The session keys, in your home directory (source window 47)
+1. The session keys, in your home directory (source window 49)
 
 Prerequisites: workshop setup; see this lesson README.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -57,7 +57,7 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_47', step_01_the_session_keys_in_your_home_directory),
+        ('source_49', step_01_the_session_keys_in_your_home_directory),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

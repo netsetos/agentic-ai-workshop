@@ -3,8 +3,8 @@
 infrastructure.py writes the six values it confirmed (project_id, region, billing_account_id, github_repository, github_repository_id, deploy_ref) to the inputs file, and every later plan, check and apply reads them back. A different project or region in the same checkout is refused, never migrated. The selected-plan record is the other file, and it does not outlive the apply: So after make up there is no saved plan waiting to be applied again; the next change to the lane starts with a new make plan, which is the point. Read both: If ~/rag-source-session.env does not exist, the save stops with STOP: Missing rag-source-session.env; restore the original source setup. The kit's commands/git-source.sh writes that file for a source repository that keeps the kit under deploy/; your clone keeps it at the root, so if the save stops on it, write the file once yourself, in the same format, from your clone's current commit: Then save. The cell exports the two names the helper saves that the setup block calls something else: PROJECT_NUMBER (the setup's NUMBER) and OPERATOR_EMAIL (its ME). TFSTATE_BUCKET is already exported, from step 4.
 
 Run order inside this file:
-1. The saved inputs, beside the Terraform (source window 41)
-2. The session keys, in your home directory (source window 48)
+1. The saved inputs, beside the Terraform (source window 43)
+2. The session keys, in your home directory (source window 50)
 
 Prerequisites: demo_07_rest_health_ready_and_version_by_hand.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -78,8 +78,8 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_41', step_01_the_saved_inputs_beside_the_terraform),
-        ('source_48', step_02_the_session_keys_in_your_home_directory),
+        ('source_43', step_01_the_saved_inputs_beside_the_terraform),
+        ('source_50', step_02_the_session_keys_in_your_home_directory),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

@@ -5,9 +5,9 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_0.5_Setup_Cloud_WIX.html",
-  "source_sha": "d125af97fa93a38ec6b6abb8e4706f9be0d783fa",
+  "source_sha": "502a038eeedd62290b00684f796af3b559acafbd",
   "shared_setup_windows": [],
-  "source_window_count": 59,
+  "source_window_count": 62,
   "persist_variables": [
     "ADMIN_DOMAINS",
     "ADMIN_EMAILS",
@@ -1233,7 +1233,7 @@
         "demo_09_deploy_the_seven_services_the_worker_and_the_api_the_admin_console_chat_the_ui_m"
       ],
       "heading": "Tenants: put people and services on the rosters",
-      "purpose": "So the UI, MCP and chat accounts go on all three golden tenants (acme, zeta and globex), the A2A agent's account on acme only, and the policies become acme any, zeta any, globex in. The command writes to Firestore with your Application Default Credentials; if it fails with a permission error, run gcloud auth application-default login --no-launch-browser again (Phase 2, T2). Preview first. The dry run writes nothing: Preview first. The dry run writes nothing: Now write it. The command adds members only to the tenant named by --tenant, so put yourself on each tenant in turn. Repeating the service-account entries is harmless: each one is the same Firestore document every time. Each pass prints one ... is on <tenant> line per member and service account, then acme: data_region=any, zeta: data_region=any and globex: data_region=in. Read the rosters back from Firestore, the same documents the API checks on every request: Your email and documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com appear under every tenant; documind-agent-sa appears under acme only. To let a colleague in, they need both the door and the list: IAP access on the UI, and a place on the tenant they work in. Add several at once with a comma-separated list.",
+      "purpose": "So the UI, MCP and chat accounts go on all three golden tenants (acme, zeta and globex), the A2A agent's account on acme only, and the policies become acme any, zeta any, globex in. The command writes to Firestore with your Application Default Credentials; if it fails with a permission error, run gcloud auth application-default login --no-launch-browser again (Phase 2, T2). Preview first. The dry run writes nothing: Preview first. The dry run writes nothing: Now write it. The command adds members only to the tenant named by --tenant, so put yourself on each tenant in turn. Repeating the service-account entries is harmless: each one is the same Firestore document every time. Each pass prints one ... is on <tenant> line per member and service account, then acme: data_region=any, zeta: data_region=any and globex: data_region=in. Read the rosters back from Firestore, the same documents the API checks on every request: Your email and documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com appear under every tenant; documind-agent-sa appears under acme only. To let a colleague in, they need both the door and the list: IAP access on the UI, and a place on the tenant they work in. Add several at once with a comma-separated list. The make target does the same write, if you prefer it: make roster PROJECT=\"$PROJECT\" TENANT=acme MEMBERS=\"$OPERATOR_EMAIL\". A colleague who should also see the admin pages needs their email added to ADMIN_EMAILS and F5 and F7 run again. One grant remains that make up makes last and this runbook has not: your account may mint tokens as the UI's account and as the outsider fixture. make smoke, make eval-live and every tok in lesson 0.4 and Module 1 call the lane that way, and Project Owner does not carry the permission. The kit's target grants it to each address in ADMIN_EMAILS:",
       "anchor": "s10",
       "anchors": [
         "s10"
@@ -1243,14 +1243,16 @@
         50,
         52,
         53,
-        54
+        54,
+        55
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
         1615,
         1633,
         1644,
-        1658
+        1658,
+        1673
       ],
       "offline": false,
       "live_verified": false,
@@ -1307,6 +1309,19 @@
           "window": 54,
           "source_line": 1658,
           "manual_checkpoint": null
+        },
+        {
+          "heading": "Tenants: put people and services on the rosters",
+          "subheading": "Tenants: put people and services on the rosters",
+          "purpose": "The make target does the same write, if you prefer it: make roster PROJECT=\"$PROJECT\" TENANT=acme MEMBERS=\"$OPERATOR_EMAIL\". A colleague who should also see the admin pages needs their email added to ADMIN_EMAILS and F5 and F7 run again. One grant remains that make up makes last and this runbook has not: your account may mint tokens as the UI's account and as the outsider fixture. make smoke, make eval-live and every tok in lesson 0.4 and Module 1 call the lane that way, and Project Owner does not carry the permission. The kit's target grants it to each address in ADMIN_EMAILS:",
+          "label": "bash - the operators' token grant, make up's last step",
+          "expected": "",
+          "adaptations": [],
+          "id": "source_55",
+          "function": "step_05_tenants_put_people_and_services_on_the_ros",
+          "window": 55,
+          "source_line": 1673,
+          "manual_checkpoint": null
         }
       ],
       "next": "demo_11_finish_what_make_up_finishes_the_index_wait_the_managed_stores_and_the_bigquery.py"
@@ -1320,18 +1335,20 @@
         "demo_10_tenants_put_people_and_services_on_the_rosters"
       ],
       "heading": "Finish what make up finishes: the index wait, the managed stores and the BigQuery views",
-      "purpose": "The kit's own make up does not stop at the deploy. Its recipe names what follows, and this runbook has done most of it by hand: the drift check in T7, the cookie secret in F2, the builds in F3, the deploys in F4 to F8 and the roster in the step before this one: Four remain, and they are the kit's targets, run as they are. wait-index blocks until Firestore's composite indexes leave CREATING. managed-stores switches RAG Engine on once for the project, makes a corpus for each tenant whose text may travel (acme and zeta) and pins acme to rag_engine and zeta to vertex_search, so one deployment answers from all three stores; the data stores themselves were declared by Terraform (managed_search=true). bq-views-when-ready creates the usage views the admin console reads, once the table they read exists: the log sink's table appears only after the API has answered a first request, so on a new lane it prints that the views are deferred and you create them after the first answer (step 13). vector-status prints the index's own vector count, 0 until the first document is ingested. These targets read the state Phase 2 wrote, because the bucket and prefix are the kit's.",
+      "purpose": "The kit's own make up does not stop at the deploy. Its recipe names what follows, and this runbook has done most of it by hand: the drift check in T7, the cookie secret in F2, the builds in F3, the deploys in F4 to F8 and the roster in the step before this one: Four remain, and they are the kit's targets, run as they are. wait-index blocks until Firestore's composite indexes leave CREATING. managed-stores switches RAG Engine on once for the project, makes a corpus for each tenant whose text may travel (acme and zeta) and pins acme to rag_engine and zeta to vertex_search, so one deployment answers from all three stores; the data stores themselves were declared by Terraform (managed_search=true). bq-views-when-ready creates the usage views the admin console reads, once the table they read exists: the log sink's table appears only after the API has answered a first request, so on a new lane it prints that the views are deferred and you create them after the first answer (step 13). vector-status prints the index's own vector count, 0 until the first document is ingested. These targets read the state Phase 2 wrote, because the bucket and prefix are the kit's. >> indexes READY, then >> managed stores ready: corpora for acme zeta; acme reads rag_engine, zeta vertex_search, globex the kit's rows, then >> bq-views deferred: the log sink's table appears after the API's first answer on a new lane (or the view statements' results, once it has answered), and the index's vector count, 0. Then the documents. Nothing above uploads any, so every store is still empty. First switch on the batch lane: the corpus's 86-, 116- and 236-page Acts would otherwise time out inside the worker's 600-second push window and be parsed again on every redelivery. make batch-job plans and applies the job and records the switch in terraform/lane-switches.mk, so every later plan keeps it. Deploying the worker again gives it the job's name and a 60-page inline ceiling. Then upload the corpus and let the job take the long documents:",
       "anchor": "s11",
       "anchors": [
         "s11"
       ],
       "section_number": 11,
       "windows": [
-        56
+        57,
+        58
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
-        1685
+        1693,
+        1703
       ],
       "offline": false,
       "live_verified": false,
@@ -1344,10 +1361,23 @@
           "label": "bash - the four closing targets, from the kit root",
           "expected": "",
           "adaptations": [],
-          "id": "source_56",
+          "id": "source_57",
           "function": "step_01_finish_what_make_up_finishes_the_index_wai",
-          "window": 56,
-          "source_line": 1685,
+          "window": 57,
+          "source_line": 1693,
+          "manual_checkpoint": null
+        },
+        {
+          "heading": "Finish what make up finishes: the index wait, the managed stores and the BigQuery views",
+          "subheading": "Finish what make up finishes: the index wait, the managed stores and the BigQuery views",
+          "purpose": ">> indexes READY, then >> managed stores ready: corpora for acme zeta; acme reads rag_engine, zeta vertex_search, globex the kit's rows, then >> bq-views deferred: the log sink's table appears after the API's first answer on a new lane (or the view statements' results, once it has answered), and the index's vector count, 0. Then the documents. Nothing above uploads any, so every store is still empty. First switch on the batch lane: the corpus's 86-, 116- and 236-page Acts would otherwise time out inside the worker's 600-second push window and be parsed again on every redelivery. make batch-job plans and applies the job and records the switch in terraform/lane-switches.mk, so every later plan keeps it. Deploying the worker again gives it the job's name and a 60-page inline ceiling. Then upload the corpus and let the job take the long documents:",
+          "label": "bash - the batch lane, then the corpus, from the kit root",
+          "expected": "",
+          "adaptations": [],
+          "id": "source_58",
+          "function": "step_02_finish_what_make_up_finishes_the_index_wai",
+          "window": 58,
+          "source_line": 1703,
           "manual_checkpoint": null
         }
       ],
@@ -1369,11 +1399,11 @@
       ],
       "section_number": 12,
       "windows": [
-        57
+        59
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
-        1703
+        1725
       ],
       "offline": false,
       "live_verified": false,
@@ -1386,10 +1416,10 @@
           "label": "bash - Verify",
           "expected": "",
           "adaptations": [],
-          "id": "source_57",
+          "id": "source_59",
           "function": "step_01_verify_all_seven_services",
-          "window": 57,
-          "source_line": 1703,
+          "window": 59,
+          "source_line": 1725,
           "manual_checkpoint": null
         }
       ],
@@ -1404,20 +1434,22 @@
         "demo_12_verify_all_seven_services"
       ],
       "heading": "Open the UI and ask a first question",
-      "purpose": "The end-to-end check a person makes. Print the UI's address and open it in a browser signed in as your operator account: A 403 after you signed in means the roster, not IAP: rerun the tenants step and read the rosters back. A first-time IAP setup on a project without an organization may also ask for the OAuth consent screen in the console (Cloud Run, the service, Security, Identity-Aware Proxy); complete it there and retry the failed command. Never switch authentication off to make the page load. That first answer is what the usage views were waiting for: the log sink has now exported the API's first rows, so BigQuery has the table the views read. Create them, from the kit root:",
+      "purpose": "The end-to-end check a person makes. Print the UI's address and open it in a browser signed in as your operator account: A 403 after you signed in means the roster, not IAP: rerun the tenants step and read the rosters back. A first-time IAP setup on a project without an organization may also ask for the OAuth consent screen in the console (Cloud Run, the service, Security, Identity-Aware Proxy); complete it there and retry the failed command. Never switch authentication off to make the page load. That first answer is what the usage views were waiting for: the log sink has now exported the API's first rows, so BigQuery has the table the views read. Create them, from the kit root: That first answer is what the usage views were waiting for: the log sink has now exported the API's first rows, so BigQuery has the table the views read. Create them, from the kit root: The admin dashboard is its own service behind IAP, admitting the same addresses in ADMIN_EMAILS; the UI's Admin page links to it. Print its address and open it in the same browser:",
       "anchor": "s13",
       "anchors": [
         "s13"
       ],
       "section_number": 13,
       "windows": [
-        58,
-        59
+        60,
+        61,
+        62
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
-        1731,
-        1741
+        1753,
+        1763,
+        1769
       ],
       "offline": false,
       "live_verified": false,
@@ -1430,10 +1462,10 @@
           "label": "bash - the UI's address",
           "expected": "",
           "adaptations": [],
-          "id": "source_58",
+          "id": "source_60",
           "function": "step_01_open_the_ui_and_ask_a_first_question",
-          "window": 58,
-          "source_line": 1731,
+          "window": 60,
+          "source_line": 1753,
           "manual_checkpoint": null
         },
         {
@@ -1443,10 +1475,23 @@
           "label": "bash - the usage views, after the first answer",
           "expected": "",
           "adaptations": [],
-          "id": "source_59",
+          "id": "source_61",
           "function": "step_02_open_the_ui_and_ask_a_first_question",
-          "window": 59,
-          "source_line": 1741,
+          "window": 61,
+          "source_line": 1763,
+          "manual_checkpoint": null
+        },
+        {
+          "heading": "Open the UI and ask a first question",
+          "subheading": "Open the UI and ask a first question",
+          "purpose": "That first answer is what the usage views were waiting for: the log sink has now exported the API's first rows, so BigQuery has the table the views read. Create them, from the kit root: The admin dashboard is its own service behind IAP, admitting the same addresses in ADMIN_EMAILS; the UI's Admin page links to it. Print its address and open it in the same browser:",
+          "label": "bash - the admin dashboard's address",
+          "expected": "",
+          "adaptations": [],
+          "id": "source_62",
+          "function": "step_03_open_the_ui_and_ask_a_first_question",
+          "window": 62,
+          "source_line": 1769,
           "manual_checkpoint": null
         }
       ],
@@ -1476,11 +1521,11 @@
       "line": 1620
     },
     {
-      "window": 55,
+      "window": 56,
       "label": "deploy/Makefile - what make up runs after the apply",
       "heading": "Finish what make up finishes: the index wait, the managed stores and the BigQuery views",
       "anchor": "s11",
-      "line": 1678
+      "line": 1686
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

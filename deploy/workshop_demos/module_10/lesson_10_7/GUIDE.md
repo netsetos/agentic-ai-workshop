@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_10.7_A2A_Handoff_WIX.html`, reviewed at blob `687e6663142d3602ab105d211e0fa11b3981a1f8`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_10.7_A2A_Handoff_WIX.html`, reviewed at blob `317a8a4a258fa7484af461466b0f5768fa786b10`. Learners read that page on the course site; this guide keeps its prose.
 
 The ADK brain answers from the documents with two tools. The A2A peer that lesson 10.6 traced holds the inventory tools: which documents the corpus holds, and how many. This lesson gives the ADK brain a third tool, `documind_peer`, that hands one question to the peer. It is off unless `PEER_URL` is set. Only the question crosses. Before anything is sent, a gate refuses a third hand-off in a turn, and a confused deputy: a peer that would answer from another tenant's documents. A hand-off waits at most 75 s, and the peer stops each task at 12 model calls. Then loops and deadlocks. A cycle among the lane's own services is refused by construction, when you check the caller graph. A loop through an agent the lane does not run is refused at run time, before the peer makes a single model call.
 

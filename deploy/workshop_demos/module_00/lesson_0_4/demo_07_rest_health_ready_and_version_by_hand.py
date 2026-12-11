@@ -3,7 +3,7 @@
 The three GETs the smoke and the restore both use, and what each one can and cannot prove. Call them yourself, with the setup block's token, then call /health once more with no token at all:
 
 Run order inside this file:
-1. REST: /health, /ready and /version by hand (source window 33)
+1. REST: /health, /ready and /version by hand (source window 35)
 
 Prerequisites: demo_06_break_it_once_a_tenant_nobody_lists.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -53,7 +53,7 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_33', step_01_rest_health_ready_and_version_by_hand),
+        ('source_35', step_01_rest_health_ready_and_version_by_hand),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

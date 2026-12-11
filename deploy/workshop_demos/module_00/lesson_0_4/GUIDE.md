@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_0.4_Prove_Switch_Off_WIX.html`, reviewed at blob `0925e73b92f0f407229bac5fab5f2a4694f0f5d0`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_0.4_Prove_Switch_Off_WIX.html`, reviewed at blob `4c538871a74d3081c7030e30dd015ccf0b68b84c`. Learners read that page on the course site; this guide keeps its prose.
 
 Your lane has been up since lesson 0.3. This lesson proves it works from the outside, the way a caller meets it: the kit's preflight, its smoke test, and the three URLs the API answers without a question. Then you break the smoke once, on purpose, and follow the failure to the line of code that printed it and the line that refused. You save the session so the next one starts with one command, switch the lane off, and prove it is off from the instance count Google keeps.
 
@@ -153,6 +153,12 @@ The last required check asks the same question with no token at all. A service t
 Run it with the three variables, the tenant included. `API`, `PROJECT` and `TENANT` come from the setup block; `TENANT` is acme.
 
 Read it top to bottom. Each `[PASS]` line is one check, with the evidence beside it: the bodies of `/health` and `/ready`, the start of the cited answer, how many chunks the index supplied, and the status the anonymous call received. A `[ -- ]` line is a check that did not apply and says why: the semantic cache is off on the lane, so there is nothing to assert. The `[info]` lines are BigQuery counts the script prints and never asserts. The summary counts passes and failures, and the script exits 0 only with no failure, so `make` reports nothing after it.
+
+#### Now the admin dashboard's usage views
+
+The smoke's questions were the lane's first usage rows. The admin dashboard's Usage tab reads BigQuery views over those rows, and `make up` skips building them while the rows do not exist yet, so build them now:
+
+Open the address in the browser you signed in with: the Usage tab now counts the smoke's questions for acme, with their tokens, the slowest answers and the share that found no answer. The Tenants, Audit Log, DLP and Ingestion tabs needed no views and worked from step 9 of lesson 0.3.
 
 ### Break it once: a tenant nobody lists
 

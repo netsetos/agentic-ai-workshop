@@ -3,7 +3,7 @@
 Seven services, Ready, on one tag. Every service must be Ready and running an image tagged with the same $GIT_SHA.
 
 Run order inside this file:
-1. Verify all seven services (source window 57)
+1. Verify all seven services (source window 59)
 
 Prerequisites: demo_11_finish_what_make_up_finishes_the_index_wait_the_managed_stores_and_the_bigquery.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -65,7 +65,7 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_57', step_01_verify_all_seven_services),
+        ('source_59', step_01_verify_all_seven_services),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

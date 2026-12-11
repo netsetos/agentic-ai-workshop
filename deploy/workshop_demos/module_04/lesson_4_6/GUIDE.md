@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_4.6_Identity_Tenancy_WIX.html`, reviewed at blob `b6575c7c2b2e3d84ae6686d86e4c3073d9fd228e`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_4.6_Identity_Tenancy_WIX.html`, reviewed at blob `6b238c2f3e5566d1037cc3a46bd735cc7f6af483`. Learners read that page on the course site; this guide keeps its prose.
 
 Every answer the API gives is for someone, about one tenant's documents. This lesson follows a request through the three checks that decide both. Cloud Run's IAM decides who may knock at all. The kit's shared verifier decides who is asking, from a person's forwarded sign-in or the caller's own token, never from a header. The roster in Firestore decides which tenant that identity may read. You will read each check's settings on your lane, list the rosters, send a request with a forged header, and find the usage row that names the verified caller anyway.
 
@@ -34,7 +34,7 @@ You will learn the difference between proving who is asking and deciding what th
 
 Three checks in a row: the door, the verifier and the roster. Each can refuse, and each refusal means something different.
 
-Three checks stand between a request and a tenant's documents. The first is Cloud Run's own IAM, before any kit code runs. It admits a request only when it carries a Google ID token from an account holding `roles/run.invoker` on the API, and 4 accounts do. The second is `shared/iap.py`, which decides who is asking. The third is `shared/tenancy.py`, which decides whether that identity is on the roster of the tenant the request names. Only after all three does retrieval begin.
+Three checks stand between a request and a tenant's documents. The first is Cloud Run's own IAM, before any kit code runs. It admits a request only when it carries a Google ID token from an account holding `roles/run.invoker` on the API, and 5 accounts do. The second is `shared/iap.py`, which decides who is asking. The third is `shared/tenancy.py`, which decides whether that identity is on the roster of the tenant the request names. Only after all three does retrieval begin.
 
 The verifier has two legs, and it tries them in a fixed order. A person signs in at IAP in front of the UI, and the UI forwards the person's signed assertion to the API beside its own token. When an assertion is present, it is the only leg tried: it must be signed with IAP's keys, minted for one of the API's accepted audiences, issued by IAP, and carry an email. With no assertion, the caller's own ID token is the identity: it must be minted for the API's own URL, `SELF_URL`, and carry a verified email. That second leg is how `run_eval.py`, the smoke tests and an agent in a notebook are known, since nobody signed in for them.
 
@@ -92,7 +92,7 @@ The invoker binding, the verifier's two legs in the kit's code, the API's two se
 
 #### Definition
 
-The deploy script grants `roles/run.invoker` on documind-api to 4 accounts and nobody else. The UI's account streams answers and runs the smoke tests. The chat service and the MCP server reach the API through the one retrieve tool. The outsider is the eval gate's fixture, admitted so that its refusal comes from the roster and not from the network. Past the door, `identity()` runs. An assertion, if present, goes through `verify()` against every audience in `IAP_AUDIENCE`. Otherwise the bearer token goes through `bearer_email()`, which requires `SELF_URL` as the audience and a verified email. Every failure is an `IapError`, which the API turns into a 401.
+The deploy script grants `roles/run.invoker` on documind-api to 5 accounts and nobody else. The UI's account streams answers and runs the smoke tests. The chat service and the MCP server reach the API through the one retrieve tool. The outsider is the eval gate's fixture, admitted so that its refusal comes from the roster and not from the network. The Case Room's worker searches through the same tool as `documind-casework-sa`, an account that exists once the Case Room is switched on (lesson 0.6), so the script binds it only where it exists. Past the door, `identity()` runs. An assertion, if present, goes through `verify()` against every audience in `IAP_AUDIENCE`. Otherwise the bearer token goes through `bearer_email()`, which requires `SELF_URL` as the audience and a verified email. Every failure is an `IapError`, which the API turns into a 401.
 
 #### The code
 

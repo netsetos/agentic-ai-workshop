@@ -3,9 +3,9 @@
 The same smoke without DOCUMIND_TENANT: one check fails, and you follow it to the code that printed it and the code that refused. Run the smoke again without the tenant, which the Makefile's header example leaves out too. Keep the URL and the project, so the smoke still has an identity to ask with. env -u makes sure no DOCUMIND_TENANT survives from an earlier shell, and the last command prints make's own exit status. Find why. The question named a tenant because smoke.py always sends one: DOCUMIND_TENANT, and without it, tenant-smoke. Its own docstring predicted this failure: Check the roster. Which tenants is documind-ui-sa on? make roster decides, through one function in commands/lane.py, and its dry run prints the plan without touching Firestore: Check the roster. Which tenants is documind-ui-sa on? make roster decides, through one function in commands/lane.py, and its dry run prints the plan without touching Firestore: The UI's account is on acme, zeta and globex, and no line names tenant-smoke. The plan is what make roster wrote in lesson 0.3. To see the rosters as they are now, read them from Firestore with the kit's own module:
 
 Run order inside this file:
-1. Break it once: a tenant nobody lists (source window 23)
-2. Break it once: a tenant nobody lists (source window 29)
-3. Break it once: a tenant nobody lists (source window 31)
+1. Break it once: a tenant nobody lists (source window 25)
+2. Break it once: a tenant nobody lists (source window 31)
+3. Break it once: a tenant nobody lists (source window 33)
 
 Prerequisites: demo_05_make_smoke_one_line_per_check.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -109,9 +109,9 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_23', step_01_break_it_once_a_tenant_nobody_lists),
-        ('source_29', step_02_break_it_once_a_tenant_nobody_lists),
-        ('source_31', step_03_break_it_once_a_tenant_nobody_lists),
+        ('source_25', step_01_break_it_once_a_tenant_nobody_lists),
+        ('source_31', step_02_break_it_once_a_tenant_nobody_lists),
+        ('source_33', step_03_break_it_once_a_tenant_nobody_lists),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

@@ -1,6 +1,6 @@
 """Lesson 5.8: Your lane: the People team's reader, and a request for a person on the Desk page
 
-A request for a person goes to acme's people queue, the People team's. A case there is read by whoever holds people_ops, and nobody on your lane holds it yet: lesson 5.6 gave you the roles that read grievances and POSH cases. So far a request for a person would reach no one. The cell sets the names the later steps use, notes the time in SINCE108 for step 7's log read, and gives you people_ops beside the four roles you have. ROLES= sets exactly the roles it lists, so it names all five.
+A request for a person goes to acme's people queue, the People team's. A case there is read by whoever holds people_ops, and nobody on your lane holds it yet: lesson 0.6 gave you payroll, and lesson 5.6 the roles that read grievances and POSH cases. So far a request for a person would reach no one. The cell sets the names the later steps use, notes the time in SINCE108 for step 7's log read, and gives you people_ops beside the five roles you have. ROLES= sets exactly the roles it lists, so it names all six.
 
 Run order inside this file:
 1. Do it: the People team's reader (source window 6)
@@ -29,17 +29,17 @@ COMMANDS_01 = """export CHAT="https://documind-chat-$NUMBER.$REGION.run.app" SIN
 sa() { echo "documind-$1-sa@$PROJECT.iam.gserviceaccount.com"; }
 etok() { gcloud auth print-identity-token --include-email --audiences="$CHAT" \\
          --impersonate-service-account="$(sa "$1")"; }
-make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$ME" ROLES=employee,grc_member,ic_member:hyderabad,ic_member:pune,people_ops
+make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$ME" ROLES=employee,grc_member,ic_member:hyderabad,ic_member:pune,payroll,people_ops
 
 """
 
 def step_01_the_people_team_s_reader(session):
     """Run Do it: the People team's reader at this checkpoint.
 
-    A request for a person goes to acme's people queue, the People team's. A case there is read by whoever holds people_ops, and nobody on your lane holds it yet: lesson 5.6 gave you the roles that read grievances and POSH cases. So far a request for a person would reach no one. The cell sets the names the later steps use, notes the time in SINCE108 for step 7's log read, and gives you people_ops beside the four roles you have. ROLES= sets exactly the roles it lists, so it names all five.
+    A request for a person goes to acme's people queue, the People team's. A case there is read by whoever holds people_ops, and nobody on your lane holds it yet: lesson 0.6 gave you payroll, and lesson 5.6 the roles that read grievances and POSH cases. So far a request for a person would reach no one. The cell sets the names the later steps use, notes the time in SINCE108 for step 7's log read, and gives you people_ops beside the five roles you have. ROLES= sets exactly the roles it lists, so it names all six.
 
     Args: session is the active lesson run, with validated settings and saved prerequisites.
-    Operations: bash — run in the operator shell, in the kit (the names the lane steps use, then people_ops beside your four roles).
+    Operations: bash — run in the operator shell, in the kit (the names the lane steps use, then people_ops beside your five roles).
     Returns: None; observations are printed or saved by the lesson code.
     Failures propagate to the session; inspect its failed attempt before continuing.
 

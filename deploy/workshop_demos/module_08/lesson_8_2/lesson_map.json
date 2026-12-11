@@ -5,7 +5,7 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_8.2_Rechunk_Reembed_WIX.html",
-  "source_sha": "5111868eecf916b3400fd9d5899661c81313622a",
+  "source_sha": "7d507d2e1cd9190ab807f5cbc042da6e26b6c08f",
   "shared_setup_windows": [
     1
   ],
@@ -309,7 +309,7 @@
           "subheading": "Definition",
           "purpose": "The edit is one sed line per file. Make it in the worker alone first and run the test: this is the mistake the test exists for, and you should see what it says. Then make it in the twin and run the test again.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (one twin only, on purpose)",
-          "expected": "services/ingest/main.py:105:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50\nshared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200                     # services/ingest/main.py\nFAIL: test_one_size_and_one_overlap (commands.tests.test_twin_chunker.TheTwinsAgree.test_one_size_and_one_overlap)\nAssertionError: services/ingest/main.py sets CHUNK_CHARS, CHUNK_OVERLAP = 400, 50 and shared/documind_corpus.py sets 2000, 200: a chunker change edits both lines\nFAIL: test_the_corpus_at_the_kits_pair (commands.tests.test_twin_chunker.TheTwinsAgree.test_the_corpus_at_the_kits_pair)\nAssertionError: acme/cgst_act_2017.md: 1536 chunks from services/ingest/main.py, 390 from shared/documind_corpus.py\nFAIL: test_the_two_differences_the_kit_keeps (commands.tests.test_twin_chunker.TheTwinsAgree.test_the_two_differences_the_kit_keeps)\nAssertionError: the invoice: services/ingest/main.py gives [('w0', None), ('w1', None), ('w2', None)], shared/documind_corpus.py [('p1-0', 1)]; the kit keeps w<k> with no page against p1-<k> on page 1\nRan 11 tests in ...s\nFAILED (failures=3)",
+          "expected": "services/ingest/main.py:108:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50\nshared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200                     # services/ingest/main.py\nFAIL: test_one_size_and_one_overlap (commands.tests.test_twin_chunker.TheTwinsAgree.test_one_size_and_one_overlap)\nAssertionError: services/ingest/main.py sets CHUNK_CHARS, CHUNK_OVERLAP = 400, 50 and shared/documind_corpus.py sets 2000, 200: a chunker change edits both lines\nFAIL: test_the_corpus_at_the_kits_pair (commands.tests.test_twin_chunker.TheTwinsAgree.test_the_corpus_at_the_kits_pair)\nAssertionError: acme/cgst_act_2017.md: 1536 chunks from services/ingest/main.py, 390 from shared/documind_corpus.py\nFAIL: test_the_two_differences_the_kit_keeps (commands.tests.test_twin_chunker.TheTwinsAgree.test_the_two_differences_the_kit_keeps)\nAssertionError: the invoice: services/ingest/main.py gives [('w0', None), ('w1', None), ('w2', None)], shared/documind_corpus.py [('p1-0', 1)]; the kit keeps w<k> with no page against p1-<k> on page 1\nRan 11 tests in ...s\nFAILED (failures=3)",
           "adaptations": [
             "Read the twin test's red as the cell's answer: with the worker alone edited it must fail, and its exit 1 under pipefail stopped the demo with services/ingest/main.py edited and the put-back step never run (22 October 2026). The step now fails only if the test passes."
           ],
@@ -324,7 +324,7 @@
           "subheading": "Definition",
           "purpose": "The edit is one sed line per file. Make it in the worker alone first and run the test: this is the mistake the test exists for, and you should see what it says. Then make it in the twin and run the test again. Three tests fail, and the first message names both files and both pairs. The second says what the mistake would do to the lane: acme/cgst_act_2017.md, cut into 1,536 chunks by the worker and 390 by everything offline. The third is the pinned difference, now three windows against one. Now the twin:",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (the other twin)",
-          "expected": "services/ingest/main.py:105:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50\nshared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50                     # services/ingest/main.py\nRan 11 tests in ...s\nOK\n M services/ingest/main.py\n M shared/documind_corpus.py",
+          "expected": "services/ingest/main.py:108:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50\nshared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50                     # services/ingest/main.py\nRan 11 tests in ...s\nOK\n M services/ingest/main.py\n M shared/documind_corpus.py",
           "adaptations": [],
           "id": "source_17",
           "function": "step_02_definition",
@@ -580,7 +580,7 @@
           "subheading": "Definition",
           "purpose": "The order matters. Deploy the original tag first: from that moment every document the worker ingests is cut at 2000/200 again, and nothing else can be cut at 400/50 while you work. Then upload version 1's bytes: the worker finds a version it retired 30 days or less ago and answers with the undo, flipping version 1's 283 rows back and retiring the new version's 555. The undo cuts nothing, so it would bring back version 1's chunks under either worker; the deploy is what decides how the next upload is cut. The tag comes from the file step 5 wrote, so a new shell is no obstacle. Expect back to ingest:COMMIT, the deploy's lines, the service's image back at ingest:COMMIT on a newer revision, and then make reindex's line: ingest_reactivated, version 1's key acme_497809ffbaa6..., 283 chunks, 283 reused, 0 embedded, 555 retired. Last, the checkout. The test runs once more so the kit you leave is the kit the course ships, and passes:",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (the checkout put back)",
-          "expected": "services/ingest/main.py:105:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200\nshared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200                     # services/ingest/main.py\nRan 11 tests in ...s\nOK\nthe checkout matches the kit again",
+          "expected": "services/ingest/main.py:108:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200\nshared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200                     # services/ingest/main.py\nRan 11 tests in ...s\nOK\nthe checkout matches the kit again",
           "adaptations": [],
           "id": "source_45",
           "function": "step_02_definition",

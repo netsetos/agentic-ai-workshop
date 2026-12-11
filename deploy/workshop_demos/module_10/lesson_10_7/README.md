@@ -233,7 +233,7 @@ service -> service: the caller's account holds roles/run.invoker on the callee
   documind-ui -> documind-agent
   documind-gchat -> documind-chat
 
-callers that run no service, so nothing calls them and they close no cycle: documind-evalacme-sa, documind-evalglobex-sa, documind-evalgrc-sa, documind-evalleaver-sa, documind-evalzeta-sa, documind-gchatpush-sa, documind-outsider-sa, gcp-sa-gsuiteaddons, gcp-sa-iap
+callers that run no service, so nothing calls them and they close no cycle: documind-casework-sa, documind-evalacme-sa, documind-evalglobex-sa, documind-evalgrc-sa, documind-evalleaver-sa, documind-evalzeta-sa, documind-gchatpush-sa, documind-outsider-sa, gcp-sa-gsuiteaddons, gcp-sa-iap
 
 acyclic: documind-ui, documind-gchat, documind-chat, documind-agent, documind-mcp, documind-api
   (each service may call only services after it, so no request can wait on itself)
@@ -272,7 +272,7 @@ service -> service: the caller's account holds roles/run.invoker on the callee
   documind-ui -> documind-agent
   documind-gchat -> documind-chat
 
-callers that run no service, so nothing calls them and they close no cycle: documind-evalacme-sa, documind-evalglobex-sa, documind-evalgrc-sa, documind-evalleaver-sa, documind-evalzeta-sa, documind-gchatpush-sa, documind-outsider-sa, gcp-sa-gsuiteaddons, gcp-sa-iap
+callers that run no service, so nothing calls them and they close no cycle: documind-casework-sa, documind-evalacme-sa, documind-evalglobex-sa, documind-evalgrc-sa, documind-evalleaver-sa, documind-evalzeta-sa, documind-gchatpush-sa, documind-outsider-sa, gcp-sa-gsuiteaddons, gcp-sa-iap
 
 cycle: documind-chat -> documind-agent -> documind-chat
   (documind-agent-sa may invoke documind-chat: a request can come back to a service that is waiting on it)
@@ -364,6 +364,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_10.7_A2A_Handoff_WIX.html`. All 53 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `687e6663142d3602ab105d211e0fa11b3981a1f8`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_10.7_A2A_Handoff_WIX.html`. All 53 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `317a8a4a258fa7484af461466b0f5768fa786b10`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

@@ -5,7 +5,7 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_4.6_Identity_Tenancy_WIX.html",
-  "source_sha": "b6575c7c2b2e3d84ae6686d86e4c3073d9fd228e",
+  "source_sha": "6b238c2f3e5566d1037cc3a46bd735cc7f6af483",
   "shared_setup_windows": [
     1
   ],
@@ -202,8 +202,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
       "source_lines": [
-        472,
-        496
+        477,
+        502
       ],
       "offline": false,
       "live_verified": false,
@@ -214,12 +214,12 @@
           "subheading": "Do it: the API's audiences, and who may invoke it",
           "purpose": "Do it: the API's audiences, and who may invoke it",
           "label": "bash — run in the operator shell, in the kit (the API's two audiences and who may invoke it; reads only)",
-          "expected": "IAP_AUDIENCE  /projects/NUMBER/locations/asia-south1/services/documind-ui\n              /projects/NUMBER/locations/asia-south1/services/documind-chat\nSELF_URL      https://documind-api-NUMBER.asia-south1.run.app\nrun.invoker   serviceAccount:documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com\n              serviceAccount:documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com\n              serviceAccount:documind-outsider-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com\n              serviceAccount:documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com",
+          "expected": "IAP_AUDIENCE  /projects/NUMBER/locations/asia-south1/services/documind-ui\n              /projects/NUMBER/locations/asia-south1/services/documind-chat\nSELF_URL      https://documind-api-NUMBER.asia-south1.run.app\nrun.invoker   serviceAccount:documind-casework-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com\n              serviceAccount:documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com\n              serviceAccount:documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com\n              serviceAccount:documind-outsider-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com\n              serviceAccount:documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com",
           "adaptations": [],
           "id": "source_10",
           "function": "step_01_the_api_s_audiences_and_who_may_invoke_it",
           "window": 10,
-          "source_line": 472,
+          "source_line": 477,
           "manual_checkpoint": null
         },
         {
@@ -232,7 +232,7 @@
           "id": "source_12",
           "function": "step_02_what_your_token_says_about_itself",
           "window": 12,
-          "source_line": 496,
+          "source_line": 502,
           "manual_checkpoint": null
         }
       ],
@@ -259,8 +259,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
       "source_lines": [
-        567,
-        596
+        573,
+        602
       ],
       "offline": false,
       "live_verified": false,
@@ -276,7 +276,7 @@
           "id": "source_17",
           "function": "step_01_the_three_rosters_as_firestore_holds_them",
           "window": 17,
-          "source_line": 567,
+          "source_line": 573,
           "manual_checkpoint": null
         },
         {
@@ -289,7 +289,7 @@
           "id": "source_19",
           "function": "step_02_the_plan_make_roster_would_write_for_you",
           "window": 19,
-          "source_line": 596,
+          "source_line": 602,
           "manual_checkpoint": null
         }
       ],
@@ -315,7 +315,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
       "source_lines": [
-        679
+        685
       ],
       "offline": false,
       "live_verified": false,
@@ -331,7 +331,7 @@
           "id": "source_24",
           "function": "step_01_which_services_call_the_shared_verifier",
           "window": 24,
-          "source_line": 679,
+          "source_line": 685,
           "manual_checkpoint": null
         }
       ],
@@ -357,7 +357,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
       "source_lines": [
-        695
+        701
       ],
       "offline": false,
       "live_verified": false,
@@ -373,7 +373,7 @@
           "id": "source_27",
           "function": "step_01_one_request_end_to_end_a_forged_header_and",
           "window": 27,
-          "source_line": 695,
+          "source_line": 701,
           "manual_checkpoint": null
         }
       ],
@@ -399,7 +399,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
       "source_lines": [
-        720
+        726
       ],
       "offline": false,
       "live_verified": false,
@@ -417,7 +417,7 @@
           "id": "source_29",
           "function": "step_01_the_person_s_leg_how_a_signed_in_person_re",
           "window": 29,
-          "source_line": 720,
+          "source_line": 726,
           "manual_checkpoint": "Sign in through the deployed UI as the lesson's rostered person and submit the example question. Type done before inspecting the person's assertion path."
         }
       ],
@@ -503,7 +503,7 @@
     },
     {
       "window": 6,
-      "label": "commands/lesson-12.2.sh - who may knock on documind-api: run.invoker for four accounts, on this service only",
+      "label": "commands/lesson-12.2.sh - who may knock on documind-api: run.invoker for five accounts, the Case Room's once it exists",
       "heading": "The door and the verifier: who may knock, and what makes a token count",
       "anchor": "s3",
       "line": 394
@@ -513,119 +513,119 @@
       "label": "shared/iap.py - identity(): the assertion first, the bearer token second, never a header",
       "heading": "The door and the verifier: who may knock, and what makes a token count",
       "anchor": "s3",
-      "line": 405
+      "line": 410
     },
     {
       "window": 8,
       "label": "shared/iap.py - verify(): IAP's own keys, every accepted audience, IAP's issuer, an email",
       "heading": "The door and the verifier: who may knock, and what makes a token count",
       "anchor": "s3",
-      "line": 422
+      "line": 427
     },
     {
       "window": 9,
       "label": "shared/iap.py - bearer_email(): the caller's own ID token, verified for SELF_URL",
       "heading": "The door and the verifier: who may knock, and what makes a token count",
       "anchor": "s3",
-      "line": 449
+      "line": 454
     },
     {
       "window": 11,
       "label": "expected (this cell against a fake gcloud answering with lesson-12.2.sh's settings; your NUMBER and project id differ)",
       "heading": "The door and the verifier: who may knock, and what makes a token count",
       "anchor": "s3",
-      "line": 485
+      "line": 490
     },
     {
       "window": 13,
       "label": "expected (this cell over two fake tokens shaped like gcloud's; your project id and minutes differ)",
       "heading": "The door and the verifier: who may knock, and what makes a token count",
       "anchor": "s3",
-      "line": 507
+      "line": 513
     },
     {
       "window": 14,
       "label": "shared/tenancy.py - is_member() and tenant_for(): the point lookup and the reverse lookup",
       "heading": "The roster: one document per member, two ways to read it, one writer",
       "anchor": "s4",
-      "line": 523
+      "line": 529
     },
     {
       "window": 15,
       "label": "shared/tenancy.py - the write side: the operator's, never a service's",
       "heading": "The roster: one document per member, two ways to read it, one writer",
       "anchor": "s4",
-      "line": 547
+      "line": 553
     },
     {
       "window": 16,
       "label": "commands/lane.py - roster_plan(): the memberships make roster writes",
       "heading": "The roster: one document per member, two ways to read it, one writer",
       "anchor": "s4",
-      "line": 559
+      "line": 565
     },
     {
       "window": 18,
       "label": "expected (this cell against a fake Firestore holding make roster's plan; your roster may carry more people)",
       "heading": "The roster: one document per member, two ways to read it, one writer",
       "anchor": "s4",
-      "line": 578
+      "line": 584
     },
     {
       "window": 20,
       "label": "expected (captured when this page was built, with PROJECT=documind-ai-YOUR-ID and ME=you@example.com)",
       "heading": "The roster: one document per member, two ways to read it, one writer",
       "anchor": "s4",
-      "line": 598
+      "line": 604
     },
     {
       "window": 21,
       "label": "services/rag-api/auth.py - verify_iap() and enforce_membership(): 401 for who, 403 for whether",
       "heading": "The surfaces: who calls the shared verifier, and who still keeps a copy",
       "anchor": "s5",
-      "line": 623
+      "line": 629
     },
     {
       "window": 22,
       "label": "services/frontend/chat.py - _headers(): two credentials on every call to the API",
       "heading": "The surfaces: who calls the shared verifier, and who still keeps a copy",
       "anchor": "s5",
-      "line": 650
+      "line": 656
     },
     {
       "window": 23,
       "label": "services/frontend/auth.py - the UI's own copy: its admin list, parsed the old way",
       "heading": "The surfaces: who calls the shared verifier, and who still keeps a copy",
       "anchor": "s5",
-      "line": 669
+      "line": 675
     },
     {
       "window": 25,
       "label": "expected (captured when this page was built)",
       "heading": "The surfaces: who calls the shared verifier, and who still keeps a copy",
       "anchor": "s5",
-      "line": 681
+      "line": 687
     },
     {
       "window": 26,
       "label": "services/rag-api/main.py - usage_row(): the tenant and the verified caller on every answer",
       "heading": "One request, end to end: a forged header, and the row that ignores it",
       "anchor": "s6",
-      "line": 693
+      "line": 699
     },
     {
       "window": 28,
       "label": "expected shape (the timestamps are your lane's; what matters is who the rows name)",
       "heading": "One request, end to end: a forged header, and the row that ignores it",
       "anchor": "s6",
-      "line": 707
+      "line": 713
     },
     {
       "window": 30,
       "label": "expected shape (the counts are your lane's; your email appears once you have asked in the UI)",
       "heading": "The person's leg: how a signed-in person reaches the API through the UI",
       "anchor": "s7",
-      "line": 723
+      "line": 729
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

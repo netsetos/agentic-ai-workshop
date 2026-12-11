@@ -145,7 +145,7 @@ def step_03_acme_s_queues_and_its_switch_as_it_stands(session):
 
 # Original CLI workflow for step_04_the_roles.
 COMMANDS_04 = """make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$(sa evalgrc)" ROLES=grc_member
-make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$ME" ROLES=employee,grc_member,ic_member:hyderabad,ic_member:pune
+make roles PROJECT="$PROJECT" TENANT=acme EMAIL="$ME" ROLES=employee,payroll,grc_member,ic_member:hyderabad,ic_member:pune
 
 """
 
@@ -170,8 +170,8 @@ def step_04_the_roles(session):
     {"tenant": "acme",
      "email": "you@example.com",
      "before": ["employee"],
-     "after": ["employee", "grc_member", "ic_member:hyderabad", "ic_member:pune"],
-     "granted": ["grc_member", "ic_member:hyderabad", "ic_member:pune"],
+     "after": ["employee", "grc_member", "ic_member:hyderabad", "ic_member:pune", "payroll"],
+     "granted": ["grc_member", "ic_member:hyderabad", "ic_member:pune", "payroll"],
      "revoked": []}
     """
     # Preserve the kit CLI's arguments, conditions and observation order.

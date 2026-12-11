@@ -5,7 +5,7 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_8/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_5.8_Human_In_Loop_WIX.html",
-  "source_sha": "e4f5251946e9173b1c0555451a11ffdeaa9dec61",
+  "source_sha": "a623804ab15068da4412558aa960ac4fb8526d1d",
   "shared_setup_windows": [
     1
   ],
@@ -245,7 +245,7 @@
         "setup_prepare"
       ],
       "heading": "Your lane: the People team's reader, and a request for a person on the Desk page",
-      "purpose": "A request for a person goes to acme's people queue, the People team's. A case there is read by whoever holds people_ops, and nobody on your lane holds it yet: lesson 5.6 gave you the roles that read grievances and POSH cases. So far a request for a person would reach no one. The cell sets the names the later steps use, notes the time in SINCE108 for step 7's log read, and gives you people_ops beside the four roles you have. ROLES= sets exactly the roles it lists, so it names all five.",
+      "purpose": "A request for a person goes to acme's people queue, the People team's. A case there is read by whoever holds people_ops, and nobody on your lane holds it yet: lesson 0.6 gave you payroll, and lesson 5.6 the roles that read grievances and POSH cases. So far a request for a person would reach no one. The cell sets the names the later steps use, notes the time in SINCE108 for step 7's log read, and gives you people_ops beside the five roles you have. ROLES= sets exactly the roles it lists, so it names all six.",
       "anchor": "s3",
       "anchors": [
         "s3"
@@ -265,8 +265,8 @@
         {
           "heading": "Your lane: the People team's reader, and a request for a person on the Desk page",
           "subheading": "Do it: the People team's reader",
-          "purpose": "A request for a person goes to acme's people queue, the People team's. A case there is read by whoever holds people_ops, and nobody on your lane holds it yet: lesson 5.6 gave you the roles that read grievances and POSH cases. So far a request for a person would reach no one. The cell sets the names the later steps use, notes the time in SINCE108 for step 7's log read, and gives you people_ops beside the four roles you have. ROLES= sets exactly the roles it lists, so it names all five.",
-          "label": "bash — run in the operator shell, in the kit (the names the lane steps use, then people_ops beside your four roles)",
+          "purpose": "A request for a person goes to acme's people queue, the People team's. A case there is read by whoever holds people_ops, and nobody on your lane holds it yet: lesson 0.6 gave you payroll, and lesson 5.6 the roles that read grievances and POSH cases. So far a request for a person would reach no one. The cell sets the names the later steps use, notes the time in SINCE108 for step 7's log read, and gives you people_ops beside the five roles you have. ROLES= sets exactly the roles it lists, so it names all six.",
+          "label": "bash — run in the operator shell, in the kit (the names the lane steps use, then people_ops beside your five roles)",
           "expected": "[awaiting the author's run: data/roles.txt]",
           "adaptations": [],
           "id": "source_6",

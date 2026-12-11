@@ -3,7 +3,7 @@
 The table prices the lane where it runs. Its services, index, databases and cluster are in Mumbai, asia-south1 (Spanner's configuration is regional-asia-south1 on every lane), and each unit price is Mumbai's list price as Google's pages gave it on 7 October 2026, before tax. Prices change, and an Indian billing account is charged at Google's own rupee prices rather than at Rs 85 to the dollar. The number that counts is your bill: in the console, Billing, then Reports, filtered to your project and grouped by SKU, on a day the lane sat idle. What the table leaves out bills by size or by use rather than by the hour: Firestore, the buckets, the container images, the two RAG Engine corpora and the two data stores, the nightly job's minute, the BigQuery tables' few rows. At the corpus's size these are small next to the six lines, and the bill shows them as well. Now read the six lines on your own lane: the machine behind the deployed index and the shard size the API picked, Spanner's edition and units, the databases' tier, the cluster's location and node, the connector's machines.
 
 Run order inside this file:
-1. The arithmetic (source window 64)
+1. The arithmetic (source window 66)
 
 Prerequisites: demo_09_make_off_and_zero_instances.
 Use the existing rag-shell-venv interpreter; Run or Debug this file.
@@ -61,7 +61,7 @@ def demonstrate(session):
     A failed step stops this sequence; inspect its evidence before an explicit retry.
     """
     run_steps(session, [
-        ('source_64', step_01_the_arithmetic),
+        ('source_66', step_01_the_arithmetic),
     ], retry_failed=RETRY_FAILED_STEP, cleanup=False, finalize=False)
 
 

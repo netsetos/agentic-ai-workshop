@@ -45,7 +45,7 @@ def step_01_definition(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: services/ingest/main.py:105:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50
+    Observe: services/ingest/main.py:108:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50
     shared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 2000, 200                     # services/ingest/main.py
     FAIL: test_one_size_and_one_overlap (commands.tests.test_twin_chunker.TheTwinsAgree.test_one_size_and_one_overlap)
     AssertionError: services/ingest/main.py sets CHUNK_CHARS, CHUNK_OVERLAP = 400, 50 and shared/documind_corpus.py sets 2000, 200: a chunker change edits both lines
@@ -75,7 +75,7 @@ def step_02_definition(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: services/ingest/main.py:105:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50
+    Observe: services/ingest/main.py:108:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50
     shared/documind_corpus.py:38:CHUNK_CHARS, CHUNK_OVERLAP = 400, 50                     # services/ingest/main.py
     Ran 11 tests in ...s
     OK

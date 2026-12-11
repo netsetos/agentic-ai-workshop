@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_5.6_Case_Desk_WIX.html`, reviewed at blob `d41b06026831d76b5b450c3369ea00f4f4c42666`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_5.6_Case_Desk_WIX.html`, reviewed at blob `0099c78ac4a9b2fa5da07660d7892d5e61517ac7`. Learners read that page on the course site; this guide keeps its prose.
 
 Some questions are not DocuMind's to answer. A disclosure of sexual harassment at work, a complaint about how a person is treated, a request about one's own personal data, wages still unpaid after leaving, and "let me talk to a person" belong to the people the law or the company names. In this lesson the kit finds those questions by rule, before any search or model runs, and answers each one with a fixed text. The text is the same at rag-api's door and at the chat service's door. The person can then raise a case that only the right people can read. On your lane you load acme's queues, see that its gate already has its rules with nothing switched on, and give its Internal Committee the roles that read POSH cases. Then you send a disclosure through every door, and raise, confirm and close a case as the eval accounts. Last, you read the records, the audit events and the log rows the Desk leaves behind.
 
@@ -114,9 +114,9 @@ The queues were written. `desk_gate` reads `rules`, though nobody has written it
 
 `evalgrc` gets `grc_member` alone, so it can read and move grievances but cannot raise a case: the note says so. You get `employee`, so the Desk page shows you Tell the Desk and lets you raise cases. You also get the three roles that read: grievances, and the POSH cases of both offices.
 
-Before each change, both accounts read as `["employee"]`, because a member with no role document is an employee. `make roles` wrote a document for each, with you as `set_by`. It also wrote three audit events: a grant and a revoke for `evalgrc`, whose employee role went, and a grant for you. With you holding `ic_member:hyderabad` and `ic_member:pune`, each office has a member who can read its POSH cases, so the record you raise in step 4 reaches someone. Roles are read on every request, so step 4 needs no wait.
+On a fresh lane, both accounts read as `["employee"]` before each change, because a member with no role document is an employee. On a lane that followed lesson 0.6, yours already holds these roles, and setting the same list again changes nothing. `make roles` wrote a document for each, with you as `set_by`. It also wrote three audit events: a grant and a revoke for `evalgrc`, whose employee role went, and a grant for you. With you holding `ic_member:hyderabad` and `ic_member:pune`, each office has a member who can read its POSH cases, so the record you raise in step 4 reaches someone. Roles are read on every request, so step 4 needs no wait.
 
-A person on a real lane would not hold all four roles. The one who raises a POSH case and the member who reads it are different people. Here you are both, so one sign-in shows both sides.
+A person on a real lane would not hold all five roles. `payroll` is lesson 0.6's, for the Case Room, and stays in the list because `make roles` sets exactly what it is given. The one who raises a POSH case and the member who reads it are different people. Here you are both, so one sign-in shows both sides.
 
 ### The Desk page: tell, raise, read
 

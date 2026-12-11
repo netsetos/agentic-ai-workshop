@@ -1,6 +1,6 @@
 {
   "modules": 14,
-  "lessons_expected": 97,
+  "lessons_expected": 98,
   "lessons": [
     {
       "lesson": "B.1",
@@ -54,23 +54,30 @@
     {
       "lesson": "0.3",
       "title": "Understand the project, identities and resource map, and deploy the lane",
-      "source_sha": "93fe9b60d91f0740248dd04a9067a1e72435850a",
+      "source_sha": "912851ea9705e296afcaf3d006a98a97d22d184c",
       "source_kind": "main_html",
       "demos": 6
     },
     {
       "lesson": "0.4",
       "title": "Prove the lane, break it once, and switch it off",
-      "source_sha": "0925e73b92f0f407229bac5fab5f2a4694f0f5d0",
+      "source_sha": "4c538871a74d3081c7030e30dd015ccf0b68b84c",
       "source_kind": "main_html",
       "demos": 14
     },
     {
       "lesson": "0.5",
       "title": "Set up the cloud lane end to end: clone in Cloud Shell, create the infrastructure with Terraform, deploy every service and the UI",
-      "source_sha": "d125af97fa93a38ec6b6abb8e4706f9be0d783fa",
+      "source_sha": "502a038eeedd62290b00684f796af3b559acafbd",
       "source_kind": "main_html",
       "demos": 12
+    },
+    {
+      "lesson": "0.6",
+      "title": "Switch on the Desk and the Case Room: case queues, roles, three people and the casework worker",
+      "source_sha": "41dae011e871462fa31671ebb562c1bdd5111601",
+      "source_kind": "main_html",
+      "demos": 9
     },
     {
       "lesson": "1.1",
@@ -271,14 +278,14 @@
     {
       "lesson": "4.6",
       "title": "Trace authenticated identity into tenant membership",
-      "source_sha": "b6575c7c2b2e3d84ae6686d86e4c3073d9fd228e",
+      "source_sha": "6b238c2f3e5566d1037cc3a46bd735cc7f6af483",
       "source_kind": "main_html",
       "demos": 8
     },
     {
       "lesson": "4.7",
       "title": "Test valid access, denied access and cross-tenant requests",
-      "source_sha": "5f76286d02fc0558964b62f82d2c5ba29a1318c7",
+      "source_sha": "d43c6dcc3a28c2a95fe4a0dc3f3712253c3cb140",
       "source_kind": "main_html",
       "demos": 8
     },
@@ -334,7 +341,7 @@
     {
       "lesson": "5.6",
       "title": "Hand a question to the person the law names",
-      "source_sha": "d41b06026831d76b5b450c3369ea00f4f4c42666",
+      "source_sha": "0099c78ac4a9b2fa5da07660d7892d5e61517ac7",
       "source_kind": "main_html",
       "demos": 9
     },
@@ -348,7 +355,7 @@
     {
       "lesson": "5.8",
       "title": "Pause, approve, clarify and escalate: human in the loop",
-      "source_sha": "e4f5251946e9173b1c0555451a11ffdeaa9dec61",
+      "source_sha": "a623804ab15068da4412558aa960ac4fb8526d1d",
       "source_kind": "main_html",
       "demos": 9
     },
@@ -467,7 +474,7 @@
     {
       "lesson": "8.2",
       "title": "Change a chunker, re-embed and reconcile",
-      "source_sha": "5111868eecf916b3400fd9d5899661c81313622a",
+      "source_sha": "7d507d2e1cd9190ab807f5cbc042da6e26b6c08f",
       "source_kind": "main_html",
       "demos": 10
     },
@@ -558,7 +565,7 @@
     {
       "lesson": "10.7",
       "title": "Hand one question to the A2A peer, and stop loops and deadlocks",
-      "source_sha": "687e6663142d3602ab105d211e0fa11b3981a1f8",
+      "source_sha": "317a8a4a258fa7484af461466b0f5768fa786b10",
       "source_kind": "main_html",
       "demos": 12
     },
@@ -642,7 +649,7 @@
     {
       "lesson": "11.7",
       "title": "Reproduce the agent failures production shows and no eval row does",
-      "source_sha": "3b7c21fe9698327c5c705df17b12bee0ccfc497a",
+      "source_sha": "462fd813c45477853424026726aa336e92c111ac",
       "source_kind": "main_html",
       "demos": 10
     },

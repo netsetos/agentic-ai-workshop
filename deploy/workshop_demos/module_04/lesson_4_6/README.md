@@ -74,7 +74,8 @@ Expected shape, not a promised result:
 IAP_AUDIENCE  /projects/NUMBER/locations/asia-south1/services/documind-ui
               /projects/NUMBER/locations/asia-south1/services/documind-chat
 SELF_URL      https://documind-api-NUMBER.asia-south1.run.app
-run.invoker   serviceAccount:documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+run.invoker   serviceAccount:documind-casework-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+              serviceAccount:documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
               serviceAccount:documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
               serviceAccount:documind-outsider-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
               serviceAccount:documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
@@ -225,6 +226,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_4.6_Identity_Tenancy_WIX.html`. All 30 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `b6575c7c2b2e3d84ae6686d86e4c3073d9fd228e`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_4.6_Identity_Tenancy_WIX.html`. All 30 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `6b238c2f3e5566d1037cc3a46bd735cc7f6af483`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

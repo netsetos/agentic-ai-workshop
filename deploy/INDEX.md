@@ -6,7 +6,7 @@ tree on every pull request. **Named in**: a lesson page names the file (a comman
 Lesson numbers are the Agents Workshop's (course-manifest.json). A file with neither is not yet explained
 by a lesson; its own docstring, README.md and UNOWNED.md are where it is described.
 
-1722 files; 247 quoted by a lesson, 375 shown or named by one.
+1733 files; 247 quoted by a lesson, 374 shown or named by one.
 
 | File | Kind | Quoted in | Named in |
 |---|---|---|---|
@@ -514,7 +514,6 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `smoke/smoke_media.py` | code | - | 7.5 |
 | `smoke/smoke_reindex.py` | code | 1.8 | - |
 | `smoke/smoke_slm.py` | code | 9.2 | - |
-| `terraform/.terraform.lock.hcl` | code | - | 0.5 |
 | `terraform/alerts.tf` | code | 0.4, 1.8, 3.9, 4.3, 8.1, 8.4, 9.4, 11.5 | 0.3, 10.11, 11.7 |
 | `terraform/backend.tf` | code | - | 0.2, 0.3 |
 | `terraform/batch.tf` | code | 1.5 | - |
@@ -618,6 +617,18 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `workshop_demos/module_00/lesson_0_5/demo_13_open_the_ui_and_ask_a_first_question.py` | code | - | - |
 | `workshop_demos/module_00/lesson_0_5/lesson_map.json` | config | - | - |
 | `workshop_demos/module_00/lesson_0_5/setup/prepare.py` | code | - | - |
+| `workshop_demos/module_00/lesson_0_6/GUIDE.md` | doc | - | - |
+| `workshop_demos/module_00/lesson_0_6/README.md` | doc | - | - |
+| `workshop_demos/module_00/lesson_0_6/demo_03_the_case_queues_who_receives_each_kind_of_case.py` | code | - | - |
+| `workshop_demos/module_00/lesson_0_6/demo_04_roles_and_the_two_other_people_a_case_needs.py` | code | - | - |
+| `workshop_demos/module_00/lesson_0_6/demo_05_the_case_room_s_worker_casework_true_planned_and_brought_up.py` | code | - | - |
+| `workshop_demos/module_00/lesson_0_6/demo_06_the_switch_the_worker_on_acme_s_roster_then_on.py` | code | - | - |
+| `workshop_demos/module_00/lesson_0_6/demo_07_one_case_end_to_end_as_three_people.py` | code | - | - |
+| `workshop_demos/module_00/lesson_0_6/lesson_map.json` | config | - | - |
+| `workshop_demos/module_00/lesson_0_6/recovery/demo_08_optional_ask_the_desk.py` | code | - | - |
+| `workshop_demos/module_00/lesson_0_6/setup/finish.py` | code | - | - |
+| `workshop_demos/module_00/lesson_0_6/setup/prepare.py` | code | - | - |
+| `workshop_demos/module_00/lesson_0_6/setup/restore_settings.py` | code | - | - |
 | `workshop_demos/module_01/README.md` | doc | - | - |
 | `workshop_demos/module_01/lesson_1_1/GUIDE.md` | doc | - | - |
 | `workshop_demos/module_01/lesson_1_1/README.md` | doc | - | - |

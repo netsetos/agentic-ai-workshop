@@ -61,13 +61,13 @@ acme: retrieval_backend=vector
 
 ### demo_03_your_lane_the_people_team_s_reader_and_a_request_for_a_person_on_the_desk_page.py
 
-A request for a person goes to acme's people queue, the People team's. A case there is read by whoever holds people_ops, and nobody on your lane holds it yet: lesson 5.6 gave you the roles that read grievances and POSH cases. So far a request for a person would reach no one. The cell sets the names the later steps use, notes the time in SINCE108 for step 7's log read, and gives you people_ops beside the four roles you have. ROLES= sets exactly the roles it lists, so it names all five.
+A request for a person goes to acme's people queue, the People team's. A case there is read by whoever holds people_ops, and nobody on your lane holds it yet: lesson 0.6 gave you payroll, and lesson 5.6 the roles that read grievances and POSH cases. So far a request for a person would reach no one. The cell sets the names the later steps use, notes the time in SINCE108 for step 7's log read, and gives you people_ops beside the five roles you have. ROLES= sets exactly the roles it lists, so it names all six.
 
 **`step_01_the_people_team_s_reader(session)` — Your lane: the People team's reader, and a request for a person on the Desk page / Do it: the People team's reader**
 
-A request for a person goes to acme's people queue, the People team's. A case there is read by whoever holds people_ops, and nobody on your lane holds it yet: lesson 5.6 gave you the roles that read grievances and POSH cases. So far a request for a person would reach no one. The cell sets the names the later steps use, notes the time in SINCE108 for step 7's log read, and gives you people_ops beside the four roles you have. ROLES= sets exactly the roles it lists, so it names all five.
+A request for a person goes to acme's people queue, the People team's. A case there is read by whoever holds people_ops, and nobody on your lane holds it yet: lesson 0.6 gave you payroll, and lesson 5.6 the roles that read grievances and POSH cases. So far a request for a person would reach no one. The cell sets the names the later steps use, notes the time in SINCE108 for step 7's log read, and gives you people_ops beside the five roles you have. ROLES= sets exactly the roles it lists, so it names all six.
 
-Operation: bash — run in the operator shell, in the kit (the names the lane steps use, then people_ops beside your four roles).
+Operation: bash — run in the operator shell, in the kit (the names the lane steps use, then people_ops beside your five roles).
 
 Expected shape, not a promised result:
 
@@ -371,6 +371,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_5.8_Human_In_Loop_WIX.html`. All 62 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `e4f5251946e9173b1c0555451a11ffdeaa9dec61`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_5.8_Human_In_Loop_WIX.html`. All 62 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `a623804ab15068da4412558aa960ac4fb8526d1d`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

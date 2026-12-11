@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_0.3_Deploy_Lane_WIX.html`, reviewed at blob `93fe9b60d91f0740248dd04a9067a1e72435850a`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_0.3_Deploy_Lane_WIX.html`, reviewed at blob `912851ea9705e296afcaf3d006a98a97d22d184c`. Learners read that page on the course site; this guide keeps its prose.
 
 Lesson 0.2 left you with an operator shell and a lane that runs on your laptop for nothing. This lesson builds the real one in your Google Cloud project, and reads it before it exists: the accounts the kit creates and what each of them may touch, the stores it declares, the switches that would add more, and the items that bill by the hour whether anyone uses them or not. Then you run one `make plan`, read it, let the kit's guard check it, and run one `make up` from a blank project: images built, every service deployed as its own account, the UI behind Google's sign-in, and your address on the roster.
 
@@ -262,6 +262,14 @@ A plan refused as stale (The saved plan is stale; create a new plan, or The sele
 
 Three narrow grants: read access to its own source bucket only, push access to the `documind` repository, and log writing. Not Editor, and not `roles/cloudbuild.builds.builder` on the project: either would let every build read, write and delete every object in every bucket, the uploads of customer documents included. `make build-access` also makes the bucket and the repository that `gcloud run deploy --source` builds through, in the lane's region and in `us-central1` for Module 9's small model, and gives the account the same read and push there.
 
+#### Then the documents: make up loads none
+
+`make up` builds every store and leaves every one of them empty. No document is uploaded, so the UI has nothing to answer from, lesson 0.4's smoke would be refused, and Module 1 would find no rows to read. The kit's corpus goes in with one target, `make ingest-corpus`: 31 files under `evals/corpus/` for acme, zeta and globex, 20 of them PDFs with 1,065 pages between them. Every PDF page goes through Document AI once, and that is nearly all of the cost; lesson 1.2 prices a full parse page by page.
+
+Turn one switch on first. The worker reads a PDF inline, inside the 600 seconds a push delivery allows, and five of the Acts run past 60 pages. On 9 December 2026 the 86-, 116- and 236-page Acts were cut off at 600 seconds and delivered again, each time paying Document AI again. The batch lane takes them instead: `make batch-job` declares the job with a plan and an apply, the apply records the switch in `terraform/lane-switches.mk` so every later plan keeps it, and deploying the worker again gives it the job's name and a 60-page ceiling.
+
+The inline documents are indexed within minutes of the upload; the batch job takes the long ones in one run. `make sources` should list every acme document as current, with a chunk count each. A document still `queued` after `make batch` finished is one the job has not reached: run `make batch` again. Lesson 1.5 opens both lanes up.
+
 ### Seven services, and the account each runs as
 
 The first proof: the services are up, and each runs as the account step 4 said it would.
@@ -294,6 +302,12 @@ A sign-in that fails before IAP's refusal page, with Google's Access blocked or 
 
 Its dry run prints the plan and writes nothing, so it can be read before it is trusted. This one was computed from `commands/lane.py` when this page was built, with your placeholders:
 
+#### The admin dashboard, the platform team's view
+
+The dashboard is its own service, `documind-admin`, behind IAP like the UI and admitting the same addresses in `ADMIN_EMAILS`. Its address follows the same pattern as every service's. The UI's Admin page links to it, because the UI's deploy sets `ADMIN_URL`:
+
+Open that address and sign in with the account in `ADMIN_EMAILS`. The Tenants, Audit Log, DLP and Ingestion tabs read Firestore and work at once. The Usage tab reads BigQuery views built over the usage log, which exist only after the first questions: lesson 0.4 runs `make bq-views` after its smoke, and until then the tab reports that a view is missing.
+
 ### What bills by the hour, in rupees
 
 Five kinds of resource cost money every hour they exist, whether anyone asks the lane a question or not.
@@ -310,7 +324,7 @@ What is not in the table matters as much. The seven Cloud Run services cost noth
 
 Twelve checks, each one block above, each with the value that proves it on your lane.
 
-Everything: the project went from blank to a running lane. 41 APIs are on. The state bucket you made yourself holds Terraform's record of 237 resources: 19 accounts with their roles, six buckets, Firestore with 17 indexes and four TTL fields, Vector Search with its deployed index, two Cloud SQL instances, Spanner, `rag_data` and `documind_observability` in BigQuery, a GKE cluster, the network, the alerts and the budget. Artifact Registry holds seven images; Cloud Run runs seven services and two jobs. Firestore holds the roster's 11 memberships and three data-region policies; RAG Engine holds empty corpora for acme and zeta. On your machine, `terraform/` is connected to the state and holds the saved inputs and the applied plan file. From the end of the apply, the rows of step 10 bill every hour. Lesson 0.4 proves the lane end to end, breaks it once on purpose, and switches it off.
+Everything: the project went from blank to a running lane. 41 APIs are on. The state bucket you made yourself holds Terraform's record of 237 resources: 19 accounts with their roles, six buckets, Firestore with 17 indexes and four TTL fields, Vector Search with its deployed index, two Cloud SQL instances, Spanner, `rag_data` and `documind_observability` in BigQuery, a GKE cluster, the network, the alerts and the budget. Artifact Registry holds seven images; Cloud Run runs seven services and two jobs. Firestore holds the roster's 11 memberships and three data-region policies; RAG Engine holds empty corpora for acme and zeta. On your machine, `terraform/` is connected to the state and holds the saved inputs and the applied plan file. From the end of the apply, the rows of step 10 bill every hour. Lesson 0.4 proves the lane end to end, breaks it once on purpose, and switches it off. Then the documents: the batch job and its hourly schedule (kept on by `terraform/lane-switches.mk`), the worker redeployed with a 60-page inline ceiling, and the 31 corpus files uploaded, parsed and indexed for acme, zeta and globex.
 
 Netsetos GenAI on GCP · Module 0 Setup · Lesson 0.3 Understand the project, identities and resource map, and deploy the lane · v5.0
 
