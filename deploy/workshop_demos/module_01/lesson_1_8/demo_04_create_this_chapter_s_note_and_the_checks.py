@@ -1,6 +1,6 @@
 """Lesson 1.8: Create this chapter's note and the checks
 
-A fresh name, a new fact and an unchanged local copy remove the dependencies on earlier lessons. This chapter does not use ~/lesson34_note.md or the smoke-lantern question. Another smoke note may still answer that question even after one copy is retired. Our primary checks are the exact source name, its object generation and its citation; a bare answerable True is insufficient. The helper block is preparation, not a slide to type live. It stops on failed uploads, polls the exact source and generation, checks citations, and refuses to apply an unexplained tenant-wide plan. The log filter includes both the version key and generation, so another acme upload cannot satisfy the wait. To resume after reopening a shell, first run the shared shell setup, then source this directory's session.env and helpers.sh; do not create a new note midway through a restore.
+A fresh name, a new fact and an unchanged local copy remove the dependencies on earlier lessons. This chapter does not use ~/lesson34_note.md or the smoke-lantern question. Another smoke note may still answer that question even after one copy is retired. Our primary checks are the exact source name, its object generation and its citation; a bare answerable True is insufficient. The helper block is preparation, not a slide to type live. It stops on failed uploads, polls the exact source and generation, checks citations, and refuses to apply an unexplained tenant-wide plan: ch44_plan retire wants exactly one retirement, of this run's fixture unless a second argument names another source. The log filter includes both the version key and generation, so another acme upload cannot satisfy the wait. To resume after reopening a shell, first run the shared shell setup, then source this directory's session.env and helpers.sh; do not create a new note midway through a restore.
 
 Run order inside this file:
 1. Create this chapter's note and the checks (source window 11)
@@ -45,7 +45,7 @@ Path(os.environ["DEMO_DIR"], "query.json").write_text(json.dumps({
     "query": os.environ["QUESTION"], "tenant_id": "acme", "stream": False
 }), encoding="utf-8")
 PY
-declare -p RUN_ID DEMO_DIR NOTE SOURCE OBJECT QUESTION DOC_KEY > "$DEMO_DIR/session.env"
+declare -p RUN_ID DEMO_BASE DEMO_DIR NOTE SOURCE OBJECT QUESTION DOC_KEY > "$DEMO_DIR/session.env"
 printf 'Keep this directory for the whole demo: %s\\n' "$DEMO_DIR"
 
 """
@@ -148,7 +148,7 @@ ch44_plan() {
   make --no-print-directory reconcile PROJECT="$PROJECT" TENANT_ONLY=acme \\
     > "$DEMO_DIR/plan.txt" || { cat "$DEMO_DIR/plan.txt"; return 1; }
   cat "$DEMO_DIR/plan.txt"
-  python - "$1" <<'PY'
+  python - "$1" "${2:-$SOURCE}" <<'PY'
 import json, os, sys
 from pathlib import Path
 rows=[json.loads(s) for s in Path(os.environ["DEMO_DIR"], "plan.txt").read_text().splitlines()
@@ -160,7 +160,7 @@ if sys.argv[1]=="clean":
     assert summary["drift"]==0 and not repairs, "Resolve unrelated repairs before the live demo."
 else:
     assert len(repairs)==1 and repairs[0]["reconcile"]=="retire" \\
-        and repairs[0]["name"]==os.environ["SOURCE"], "STOP: plan includes unexpected work."
+        and repairs[0]["name"]==sys.argv[2], "STOP: plan includes unexpected work."
     assert summary["drift"]==1
 print("Checkpoint passed:", sys.argv[1])
 PY
@@ -174,7 +174,7 @@ ch44_plan clean
 def step_02_load_the_checks_once(session):
     """Run Load the checks once at this checkpoint.
 
-    The helper block is preparation, not a slide to type live. It stops on failed uploads, polls the exact source and generation, checks citations, and refuses to apply an unexplained tenant-wide plan. The log filter includes both the version key and generation, so another acme upload cannot satisfy the wait. To resume after reopening a shell, first run the shared shell setup, then source this directory's session.env and helpers.sh; do not create a new note midway through a restore.
+    The helper block is preparation, not a slide to type live. It stops on failed uploads, polls the exact source and generation, checks citations, and refuses to apply an unexplained tenant-wide plan: ch44_plan retire wants exactly one retirement, of this run's fixture unless a second argument names another source. The log filter includes both the version key and generation, so another acme upload cannot satisfy the wait. To resume after reopening a shell, first run the shared shell setup, then source this directory's session.env and helpers.sh; do not create a new note midway through a restore.
 
     Args: session is the active lesson run, with validated settings and saved prerequisites.
     Operations: bash — save and load the chapter checks; no cloud writes in this block.

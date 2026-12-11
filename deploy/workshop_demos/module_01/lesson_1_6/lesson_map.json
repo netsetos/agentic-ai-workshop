@@ -5,11 +5,11 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_6/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_1.6_Reindex_WIX.html",
-  "source_sha": "ef37aacb077a5f65a22e00add4f5966dda56c163",
+  "source_sha": "b70f0f68cd46d2144d33f729918b720d7da624c0",
   "shared_setup_windows": [
     1
   ],
-  "source_window_count": 26,
+  "source_window_count": 30,
   "persist_variables": [
     "API",
     "API_URL",
@@ -152,6 +152,10 @@
     {
       "level": 3,
       "heading": "Verify it yourself: the checklist"
+    },
+    {
+      "level": 4,
+      "heading": "Before the pin back: acme's managed stores against the ledger"
     }
   ],
   "demos": [
@@ -217,7 +221,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_6/GUIDE.md",
       "source_lines": [
-        453
+        458
       ],
       "offline": true,
       "live_verified": false,
@@ -233,7 +237,7 @@
           "id": "source_9",
           "function": "step_01_the_offline_gate_scoped_to_the_handbook_rs",
           "window": 9,
-          "source_line": 453,
+          "source_line": 458,
           "manual_checkpoint": null
         }
       ],
@@ -259,7 +263,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_6/GUIDE.md",
       "source_lines": [
-        513
+        518
       ],
       "offline": false,
       "live_verified": false,
@@ -275,7 +279,7 @@
           "id": "source_13",
           "function": "step_01_the_six_edits_through_the_worker_s_planner",
           "window": 13,
-          "source_line": 513,
+          "source_line": 518,
           "manual_checkpoint": null
         }
       ],
@@ -301,7 +305,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_6/GUIDE.md",
       "source_lines": [
-        558
+        563
       ],
       "offline": false,
       "live_verified": false,
@@ -317,7 +321,7 @@
           "id": "source_15",
           "function": "step_01_do_it_revision_3_of_the_handbook_on_the_la",
           "window": 15,
-          "source_line": 558,
+          "source_line": 563,
           "manual_checkpoint": null
         }
       ],
@@ -343,7 +347,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_6/GUIDE.md",
       "source_lines": [
-        590
+        595
       ],
       "offline": false,
       "live_verified": false,
@@ -359,7 +363,7 @@
           "id": "source_17",
           "function": "step_01_read_the_three",
           "window": 17,
-          "source_line": 590,
+          "source_line": 595,
           "manual_checkpoint": null
         }
       ],
@@ -386,8 +390,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_6/GUIDE.md",
       "source_lines": [
-        658,
-        690
+        663,
+        695
       ],
       "offline": false,
       "live_verified": false,
@@ -405,7 +409,7 @@
           "id": "source_21",
           "function": "step_01_the_live_gate_red",
           "window": 21,
-          "source_line": 658,
+          "source_line": 663,
           "manual_checkpoint": null
         },
         {
@@ -418,7 +422,89 @@
           "id": "source_23",
           "function": "step_02_the_undo_then_the_gate_green",
           "window": 23,
-          "source_line": 690,
+          "source_line": 695,
+          "manual_checkpoint": null
+        }
+      ],
+      "next": "demo_09_verify_it_yourself_the_checklist.py"
+    },
+    {
+      "id": "demo_09_verify_it_yourself_the_checklist",
+      "lesson": "1.6",
+      "file": "demo_09_verify_it_yourself_the_checklist.py",
+      "category": "required",
+      "requires": [
+        "demo_07_the_gate_goes_red_and_the_two_ways_back_to_green"
+      ],
+      "heading": "Verify it yourself: the checklist",
+      "purpose": "Each swap on this page reached past the kit's own rows. Revision 3's text went into acme's RAG Engine corpus and Vertex AI Search data store while version 1 left them, and the undo copied version 1's text back from its own rows while revision 3 left. A copy that fails is one log line, mirror_failed, never a failed ingest (services/ingest/managed.py), and nothing puts it back on its own: on the author's lane a handbook undo like step 7's met one 429 from RAG Engine's own embedding calls and left acme's corpus with no handbook at all while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads.",
+      "anchor": "s9",
+      "anchors": [
+        "s9"
+      ],
+      "section_number": 9,
+      "windows": [
+        27
+      ],
+      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_6/GUIDE.md",
+      "source_lines": [
+        802
+      ],
+      "offline": false,
+      "live_verified": false,
+      "implementation": "mixed_python_and_kit_cli",
+      "steps": [
+        {
+          "heading": "Verify it yourself: the checklist",
+          "subheading": "Before the pin back: acme's managed stores against the ledger",
+          "purpose": "Each swap on this page reached past the kit's own rows. Revision 3's text went into acme's RAG Engine corpus and Vertex AI Search data store while version 1 left them, and the undo copied version 1's text back from its own rows while revision 3 left. A copy that fails is one log line, mirror_failed, never a failed ingest (services/ingest/managed.py), and nothing puts it back on its own: on the author's lane a handbook undo like step 7's met one 429 from RAG Engine's own embedding calls and left acme's corpus with no handbook at all while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads.",
+          "label": "bash — run in the operator shell, in $DEMO_ROOT, before the pin back (read-only)",
+          "expected": "{\"tenant\": \"acme\", \"store\": \"rag_engine\", \"ledger_current\": 22, \"held\": 19, \"missing\": 3, \"orphans\": 0, \"status\": \"drift\", \"missing_doc_keys\": [\"acme_0994e77d2016...\", \"acme_80403acbbf9b...\", \"acme_ef63c85dc631...\"], \"orphan_doc_keys\": []}\n{\"tenant\": \"acme\", \"store\": \"vertex_search\", \"ledger_current\": 22, \"held\": 19, \"missing\": 3, \"orphans\": 0, \"status\": \"drift\", \"missing_doc_keys\": [\"acme_0994e77d2016...\", \"acme_80403acbbf9b...\", \"acme_ef63c85dc631...\"], \"orphan_doc_keys\": []}",
+          "adaptations": [],
+          "id": "source_27",
+          "function": "step_01_before_the_pin_back_acme_s_managed_stores",
+          "window": 27,
+          "source_line": 802,
+          "manual_checkpoint": null
+        }
+      ],
+      "next": "See README: optional choices, then setup/finish.py if listed."
+    },
+    {
+      "id": "recovery_demo_09_verify_it_yourself_the_checklist",
+      "lesson": "1.6",
+      "file": "recovery/demo_09_verify_it_yourself_the_checklist.py",
+      "category": "recovery",
+      "requires": [],
+      "heading": "Verify it yourself: the checklist",
+      "purpose": "Each swap on this page reached past the kit's own rows. Revision 3's text went into acme's RAG Engine corpus and Vertex AI Search data store while version 1 left them, and the undo copied version 1's text back from its own rows while revision 3 left. A copy that fails is one log line, mirror_failed, never a failed ingest (services/ingest/managed.py), and nothing puts it back on its own: on the author's lane a handbook undo like step 7's met one 429 from RAG Engine's own embedding calls and left acme's corpus with no handbook at all while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads. Read drift with care. The check holds each store against every version the ledger calls current, and the mirror copies text only, so the corpus's 3 pictures are missing from both stores for good (lesson 7.3 shows why). The stores are whole when missing is 3, the keys it lists are the pictures' above, and orphans is 0. A larger missing is a text version a store lacks, the handbook after a failed undo among them: the block below uploads every such version through the worker's own mirror, counts the pictures it leaves, and reads the stores again. A Vertex AI Search import takes minutes, so a version missing from vertex_search alone just after a change may still be on its way: read the stores again a few minutes later before you sync. orphans above 0 is the other kind of drift, a version a store still holds after the ledger stopped calling it current, such as revision 3 with its 90 days; make managed-sync removes nothing, so leave acme on the kit's own index until lesson 7.3. Then put the pin back with the setup section's last block.",
+      "anchor": "s9",
+      "anchors": [
+        "s9"
+      ],
+      "section_number": 9,
+      "windows": [
+        29
+      ],
+      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_6/GUIDE.md",
+      "source_lines": [
+        806
+      ],
+      "offline": false,
+      "live_verified": false,
+      "implementation": "mixed_python_and_kit_cli",
+      "steps": [
+        {
+          "heading": "Verify it yourself: the checklist",
+          "subheading": "Before the pin back: acme's managed stores against the ledger",
+          "purpose": "Each swap on this page reached past the kit's own rows. Revision 3's text went into acme's RAG Engine corpus and Vertex AI Search data store while version 1 left them, and the undo copied version 1's text back from its own rows while revision 3 left. A copy that fails is one log line, mirror_failed, never a failed ingest (services/ingest/managed.py), and nothing puts it back on its own: on the author's lane a handbook undo like step 7's met one 429 from RAG Engine's own embedding calls and left acme's corpus with no handbook at all while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads. Read drift with care. The check holds each store against every version the ledger calls current, and the mirror copies text only, so the corpus's 3 pictures are missing from both stores for good (lesson 7.3 shows why). The stores are whole when missing is 3, the keys it lists are the pictures' above, and orphans is 0. A larger missing is a text version a store lacks, the handbook after a failed undo among them: the block below uploads every such version through the worker's own mirror, counts the pictures it leaves, and reads the stores again. A Vertex AI Search import takes minutes, so a version missing from vertex_search alone just after a change may still be on its way: read the stores again a few minutes later before you sync. orphans above 0 is the other kind of drift, a version a store still holds after the ledger stopped calling it current, such as revision 3 with its 90 days; make managed-sync removes nothing, so leave acme on the kit's own index until lesson 7.3. Then put the pin back with the setup section's last block.",
+          "label": "bash — only if a store is missing more than the pictures (uploads what it lacks, then the check again)",
+          "expected": "{\"event\": \"mirror_ok\", \"store\": \"rag_engine\", \"tenant\": \"acme\", \"doc_key\": \"acme_...\", \"op\": \"upsert\", \"result\": \"projects/NUMBER/locations/us-central1/ragCorpora/.../ragFiles/...\"}\n{\"tenant\": \"acme\", \"store\": \"rag_engine\", \"missing\": 4, \"uploaded\": 1, \"failed_or_not_permitted\": [], \"pictures\": 3}\n{\"tenant\": \"acme\", \"store\": \"vertex_search\", \"missing\": 3, \"uploaded\": 0, \"failed_or_not_permitted\": [], \"pictures\": 3}\n{\"tenant\": \"acme\", \"store\": \"rag_engine\", \"ledger_current\": 22, \"held\": 19, \"missing\": 3, \"orphans\": 0, \"status\": \"drift\", \"missing_doc_keys\": [\"acme_0994e77d2016...\", \"acme_80403acbbf9b...\", \"acme_ef63c85dc631...\"], \"orphan_doc_keys\": []}\n{\"tenant\": \"acme\", \"store\": \"vertex_search\", \"ledger_current\": 22, \"held\": 19, \"missing\": 3, \"orphans\": 0, \"status\": \"drift\", \"missing_doc_keys\": [\"acme_0994e77d2016...\", \"acme_80403acbbf9b...\", \"acme_ef63c85dc631...\"], \"orphan_doc_keys\": []}",
+          "adaptations": [],
+          "id": "source_29",
+          "function": "step_01_before_the_pin_back_acme_s_managed_stores",
+          "window": 29,
+          "source_line": 806,
           "manual_checkpoint": null
         }
       ],
@@ -514,98 +600,112 @@
       "label": "evals/run_eval.py - main(): the offline half, and what --source adds to it",
       "heading": "The gate: the golden set, scoped to one document",
       "anchor": "s3",
-      "line": 412
+      "line": 417
     },
     {
       "window": 8,
       "label": "evals/run_eval.py - which rows cite a document",
       "heading": "The gate: the golden set, scoped to one document",
       "anchor": "s3",
-      "line": 436
+      "line": 441
     },
     {
       "window": 10,
       "label": "expected",
       "heading": "The gate: the golden set, scoped to one document",
       "anchor": "s3",
-      "line": 455
+      "line": 460
     },
     {
       "window": 11,
       "label": "shared/documind_corpus.py - chunk_hash(): the identity the carry-over matches on",
       "heading": "Measure reuse: six kinds of edit, Rs 0",
       "anchor": "s4",
-      "line": 498
+      "line": 503
     },
     {
       "window": 12,
       "label": "services/ingest/indexer.py - embed_with_carry_over(): lent by hash, embedded on a miss",
       "heading": "Measure reuse: six kinds of edit, Rs 0",
       "anchor": "s4",
-      "line": 503
+      "line": 508
     },
     {
       "window": 14,
       "label": "expected",
       "heading": "Measure reuse: six kinds of edit, Rs 0",
       "anchor": "s4",
-      "line": 540
+      "line": 545
     },
     {
       "window": 16,
       "label": "expected (the gate prints nothing when green; the retired key is version 1's)",
       "heading": "Do it: revision 3 of the handbook, on the lane",
       "anchor": "s5",
-      "line": 570
+      "line": 575
     },
     {
       "window": 18,
       "label": "expected (two claims and 566 rows if you skipped lesson 1.3; your keys differ)",
       "heading": "Inspect: the ledger row, the claims, the vectors",
       "anchor": "s6",
-      "line": 615
+      "line": 620
     },
     {
       "window": 19,
       "label": "evals/run_eval.py - the rows that must pass on their own",
       "heading": "The gate goes red, and the two ways back to green",
       "anchor": "s7",
-      "line": 635
+      "line": 640
     },
     {
       "window": 20,
       "label": "Makefile - eval-live: the live half, scoped with SOURCE=",
       "heading": "The gate goes red, and the two ways back to green",
       "anchor": "s7",
-      "line": 645
+      "line": 650
     },
     {
       "window": 22,
       "label": "expected (your rates, latencies and the wording of the two miss lines differ; the Blocked line is the point)",
       "heading": "The gate goes red, and the two ways back to green",
       "anchor": "s7",
-      "line": 660
+      "line": 665
     },
     {
       "window": 24,
       "label": "expected",
       "heading": "The gate goes red, and the two ways back to green",
       "anchor": "s7",
-      "line": 694
+      "line": 699
     },
     {
       "window": 25,
       "label": "services/ingest/idempotency.py - claim(): the transaction and the states it may take back",
       "heading": "The claim's four states, what reuse cannot save, and what a reindex costs",
       "anchor": "s8",
-      "line": 717
+      "line": 722
     },
     {
       "window": 26,
       "label": "services/ingest/idempotency.py - release(): a failed claim is a record of one",
       "heading": "The claim's four states, what reuse cannot save, and what a reindex costs",
       "anchor": "s8",
-      "line": 740
+      "line": 745
+    },
+    {
+      "window": 28,
+      "label": "expected on the course's path (22 current: the corpus and lesson 1.4's note; the 3 missing are the corpus's pictures, the same keys on every lane; a document you added raises both counts)",
+      "heading": "Verify it yourself: the checklist",
+      "anchor": "s9",
+      "line": 803
+    },
+    {
+      "window": 30,
+      "label": "expected when the corpus had lost one text version (a mirror_ok line per upload, a line per store, then the check as above)",
+      "heading": "Verify it yourself: the checklist",
+      "anchor": "s9",
+      "line": 808
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

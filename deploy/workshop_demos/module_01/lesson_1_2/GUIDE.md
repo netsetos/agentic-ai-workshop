@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_1.2_Parse_Chunk_WIX.html`, reviewed at blob `89efcf7cb5d1c6fd37ffa133add6ec2be9423059`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_1.2_Parse_Chunk_WIX.html`, reviewed at blob `d7be4e379c620f9561a44780f0c7a1a1a2127d98`. Learners read that page on the course site; this guide keeps its prose.
 
 Before a document can be searched it has to be read, and before it can be cited it has to be cut into pieces small enough to compare with a question. This lesson opens the two steps that do that in DocuMind: the parser that turns a PDF into pages of text through Document AI, and the chunker that turns text into addressed pieces. You will count pages, cut a handbook into clauses, cut an Act into page windows, and compare the pieces two different parsers make of the same document on your own lane.
 
@@ -16,7 +16,7 @@ Before a document can be searched it has to be read, and before it can be cited 
 
 - Parse: Document AI, chosen by residency
 
-- Count pages first: slices, and the 250-page line
+- Count pages first: slices, and the inline ceiling
 
 - Chunk by section: the handbook becomes 283 clauses
 
@@ -112,13 +112,13 @@ A lane deployed with `RESIDENCY=india` prints the mirror image: `OCR_PROCESSOR` 
 
 You found the one machine that reads every PDF on your lane, and the one setting that chose it. Nothing about the worker's code changes between the two choices; the processor map and the Terraform read the same word. That is what "chosen by residency rather than by preference" means in the parser's first line.
 
-### Count pages first: slices, and the 250-page line
+### Count pages first: slices, and the inline ceiling
 
 The worker counts a PDF's pages before it pays to read one, and two numbers hang on that count.
 
 #### Definition
 
-Reading a PDF's page count is free: the page tree is in the file, and pypdf reads it without rendering anything. The worker does that first, because two decisions need only the number. A file over 250 pages, `MAX_INLINE_PAGES`, cannot finish inside one push request, so it is handed to the batch lane (lesson 1.5). A file under that line is sent to Document AI in slices of 15 pages, because 15 is the online request limit; a 29-page Act is two requests, a 236-page Act is sixteen. Nothing in the corpus crosses 250: the CGST Act, at 236 pages, is the largest.
+Reading a PDF's page count is free: the page tree is in the file, and pypdf reads it without rendering anything. The worker does that first, because two decisions need only the number. A file over the worker's ceiling, `MAX_INLINE_PAGES`, cannot finish inside one push request, so it is handed to the batch lane (lesson 1.5). The ceiling is 250 pages by default and 60 on the lane Module 0 built, with the batch job on: on 9 December 2026 the 86-, 116- and 236-page Acts ran past the 600-second push window inline and were parsed again on every redelivery. A file under that line is sent to Document AI in slices of 15 pages, because 15 is the online request limit; a 29-page Act is two requests, a 236-page Act is sixteen. On your lane the three long Acts cross the ceiling, and the batch job reads them in the same 15-page slices: the CGST Act, at 236 pages, is the largest.
 
 #### The code
 
@@ -134,7 +134,7 @@ Four pages, five chunks: the count is pypdf's, the chunks are Document AI's text
 
 Then take it out of globex again. Globex is the tenant that holds no maternity law: golden row iso-06 asks it for the longest maternity benefit and must be refused, and a copy left here answers it from this Act, which fails that row in every live eval from Module 3 on. `make retire` withdraws a source: its chunks leave the pool and the index, and the object stays in the bucket. Lesson 1.7 reads what it writes.
 
-The worker learned the page count for free, decided the file was small enough for the push lane, sent it to Document AI in one slice, and wrote `pages: 4` on its log line. The same field on the CGST Act's line reads 236 and sixteen requests were made for it; over 250 and the line would have been `ingest_queued_batch` instead.
+The worker learned the page count for free, decided the file was small enough for the push lane, sent it to Document AI in one slice, and wrote `pages: 4` on its log line. The same field on the CGST Act's line reads 236 and sixteen requests were made for it; on your lane it is over the ceiling, so the worker's own line for it is `ingest_queued_batch`, and the batch job writes the parse.
 
 ### Chunk by section: the handbook becomes 283 clauses
 

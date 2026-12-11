@@ -14,6 +14,7 @@ The number after `demo_` is the visible HTML section number, not the demo count 
 | 5 | [demo_05_do_it_revision_3_of_the_handbook_on_the_lane.py](demo_05_do_it_revision_3_of_the_handbook_on_the_lane.py) | Do it: revision 3 of the handbook, on the lane |
 | 6 | [demo_06_inspect_the_ledger_row_the_claims_the_vectors.py](demo_06_inspect_the_ledger_row_the_claims_the_vectors.py) | Inspect: the ledger row, the claims, the vectors |
 | 7 | [demo_07_the_gate_goes_red_and_the_two_ways_back_to_green.py](demo_07_the_gate_goes_red_and_the_two_ways_back_to_green.py) | The gate goes red, and the two ways back to green |
+| 9 | [demo_09_verify_it_yourself_the_checklist.py](demo_09_verify_it_yourself_the_checklist.py) | Verify it yourself: the checklist |
 
 ## Before starting
 
@@ -30,6 +31,10 @@ Completed functions are saved and skipped when an unfinished demo is run again. 
 Manual browser actions and long asynchronous waits pause at a named checkpoint. Type `done` only after performing the action. Stopping there retains completed steps so they are not repeated on resume. This acknowledgement alone is not proof that indexing/monitoring succeeded; inspect the following read.
 
 After upgrading from a previous layout, run the lesson's finish file first, then set this lesson number in `workshop_demos/setup/start_new_session.py` and run it. It archives evidence; it does not delete your fixtures. Old progress is never silently treated as completion of the new section files.
+
+## Conditional recovery
+
+- [recovery/demo_09_verify_it_yourself_the_checklist.py](recovery/demo_09_verify_it_yourself_the_checklist.py) — Each swap on this page reached past the kit's own rows. Revision 3's text went into acme's RAG Engine corpus and Vertex AI Search data store while version 1 left them, and the undo copied version 1's text back from its own rows while revision 3 left. A copy that fails is one log line, mirror_failed, never a failed ingest (services/ingest/managed.py), and nothing puts it back on its own: on the author's lane a handbook undo like step 7's met one 429 from RAG Engine's own embedding calls and left acme's corpus with no handbook at all while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads. Read drift with care. The check holds each store against every version the ledger calls current, and the mirror copies text only, so the corpus's 3 pictures are missing from both stores for good (lesson 7.3 shows why). The stores are whole when missing is 3, the keys it lists are the pictures' above, and orphans is 0. A larger missing is a text version a store lacks, the handbook after a failed undo among them: the block below uploads every such version through the worker's own mirror, counts the pictures it leaves, and reads the stores again. A Vertex AI Search import takes minutes, so a version missing from vertex_search alone just after a change may still be on its way: read the stores again a few minutes later before you sync. orphans above 0 is the other kind of drift, a version a store still holds after the ledger stopped calling it current, such as revision 3 with its 90 days; make managed-sync removes nothing, so leave acme on the kit's own index until lesson 7.3. Then put the pin back with the setup section's last block.
 
 ## Finish and restore
 
@@ -225,6 +230,43 @@ Expected shape, not a promised result:
   All thresholds met.
 ```
 
+### demo_09_verify_it_yourself_the_checklist.py
+
+Each swap on this page reached past the kit's own rows. Revision 3's text went into acme's RAG Engine corpus and Vertex AI Search data store while version 1 left them, and the undo copied version 1's text back from its own rows while revision 3 left. A copy that fails is one log line, mirror_failed, never a failed ingest (services/ingest/managed.py), and nothing puts it back on its own: on the author's lane a handbook undo like step 7's met one 429 from RAG Engine's own embedding calls and left acme's corpus with no handbook at all while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads.
+
+**`step_01_before_the_pin_back_acme_s_managed_stores(session)` — Verify it yourself: the checklist / Before the pin back: acme's managed stores against the ledger**
+
+Each swap on this page reached past the kit's own rows. Revision 3's text went into acme's RAG Engine corpus and Vertex AI Search data store while version 1 left them, and the undo copied version 1's text back from its own rows while revision 3 left. A copy that fails is one log line, mirror_failed, never a failed ingest (services/ingest/managed.py), and nothing puts it back on its own: on the author's lane a handbook undo like step 7's met one 429 from RAG Engine's own embedding calls and left acme's corpus with no handbook at all while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads.
+
+Operation: bash — run in the operator shell, in $DEMO_ROOT, before the pin back (read-only).
+
+Expected shape, not a promised result:
+
+```text
+{"tenant": "acme", "store": "rag_engine", "ledger_current": 22, "held": 19, "missing": 3, "orphans": 0, "status": "drift", "missing_doc_keys": ["acme_0994e77d2016...", "acme_80403acbbf9b...", "acme_ef63c85dc631..."], "orphan_doc_keys": []}
+{"tenant": "acme", "store": "vertex_search", "ledger_current": 22, "held": 19, "missing": 3, "orphans": 0, "status": "drift", "missing_doc_keys": ["acme_0994e77d2016...", "acme_80403acbbf9b...", "acme_ef63c85dc631..."], "orphan_doc_keys": []}
+```
+
+### recovery/demo_09_verify_it_yourself_the_checklist.py
+
+Each swap on this page reached past the kit's own rows. Revision 3's text went into acme's RAG Engine corpus and Vertex AI Search data store while version 1 left them, and the undo copied version 1's text back from its own rows while revision 3 left. A copy that fails is one log line, mirror_failed, never a failed ingest (services/ingest/managed.py), and nothing puts it back on its own: on the author's lane a handbook undo like step 7's met one 429 from RAG Engine's own embedding calls and left acme's corpus with no handbook at all while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads. Read drift with care. The check holds each store against every version the ledger calls current, and the mirror copies text only, so the corpus's 3 pictures are missing from both stores for good (lesson 7.3 shows why). The stores are whole when missing is 3, the keys it lists are the pictures' above, and orphans is 0. A larger missing is a text version a store lacks, the handbook after a failed undo among them: the block below uploads every such version through the worker's own mirror, counts the pictures it leaves, and reads the stores again. A Vertex AI Search import takes minutes, so a version missing from vertex_search alone just after a change may still be on its way: read the stores again a few minutes later before you sync. orphans above 0 is the other kind of drift, a version a store still holds after the ledger stopped calling it current, such as revision 3 with its 90 days; make managed-sync removes nothing, so leave acme on the kit's own index until lesson 7.3. Then put the pin back with the setup section's last block.
+
+**`step_01_before_the_pin_back_acme_s_managed_stores(session)` — Verify it yourself: the checklist / Before the pin back: acme's managed stores against the ledger**
+
+Each swap on this page reached past the kit's own rows. Revision 3's text went into acme's RAG Engine corpus and Vertex AI Search data store while version 1 left them, and the undo copied version 1's text back from its own rows while revision 3 left. A copy that fails is one log line, mirror_failed, never a failed ingest (services/ingest/managed.py), and nothing puts it back on its own: on the author's lane a handbook undo like step 7's met one 429 from RAG Engine's own embedding calls and left acme's corpus with no handbook at all while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads. Read drift with care. The check holds each store against every version the ledger calls current, and the mirror copies text only, so the corpus's 3 pictures are missing from both stores for good (lesson 7.3 shows why). The stores are whole when missing is 3, the keys it lists are the pictures' above, and orphans is 0. A larger missing is a text version a store lacks, the handbook after a failed undo among them: the block below uploads every such version through the worker's own mirror, counts the pictures it leaves, and reads the stores again. A Vertex AI Search import takes minutes, so a version missing from vertex_search alone just after a change may still be on its way: read the stores again a few minutes later before you sync. orphans above 0 is the other kind of drift, a version a store still holds after the ledger stopped calling it current, such as revision 3 with its 90 days; make managed-sync removes nothing, so leave acme on the kit's own index until lesson 7.3. Then put the pin back with the setup section's last block.
+
+Operation: bash — only if a store is missing more than the pictures (uploads what it lacks, then the check again).
+
+Expected shape, not a promised result:
+
+```text
+{"event": "mirror_ok", "store": "rag_engine", "tenant": "acme", "doc_key": "acme_...", "op": "upsert", "result": "projects/NUMBER/locations/us-central1/ragCorpora/.../ragFiles/..."}
+{"tenant": "acme", "store": "rag_engine", "missing": 4, "uploaded": 1, "failed_or_not_permitted": [], "pictures": 3}
+{"tenant": "acme", "store": "vertex_search", "missing": 3, "uploaded": 0, "failed_or_not_permitted": [], "pictures": 3}
+{"tenant": "acme", "store": "rag_engine", "ledger_current": 22, "held": 19, "missing": 3, "orphans": 0, "status": "drift", "missing_doc_keys": ["acme_0994e77d2016...", "acme_80403acbbf9b...", "acme_ef63c85dc631..."], "orphan_doc_keys": []}
+{"tenant": "acme", "store": "vertex_search", "ledger_current": 22, "held": 19, "missing": 3, "orphans": 0, "status": "drift", "missing_doc_keys": ["acme_0994e77d2016...", "acme_80403acbbf9b...", "acme_ef63c85dc631..."], "orphan_doc_keys": []}
+```
+
 ### setup/restore_settings.py
 
 At lesson end: DocuMind can answer a tenant's questions from four stores: its own Vector Search index (the ANN tier), the Firestore rung beneath it, or two managed mirrors, Vertex AI RAG Engine and Vertex AI Search. make up pins acme to RAG Engine and zeta to Vertex AI Search so every store the course teaches is exercised. A managed store holds the text of every current version, but not the kit's addresses: its citations come back with ids like acme:acme_497809ff...#rag-532341da71fe, a page of null even for a PDF, and stages.retrieval_backend: rag_engine. This lesson is about the kit's own rows, so point acme at them for the duration and put the pin back at the end. Module 2 compares the four stores; Module 7 studies the mirrors. The pin back is a separate window on purpose: pasted together with the line above, it would put acme straight back on RAG Engine before the lesson began. Leave it until the lesson's last step is done.
@@ -243,6 +285,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_1.6_Reindex_WIX.html`. All 26 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `ef37aacb077a5f65a22e00add4f5966dda56c163`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_1.6_Reindex_WIX.html`. All 30 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `b70f0f68cd46d2144d33f729918b720d7da624c0`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

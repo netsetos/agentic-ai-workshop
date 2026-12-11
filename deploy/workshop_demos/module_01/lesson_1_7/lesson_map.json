@@ -5,11 +5,11 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_7/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_1.7_Versions_WIX.html",
-  "source_sha": "9d9079026f91a68b0b2e43907d5109b3a5aaf36e",
+  "source_sha": "ca09b60335e1491ee2b58719afcc955b8981ca06",
   "shared_setup_windows": [
     1
   ],
-  "source_window_count": 38,
+  "source_window_count": 42,
   "persist_variables": [
     "API",
     "API_URL",
@@ -161,6 +161,10 @@
     {
       "level": 3,
       "heading": "Verify it yourself: the checklist"
+    },
+    {
+      "level": 4,
+      "heading": "Before the pin back: acme's managed stores against the ledger"
     }
   ],
   "demos": [
@@ -237,7 +241,7 @@
           "subheading": "Read the handbook's versions, Rs 0",
           "purpose": "Read the handbook's versions, Rs 0",
           "label": "bash — run in the operator shell (a Python cell, wrapped so it pastes straight into bash)",
-          "expected": "acme_497809ff...  rows 283  current 283  retired   0\nacme_55603088...  rows 283  current   0  retired 283  superseded_by acme_497809ff...  expire_at 2026-10-22  effective_to None\nacme_54337b4b...  rows 283  current   0  retired 283  superseded_by acme_497809ff...  expire_at 2026-10-22  effective_to None\ncurrent versions: 1 | staged rows: 0",
+          "expected": "acme_497809ff...  rows 283  current 283  retired   0\nacme_55603088...  rows 283  current   0  retired 283  superseded_by acme_497809ff...  expire_at YYYY-MM-DD  effective_to None\nacme_54337b4b...  rows 283  current   0  retired 283  superseded_by acme_497809ff...  expire_at YYYY-MM-DD  effective_to None\ncurrent versions: 1 | staged rows: 0",
           "adaptations": [],
           "id": "source_9",
           "function": "step_01_read_the_handbook_s_versions_rs_0",
@@ -341,7 +345,7 @@
         "demo_05_stale_the_generation_guard_and_three_replayed_events"
       ],
       "heading": "Withdrawn: retire a document by hand, then restore it",
-      "purpose": "The document is the note lesson 1.4 indexed, three chunks under acme/smoke_note_v1.md, with its bytes still at ~/lesson34_note.md; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs. Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read ingest_ok with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming your account and the day, and tries the last sixty days against the ledger's hash.",
+      "purpose": "The document is the note lesson 1.4 indexed, three chunks under acme/smoke_note_v1.md, with its bytes still at ~/lesson34_note.md; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs. Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read ingest_ok with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming the lesson and the day, and tries the last sixty days against the ledger's hash.",
       "anchor": "s6",
       "anchors": [
         "s6"
@@ -367,7 +371,7 @@
         {
           "heading": "Withdrawn: retire a document by hand, then restore it",
           "subheading": "Do it: withdraw the note, test the tombstone, restore it",
-          "purpose": "The document is the note lesson 1.4 indexed, three chunks under acme/smoke_note_v1.md, with its bytes still at ~/lesson34_note.md; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs. Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read ingest_ok with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming your account and the day, and tries the last sixty days against the ledger's hash.",
+          "purpose": "The document is the note lesson 1.4 indexed, three chunks under acme/smoke_note_v1.md, with its bytes still at ~/lesson34_note.md; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs. Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read ingest_ok with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming the lesson and the day, and tries the last sixty days against the ledger's hash.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (the object, or its last generation; then the hash against the ledger)",
           "expected": "ledger abcdef0123456789 | file abcdef0123456789 | the same bytes",
           "adaptations": [],
@@ -380,7 +384,7 @@
         {
           "heading": "Withdrawn: retire a document by hand, then restore it",
           "subheading": "Do it: withdraw the note, test the tombstone, restore it",
-          "purpose": "The document is the note lesson 1.4 indexed, three chunks under acme/smoke_note_v1.md, with its bytes still at ~/lesson34_note.md; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs. Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read ingest_ok with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming your account and the day, and tries the last sixty days against the ledger's hash.",
+          "purpose": "The document is the note lesson 1.4 indexed, three chunks under acme/smoke_note_v1.md, with its bytes still at ~/lesson34_note.md; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs. Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read ingest_ok with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming the lesson and the day, and tries the last sixty days against the ledger's hash.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (the withdrawal, then two reads)",
           "expected": "{\"event\": \"reconcile_withdrawn\", \"gcs_uri\": \"gs://documind-ai-YOUR-ID-uploads/acme/smoke_note_v1.md\", \"fingerprint\": \"7c2e91a4d05b3f68\", \"retired_doc_keys\": [\"acme_9c41d0e2b7f5...\"], \"retired_ids\": [\"acme:9c41d0e2b7f5...#0\", \"acme:9c41d0e2b7f5...#1\", \"acme:9c41d0e2b7f5...#2\"], \"retired_chunks\": 3, \"datapoints_removed\": 3, \"note\": \"a tombstone: the object is kept and nothing automatic re-ingests it; make restore SOURCE= does\"}\nacme/smoke_note_v1.md withdrawn chunks 3\nfingerprint 7c2e91a4d05b3f68 | last event reconcile_withdrawn\n3 rows | current: 0 | with expire_at: 3 | superseded_by: {'None'}",
           "adaptations": [],
@@ -393,7 +397,7 @@
         {
           "heading": "Withdrawn: retire a document by hand, then restore it",
           "subheading": "Do it: withdraw the note, test the tombstone, restore it",
-          "purpose": "The document is the note lesson 1.4 indexed, three chunks under acme/smoke_note_v1.md, with its bytes still at ~/lesson34_note.md; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs. Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read ingest_ok with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming your account and the day, and tries the last sixty days against the ledger's hash.",
+          "purpose": "The document is the note lesson 1.4 indexed, three chunks under acme/smoke_note_v1.md, with its bytes still at ~/lesson34_note.md; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs. Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read ingest_ok with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming the lesson and the day, and tries the last sixty days against the ledger's hash.",
           "label": "bash — run in the operator shell (one question; paise)",
           "expected": "answerable False | citations 0 | The corpus holds nothing near this question: no passage of this tenant's current documents",
           "adaptations": [],
@@ -406,7 +410,7 @@
         {
           "heading": "Withdrawn: retire a document by hand, then restore it",
           "subheading": "Do it: withdraw the note, test the tombstone, restore it",
-          "purpose": "The document is the note lesson 1.4 indexed, three chunks under acme/smoke_note_v1.md, with its bytes still at ~/lesson34_note.md; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs. Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read ingest_ok with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming your account and the day, and tries the last sixty days against the ledger's hash.",
+          "purpose": "The document is the note lesson 1.4 indexed, three chunks under acme/smoke_note_v1.md, with its bytes still at ~/lesson34_note.md; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs. Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read ingest_ok with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming the lesson and the day, and tries the last sixty days against the ledger's hash.",
           "label": "bash — run in the operator shell (the same bytes again: refused; then the restore)",
           "expected": "ingest_withdrawn\tacme_9c41d0e2b7f5...\tmake restore SOURCE= clears the tombstone\n{\"event\": \"reconcile_restored\", \"gcs_uri\": \"gs://documind-ai-YOUR-ID-uploads/acme/smoke_note_v1.md\", \"generation\": \"1758555302345678\", \"next\": \"ingest_reactivated inside the undo window, ingest_ok (a fresh version) after it\"}\n>> event chunks reused embedded: ingest_reactivated\t3\t3\t0\nacme/smoke_note_v1.md indexed reused 3 embedded 0\nanswerable True | The smoke lantern is kept in bay 4 of the Pune warehouse ... [Source 1]",
           "adaptations": [],
@@ -426,7 +430,7 @@
       "category": "recovery",
       "requires": [],
       "heading": "Withdrawn: retire a document by hand, then restore it",
-      "purpose": "The document is the note lesson 1.4 indexed, three chunks under acme/smoke_note_v1.md, with its bytes still at ~/lesson34_note.md; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs. Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read ingest_ok with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming your account and the day, and tries the last sixty days against the ledger's hash.",
+      "purpose": "The document is the note lesson 1.4 indexed, three chunks under acme/smoke_note_v1.md, with its bytes still at ~/lesson34_note.md; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs. Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read ingest_ok with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming the lesson and the day, and tries the last sixty days against the ledger's hash.",
       "anchor": "s6",
       "anchors": [
         "s6"
@@ -446,9 +450,9 @@
         {
           "heading": "Withdrawn: retire a document by hand, then restore it",
           "subheading": "Do it: withdraw the note, test the tombstone, restore it",
-          "purpose": "The document is the note lesson 1.4 indexed, three chunks under acme/smoke_note_v1.md, with its bytes still at ~/lesson34_note.md; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs. Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read ingest_ok with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming your account and the day, and tries the last sixty days against the ledger's hash.",
+          "purpose": "The document is the note lesson 1.4 indexed, three chunks under acme/smoke_note_v1.md, with its bytes still at ~/lesson34_note.md; if you skipped that lesson, run its step 3 first. Four blocks: the withdrawal and what the API and Firestore say; a question that now has no source; the same bytes again, refused; the restore, and the same question answered. Everything here is a flag flip: no parse, no embedding. If the file is not on this machine, the box below gets it back before anything else runs. Lesson 1.4 wrote the note into the home directory of the machine it ran on. On another machine, Cloud Shell instead of the workstation or a fresh workstation, the file is gone while the ledger still holds its hash, and a note rewritten with today's date has different bytes: the worker would index it as a new version, and every reactivation on this page would read ingest_ok with three embedded instead. Get the original bytes back and check them against the ledger. The uploads bucket is versioned, so the object itself is the first place to look, and its last generation serves when the object has been deleted, as lesson 1.8 does on purpose. If the bucket has nothing, the second block rebuilds the note the way 1.4 wrote it, the kit's fixture plus one line naming the lesson and the day, and tries the last sixty days against the ledger's hash.",
           "label": "bash — only if the check said DIFFERENT or the bucket had nothing (rebuilds the note from the kit's fixture and the ledger's hash)",
-          "expected": "rebuilt, dated 2026-09-DD",
+          "expected": "rebuilt, dated YYYY-MM-DD",
           "adaptations": [],
           "id": "source_27",
           "function": "step_01_withdraw_the_note_test_the_tombstone_resto",
@@ -496,6 +500,88 @@
           "function": "step_01_read_the_ledger_as_the_operator_does_rs_0",
           "window": 36,
           "source_line": 779,
+          "manual_checkpoint": null
+        }
+      ],
+      "next": "demo_09_verify_it_yourself_the_checklist.py"
+    },
+    {
+      "id": "demo_09_verify_it_yourself_the_checklist",
+      "lesson": "1.7",
+      "file": "demo_09_verify_it_yourself_the_checklist.py",
+      "category": "required",
+      "requires": [
+        "demo_07_the_three_states_side_by_side"
+      ],
+      "heading": "Verify it yourself: the checklist",
+      "purpose": "Step 6 took the note out of acme's managed stores and put it back: the withdrawal told the mirror the version had left, and the worker's reactivation copied its text into the RAG Engine corpus and the Vertex AI Search data store again. A copy that fails is one log line, mirror_failed, never a failed ingest or a failed withdrawal (services/ingest/managed.py), and nothing puts it back on its own: one 429 from RAG Engine once left acme's corpus without its handbook while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads.",
+      "anchor": "s9",
+      "anchors": [
+        "s9"
+      ],
+      "section_number": 9,
+      "windows": [
+        39
+      ],
+      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_7/GUIDE.md",
+      "source_lines": [
+        847
+      ],
+      "offline": false,
+      "live_verified": false,
+      "implementation": "mixed_python_and_kit_cli",
+      "steps": [
+        {
+          "heading": "Verify it yourself: the checklist",
+          "subheading": "Before the pin back: acme's managed stores against the ledger",
+          "purpose": "Step 6 took the note out of acme's managed stores and put it back: the withdrawal told the mirror the version had left, and the worker's reactivation copied its text into the RAG Engine corpus and the Vertex AI Search data store again. A copy that fails is one log line, mirror_failed, never a failed ingest or a failed withdrawal (services/ingest/managed.py), and nothing puts it back on its own: one 429 from RAG Engine once left acme's corpus without its handbook while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads.",
+          "label": "bash — run in the operator shell, in $DEMO_ROOT, before the pin back (read-only)",
+          "expected": "{\"tenant\": \"acme\", \"store\": \"rag_engine\", \"ledger_current\": 22, \"held\": 19, \"missing\": 3, \"orphans\": 0, \"status\": \"drift\", \"missing_doc_keys\": [\"acme_0994e77d2016...\", \"acme_80403acbbf9b...\", \"acme_ef63c85dc631...\"], \"orphan_doc_keys\": []}\n{\"tenant\": \"acme\", \"store\": \"vertex_search\", \"ledger_current\": 22, \"held\": 19, \"missing\": 3, \"orphans\": 0, \"status\": \"drift\", \"missing_doc_keys\": [\"acme_0994e77d2016...\", \"acme_80403acbbf9b...\", \"acme_ef63c85dc631...\"], \"orphan_doc_keys\": []}",
+          "adaptations": [],
+          "id": "source_39",
+          "function": "step_01_before_the_pin_back_acme_s_managed_stores",
+          "window": 39,
+          "source_line": 847,
+          "manual_checkpoint": null
+        }
+      ],
+      "next": "See README: optional choices, then setup/finish.py if listed."
+    },
+    {
+      "id": "recovery_demo_09_verify_it_yourself_the_checklist",
+      "lesson": "1.7",
+      "file": "recovery/demo_09_verify_it_yourself_the_checklist.py",
+      "category": "recovery",
+      "requires": [],
+      "heading": "Verify it yourself: the checklist",
+      "purpose": "Step 6 took the note out of acme's managed stores and put it back: the withdrawal told the mirror the version had left, and the worker's reactivation copied its text into the RAG Engine corpus and the Vertex AI Search data store again. A copy that fails is one log line, mirror_failed, never a failed ingest or a failed withdrawal (services/ingest/managed.py), and nothing puts it back on its own: one 429 from RAG Engine once left acme's corpus without its handbook while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads. Read drift with care. The check holds each store against every version the ledger calls current, and the mirror copies text only, so the corpus's 3 pictures are missing from both stores for good (lesson 7.3 shows why). The stores are whole when missing is 3, the keys it lists are the pictures' above, and orphans is 0. A larger missing is a text version a store lacks: the block below uploads every such version through the worker's own mirror, counts the pictures it leaves, and reads the stores again. A Vertex AI Search import takes minutes, so a version missing from vertex_search alone just after a change may still be on its way: read the stores again a few minutes later before you sync. orphans above 0 is the other kind of drift, a version a store still holds after the ledger stopped calling it current; make managed-sync removes nothing, so leave acme on the kit's own index until lesson 7.3. Then put the pin back with the setup section's last block.",
+      "anchor": "s9",
+      "anchors": [
+        "s9"
+      ],
+      "section_number": 9,
+      "windows": [
+        41
+      ],
+      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_7/GUIDE.md",
+      "source_lines": [
+        851
+      ],
+      "offline": false,
+      "live_verified": false,
+      "implementation": "mixed_python_and_kit_cli",
+      "steps": [
+        {
+          "heading": "Verify it yourself: the checklist",
+          "subheading": "Before the pin back: acme's managed stores against the ledger",
+          "purpose": "Step 6 took the note out of acme's managed stores and put it back: the withdrawal told the mirror the version had left, and the worker's reactivation copied its text into the RAG Engine corpus and the Vertex AI Search data store again. A copy that fails is one log line, mirror_failed, never a failed ingest or a failed withdrawal (services/ingest/managed.py), and nothing puts it back on its own: one 429 from RAG Engine once left acme's corpus without its handbook while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads. Read drift with care. The check holds each store against every version the ledger calls current, and the mirror copies text only, so the corpus's 3 pictures are missing from both stores for good (lesson 7.3 shows why). The stores are whole when missing is 3, the keys it lists are the pictures' above, and orphans is 0. A larger missing is a text version a store lacks: the block below uploads every such version through the worker's own mirror, counts the pictures it leaves, and reads the stores again. A Vertex AI Search import takes minutes, so a version missing from vertex_search alone just after a change may still be on its way: read the stores again a few minutes later before you sync. orphans above 0 is the other kind of drift, a version a store still holds after the ledger stopped calling it current; make managed-sync removes nothing, so leave acme on the kit's own index until lesson 7.3. Then put the pin back with the setup section's last block.",
+          "label": "bash — only if a store is missing more than the pictures (uploads what it lacks, then the check again)",
+          "expected": "{\"event\": \"mirror_ok\", \"store\": \"rag_engine\", \"tenant\": \"acme\", \"doc_key\": \"acme_...\", \"op\": \"upsert\", \"result\": \"projects/NUMBER/locations/us-central1/ragCorpora/.../ragFiles/...\"}\n{\"tenant\": \"acme\", \"store\": \"rag_engine\", \"missing\": 4, \"uploaded\": 1, \"failed_or_not_permitted\": [], \"pictures\": 3}\n{\"tenant\": \"acme\", \"store\": \"vertex_search\", \"missing\": 3, \"uploaded\": 0, \"failed_or_not_permitted\": [], \"pictures\": 3}\n{\"tenant\": \"acme\", \"store\": \"rag_engine\", \"ledger_current\": 22, \"held\": 19, \"missing\": 3, \"orphans\": 0, \"status\": \"drift\", \"missing_doc_keys\": [\"acme_0994e77d2016...\", \"acme_80403acbbf9b...\", \"acme_ef63c85dc631...\"], \"orphan_doc_keys\": []}\n{\"tenant\": \"acme\", \"store\": \"vertex_search\", \"ledger_current\": 22, \"held\": 19, \"missing\": 3, \"orphans\": 0, \"status\": \"drift\", \"missing_doc_keys\": [\"acme_0994e77d2016...\", \"acme_80403acbbf9b...\", \"acme_ef63c85dc631...\"], \"orphan_doc_keys\": []}",
+          "adaptations": [],
+          "id": "source_41",
+          "function": "step_01_before_the_pin_back_acme_s_managed_stores",
+          "window": 41,
+          "source_line": 851,
           "manual_checkpoint": null
         }
       ],
@@ -630,7 +716,7 @@
     },
     {
       "window": 15,
-      "label": "expected (566 retired rows after 1.3 and 1.6; none expired before 22 October)",
+      "label": "expected (566 retired rows after 1.3 and 1.6; none expires until thirty days after the undo that retired it)",
       "heading": "Superseded: the retired rows' bookkeeping, and the clock that removes them",
       "anchor": "s4",
       "line": 517
@@ -746,6 +832,20 @@
       "heading": "The swap window, effective dates, and what a version costs",
       "anchor": "s8",
       "line": 802
+    },
+    {
+      "window": 40,
+      "label": "expected on the course's path (22 current: the corpus and lesson 1.4's note; the 3 missing are the corpus's pictures, the same keys on every lane; a document you added raises both counts)",
+      "heading": "Verify it yourself: the checklist",
+      "anchor": "s9",
+      "line": 848
+    },
+    {
+      "window": 42,
+      "label": "expected when the corpus had lost one text version (a mirror_ok line per upload, a line per store, then the check as above)",
+      "heading": "Verify it yourself: the checklist",
+      "anchor": "s9",
+      "line": 853
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

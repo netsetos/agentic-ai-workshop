@@ -13,7 +13,9 @@ REQUIRED = {
     '1.8': [21],
 }
 CLEANUP = {
-    "1.5": [37,5], "1.8": [44], "2.1": [29], "4.1": [44,5], "4.4": [26,5],
+    # 1.5: step 7's drill clean-up, then the closing block that deletes a drill object step 7 never reached (11 December 2026).
+    # 1.8: step 12 is the story's last state, the fixtures withdrawn, the managed stores read, the saved pin restored.
+    "1.5": [42,48,5], "1.8": [44,45,49,53], "2.1": [29], "4.1": [44,5], "4.4": [26,5],
     "4.8": [31,5], "6.2": [31,5], "6.3": [30,5], "6.4": [22,5],
     "5.2": [23,5,8], "12.3": [31,34,5],
     # 10.8: the injected vendor note withdrawn and the chat's two switches off. Run by finish.py after a failure too:
@@ -40,18 +42,23 @@ OPTIONAL_AFTER = {"12.1": {7: "setup"}, "12.2": {7: "setup"}, "12.3": {7: "setup
 # as part of a required demo. Every remaining source window must be assigned.
 # A fourth element, when present, is the file's purpose; the default names the category.
 EXTRAS = {
-    "1.5": [("optional", "large_pdf_down_the_batch_lane", [31],
+    "1.5": [("optional", "large_pdf_down_the_batch_lane", [34,36],
              "Optional, and it costs money (the page's own box): join the CGST and IT Acts into a 270-page PDF and upload it "
-             "to acme. The worker queues it for the batch lane. Where the batch job is declared it parses all 270 pages at once: "
-             "about Rs 34 on the OCR processor or Rs 230 on the Layout Parser, plus embeddings. The page leaves the PDF in "
-             "acme's uploads. Decide before you run it.")],
+             "to acme. The worker queues it for the batch lane. Where the batch job is declared, as Module 0 declares it, it "
+             "parses all 270 pages at once: about Rs 34 on the OCR processor or Rs 230 on the Layout Parser, plus embeddings. "
+             "The second function waits for the job, withdraws the bundle and deletes every generation of its object, so no "
+             "duplicate of the two Acts stays in acme. Decide before you run it.")],
     "1.7": [("recovery", "recover_missing_note", [27])],
     "1.8": [("recovery", "inspect_incomplete_restore", [25]),
             ("optional", "incomplete_undo", [26,27,28,29]),
             ("optional", "nightly_job_and_backfill", [35]),
             ("optional", "module_validation", [39]),
             ("recovery", "repair_module_baseline", [40]),
-            ("recovery", "run_isolated_reindex_smoke", [42])],
+            ("recovery", "run_isolated_reindex_smoke", [42]),
+            ("optional", "remove_smoke_fixture", [47],
+             "Only after the optional module smoke of section 11: delete its fixture, acme/smoke_note.md, and let the walk "
+             "retire it, checked as the one repair before the apply. Not make retire: a withdrawn source refuses its own "
+             "bytes, and lesson 3.4 uploads this fixture again.")],
     "2.1": [("recovery", "repair_deployed_index_id", [5])],
     "4.1": [("optional", "generate_evaluation_candidates", [41])],
     "6.4": [("recovery", "repair_replay_reader", [16])],
@@ -101,7 +108,7 @@ MANUAL = {
     ("2.5",10): "In the deployed UI's Chat page, signed in as yourself, ask: How much can I claim per trip for domestic travel? Wait for the cited answer, then type done to read the API's log for the minutes since.",
     ("3.2",6): "In the deployed UI's Chat page, signed in as yourself, ask exactly: I am an E3 leaving with 50 days of earned leave. How much is encashed and what notice do I serve? Wait for the cited answer, then type done to read its stream row from the API's log.",
     ("1.5",22): "The poison retries are asynchronous. Wait a few minutes after the drill, then type done to read its retry records. This does not prove a dead letter has arrived.",
-    ("1.5",35): "Dead-letter delivery can take about an hour. Inspect the drill's dead letter only once it has landed. Stop here and rerun this demo later; the steps already completed will not run again.",
+    ("1.5",40): "Dead-letter delivery can take about an hour. Inspect the drill's dead letter only once it has landed. Stop here and rerun this demo later; the steps already completed will not run again.",
     ("3.8",17): "In the ACME UI, Documents -> Upload: choose ~/pune_visitor_rules.md created in the previous step, then Index documents. Refresh until indexed. If your browser runs elsewhere, download the file from the workstation first; in WSL, the browser's file picker opens \\\\wsl.localhost\\<your distribution>\\home\\<you>\\. A pasted copy is fine: the demo follows the version your upload wrote. Type done after the UI checkpoint.",
     ("3.8",23): "In the deployed UI Chat, ask the visitor-badge question from this lesson and wait for the cited answer. Type done to compare the browser and operator API records.",
     ("3.8",28): "Open the answer's citation/source in the UI and inspect the signed link. Type done to render and inspect the transcript from Python.",

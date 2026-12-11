@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_1.6_Reindex_WIX.html`, reviewed at blob `ef37aacb077a5f65a22e00add4f5966dda56c163`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_1.6_Reindex_WIX.html`, reviewed at blob `b70f0f68cd46d2144d33f729918b720d7da624c0`. Learners read that page on the course site; this guide keeps its prose.
 
 A document changes one clause and comes back under the same name. What should happen is exact: the golden questions that cite it are checked before anything is uploaded, the worker keeps the vector of every clause that did not change and embeds only the ones that did, the previous version is retired but kept, and the questions that now have a new answer turn the release gate red until their expected answers move with the document. This lesson does all of that on your lane with the handbook, measures what reuse saves for six different kinds of edit, and puts the document back for nothing.
 
@@ -176,7 +176,13 @@ The lesson of the table: the carry-over saves model calls, which are the part th
 
 Nine checks, each one block above, each with the value that proves it on your lane.
 
-The handbook went to revision 3 and back to version 1. Revision 3's 283 rows are retired with their two fresh vectors and expire with the policy in thirty days; version 1 is current again, reactivated a second time. The golden set in your checkout is unchanged. Lesson 1.7 stays with these records and asks what "current" means when three versions exist: how the swap publishes one, how a person retires a document by hand, and why an event for an older generation is refused.
+#### Before the pin back: acme's managed stores against the ledger
+
+Each swap on this page reached past the kit's own rows. Revision 3's text went into acme's RAG Engine corpus and Vertex AI Search data store while version 1 left them, and the undo copied version 1's text back from its own rows while revision 3 left. A copy that fails is one log line, `mirror_failed`, never a failed ingest (`services/ingest/managed.py`), and nothing puts it back on its own: on the author's lane a handbook undo like step 7's met one 429 from RAG Engine's own embedding calls and left acme's corpus with no handbook at all while acme was pinned to it. The pin back in the setup section sends acme's questions to that corpus again, so hold both stores against the ledger before you run it. The check only reads.
+
+Read `drift` with care. The check holds each store against every version the ledger calls current, and the mirror copies text only, so the corpus's 3 pictures are missing from both stores for good (lesson 7.3 shows why). The stores are whole when `missing` is 3, the keys it lists are the pictures' above, and `orphans` is 0. A larger `missing` is a text version a store lacks, the handbook after a failed undo among them: the block below uploads every such version through the worker's own mirror, counts the pictures it leaves, and reads the stores again. A Vertex AI Search import takes minutes, so a version missing from `vertex_search` alone just after a change may still be on its way: read the stores again a few minutes later before you sync. `orphans` above 0 is the other kind of drift, a version a store still holds after the ledger stopped calling it current, such as revision 3 with its 90 days; `make managed-sync` removes nothing, so leave acme on the kit's own index until lesson 7.3. Then put the pin back with the setup section's last block.
+
+The handbook went to revision 3 and back to version 1. Revision 3's 283 rows are retired with their two fresh vectors and expire with the policy in thirty days; version 1 is current again, reactivated a second time. The golden set in your checkout is unchanged. Before the pin went back, acme's managed stores were held against the ledger, and filled by `make managed-sync` if the undo's copy had failed. Lesson 1.7 stays with these records and asks what "current" means when three versions exist: how the swap publishes one, how a person retires a document by hand, and why an event for an older generation is refused.
 
 Netsetos GenAI on GCP · Module 1 RAG foundation · Lesson 1.6 Reindex a changed section and measure embedding reuse · v5.0
 

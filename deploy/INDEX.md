@@ -6,7 +6,7 @@ tree on every pull request. **Named in**: a lesson page names the file (a comman
 Lesson numbers are the Agents Workshop's (course-manifest.json). A file with neither is not yet explained
 by a lesson; its own docstring, README.md and UNOWNED.md are where it is described.
 
-1733 files; 247 quoted by a lesson, 374 shown or named by one.
+1741 files; 247 quoted by a lesson, 374 shown or named by one.
 
 | File | Kind | Quoted in | Named in |
 |---|---|---|---|
@@ -423,7 +423,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `services/ingest/idempotency.py` | code | 1.1, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 6.3, 8.3, 8.4 | - |
 | `services/ingest/indexer.py` | code | B.2, B.3, B.4, 1.1, 1.3, 1.4, 1.6, 2.2, 3.4, 8.2, 8.3, 8.4 | 0.5, 2.1 |
 | `services/ingest/main.py` | code | B.3, 1.2, 1.3, 1.4, 1.5, 1.7, 1.8, 4.8, 7.4, 7.5, 8.1, 8.2, 8.3, 8.4 | 0.3, 0.5, 1.1, 10.4, 10.8, 11.7, 11.8 |
-| `services/ingest/managed.py` | code | 7.3, 7.4 | - |
+| `services/ingest/managed.py` | code | 7.3, 7.4 | 1.6, 1.7, 1.8 |
 | `services/ingest/parser.py` | code | 1.2 | - |
 | `services/ingest/reconcile.py` | code | 1.7, 1.8, 2.4, 5.8, 7.4, 8.1, 8.2, 8.3, 8.4 | 1.3 |
 | `services/ingest/relabel.py` | code | 10.4 | - |
@@ -490,7 +490,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `shared/iap.py` | code | 3.8, 4.6 | 0.4, 0.5, 5.5, 11.7 |
 | `shared/identifiers.py` | code | - | 5.6 |
 | `shared/local_corpus.py` | code | 0.2 | - |
-| `shared/pii.py` | code | 4.8 | 4.1, 12.2 |
+| `shared/pii.py` | code | 4.8 | 1.4, 4.1, 12.2 |
 | `shared/prices.py` | code | B.2, B.5, 3.9, 6.1 | 0.1, 0.2, 0.3, 0.4, 2.5, 2.6, 3.1, 3.2, 3.3, 5.7, 6.9, 8.2, 10.2, 10.4, 10.8, 10.9, 10.11, 10.12, 11.1, 11.3, 12.4 |
 | `shared/profile.py` | code | 0.2, 10.8 | B.2, B.5, 5.1, 6.1, 10.1 |
 | `shared/query_rewrite.py` | code | 2.5 | - |
@@ -638,13 +638,14 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `workshop_demos/module_01/lesson_1_1/demo_06_page_and_section_where_inside_the_document.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_1/demo_07_chunk_the_unit_a_question_can_find.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_1/demo_08_why_it_is_built_this_way_the_failures_behind_each_rule.py` | code | - | - |
+| `workshop_demos/module_01/lesson_1_1/demo_09_verify_it_yourself_the_checklist.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_1/lesson_map.json` | config | - | - |
 | `workshop_demos/module_01/lesson_1_1/setup/finish.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_1/setup/prepare.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_2/GUIDE.md` | doc | - | - |
 | `workshop_demos/module_01/lesson_1_2/README.md` | doc | - | - |
 | `workshop_demos/module_01/lesson_1_2/demo_03_parse_document_ai_chosen_by_residency.py` | code | - | - |
-| `workshop_demos/module_01/lesson_1_2/demo_04_count_pages_first_slices_and_the_250_page_line.py` | code | - | - |
+| `workshop_demos/module_01/lesson_1_2/demo_04_count_pages_first_slices_and_the_inline_ceiling.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_2/demo_05_chunk_by_section_the_handbook_becomes_283_clauses.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_2/demo_06_chunk_by_window_an_act_becomes_page_windows.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_2/demo_07_compare_the_boundaries_two_parsers_one_document.py` | code | - | - |
@@ -679,13 +680,14 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `workshop_demos/module_01/lesson_1_5/GUIDE.md` | doc | - | - |
 | `workshop_demos/module_01/lesson_1_5/README.md` | doc | - | - |
 | `workshop_demos/module_01/lesson_1_5/cleanup/demo_07_dead_letters_reading_the_queue_deciding_cleaning_up.py` | code | - | - |
+| `workshop_demos/module_01/lesson_1_5/cleanup/demo_09_verify_it_yourself_the_checklist.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_5/demo_03_the_plumbing_read_the_notification_the_topic_and_the_subscription_off_your_lane.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_5/demo_04_the_verdicts_the_http_code_rule_and_your_last_upload_s_request_log.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_5/demo_05_poison_a_message_that_can_never_succeed_and_the_retries_you_can_watch.py` | code | - | - |
-| `workshop_demos/module_01/lesson_1_5/demo_06_the_batch_lane_the_250_page_decision_the_queued_claim_the_job.py` | code | - | - |
+| `workshop_demos/module_01/lesson_1_5/demo_06_the_batch_lane_the_page_ceiling_the_queued_claim_the_job.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_5/demo_07_dead_letters_reading_the_queue_deciding_cleaning_up.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_5/lesson_map.json` | config | - | - |
-| `workshop_demos/module_01/lesson_1_5/optional/demo_06_the_batch_lane_the_250_page_decision_the_queued_claim_the_job.py` | code | - | - |
+| `workshop_demos/module_01/lesson_1_5/optional/demo_06_the_batch_lane_the_page_ceiling_the_queued_claim_the_job.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_5/setup/finish.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_5/setup/prepare.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_5/setup/restore_settings.py` | code | - | - |
@@ -696,7 +698,9 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `workshop_demos/module_01/lesson_1_6/demo_05_do_it_revision_3_of_the_handbook_on_the_lane.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_6/demo_06_inspect_the_ledger_row_the_claims_the_vectors.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_6/demo_07_the_gate_goes_red_and_the_two_ways_back_to_green.py` | code | - | - |
+| `workshop_demos/module_01/lesson_1_6/demo_09_verify_it_yourself_the_checklist.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_6/lesson_map.json` | config | - | - |
+| `workshop_demos/module_01/lesson_1_6/recovery/demo_09_verify_it_yourself_the_checklist.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_6/setup/finish.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_6/setup/prepare.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_6/setup/restore_settings.py` | code | - | - |
@@ -707,14 +711,16 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `workshop_demos/module_01/lesson_1_7/demo_05_stale_the_generation_guard_and_three_replayed_events.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_7/demo_06_withdrawn_retire_a_document_by_hand_then_restore_it.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_7/demo_07_the_three_states_side_by_side.py` | code | - | - |
+| `workshop_demos/module_01/lesson_1_7/demo_09_verify_it_yourself_the_checklist.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_7/lesson_map.json` | config | - | - |
 | `workshop_demos/module_01/lesson_1_7/recovery/demo_06_withdrawn_retire_a_document_by_hand_then_restore_it.py` | code | - | - |
+| `workshop_demos/module_01/lesson_1_7/recovery/demo_09_verify_it_yourself_the_checklist.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_7/setup/finish.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_7/setup/prepare.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_7/setup/restore_settings.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_8/GUIDE.md` | doc | - | - |
 | `workshop_demos/module_01/lesson_1_8/README.md` | doc | - | - |
-| `workshop_demos/module_01/lesson_1_8/cleanup/demo_12_verify_the_story_and_restore_the_original_backend.py` | code | - | - |
+| `workshop_demos/module_01/lesson_1_8/cleanup/demo_12_verify_the_story_clean_up_and_restore_the_original_backend.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_8/demo_02_how_reconciliation_decides.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_8/demo_03_credentials_backend_and_a_clean_baseline.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_8/demo_04_create_this_chapter_s_note_and_the_checks.py` | code | - | - |
@@ -726,8 +732,10 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `workshop_demos/module_01/lesson_1_8/optional/demo_09_watch_an_incomplete_undo_refuse.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_8/optional/demo_10_the_nightly_job_the_number_it_ends_on_and_the_lane_older_than_the_ledger.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_8/optional/demo_11_run_the_broader_module_validation_separately.py` | code | - | - |
+| `workshop_demos/module_01/lesson_1_8/optional/demo_12_verify_the_story_clean_up_and_restore_the_original_backend.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_8/recovery/demo_08_restore_the_exact_bytes_and_prove_reuse.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_8/recovery/demo_11_run_the_broader_module_validation_separately.py` | code | - | - |
+| `workshop_demos/module_01/lesson_1_8/recovery/demo_12_verify_the_story_clean_up_and_restore_the_original_backend.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_8/setup/finish.py` | code | - | - |
 | `workshop_demos/module_02/README.md` | doc | - | - |
 | `workshop_demos/module_02/lesson_2_1/GUIDE.md` | doc | - | - |

@@ -10,7 +10,7 @@ The number after `demo_` is the visible HTML section number, not the demo count 
 |---|---|---|
 | setup | [setup/prepare.py](setup/prepare.py) | Before you run anything: set up the shell |
 | 3 | [demo_03_parse_document_ai_chosen_by_residency.py](demo_03_parse_document_ai_chosen_by_residency.py) | Parse: Document AI, chosen by residency |
-| 4 | [demo_04_count_pages_first_slices_and_the_250_page_line.py](demo_04_count_pages_first_slices_and_the_250_page_line.py) | Count pages first: slices, and the 250-page line |
+| 4 | [demo_04_count_pages_first_slices_and_the_inline_ceiling.py](demo_04_count_pages_first_slices_and_the_inline_ceiling.py) | Count pages first: slices, and the inline ceiling |
 | 5 | [demo_05_chunk_by_section_the_handbook_becomes_283_clauses.py](demo_05_chunk_by_section_the_handbook_becomes_283_clauses.py) | Chunk by section: the handbook becomes 283 clauses |
 | 6 | [demo_06_chunk_by_window_an_act_becomes_page_windows.py](demo_06_chunk_by_window_an_act_becomes_page_windows.py) | Chunk by window: an Act becomes page windows |
 | 7 | [demo_07_compare_the_boundaries_two_parsers_one_document.py](demo_07_compare_the_boundaries_two_parsers_one_document.py) | Compare the boundaries: two parsers, one document |
@@ -79,11 +79,11 @@ documind-parser LAYOUT_PARSER_PROCESSOR ENABLED
 (none)
 ```
 
-### demo_04_count_pages_first_slices_and_the_250_page_line.py
+### demo_04_count_pages_first_slices_and_the_inline_ceiling.py
 
 The same count, on the PDFs in your kit folder, with the same library. The cell prints pages and slices per PDF, then the totals and what one parse of the whole corpus would cost at each processor's list price - the rates as the course reads them on the pricing page, to re-verify before quoting. The amendment Act is four pages and globex does not hold it, so ingesting it there is a fresh source, one Document AI request, and a few paise. Then read the worker's line for it, which carries the page count as pages. Four pages, five chunks: the count is pypdf's, the chunks are Document AI's text cut per page. Your chunk count may differ by one, because the two readers do not always agree on where a line ends, which is exactly what step 7 is about. Then take it out of globex again. Globex is the tenant that holds no maternity law: golden row iso-06 asks it for the longest maternity benefit and must be refused, and a copy left here answers it from this Act, which fails that row in every live eval from Module 3 on. make retire withdraws a source: its chunks leave the pool and the index, and the object stays in the bucket. Lesson 1.7 reads what it writes.
 
-**`step_01_count_the_corpus_rs_0(session)` — Count pages first: slices, and the 250-page line / Do it: count the corpus, Rs 0**
+**`step_01_count_the_corpus_rs_0(session)` — Count pages first: slices, and the inline ceiling / Do it: count the corpus, Rs 0**
 
 The same count, on the PDFs in your kit folder, with the same library. The cell prints pages and slices per PDF, then the totals and what one parse of the whole corpus would cost at each processor's list price - the rates as the course reads them on the pricing page, to re-verify before quoting.
 
@@ -104,7 +104,7 @@ zeta/osh_code_2020.pdf                           pages=  86 slices=  6 inline
 one full parse: OCR Rs 136   Layout Parser Rs 905
 ```
 
-**`step_02_prove_it_on_the_lane_one_small_pdf_four_pa(session)` — Count pages first: slices, and the 250-page line / Prove it on the lane: one small PDF, four pages**
+**`step_02_prove_it_on_the_lane_one_small_pdf_four_pa(session)` — Count pages first: slices, and the inline ceiling / Prove it on the lane: one small PDF, four pages**
 
 The amendment Act is four pages and globex does not hold it, so ingesting it there is a fresh source, one Document AI request, and a few paise. Then read the worker's line for it, which carries the page count as pages.
 
@@ -116,7 +116,7 @@ Expected shape, not a promised result:
 globex_e7a1c0...    4    5    5
 ```
 
-**`step_03_prove_it_on_the_lane_one_small_pdf_four_pa(session)` — Count pages first: slices, and the 250-page line / Prove it on the lane: one small PDF, four pages**
+**`step_03_prove_it_on_the_lane_one_small_pdf_four_pa(session)` — Count pages first: slices, and the inline ceiling / Prove it on the lane: one small PDF, four pages**
 
 Four pages, five chunks: the count is pypdf's, the chunks are Document AI's text cut per page. Your chunk count may differ by one, because the two readers do not always agree on where a line ends, which is exactly what step 7 is about. Then take it out of globex again. Globex is the tenant that holds no maternity law: golden row iso-06 asks it for the longest maternity benefit and must be refused, and a copy left here answers it from this Act, which fails that row in every live eval from Module 3 on. make retire withdraws a source: its chunks leave the pool and the index, and the object stays in the bucket. Lesson 1.7 reads what it writes.
 
@@ -245,6 +245,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_1.2_Parse_Chunk_WIX.html`. All 31 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `89efcf7cb5d1c6fd37ffa133add6ec2be9423059`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_1.2_Parse_Chunk_WIX.html`. All 31 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `d7be4e379c620f9561a44780f0c7a1a1a2127d98`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

@@ -1,4 +1,4 @@
-"""Lesson 1.2: Count pages first: slices, and the 250-page line
+"""Lesson 1.2: Count pages first: slices, and the inline ceiling
 
 The same count, on the PDFs in your kit folder, with the same library. The cell prints pages and slices per PDF, then the totals and what one parse of the whole corpus would cost at each processor's list price - the rates as the course reads them on the pricing page, to re-verify before quoting. The amendment Act is four pages and globex does not hold it, so ingesting it there is a fresh source, one Document AI request, and a few paise. Then read the worker's line for it, which carries the page count as pages. Four pages, five chunks: the count is pypdf's, the chunks are Document AI's text cut per page. Your chunk count may differ by one, because the two readers do not always agree on where a line ends, which is exactly what step 7 is about. Then take it out of globex again. Globex is the tenant that holds no maternity law: golden row iso-06 asks it for the longest maternity benefit and must be refused, and a copy left here answers it from this Act, which fails that row in every live eval from Module 3 on. make retire withdraws a source: its chunks leave the pool and the index, and the object stays in the bucket. Lesson 1.7 reads what it writes.
 
@@ -50,7 +50,7 @@ def step_01_count_the_corpus_rs_0(session):
     """
     import glob, math, os
     from pypdf import PdfReader
-    LIMIT, INLINE, USD_INR = 15, 250, 85
+    LIMIT, INLINE, USD_INR = 15, 60, 85                # INLINE: your worker's ceiling with the batch job (250 without it)
     OCR_USD, LAYOUT_USD = 1.50, 10.00            # per 1,000 pages, list price as read on the pricing page - re-verify
     total = calls = 0
     for path in sorted(glob.glob("evals/corpus/*/*.pdf")):

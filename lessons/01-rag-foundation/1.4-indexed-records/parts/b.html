@@ -29,11 +29,11 @@ mirror:   documind-ai-YOUR-ID.rag_data.chunk_source  audit: documind-ai-YOUR-ID-
 <p>Read the four comments in the swap block again: staged and invisible, one pass, the tier follows, the retired ids come out. That block is the design; the rest is bookkeeping around it.</p>
 
 <h4>Do it: index a note, and count the datapoints before and after</h4>
-<p>The note is the kit's three-clause warehouse memo with one line added: your account and today's date. The line matters. A version is its bytes, and the kit's reindex smoke from Module 0 uploads the unchanged file under another name; if it ever ran on your lane, those bytes are already claimed, and the worker acks the same bytes again as a duplicate and writes nothing. One line of your own makes a new version key. The note is a Markdown file of about 500 characters with no PII: no Document AI, three embeddings, about a hundredth of a paisa. The block reads the index's datapoint count, writes and uploads the note, waits for the worker's line, then waits for the count to move. The index's statistics refresh on their own schedule, so the last wait can take up to ten minutes (about nine on 21 October 2026), and the cell says so if it runs out.</p>
+<p>The note is the kit's three-clause warehouse memo with one line added: the lesson and today's date. The line matters. A version is its bytes, and the kit's reindex smoke from Module 0 uploads the unchanged file under another name; if it ever ran on your lane, those bytes are already claimed, and the worker acks the same bytes again as a duplicate and writes nothing. One line of your own makes a new version key. It names nobody on purpose: the worker's scan looks for email addresses among its info types (<code>shared/pii.py</code>), so a line carrying your account would be found: a <code>dlp_findings</code> record, <code>pii_flag</code> true on the mirror row, <code>"pii": true</code> on the audit event, and the address itself copied into the chunk rows and acme's managed stores. The note is a Markdown file of about 500 characters with no personal data: no Document AI, three embeddings, about a hundredth of a paisa. The block reads the index's datapoint count, writes and uploads the note, waits for the worker's line, then waits for the count to move. The index's statistics refresh on their own schedule, so the last wait can take up to ten minutes (about nine on 21 October 2026), and the cell says so if it runs out.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT (one small ingest)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">idx_count() { gcloud ai indexes describe "$(basename "$VECTOR_INDEX_NAME")" --region="$REGION" --project="$PROJECT" --format='value(indexStats.vectorsCount)' 2>/dev/null; }
 BEFORE="$(idx_count)"; echo "datapoints before: ${BEFORE:-0}"
 export NOTE="$HOME/lesson34_note.md"
-{ cat evals/demo/smoke_note_v1.md; printf '\nIndexed for lesson 1.4 by %s on %s.\n' "$ME" "$(date -u +%F)"; } > "$NOTE"
+{ cat evals/demo/smoke_note_v1.md; printf '\nIndexed for lesson 1.4 on %s.\n' "$(date -u +%F)"; } > "$NOTE"
 SINCE="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 gcloud storage cp "$NOTE" "gs://$PROJECT-uploads/acme/smoke_note_v1.md"
 for i in $(seq 1 30); do sleep 10
@@ -107,7 +107,7 @@ led = db.collection("ledger").document("acme").get().to_dict() or {}
 print("ledger/acme:", {k: led.get(k) for k in ("fingerprint", "versions", "last_event")})
 PY</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (the key and the last hash are yours: the note carries your name; generation, fingerprint and versions differ too)</span><span class="ro">read only</span></div><pre tabindex="0">doc_key from the note's bytes: acme_9c41d0e2b7f5a1...
+<div class="cw"><div class="ch-bar"><span>expected (the key and the last hash are yours: the note carries the day you wrote it; generation, fingerprint and versions differ too)</span><span class="ro">read only</span></div><pre tabindex="0">doc_key from the note's bytes: acme_9c41d0e2b7f5a1...
 documents/: {'status': 'indexed', 'chunks': 3, 'reused': 0, 'embedded': 3, 'generation': '1758542671234567', 'tenant_id': 'acme'}
 chunks/: 3 rows | current: 3 | staged: 0 | with expire_at: 0
   acme:9c41d0e2b7f5...#0  preamble  section=None hash=70501fc5957f vector=768 doc_type=unknown

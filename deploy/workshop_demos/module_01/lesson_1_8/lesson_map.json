@@ -5,16 +5,17 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_1.8_Restore_Reconcile_WIX.html",
-  "source_sha": "1071cdd21108fa3390a4d88102c100d4069b8275",
+  "source_sha": "20864f903bb640ceaccbf7f1471afd38133c1a40",
   "shared_setup_windows": [
     8
   ],
-  "source_window_count": 44,
+  "source_window_count": 54,
   "persist_variables": [
     "API",
     "API_URL",
     "CH44_GENERATION",
     "CH44_SINCE",
+    "DEMO_BASE",
     "DEMO_DIR",
     "DEMO_ROOT",
     "DOC_KEY",
@@ -22,6 +23,7 @@
     "ME",
     "NOTE",
     "NUMBER",
+    "OBJ",
     "OBJECT",
     "PROJECT",
     "PWD",
@@ -30,7 +32,9 @@
     "RUN_ID",
     "SOURCE",
     "TENANT",
+    "names",
     "previous",
+    "s",
     "token"
   ],
   "headings": [
@@ -136,7 +140,19 @@
     },
     {
       "level": 3,
-      "heading": "Verify the story and restore the original backend"
+      "heading": "Verify the story, clean up and restore the original backend"
+    },
+    {
+      "level": 4,
+      "heading": "Take out what the chapter put in"
+    },
+    {
+      "level": 4,
+      "heading": "Before the pin back: acme's managed stores against the ledger"
+    },
+    {
+      "level": 4,
+      "heading": "Put the pin back, and the chapter's local state away"
     }
   ],
   "demos": [
@@ -201,7 +217,7 @@
         "demo_02_how_reconciliation_decides"
       ],
       "heading": "Credentials, backend and a clean baseline",
-      "purpose": "Do this before presenting. Stop at an error; do not paste the next stage until its checkpoint passes. Use the same operator shell and virtual environment throughout. Create a chapter directory before changing the backend, save its original pin, and run the offline planner check. These files are local demo state; keep them out of commits.",
+      "purpose": "Do this before presenting. Stop at an error; do not paste the next stage until its checkpoint passes. Use the same operator shell and virtual environment throughout. Create a chapter directory before changing the backend, save acme's original pin, and run the offline planner check. The pin is saved once, under .lesson44/ in the kit: a second run of this block keeps the first value, because by then acme reads vector, the pin this block itself sets, and step 12 must put back the one acme had before the chapter. Everything here is local demo state; keep it out of commits, and step 12 removes it.",
       "anchor": "s3",
       "anchors": [
         "s3"
@@ -221,7 +237,7 @@
         {
           "heading": "Credentials, backend and a clean baseline",
           "subheading": "Credentials, backend and a clean baseline",
-          "purpose": "Do this before presenting. Stop at an error; do not paste the next stage until its checkpoint passes. Use the same operator shell and virtual environment throughout. Create a chapter directory before changing the backend, save its original pin, and run the offline planner check. These files are local demo state; keep them out of commits.",
+          "purpose": "Do this before presenting. Stop at an error; do not paste the next stage until its checkpoint passes. Use the same operator shell and virtual environment throughout. Create a chapter directory before changing the backend, save acme's original pin, and run the offline planner check. The pin is saved once, under .lesson44/ in the kit: a second run of this block keeps the first value, because by then acme reads vector, the pin this block itself sets, and step 12 must put back the one acme had before the chapter. Everything here is local demo state; keep it out of commits, and step 12 removes it.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT; prepare once per demonstration",
           "expected": "",
           "adaptations": [
@@ -245,7 +261,7 @@
         "demo_03_credentials_backend_and_a_clean_baseline"
       ],
       "heading": "Create this chapter's note and the checks",
-      "purpose": "A fresh name, a new fact and an unchanged local copy remove the dependencies on earlier lessons. This chapter does not use ~/lesson34_note.md or the smoke-lantern question. Another smoke note may still answer that question even after one copy is retired. Our primary checks are the exact source name, its object generation and its citation; a bare answerable True is insufficient. The helper block is preparation, not a slide to type live. It stops on failed uploads, polls the exact source and generation, checks citations, and refuses to apply an unexplained tenant-wide plan. The log filter includes both the version key and generation, so another acme upload cannot satisfy the wait. To resume after reopening a shell, first run the shared shell setup, then source this directory's session.env and helpers.sh; do not create a new note midway through a restore.",
+      "purpose": "A fresh name, a new fact and an unchanged local copy remove the dependencies on earlier lessons. This chapter does not use ~/lesson34_note.md or the smoke-lantern question. Another smoke note may still answer that question even after one copy is retired. Our primary checks are the exact source name, its object generation and its citation; a bare answerable True is insufficient. The helper block is preparation, not a slide to type live. It stops on failed uploads, polls the exact source and generation, checks citations, and refuses to apply an unexplained tenant-wide plan: ch44_plan retire wants exactly one retirement, of this run's fixture unless a second argument names another source. The log filter includes both the version key and generation, so another acme upload cannot satisfy the wait. To resume after reopening a shell, first run the shared shell setup, then source this directory's session.env and helpers.sh; do not create a new note midway through a restore.",
       "anchor": "s4",
       "anchors": [
         "s4"
@@ -257,8 +273,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
-        522,
-        544
+        527,
+        549
       ],
       "offline": false,
       "live_verified": false,
@@ -274,20 +290,20 @@
           "id": "source_11",
           "function": "step_01_create_this_chapter_s_note_and_the_checks",
           "window": 11,
-          "source_line": 522,
+          "source_line": 527,
           "manual_checkpoint": null
         },
         {
           "heading": "Create this chapter's note and the checks",
           "subheading": "Load the checks once",
-          "purpose": "The helper block is preparation, not a slide to type live. It stops on failed uploads, polls the exact source and generation, checks citations, and refuses to apply an unexplained tenant-wide plan. The log filter includes both the version key and generation, so another acme upload cannot satisfy the wait. To resume after reopening a shell, first run the shared shell setup, then source this directory's session.env and helpers.sh; do not create a new note midway through a restore.",
+          "purpose": "The helper block is preparation, not a slide to type live. It stops on failed uploads, polls the exact source and generation, checks citations, and refuses to apply an unexplained tenant-wide plan: ch44_plan retire wants exactly one retirement, of this run's fixture unless a second argument names another source. The log filter includes both the version key and generation, so another acme upload cannot satisfy the wait. To resume after reopening a shell, first run the shared shell setup, then source this directory's session.env and helpers.sh; do not create a new note midway through a restore.",
           "label": "bash — save and load the chapter checks; no cloud writes in this block",
           "expected": "",
           "adaptations": [],
           "id": "source_12",
           "function": "step_02_load_the_checks_once",
           "window": 12,
-          "source_line": 544,
+          "source_line": 549,
           "manual_checkpoint": null
         }
       ],
@@ -314,8 +330,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
-        648,
-        650
+        653,
+        655
       ],
       "offline": false,
       "live_verified": false,
@@ -331,7 +347,7 @@
           "id": "source_13",
           "function": "step_01_prove_the_document_works",
           "window": 13,
-          "source_line": 648,
+          "source_line": 653,
           "manual_checkpoint": null
         },
         {
@@ -344,7 +360,7 @@
           "id": "source_14",
           "function": "step_02_prove_the_document_works",
           "window": 14,
-          "source_line": 650,
+          "source_line": 655,
           "manual_checkpoint": null
         }
       ],
@@ -370,7 +386,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
-        663
+        668
       ],
       "offline": false,
       "live_verified": false,
@@ -386,7 +402,7 @@
           "id": "source_15",
           "function": "step_01_delete_the_cloud_file_and_show_the_stale_i",
           "window": 15,
-          "source_line": 663,
+          "source_line": 668,
           "manual_checkpoint": null
         }
       ],
@@ -414,9 +430,9 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
-        670,
-        672,
-        702
+        675,
+        677,
+        707
       ],
       "offline": false,
       "live_verified": false,
@@ -432,7 +448,7 @@
           "id": "source_16",
           "function": "step_01_plan_retirement_apply_it_then_prove_zero_d",
           "window": 16,
-          "source_line": 670,
+          "source_line": 675,
           "manual_checkpoint": null
         },
         {
@@ -445,7 +461,7 @@
           "id": "source_17",
           "function": "step_02_plan_retirement_apply_it_then_prove_zero_d",
           "window": 17,
-          "source_line": 672,
+          "source_line": 677,
           "manual_checkpoint": null
         },
         {
@@ -458,7 +474,7 @@
           "id": "source_20",
           "function": "step_03_the_code_that_applies_the_plan",
           "window": 20,
-          "source_line": 702,
+          "source_line": 707,
           "manual_checkpoint": null
         }
       ],
@@ -485,8 +501,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
-        716,
-        729
+        721,
+        734
       ],
       "offline": false,
       "live_verified": false,
@@ -502,7 +518,7 @@
           "id": "source_21",
           "function": "step_01_restore_the_exact_bytes_and_prove_reuse",
           "window": 21,
-          "source_line": 716,
+          "source_line": 721,
           "manual_checkpoint": null
         },
         {
@@ -515,7 +531,7 @@
           "id": "source_22",
           "function": "step_02_restore_the_exact_bytes_and_prove_reuse",
           "window": 22,
-          "source_line": 729,
+          "source_line": 734,
           "manual_checkpoint": null
         }
       ],
@@ -539,7 +555,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
-        767
+        772
       ],
       "offline": false,
       "live_verified": false,
@@ -555,7 +571,7 @@
           "id": "source_25",
           "function": "step_01_why_the_undo_counts_first",
           "window": 25,
-          "source_line": 767,
+          "source_line": 772,
           "manual_checkpoint": null
         }
       ],
@@ -584,10 +600,10 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
-        792,
         797,
-        817,
-        822
+        802,
+        822,
+        827
       ],
       "offline": false,
       "live_verified": false,
@@ -603,7 +619,7 @@
           "id": "source_26",
           "function": "step_01_watch_an_incomplete_undo_refuse",
           "window": 26,
-          "source_line": 792,
+          "source_line": 797,
           "manual_checkpoint": null
         },
         {
@@ -616,7 +632,7 @@
           "id": "source_27",
           "function": "step_02_watch_an_incomplete_undo_refuse",
           "window": 27,
-          "source_line": 797,
+          "source_line": 802,
           "manual_checkpoint": null
         },
         {
@@ -629,7 +645,7 @@
           "id": "source_28",
           "function": "step_03_watch_an_incomplete_undo_refuse",
           "window": 28,
-          "source_line": 817,
+          "source_line": 822,
           "manual_checkpoint": null
         },
         {
@@ -642,7 +658,7 @@
           "id": "source_29",
           "function": "step_04_watch_an_incomplete_undo_refuse",
           "window": 29,
-          "source_line": 822,
+          "source_line": 827,
           "manual_checkpoint": null
         }
       ],
@@ -668,7 +684,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
-        947
+        952
       ],
       "offline": false,
       "live_verified": false,
@@ -684,7 +700,7 @@
           "id": "source_35",
           "function": "step_01_read_the_deployed_job_and_backfill_plan",
           "window": 35,
-          "source_line": 947,
+          "source_line": 952,
           "manual_checkpoint": null
         }
       ],
@@ -710,7 +726,7 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
-        984
+        989
       ],
       "offline": false,
       "live_verified": false,
@@ -726,7 +742,7 @@
           "id": "source_39",
           "function": "step_01_run_the_broader_module_validation_separate",
           "window": 39,
-          "source_line": 984,
+          "source_line": 989,
           "manual_checkpoint": null
         }
       ],
@@ -739,7 +755,7 @@
       "category": "recovery",
       "requires": [],
       "heading": "Run the broader module validation separately",
-      "purpose": "The smoke leaves its own fixture indexed. That does not demonstrate that $SOURCE was retired or restored. Count embedding work from the worker's actual events; a refused undo can require fresh embeddings, while a successful reactivation reuses retained vectors. Two causes, told apart by one log read. A kit older than 23 September 2026 waits for a worker line carrying jsonPayload.tenant, and the line the worker writes for the unchanged fixture bytes, ingest_duplicate, carries only the document key, so the smoke waits its five minutes for a match that cannot come. The setup block pulls the latest kit every session; on a clone, one pull is the fix, after putting back any copy of the smoke file made by hand, and the count on the second line must be at least 1 afterwards. If the read shows nothing at all, the event never reached the worker, and the push subscription's endpoint is the place to look: it must be the worker's URL. Two causes, told apart by one log read. A kit older than 23 September 2026 waits for a worker line carrying jsonPayload.tenant, and the line the worker writes for the unchanged fixture bytes, ingest_duplicate, carries only the document key, so the smoke waits its five minutes for a match that cannot come. The setup block pulls the latest kit every session; on a clone, one pull is the fix, after putting back any copy of the smoke file made by hand, and the count on the second line must be at least 1 afterwards. If the read shows nothing at all, the event never reached the worker, and the push subscription's endpoint is the place to look: it must be the worker's URL. The check wants the answer to say bay 7 and not bay 4. Lesson 1.4's note, acme/smoke_note_v1.md, which step 5 restored, carries the same clause with bay 4 and no date, so with it current the model reads two sources that disagree; rule six tells it to follow the dated one and say from when it applies, and an answer that mentions the old bay fails the check although it is right. Withdraw the note for the smoke and restore it after: both are the kit's own targets from lesson 1.7, and the restore embeds nothing.",
+      "purpose": "The smoke leaves its own fixture indexed, acme/smoke_note.md, until step 12 takes it out. That does not demonstrate that $SOURCE was retired or restored. Count embedding work from the worker's actual events; a refused undo can require fresh embeddings, while a successful reactivation reuses retained vectors. Two causes, told apart by one log read. A kit older than 23 September 2026 waits for a worker line carrying jsonPayload.tenant, and the line the worker writes for the unchanged fixture bytes, ingest_duplicate, carries only the document key, so the smoke waits its five minutes for a match that cannot come. The setup block pulls the latest kit every session; on a clone, one pull is the fix, after putting back any copy of the smoke file made by hand, and the count on the second line must be at least 1 afterwards. If the read shows nothing at all, the event never reached the worker, and the push subscription's endpoint is the place to look: it must be the worker's URL. Two causes, told apart by one log read. A kit older than 23 September 2026 waits for a worker line carrying jsonPayload.tenant, and the line the worker writes for the unchanged fixture bytes, ingest_duplicate, carries only the document key, so the smoke waits its five minutes for a match that cannot come. The setup block pulls the latest kit every session; on a clone, one pull is the fix, after putting back any copy of the smoke file made by hand, and the count on the second line must be at least 1 afterwards. If the read shows nothing at all, the event never reached the worker, and the push subscription's endpoint is the place to look: it must be the worker's URL. The check wants the answer to say bay 7 and not bay 4. Lesson 1.4's note, acme/smoke_note_v1.md, which lesson 1.7 restored, carries the same clause with bay 4 and no date, so with it current the model reads two sources that disagree; rule six tells it to follow the dated one and say from when it applies, and an answer that mentions the old bay fails the check although it is right. Withdraw the note for the smoke and restore it after: both are the kit's own targets from lesson 1.7, and the restore embeds nothing.",
       "anchor": "s11",
       "anchors": [
         "s11"
@@ -751,8 +767,8 @@
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
-        988,
-        998
+        993,
+        1003
       ],
       "offline": false,
       "live_verified": false,
@@ -761,7 +777,7 @@
         {
           "heading": "Run the broader module validation separately",
           "subheading": "Run the broader module validation separately",
-          "purpose": "The smoke leaves its own fixture indexed. That does not demonstrate that $SOURCE was retired or restored. Count embedding work from the worker's actual events; a refused undo can require fresh embeddings, while a successful reactivation reuses retained vectors. Two causes, told apart by one log read. A kit older than 23 September 2026 waits for a worker line carrying jsonPayload.tenant, and the line the worker writes for the unchanged fixture bytes, ingest_duplicate, carries only the document key, so the smoke waits its five minutes for a match that cannot come. The setup block pulls the latest kit every session; on a clone, one pull is the fix, after putting back any copy of the smoke file made by hand, and the count on the second line must be at least 1 afterwards. If the read shows nothing at all, the event never reached the worker, and the push subscription's endpoint is the place to look: it must be the worker's URL.",
+          "purpose": "The smoke leaves its own fixture indexed, acme/smoke_note.md, until step 12 takes it out. That does not demonstrate that $SOURCE was retired or restored. Count embedding work from the worker's actual events; a refused undo can require fresh embeddings, while a successful reactivation reuses retained vectors. Two causes, told apart by one log read. A kit older than 23 September 2026 waits for a worker line carrying jsonPayload.tenant, and the line the worker writes for the unchanged fixture bytes, ingest_duplicate, carries only the document key, so the smoke waits its five minutes for a match that cannot come. The setup block pulls the latest kit every session; on a clone, one pull is the fix, after putting back any copy of the smoke file made by hand, and the count on the second line must be at least 1 afterwards. If the read shows nothing at all, the event never reached the worker, and the push subscription's endpoint is the place to look: it must be the worker's URL.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (the worker's lines for the smoke's uploads; the kit pulled; the subscription's endpoint)",
           "expected": "2026-09-2xT1x:xx:xx.xxxxxxZ\tingest_duplicate\tacme_9c41d0e2b7f5...\n1\nhttps://documind-ingest-NUMBER.asia-south1.run.app",
           "adaptations": [
@@ -770,13 +786,13 @@
           "id": "source_40",
           "function": "step_01_run_the_broader_module_validation_separate",
           "window": 40,
-          "source_line": 988,
+          "source_line": 993,
           "manual_checkpoint": null
         },
         {
           "heading": "Run the broader module validation separately",
           "subheading": "Run the broader module validation separately",
-          "purpose": "Two causes, told apart by one log read. A kit older than 23 September 2026 waits for a worker line carrying jsonPayload.tenant, and the line the worker writes for the unchanged fixture bytes, ingest_duplicate, carries only the document key, so the smoke waits its five minutes for a match that cannot come. The setup block pulls the latest kit every session; on a clone, one pull is the fix, after putting back any copy of the smoke file made by hand, and the count on the second line must be at least 1 afterwards. If the read shows nothing at all, the event never reached the worker, and the push subscription's endpoint is the place to look: it must be the worker's URL. The check wants the answer to say bay 7 and not bay 4. Lesson 1.4's note, acme/smoke_note_v1.md, which step 5 restored, carries the same clause with bay 4 and no date, so with it current the model reads two sources that disagree; rule six tells it to follow the dated one and say from when it applies, and an answer that mentions the old bay fails the check although it is right. Withdraw the note for the smoke and restore it after: both are the kit's own targets from lesson 1.7, and the restore embeds nothing.",
+          "purpose": "Two causes, told apart by one log read. A kit older than 23 September 2026 waits for a worker line carrying jsonPayload.tenant, and the line the worker writes for the unchanged fixture bytes, ingest_duplicate, carries only the document key, so the smoke waits its five minutes for a match that cannot come. The setup block pulls the latest kit every session; on a clone, one pull is the fix, after putting back any copy of the smoke file made by hand, and the count on the second line must be at least 1 afterwards. If the read shows nothing at all, the event never reached the worker, and the push subscription's endpoint is the place to look: it must be the worker's URL. The check wants the answer to say bay 7 and not bay 4. Lesson 1.4's note, acme/smoke_note_v1.md, which lesson 1.7 restored, carries the same clause with bay 4 and no date, so with it current the model reads two sources that disagree; rule six tells it to follow the dated one and say from when it applies, and an answer that mentions the old bay fails the check although it is right. Withdraw the note for the smoke and restore it after: both are the kit's own targets from lesson 1.7, and the restore embeds nothing.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (the note withdrawn, the smoke, the note restored)",
           "expected": "{\"event\": \"reconcile_withdrawn\", \"gcs_uri\": \"gs://documind-ai-YOUR-ID-uploads/acme/smoke_note_v1.md\", ...}\n  ...\n  6 pass · 0 fail\n{\"event\": \"reconcile_restored\", \"gcs_uri\": \"gs://documind-ai-YOUR-ID-uploads/acme/smoke_note_v1.md\", \"generation\": \"...\", ...}",
           "adaptations": [
@@ -785,49 +801,176 @@
           "id": "source_42",
           "function": "step_02_run_the_broader_module_validation_separate",
           "window": 42,
-          "source_line": 998,
+          "source_line": 1003,
           "manual_checkpoint": null
         }
       ],
       "next": "See README: optional choices, then setup/finish.py if listed."
     },
     {
-      "id": "cleanup_demo_12_verify_the_story_and_restore_the_original_backend",
+      "id": "optional_demo_12_verify_the_story_clean_up_and_restore_the_original_backend",
       "lesson": "1.8",
-      "file": "cleanup/demo_12_verify_the_story_and_restore_the_original_backend.py",
-      "category": "cleanup",
-      "requires": [],
-      "heading": "Verify the story and restore the original backend",
-      "purpose": "At lesson end: Use the state transition and the exact evidence, then return the tenant to its saved configuration. Before reporting the chapter complete, check the final source and plan. If the optional incomplete-undo variation was run, record its fresh ingestion separately from the successful reuse in step 8. Leave the verified fixture and local original available for the audience to inspect.",
+      "file": "optional/demo_12_verify_the_story_clean_up_and_restore_the_original_backend.py",
+      "category": "optional",
+      "requires": [
+        "demo_08_restore_the_exact_bytes_and_prove_reuse"
+      ],
+      "heading": "Verify the story, clean up and restore the original backend",
+      "purpose": "Only after the optional module smoke of section 11: delete its fixture, acme/smoke_note.md, and let the walk retire it, checked as the one repair before the apply. Not make retire: a withdrawn source refuses its own bytes, and lesson 3.4 uploads this fixture again.",
       "anchor": "s12",
       "anchors": [
         "s12"
       ],
       "section_number": 12,
       "windows": [
-        44
+        47
       ],
       "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
-        1015
+        1043
       ],
       "offline": false,
       "live_verified": false,
-      "implementation": "native_python",
+      "implementation": "mixed_python_and_kit_cli",
       "steps": [
         {
-          "heading": "Verify the story and restore the original backend",
-          "subheading": "Verify the story and restore the original backend",
-          "purpose": "Use the state transition and the exact evidence, then return the tenant to its saved configuration. Before reporting the chapter complete, check the final source and plan. If the optional incomplete-undo variation was run, record its fresh ingestion separately from the successful reuse in step 8. Leave the verified fixture and local original available for the audience to inspect.",
-          "label": "bash — finish the demo, then restore the pin saved before it began",
+          "heading": "Verify the story, clean up and restore the original backend",
+          "subheading": "Take out what the chapter put in",
+          "purpose": "Each run of this chapter leaves one document in acme, acme/lesson44_<run-id>.md: indexed, in the bucket, copied into acme's managed stores, and carried by every later walk. A rerun leaves another beside it. The block withdraws every such document the ledger still calls indexed, this run's and any earlier run's, with lesson 1.7's make retire (the rows retired, the datapoints and the managed copies out, the ledger row withdrawn), deletes every such object, and plans the walk once more, read-only. It needs only the shell setup, so it also clears a stopped run's fixture before a new run's step 3. A withdrawn row whose object is gone is not drift: the plan names it and leaves it, as it names lesson 1.1's withdrawn amendment, whose object stays. If you ran step 11, its smoke left its own fixture current as well: acme/smoke_note.md, version 1 of the warehouse note. Take it out the way the main demonstration did, by deleting the object and letting the walk retire the source, and not with make retire: a withdrawn source refuses its own bytes, and lesson 3.4 uploads this fixture's two versions under the same name again. A retired source takes them back, reactivated inside the thirty days or indexed afresh after them.",
+          "label": "bash — only if you ran step 11: the smoke's fixture out of the bucket, then the walk retires it (exactly that one repair, checked before the apply)",
+          "expected": "Removing gs://documind-ai-YOUR-ID-uploads/acme/smoke_note.md...\n...\n{\"reconcile\": \"retire\", \"name\": \"acme/smoke_note.md\", \"why\": \"gone from the bucket\"}\n...\nCheckpoint passed: retire\n...\n{\"event\": \"reconcile_retired\", \"gcs_uri\": \"gs://documind-ai-YOUR-ID-uploads/acme/smoke_note.md\", \"retired_doc_keys\": [\"acme_111510fcf0a6...\"], \"retired_ids\": [\"acme:111510fcf0a6...#0\", \"acme:111510fcf0a6...#1\", \"acme:111510fcf0a6...#2\"], \"retired_chunks\": 3, \"datapoints_removed\": 3}\n...\nCheckpoint passed: clean",
+          "adaptations": [],
+          "id": "source_47",
+          "function": "step_01_take_out_what_the_chapter_put_in",
+          "window": 47,
+          "source_line": 1043,
+          "manual_checkpoint": null
+        }
+      ],
+      "next": "See README: optional choices, then setup/finish.py if listed."
+    },
+    {
+      "id": "recovery_demo_12_verify_the_story_clean_up_and_restore_the_original_backend",
+      "lesson": "1.8",
+      "file": "recovery/demo_12_verify_the_story_clean_up_and_restore_the_original_backend.py",
+      "category": "recovery",
+      "requires": [],
+      "heading": "Verify the story, clean up and restore the original backend",
+      "purpose": "Every state of the fixture reached acme's managed stores: its first ingest copied its text into the RAG Engine corpus and the Vertex AI Search data store, the walk's retirement took it out, the undo put it back, and the clean-up took it out again. A copy that fails is one log line, mirror_failed, never a failed ingest or a failed walk (services/ingest/managed.py), and nothing puts it back on its own: one 429 from RAG Engine once left acme's corpus without its handbook while acme was pinned to it. If the pin step 3 saved is rag_engine, make up's choice, the last block sends acme's questions to that corpus again, so hold both stores against the ledger first. The check only reads. Read drift with care. The check holds each store against every version the ledger calls current, and the mirror copies text only, so the corpus's 3 pictures are missing from both stores for good (lesson 7.3 shows why). The stores are whole when missing is 3, the keys it lists are the pictures' above, and orphans is 0; a fixture still listed among the orphans is a copy the clean-up's delete did not reach. A larger missing is a text version a store lacks: the block below uploads every such version through the worker's own mirror, counts the pictures it leaves, and reads the stores again. A Vertex AI Search import takes minutes, so a version missing from vertex_search alone just after a change may still be on its way: read the stores again a few minutes later before you sync. orphans above 0 is the other kind of drift, a version a store still holds after the ledger stopped calling it current; make managed-sync removes nothing, so leave acme on the kit's own index until lesson 7.3.",
+      "anchor": "s12",
+      "anchors": [
+        "s12"
+      ],
+      "section_number": 12,
+      "windows": [
+        51
+      ],
+      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source_lines": [
+        1063
+      ],
+      "offline": false,
+      "live_verified": false,
+      "implementation": "mixed_python_and_kit_cli",
+      "steps": [
+        {
+          "heading": "Verify the story, clean up and restore the original backend",
+          "subheading": "Before the pin back: acme's managed stores against the ledger",
+          "purpose": "Every state of the fixture reached acme's managed stores: its first ingest copied its text into the RAG Engine corpus and the Vertex AI Search data store, the walk's retirement took it out, the undo put it back, and the clean-up took it out again. A copy that fails is one log line, mirror_failed, never a failed ingest or a failed walk (services/ingest/managed.py), and nothing puts it back on its own: one 429 from RAG Engine once left acme's corpus without its handbook while acme was pinned to it. If the pin step 3 saved is rag_engine, make up's choice, the last block sends acme's questions to that corpus again, so hold both stores against the ledger first. The check only reads. Read drift with care. The check holds each store against every version the ledger calls current, and the mirror copies text only, so the corpus's 3 pictures are missing from both stores for good (lesson 7.3 shows why). The stores are whole when missing is 3, the keys it lists are the pictures' above, and orphans is 0; a fixture still listed among the orphans is a copy the clean-up's delete did not reach. A larger missing is a text version a store lacks: the block below uploads every such version through the worker's own mirror, counts the pictures it leaves, and reads the stores again. A Vertex AI Search import takes minutes, so a version missing from vertex_search alone just after a change may still be on its way: read the stores again a few minutes later before you sync. orphans above 0 is the other kind of drift, a version a store still holds after the ledger stopped calling it current; make managed-sync removes nothing, so leave acme on the kit's own index until lesson 7.3.",
+          "label": "bash — only if a store is missing more than the pictures (uploads what it lacks, then the check again)",
+          "expected": "{\"event\": \"mirror_ok\", \"store\": \"rag_engine\", \"tenant\": \"acme\", \"doc_key\": \"acme_...\", \"op\": \"upsert\", \"result\": \"projects/NUMBER/locations/us-central1/ragCorpora/.../ragFiles/...\"}\n{\"tenant\": \"acme\", \"store\": \"rag_engine\", \"missing\": 4, \"uploaded\": 1, \"failed_or_not_permitted\": [], \"pictures\": 3}\n{\"tenant\": \"acme\", \"store\": \"vertex_search\", \"missing\": 3, \"uploaded\": 0, \"failed_or_not_permitted\": [], \"pictures\": 3}\n{\"tenant\": \"acme\", \"store\": \"rag_engine\", \"ledger_current\": 22, \"held\": 19, \"missing\": 3, \"orphans\": 0, \"status\": \"drift\", \"missing_doc_keys\": [\"acme_0994e77d2016...\", \"acme_80403acbbf9b...\", \"acme_ef63c85dc631...\"], \"orphan_doc_keys\": []}\n{\"tenant\": \"acme\", \"store\": \"vertex_search\", \"ledger_current\": 22, \"held\": 19, \"missing\": 3, \"orphans\": 0, \"status\": \"drift\", \"missing_doc_keys\": [\"acme_0994e77d2016...\", \"acme_80403acbbf9b...\", \"acme_ef63c85dc631...\"], \"orphan_doc_keys\": []}",
+          "adaptations": [],
+          "id": "source_51",
+          "function": "step_01_before_the_pin_back_acme_s_managed_stores",
+          "window": 51,
+          "source_line": 1063,
+          "manual_checkpoint": null
+        }
+      ],
+      "next": "See README: optional choices, then setup/finish.py if listed."
+    },
+    {
+      "id": "cleanup_demo_12_verify_the_story_clean_up_and_restore_the_original_backend",
+      "lesson": "1.8",
+      "file": "cleanup/demo_12_verify_the_story_clean_up_and_restore_the_original_backend.py",
+      "category": "cleanup",
+      "requires": [],
+      "heading": "Verify the story, clean up and restore the original backend",
+      "purpose": "At lesson end: Use the state transition and the exact evidence, take out what the chapter put in, then return the tenant to its saved configuration. Before reporting the chapter complete, check the final source and plan. If the optional incomplete-undo variation was run, record its fresh ingestion separately from the successful reuse in step 8. If the audience wants to inspect the fixture or the local original, do it now: the blocks after this one take both away. Each run of this chapter leaves one document in acme, acme/lesson44_<run-id>.md: indexed, in the bucket, copied into acme's managed stores, and carried by every later walk. A rerun leaves another beside it. The block withdraws every such document the ledger still calls indexed, this run's and any earlier run's, with lesson 1.7's make retire (the rows retired, the datapoints and the managed copies out, the ledger row withdrawn), deletes every such object, and plans the walk once more, read-only. It needs only the shell setup, so it also clears a stopped run's fixture before a new run's step 3. A withdrawn row whose object is gone is not drift: the plan names it and leaves it, as it names lesson 1.1's withdrawn amendment, whose object stays. Every state of the fixture reached acme's managed stores: its first ingest copied its text into the RAG Engine corpus and the Vertex AI Search data store, the walk's retirement took it out, the undo put it back, and the clean-up took it out again. A copy that fails is one log line, mirror_failed, never a failed ingest or a failed walk (services/ingest/managed.py), and nothing puts it back on its own: one 429 from RAG Engine once left acme's corpus without its handbook while acme was pinned to it. If the pin step 3 saved is rag_engine, make up's choice, the last block sends acme's questions to that corpus again, so hold both stores against the ledger first. The check only reads. The pin comes from the file step 3 saved before the chapter's first run, so a rerun still restores the pin acme had before it. Then the chapter's local state goes: .lesson44/ holds that file and every run's note, checksum, query and saved responses, and it is an untracked folder in your clone of the kit. Copy anything you want to keep before you run the block.",
+      "anchor": "s12",
+      "anchors": [
+        "s12"
+      ],
+      "section_number": 12,
+      "windows": [
+        44,
+        45,
+        49,
+        53
+      ],
+      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source_lines": [
+        1020,
+        1024,
+        1059,
+        1073
+      ],
+      "offline": false,
+      "live_verified": false,
+      "implementation": "mixed_python_and_kit_cli",
+      "steps": [
+        {
+          "heading": "Verify the story, clean up and restore the original backend",
+          "subheading": "Verify the story, clean up and restore the original backend",
+          "purpose": "Use the state transition and the exact evidence, take out what the chapter put in, then return the tenant to its saved configuration. Before reporting the chapter complete, check the final source and plan. If the optional incomplete-undo variation was run, record its fresh ingestion separately from the successful reuse in step 8. If the audience wants to inspect the fixture or the local original, do it now: the blocks after this one take both away.",
+          "label": "bash — the story's last state: the exact source and a clean plan",
           "expected": "",
-          "adaptations": [
-            "Restore the saved backend in finally even when the final observation fails; the failed observation remains a failure. With no saved baseline the pin was never changed, so the restore is skipped and the run can finish."
-          ],
+          "adaptations": [],
           "id": "source_44",
-          "function": "step_01_verify_the_story_and_restore_the_original",
+          "function": "step_01_verify_the_story_clean_up_and_restore_the",
           "window": 44,
-          "source_line": 1015,
+          "source_line": 1020,
+          "manual_checkpoint": null
+        },
+        {
+          "heading": "Verify the story, clean up and restore the original backend",
+          "subheading": "Take out what the chapter put in",
+          "purpose": "Each run of this chapter leaves one document in acme, acme/lesson44_<run-id>.md: indexed, in the bucket, copied into acme's managed stores, and carried by every later walk. A rerun leaves another beside it. The block withdraws every such document the ledger still calls indexed, this run's and any earlier run's, with lesson 1.7's make retire (the rows retired, the datapoints and the managed copies out, the ledger row withdrawn), deletes every such object, and plans the walk once more, read-only. It needs only the shell setup, so it also clears a stopped run's fixture before a new run's step 3. A withdrawn row whose object is gone is not drift: the plan names it and leaves it, as it names lesson 1.1's withdrawn amendment, whose object stays.",
+          "label": "bash — run in the operator shell, in $DEMO_ROOT (every acme/lesson44_ fixture withdrawn and its object deleted, then a read-only plan)",
+          "expected": "{\"event\": \"reconcile_withdrawn\", \"gcs_uri\": \"gs://documind-ai-YOUR-ID-uploads/acme/lesson44_RUNID.md\", \"fingerprint\": \"...\", \"retired_doc_keys\": [\"acme_...\"], \"retired_ids\": [\"acme:...#0\", ...], \"retired_chunks\": N, \"datapoints_removed\": N, \"note\": \"a tombstone: the object is kept and nothing automatic re-ingests it; make restore SOURCE= does\"}\nRemoving gs://documind-ai-YOUR-ID-uploads/acme/lesson44_RUNID.md...\n{\"reconcile\": \"withdrawn\", \"name\": \"acme/gratuity_amendment_2026.md\", \"why\": \"withdrawn, object kept\"}\n{\"reconcile\": \"withdrawn\", \"name\": \"acme/lesson44_RUNID.md\", \"why\": \"withdrawn, object gone: make restore needs the bytes uploaded again\"}\n{\"event\": \"reconcile_done\", \"applied\": false, \"retire\": 0, \"reingest\": 0, \"backfill\": 0, \"touch\": 0, \"ok\": 22, \"withdrawn\": 2, \"queued\": 0, \"drift\": 0}",
+          "adaptations": [],
+          "id": "source_45",
+          "function": "step_02_take_out_what_the_chapter_put_in",
+          "window": 45,
+          "source_line": 1024,
+          "manual_checkpoint": null
+        },
+        {
+          "heading": "Verify the story, clean up and restore the original backend",
+          "subheading": "Before the pin back: acme's managed stores against the ledger",
+          "purpose": "Every state of the fixture reached acme's managed stores: its first ingest copied its text into the RAG Engine corpus and the Vertex AI Search data store, the walk's retirement took it out, the undo put it back, and the clean-up took it out again. A copy that fails is one log line, mirror_failed, never a failed ingest or a failed walk (services/ingest/managed.py), and nothing puts it back on its own: one 429 from RAG Engine once left acme's corpus without its handbook while acme was pinned to it. If the pin step 3 saved is rag_engine, make up's choice, the last block sends acme's questions to that corpus again, so hold both stores against the ledger first. The check only reads.",
+          "label": "bash — run in the operator shell, in $DEMO_ROOT, before the pin back (read-only)",
+          "expected": "{\"tenant\": \"acme\", \"store\": \"rag_engine\", \"ledger_current\": 22, \"held\": 19, \"missing\": 3, \"orphans\": 0, \"status\": \"drift\", \"missing_doc_keys\": [\"acme_0994e77d2016...\", \"acme_80403acbbf9b...\", \"acme_ef63c85dc631...\"], \"orphan_doc_keys\": []}\n{\"tenant\": \"acme\", \"store\": \"vertex_search\", \"ledger_current\": 22, \"held\": 19, \"missing\": 3, \"orphans\": 0, \"status\": \"drift\", \"missing_doc_keys\": [\"acme_0994e77d2016...\", \"acme_80403acbbf9b...\", \"acme_ef63c85dc631...\"], \"orphan_doc_keys\": []}",
+          "adaptations": [],
+          "id": "source_49",
+          "function": "step_03_before_the_pin_back_acme_s_managed_stores",
+          "window": 49,
+          "source_line": 1059,
+          "manual_checkpoint": null
+        },
+        {
+          "heading": "Verify the story, clean up and restore the original backend",
+          "subheading": "Put the pin back, and the chapter's local state away",
+          "purpose": "The pin comes from the file step 3 saved before the chapter's first run, so a rerun still restores the pin acme had before it. Then the chapter's local state goes: .lesson44/ holds that file and every run's note, checksum, query and saved responses, and it is an untracked folder in your clone of the kit. Copy anything you want to keep before you run the block.",
+          "label": "bash — finish the demo: restore the pin saved before it began, then remove the chapter's local state",
+          "expected": "acme: retrieval_backend=rag_engine\nremoved: /home/you/deploy_module_rag/.lesson44",
+          "adaptations": [
+            "Restore the backend saved before the chapter's first run, attempted even when an earlier cleanup function failed; the failed function remains a failure. With no saved baseline the pin was never changed, so the restore is skipped and the run can finish."
+          ],
+          "id": "source_53",
+          "function": "step_04_put_the_pin_back_and_the_chapter_s_local_s",
+          "window": 53,
+          "source_line": 1073,
           "manual_checkpoint": null
         }
       ],
@@ -916,98 +1059,133 @@
       "label": "services/ingest/reconcile.py - the apply: retire, touch, backfill, reingest",
       "heading": "Plan retirement, apply it, then prove zero drift",
       "anchor": "s7",
-      "line": 676
+      "line": 681
     },
     {
       "window": 19,
       "label": "services/ingest/reconcile.py - the last line",
       "heading": "Plan retirement, apply it, then prove zero drift",
       "anchor": "s7",
-      "line": 698
+      "line": 703
     },
     {
       "window": 23,
       "label": "services/ingest/idempotency.py - reactivate(): why it counts",
       "heading": "Restore the exact bytes and prove reuse",
       "anchor": "s8",
-      "line": 734
+      "line": 739
     },
     {
       "window": 24,
       "label": "services/ingest/idempotency.py - reactivate(): the count and the clock, before anything flips",
       "heading": "Restore the exact bytes and prove reuse",
       "anchor": "s8",
-      "line": 749
+      "line": 754
     },
     {
       "window": 30,
       "label": "terraform/reconcile.tf - the job: the ingest image, --apply, no platform retries",
       "heading": "The nightly job, the number it ends on, and the lane older than the ledger",
       "anchor": "s10",
-      "line": 833
+      "line": 838
     },
     {
       "window": 31,
       "label": "terraform/reconcile.tf - 23:30 IST, after the night switch",
       "heading": "The nightly job, the number it ends on, and the lane older than the ledger",
       "anchor": "s10",
-      "line": 849
+      "line": 854
     },
     {
       "window": 32,
       "label": "terraform/alerts.tf - the drift, read off the last line",
       "heading": "The nightly job, the number it ends on, and the lane older than the ledger",
       "anchor": "s10",
-      "line": 858
+      "line": 863
     },
     {
       "window": 33,
       "label": "terraform/alerts.tf - the pager: two nights, not one",
       "heading": "The nightly job, the number it ends on, and the lane older than the ledger",
       "anchor": "s10",
-      "line": 908
+      "line": 913
     },
     {
       "window": 34,
       "label": "mk/lifecycle.mk - reconcile, reconcile-job and backfill-current",
       "heading": "The nightly job, the number it ends on, and the lane older than the ledger",
       "anchor": "s10",
-      "line": 923
+      "line": 928
     },
     {
       "window": 36,
       "label": "expected on a lane deployed with the defaults (the second form on a lane where make reconcile-job has run)",
       "heading": "The nightly job, the number it ends on, and the lane older than the ledger",
       "anchor": "s10",
-      "line": 954
+      "line": 959
     },
     {
       "window": 37,
       "label": "smoke/smoke_reindex.py - the six checks",
       "heading": "Run the broader module validation separately",
       "anchor": "s11",
-      "line": 967
+      "line": 972
     },
     {
       "window": 38,
       "label": "mk/lifecycle.mk - smoke-reindex",
       "heading": "Run the broader module validation separately",
       "anchor": "s11",
-      "line": 977
+      "line": 982
     },
     {
       "window": 41,
       "label": "expected (a duplicate line with an empty tenant column is the worker doing its job; the old smoke could not see it)",
       "heading": "Run the broader module validation separately",
       "anchor": "s11",
-      "line": 992
+      "line": 997
     },
     {
       "window": 43,
       "label": "expected (the smoke's lines as above, between the two)",
       "heading": "Run the broader module validation separately",
       "anchor": "s11",
-      "line": 1001
+      "line": 1006
+    },
+    {
+      "window": 46,
+      "label": "expected after one run on the course's path (your ids differ; ok counts acme's 22 documents; a rerun adds a withdrawal, a Removing line and a plan line per fixture, lesson 1.5's optional bundle one more plan line)",
+      "heading": "Verify the story, clean up and restore the original backend",
+      "anchor": "s12",
+      "line": 1037
+    },
+    {
+      "window": 48,
+      "label": "expected (the plan and the apply trimmed to the smoke's fixture; its rows are the demo note's version 1)",
+      "heading": "Verify the story, clean up and restore the original backend",
+      "anchor": "s12",
+      "line": 1047
+    },
+    {
+      "window": 50,
+      "label": "expected on the course's path (22 current: the corpus and lesson 1.4's note; the 3 missing are the corpus's pictures, the same keys on every lane; a document you added raises both counts)",
+      "heading": "Verify the story, clean up and restore the original backend",
+      "anchor": "s12",
+      "line": 1060
+    },
+    {
+      "window": 52,
+      "label": "expected when the corpus had lost one text version (a mirror_ok line per upload, a line per store, then the check as above)",
+      "heading": "Verify the story, clean up and restore the original backend",
+      "anchor": "s12",
+      "line": 1065
+    },
+    {
+      "window": 54,
+      "label": "expected (make up's pin; a lane that began the chapter on another pin prints that one)",
+      "heading": "Verify the story, clean up and restore the original backend",
+      "anchor": "s12",
+      "line": 1084
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

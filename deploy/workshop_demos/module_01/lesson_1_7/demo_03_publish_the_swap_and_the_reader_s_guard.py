@@ -36,8 +36,8 @@ def step_01_read_the_handbook_s_versions_rs_0(session):
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
     Observe: acme_497809ff...  rows 283  current 283  retired   0
-    acme_55603088...  rows 283  current   0  retired 283  superseded_by acme_497809ff...  expire_at 2026-10-22  effective_to None
-    acme_54337b4b...  rows 283  current   0  retired 283  superseded_by acme_497809ff...  expire_at 2026-10-22  effective_to None
+    acme_55603088...  rows 283  current   0  retired 283  superseded_by acme_497809ff...  expire_at YYYY-MM-DD  effective_to None
+    acme_54337b4b...  rows 283  current   0  retired 283  superseded_by acme_497809ff...  expire_at YYYY-MM-DD  effective_to None
     current versions: 1 | staged rows: 0
     """
     import os, warnings, collections

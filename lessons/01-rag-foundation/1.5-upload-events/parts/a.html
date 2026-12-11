@@ -2,7 +2,7 @@
 <div class="hero-crumb">Module 1 &middot; RAG foundation &middot; Lesson 1.5</div>
 <h1>Follow upload events, retries, dead-letter handling and the batch lane: <span>one object, one message, one verdict</span></h1>
 <p>Lessons 1.1 to 1.4 followed a document from bytes to records and took for granted that the worker was called. This lesson is about the call. An object landing in the bucket becomes a message; the message reaches the worker carrying a token nobody else can mint; the worker answers with an HTTP status; and the platform does one of three things with that status: acknowledges it, tries again after a growing pause, or, after twelve refusals, parks the message where you can read it. Then the one document the push path must not attempt, and the lane that takes it instead.</p>
-<div class="hero-chips"><div class="hero-chip">OBJECT_FINALIZE</div><div class="hero-chip">One push subscription</div><div class="hero-chip">OIDC as the worker</div><div class="hero-chip">600 s to answer</div><div class="hero-chip">10 s to 600 s, twelve attempts</div><div class="hero-chip">ingest-dlq-sub</div><div class="hero-chip">250 pages</div></div>
+<div class="hero-chips"><div class="hero-chip">OBJECT_FINALIZE</div><div class="hero-chip">One push subscription</div><div class="hero-chip">OIDC as the worker</div><div class="hero-chip">600 s to answer</div><div class="hero-chip">10 s to 600 s, twelve attempts</div><div class="hero-chip">ingest-dlq-sub</div><div class="hero-chip">MAX_INLINE_PAGES: 60 on your lane</div></div>
 </div></div>
 
 <div class="content">
@@ -15,14 +15,14 @@
 <li><a href="#s3">The plumbing: read the notification, the topic and the subscription off your lane</a></li>
 <li><a href="#s4">The verdicts: the HTTP-code rule, and your last upload's request log</a></li>
 <li><a href="#s5">Poison: a message that can never succeed, and the retries you can watch</a></li>
-<li><a href="#s6">The batch lane: the 250-page decision, the queued claim, the job</a></li>
+<li><a href="#s6">The batch lane: the page ceiling, the queued claim, the job</a></li>
 <li><a href="#s7">Dead letters: reading the queue, deciding, cleaning up</a></li>
 <li><a href="#s8">At-least-once, and what it costs</a></li>
 <li><a href="#s9">Verify it yourself: the checklist</a></li>
 </ol></div>
 
 <div class="box box-teal"><div class="box-title">In this lesson</div>
-<p>You will learn how an upload becomes a delivery (a bucket notification into a topic, a push subscription that calls the worker as the worker's own identity), the one rule that governs every delivery (a 2xx is acknowledged, anything else is retried with exponential backoff until a ceiling of twelve attempts sends the message to a dead-letter topic), and why a document over 250 pages is never attempted on that path but queued for a job on the same image. Then you will prove it on your lane: read the plumbing, read the request log of the upload you made in lesson 1.4, put a message in that can never succeed and watch it retried, list the batch queue, and read the dead letter when it lands.</p></div>
+<p>You will learn how an upload becomes a delivery (a bucket notification into a topic, a push subscription that calls the worker as the worker's own identity), the one rule that governs every delivery (a 2xx is acknowledged, anything else is retried with exponential backoff until a ceiling of twelve attempts sends the message to a dead-letter topic), and why a PDF over the worker's page ceiling (60 pages on your lane, the kit's 250 without the batch job) is never attempted on that path but queued for a job on the same image. Then you will prove it on your lane: read the plumbing, read the request log of the upload you made in lesson 1.4, put a message in that can never succeed and watch it retried, read which of the corpus's Acts the batch job indexed in Module 0, and read the dead letter when it lands.</p></div>
 
 <!-- ============================ STEP 1 ============================ -->
 <div class="step" id="s1"><div class="step-n">1</div><div><span class="kicker">Level 0 &middot; Theory</span><h3>What an upload event is</h3><p>A record about an object, carried by a queue that promises to deliver it at least once, to a worker that answers with a number.</p></div></div>
@@ -42,7 +42,7 @@
 <div class="diagram dp" id="delivery">
 <div class="dg-title">The delivery player - one message, one verdict</div>
 <div class="dp-controls">
-<label class="dp-l">The worker answers <select id="dp-verdict"><option value="indexed">200: indexed (lesson 1.4's records written)</option><option value="duplicate">200: duplicate (the bytes were already indexed)</option><option value="stale">200: stale (an older generation than the ledger holds)</option><option value="queued">200: queued_batch (over 250 pages, handed to the job)</option><option value="poison">400: poison (the message cannot be parsed)</option><option value="failed">500: ingest failed (the claim released with the error)</option><option value="refused">429: no instance yet (Cloud Run still cold-starting)</option><option value="held">409: claim held (another delivery, inside its lease)</option><option value="timeout">504: the request ran past 600 s</option></select></label>
+<label class="dp-l">The worker answers <select id="dp-verdict"><option value="indexed">200: indexed (lesson 1.4's records written)</option><option value="duplicate">200: duplicate (the bytes were already indexed)</option><option value="stale">200: stale (an older generation than the ledger holds)</option><option value="queued">200: queued_batch (over the page ceiling, handed to the job)</option><option value="poison">400: poison (the message cannot be parsed)</option><option value="failed">500: ingest failed (the claim released with the error)</option><option value="refused">429: no instance yet (Cloud Run still cold-starting)</option><option value="held">409: claim held (another delivery, inside its lease)</option><option value="timeout">504: the request ran past 600 s</option></select></label>
 </div>
 <ol class="dp-path" id="dp-path"></ol>
 <div class="dp-clock" id="dp-clock"></div>
@@ -63,7 +63,7 @@
 <tr><td><strong>Delivery attempts</strong></td><td data-label="Meaning">The ceiling: after this many failed deliveries the message is forwarded to the dead-letter topic. Twelve here, not the minimum five, because a corpus upload lands thirty objects at once and Cloud Run refuses calls while it cold-starts.</td><td data-label="On your lane"><code>maxDeliveryAttempts: 12</code>; about an hour from the first refusal to the twelfth.</td></tr>
 <tr><td><strong>Dead letter</strong></td><td data-label="Meaning">A message that exhausted its attempts, forwarded to <code>documind-ingest-dlq</code> and held by <code>ingest-dlq-sub</code> until a person reads it and decides.</td><td data-label="On your lane">Read with <code>make dlq</code> in step 7.</td></tr>
 <tr><td><strong>Poison</strong></td><td data-label="Meaning">A message the worker can never parse: an object with no tenant prefix, a name that escapes its prefix, a size of zero. The worker answers 400 and logs <code>ingest_poison</code>.</td><td data-label="On your lane">The zero-byte PDF <code>make poison</code> uploads in step 5.</td></tr>
-<tr><td><strong>Queued claim</strong></td><td data-label="Meaning">The batch lane's hand-off: a claim with status <code>queued</code> and an <code>ingest_batch</code> record, written for a PDF over <code>MAX_INLINE_PAGES</code> (250) before any page is parsed. The push request is acknowledged; the job takes the claim in a transaction and runs the same pipeline with no deadline.</td><td data-label="On your lane"><code>make queued</code> lists them; step 6.</td></tr>
+<tr><td><strong>Queued claim</strong></td><td data-label="Meaning">The batch lane's hand-off: a claim with status <code>queued</code> and an <code>ingest_batch</code> record, written for a PDF over <code>MAX_INLINE_PAGES</code> (60 on your lane, the kit's default 250 without the job) before any page is parsed. The push request is acknowledged; the job takes the claim in a transaction and runs the same pipeline with no deadline.</td><td data-label="On your lane">The corpus's 236-, 116- and 86-page Acts went this way in Module 0; <code>make queued</code> lists what still waits; step 6.</td></tr>
 </tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
 
 <p>Two of these are lesson 1.4's records seen from the queue's side. The <em>claim</em> is what makes a redelivery a duplicate instead of a second index; the <em>generation</em> on the ledger row is what makes a late event stale instead of a rollback. Lesson 1.7 takes the second one apart; this lesson watches the deliveries that make both necessary.</p>

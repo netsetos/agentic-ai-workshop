@@ -475,11 +475,11 @@ mirror:   documind-ai-YOUR-ID.rag_data.chunk_source  audit: documind-ai-YOUR-ID-
 <p>Read the four comments in the swap block again: staged and invisible, one pass, the tier follows, the retired ids come out. That block is the design; the rest is bookkeeping around it.</p>
 
 <h4>Do it: index a note, and count the datapoints before and after</h4>
-<p>The note is the kit's three-clause warehouse memo with one line added: your account and today's date. The line matters. A version is its bytes, and the kit's reindex smoke from Module 0 uploads the unchanged file under another name; if it ever ran on your lane, those bytes are already claimed, and the worker acks the same bytes again as a duplicate and writes nothing. One line of your own makes a new version key. The note is a Markdown file of about 500 characters with no PII: no Document AI, three embeddings, about a hundredth of a paisa. The block reads the index's datapoint count, writes and uploads the note, waits for the worker's line, then waits for the count to move. The index's statistics refresh on their own schedule, so the last wait can take up to ten minutes (about nine on 21 October 2026), and the cell says so if it runs out.</p>
+<p>The note is the kit's three-clause warehouse memo with one line added: the lesson and today's date. The line matters. A version is its bytes, and the kit's reindex smoke from Module 0 uploads the unchanged file under another name; if it ever ran on your lane, those bytes are already claimed, and the worker acks the same bytes again as a duplicate and writes nothing. One line of your own makes a new version key. It names nobody on purpose: the worker's scan looks for email addresses among its info types (<code>shared/pii.py</code>), so a line carrying your account would be found: a <code>dlp_findings</code> record, <code>pii_flag</code> true on the mirror row, <code>"pii": true</code> on the audit event, and the address itself copied into the chunk rows and acme's managed stores. The note is a Markdown file of about 500 characters with no personal data: no Document AI, three embeddings, about a hundredth of a paisa. The block reads the index's datapoint count, writes and uploads the note, waits for the worker's line, then waits for the count to move. The index's statistics refresh on their own schedule, so the last wait can take up to ten minutes (about nine on 21 October 2026), and the cell says so if it runs out.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT (one small ingest)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">idx_count() { gcloud ai indexes describe "$(basename "$VECTOR_INDEX_NAME")" --region="$REGION" --project="$PROJECT" --format='value(indexStats.vectorsCount)' 2>/dev/null; }
 BEFORE="$(idx_count)"; echo "datapoints before: ${BEFORE:-0}"
 export NOTE="$HOME/lesson34_note.md"
-{ cat evals/demo/smoke_note_v1.md; printf '\nIndexed for lesson 1.4 by %s on %s.\n' "$ME" "$(date -u +%F)"; } > "$NOTE"
+{ cat evals/demo/smoke_note_v1.md; printf '\nIndexed for lesson 1.4 on %s.\n' "$(date -u +%F)"; } > "$NOTE"
 SINCE="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 gcloud storage cp "$NOTE" "gs://$PROJECT-uploads/acme/smoke_note_v1.md"
 for i in $(seq 1 30); do sleep 10
@@ -604,7 +604,7 @@ led = db.collection("ledger").document("acme").get().to_dict() or {}
 print("ledger/acme:", {k: led.get(k) for k in ("fingerprint", "versions", "last_event")})
 PY</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (the key and the last hash are yours: the note carries your name; generation, fingerprint and versions differ too)</span><span class="ro">read only</span></div><pre tabindex="0">doc_key from the note's bytes: acme_9c41d0e2b7f5a1...
+<div class="cw"><div class="ch-bar"><span>expected (the key and the last hash are yours: the note carries the day you wrote it; generation, fingerprint and versions differ too)</span><span class="ro">read only</span></div><pre tabindex="0">doc_key from the note's bytes: acme_9c41d0e2b7f5a1...
 documents/: {'status': 'indexed', 'chunks': 3, 'reused': 0, 'embedded': 3, 'generation': '1758542671234567', 'tenant_id': 'acme'}
 chunks/: 3 rows | current: 3 | staged: 0 | with expire_at: 0
   acme:9c41d0e2b7f5...#0  preamble  section=None hash=70501fc5957f vector=768 doc_type=unknown
@@ -874,17 +874,23 @@ gcloud storage cat "gs://$AUDIT_BUCKET/$(date -u +%Y/%m/%d)/acme/doc.upload-*.js
     <span class="kw">return</span> prefer_current(pool)</pre></div>
 
 <div class="cw"><div class="ch-bar"><span>services/rag-api/retriever.py - _firestore_fallback(): the same predicates, Firestore&#x27;s own vector index</span><span class="ro">read only</span></div><pre tabindex="0">    query = _fs().collection(settings.chunks_collection).where(<span class="st">&quot;tenant_id&quot;</span>, <span class="st">&quot;==&quot;</span>, tenant_id)
-    <span class="kw">if</span> settings.retrieval_current_only == <span class="st">&quot;on&quot;</span>:
+    current_only = settings.retrieval_current_only == <span class="st">&quot;on&quot;</span>
+    <span class="kw">if</span> current_only:
         <span class="cm"># The ledger&#x27;s promise (12.5): one current version per document. The pre-filter needs the second</span>
         <span class="cm"># vector index in firestore_indexes.tf (tenant_id, current, embedding).</span>
         query = query.where(<span class="st">&quot;current&quot;</span>, <span class="st">&quot;==&quot;</span>, <span class="kw">True</span>)
     <span class="kw">for</span> k, v <span class="kw">in</span> (filters <span class="kw">or</span> {}).items():
         query = query.where(k, <span class="st">&quot;in&quot;</span>, v) <span class="kw">if</span> isinstance(v, list) <span class="kw">else</span> query.where(k, <span class="st">&quot;==&quot;</span>, v)   <span class="cm"># doc_type, kind: the keys schemas.FILTER_KEYS allows, main.py checked</span>
+    <span class="cm"># Without the pre-filter, retired versions hold places among the nearest rows (the index never does: it keeps</span>
+    <span class="cm"># current rows only) and prefer_current() drops them after, so a re-issued corpus answered from here with half a</span>
+    <span class="cm"># pool (11 of 20 on 21 October 2026). Ask for four times as many and keep the first top_k current ones.</span>
     hits = (query
             .find_nearest(<span class="st">&quot;embedding&quot;</span>, Vector(vec),
                           distance_measure=DistanceMeasure.COSINE,
-                          limit=top_k,
-                          distance_result_field=<span class="st">&quot;d&quot;</span>).get())</pre></div>
+                          limit=top_k <span class="kw">if</span> current_only <span class="kw">else</span> min(<span class="nu">4</span> * top_k, <span class="nu">1000</span>),
+                          distance_result_field=<span class="st">&quot;d&quot;</span>).get())
+    <span class="kw">if</span> <span class="kw">not</span> current_only:
+        hits = [h <span class="kw">for</span> h <span class="kw">in</span> hits <span class="kw">if</span> h.to_dict().get(<span class="st">&quot;current&quot;</span>) <span class="kw">is</span> <span class="kw">not</span> <span class="kw">False</span>][:top_k]</pre></div>
 
 
 <h4>Do it: the fallback rung, then the API</h4>
@@ -1057,7 +1063,7 @@ resource <span class="st">&quot;google_firestore_index&quot;</span> <span class=
 </tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
 
 <div class="box box-teal"><div class="box-title">What changed on your lane</div>
-<p>One new document under acme: <code>smoke_note_v1.md</code>, your personalised note, three rows, three datapoints, three mirror rows, one ledger row, one audit event, and a new tenant fingerprint. If the reindex smoke had left the unchanged demo bytes on your lane as <code>smoke_note.md</code>, that document is untouched. Everything else was read. Ingestion ends here: a document's path from bytes to records is now something you can follow, count and prove. Lessons 1.5 to 1.8 take the same records through their lifetime, starting with what happens when the write does not go to plan.</p></div>
+<p>One new document under acme: <code>smoke_note_v1.md</code>, your dated note, three rows, three datapoints, three mirror rows, one ledger row, one audit event with <code>"pii": false</code>, its copies in acme's managed stores, and a new tenant fingerprint. The note names nobody, so no <code>dlp_findings</code> record was written. If the reindex smoke had left the unchanged demo bytes on your lane as <code>smoke_note.md</code>, that document is untouched. Everything else was read. Ingestion ends here: a document's path from bytes to records is now something you can follow, count and prove. Lessons 1.5 to 1.8 take the same records through their lifetime, starting with what happens when the write does not go to plan.</p></div>
 
 </div>
 

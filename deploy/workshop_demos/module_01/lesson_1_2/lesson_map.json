@@ -5,7 +5,7 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_2/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_1.2_Parse_Chunk_WIX.html",
-  "source_sha": "89efcf7cb5d1c6fd37ffa133add6ec2be9423059",
+  "source_sha": "d7be4e379c620f9561a44780f0c7a1a1a2127d98",
   "shared_setup_windows": [
     1
   ],
@@ -79,7 +79,7 @@
     },
     {
       "level": 3,
-      "heading": "Count pages first: slices, and the 250-page line"
+      "heading": "Count pages first: slices, and the inline ceiling"
     },
     {
       "level": 4,
@@ -257,17 +257,17 @@
           "manual_checkpoint": null
         }
       ],
-      "next": "demo_04_count_pages_first_slices_and_the_250_page_line.py"
+      "next": "demo_04_count_pages_first_slices_and_the_inline_ceiling.py"
     },
     {
-      "id": "demo_04_count_pages_first_slices_and_the_250_page_line",
+      "id": "demo_04_count_pages_first_slices_and_the_inline_ceiling",
       "lesson": "1.2",
-      "file": "demo_04_count_pages_first_slices_and_the_250_page_line.py",
+      "file": "demo_04_count_pages_first_slices_and_the_inline_ceiling.py",
       "category": "required",
       "requires": [
         "demo_03_parse_document_ai_chosen_by_residency"
       ],
-      "heading": "Count pages first: slices, and the 250-page line",
+      "heading": "Count pages first: slices, and the inline ceiling",
       "purpose": "The same count, on the PDFs in your kit folder, with the same library. The cell prints pages and slices per PDF, then the totals and what one parse of the whole corpus would cost at each processor's list price - the rates as the course reads them on the pricing page, to re-verify before quoting. The amendment Act is four pages and globex does not hold it, so ingesting it there is a fresh source, one Document AI request, and a few paise. Then read the worker's line for it, which carries the page count as pages. Four pages, five chunks: the count is pypdf's, the chunks are Document AI's text cut per page. Your chunk count may differ by one, because the two readers do not always agree on where a line ends, which is exactly what step 7 is about. Then take it out of globex again. Globex is the tenant that holds no maternity law: golden row iso-06 asks it for the longest maternity benefit and must be refused, and a copy left here answers it from this Act, which fails that row in every live eval from Module 3 on. make retire withdraws a source: its chunks leave the pool and the index, and the object stays in the bucket. Lesson 1.7 reads what it writes.",
       "anchor": "s4",
       "anchors": [
@@ -290,7 +290,7 @@
       "implementation": "mixed_python_and_kit_cli",
       "steps": [
         {
-          "heading": "Count pages first: slices, and the 250-page line",
+          "heading": "Count pages first: slices, and the inline ceiling",
           "subheading": "Do it: count the corpus, Rs 0",
           "purpose": "The same count, on the PDFs in your kit folder, with the same library. The cell prints pages and slices per PDF, then the totals and what one parse of the whole corpus would cost at each processor's list price - the rates as the course reads them on the pricing page, to re-verify before quoting.",
           "label": "bash — run in the operator shell (a Python cell, wrapped so it pastes straight into bash)",
@@ -303,7 +303,7 @@
           "manual_checkpoint": null
         },
         {
-          "heading": "Count pages first: slices, and the 250-page line",
+          "heading": "Count pages first: slices, and the inline ceiling",
           "subheading": "Prove it on the lane: one small PDF, four pages",
           "purpose": "The amendment Act is four pages and globex does not hold it, so ingesting it there is a fresh source, one Document AI request, and a few paise. Then read the worker's line for it, which carries the page count as pages.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (costs about four pages of Document AI)",
@@ -316,7 +316,7 @@
           "manual_checkpoint": null
         },
         {
-          "heading": "Count pages first: slices, and the 250-page line",
+          "heading": "Count pages first: slices, and the inline ceiling",
           "subheading": "Prove it on the lane: one small PDF, four pages",
           "purpose": "Four pages, five chunks: the count is pypdf's, the chunks are Document AI's text cut per page. Your chunk count may differ by one, because the two readers do not always agree on where a line ends, which is exactly what step 7 is about. Then take it out of globex again. Globex is the tenant that holds no maternity law: golden row iso-06 asks it for the longest maternity benefit and must be refused, and a copy left here answers it from this Act, which fails that row in every live eval from Module 3 on. make retire withdraws a source: its chunks leave the pool and the index, and the object stays in the bucket. Lesson 1.7 reads what it writes.",
           "label": "bash — run in the operator shell, in $DEMO_ROOT (Rs 0: rows flagged and five datapoints removed)",
@@ -337,7 +337,7 @@
       "file": "demo_05_chunk_by_section_the_handbook_becomes_283_clauses.py",
       "category": "required",
       "requires": [
-        "demo_04_count_pages_first_slices_and_the_250_page_line"
+        "demo_04_count_pages_first_slices_and_the_inline_ceiling"
       ],
       "heading": "Chunk by section: the handbook becomes 283 clauses",
       "purpose": "Do it: cut the handbook, Rs 0 The worker cut the same file with the same rule when the corpus was loaded. Its rows for the handbook should be the same 283 locators in the same order.",
@@ -611,28 +611,28 @@
     {
       "window": 11,
       "label": "services/ingest/main.py - _pdf_pages()",
-      "heading": "Count pages first: slices, and the 250-page line",
+      "heading": "Count pages first: slices, and the inline ceiling",
       "anchor": "s4",
       "line": 487
     },
     {
       "window": 13,
       "label": "expected (trimmed)",
-      "heading": "Count pages first: slices, and the 250-page line",
+      "heading": "Count pages first: slices, and the inline ceiling",
       "anchor": "s4",
       "line": 513
     },
     {
       "window": 15,
       "label": "expected",
-      "heading": "Count pages first: slices, and the 250-page line",
+      "heading": "Count pages first: slices, and the inline ceiling",
       "anchor": "s4",
       "line": 532
     },
     {
       "window": 17,
       "label": "expected",
-      "heading": "Count pages first: slices, and the 250-page line",
+      "heading": "Count pages first: slices, and the inline ceiling",
       "anchor": "s4",
       "line": 540
     },

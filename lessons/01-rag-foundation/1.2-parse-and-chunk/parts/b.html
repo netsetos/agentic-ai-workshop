@@ -84,10 +84,10 @@ documind-parser LAYOUT_PARSER_PROCESSOR ENABLED
 <p>You found the one machine that reads every PDF on your lane, and the one setting that chose it. Nothing about the worker's code changes between the two choices; the processor map and the Terraform read the same word. That is what "chosen by residency rather than by preference" means in the parser's first line.</p></div>
 
 <!-- ============================ STEP 4 ============================ -->
-<div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 3 &middot; Pages</span><h3>Count pages first: slices, and the 250-page line</h3><p>The worker counts a PDF's pages before it pays to read one, and two numbers hang on that count.</p></div></div>
+<div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 3 &middot; Pages</span><h3>Count pages first: slices, and the inline ceiling</h3><p>The worker counts a PDF's pages before it pays to read one, and two numbers hang on that count.</p></div></div>
 
 <h4>Definition</h4>
-<p>Reading a PDF's page count is free: the page tree is in the file, and pypdf reads it without rendering anything. The worker does that first, because two decisions need only the number. A file over 250 pages, <code>MAX_INLINE_PAGES</code>, cannot finish inside one push request, so it is handed to the batch lane (lesson 1.5). A file under that line is sent to Document AI in slices of 15 pages, because 15 is the online request limit; a 29-page Act is two requests, a 236-page Act is sixteen. Nothing in the corpus crosses 250: the CGST Act, at 236 pages, is the largest.</p>
+<p>Reading a PDF's page count is free: the page tree is in the file, and pypdf reads it without rendering anything. The worker does that first, because two decisions need only the number. A file over the worker's ceiling, <code>MAX_INLINE_PAGES</code>, cannot finish inside one push request, so it is handed to the batch lane (lesson 1.5). The ceiling is 250 pages by default and 60 on the lane Module 0 built, with the batch job on: on 9 December 2026 the 86-, 116- and 236-page Acts ran past the 600-second push window inline and were parsed again on every redelivery. A file under that line is sent to Document AI in slices of 15 pages, because 15 is the online request limit; a 29-page Act is two requests, a 236-page Act is sixteen. On your lane the three long Acts cross the ceiling, and the batch job reads them in the same 15-page slices: the CGST Act, at 236 pages, is the largest.</p>
 
 <h4>The code</h4>
 <div class="cw"><div class="ch-bar"><span>services/ingest/main.py - _pdf_pages()</span><span class="ro">read only</span></div><pre tabindex="0"><span class="kw">def</span> <span class="fn">_pdf_pages</span>(content: bytes) -&gt; int | <span class="kw">None</span>:
@@ -103,7 +103,7 @@ documind-parser LAYOUT_PARSER_PROCESSOR ENABLED
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell (a Python cell, wrapped so it pastes straight into bash)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">python - &lt;&lt;'PY'
 import glob, math, os
 from pypdf import PdfReader
-LIMIT, INLINE, USD_INR = 15, 250, 85
+LIMIT, INLINE, USD_INR = 15, 60, 85                # INLINE: your worker's ceiling with the batch job (250 without it)
 OCR_USD, LAYOUT_USD = 1.50, 10.00            # per 1,000 pages, list price as read on the pricing page - re-verify
 total = calls = 0
 for path in sorted(glob.glob("evals/corpus/*/*.pdf")):
@@ -146,7 +146,7 @@ gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.serv
 <div class="cw"><div class="ch-bar"><span>expected</span><span class="ro">read only</span></div><pre tabindex="0">"event": "reconcile_withdrawn", "gcs_uri": "gs://documind-ai-YOUR-ID-uploads/globex/maternity_benefit_amendment_act_2017.pdf"</pre></div>
 
 <div class="wjh"><div class="wjh-title">What just happened</div>
-<p>The worker learned the page count for free, decided the file was small enough for the push lane, sent it to Document AI in one slice, and wrote <code>pages: 4</code> on its log line. The same field on the CGST Act's line reads 236 and sixteen requests were made for it; over 250 and the line would have been <code>ingest_queued_batch</code> instead.</p></div>
+<p>The worker learned the page count for free, decided the file was small enough for the push lane, sent it to Document AI in one slice, and wrote <code>pages: 4</code> on its log line. The same field on the CGST Act's line reads 236 and sixteen requests were made for it; on your lane it is over the ceiling, so the worker's own line for it is <code>ingest_queued_batch</code>, and the batch job writes the parse.</p></div>
 
 <!-- ============================ STEP 5 ============================ -->
 <div class="step" id="s5"><div class="step-n">5</div><div><span class="kicker">Level 3 &middot; Sections</span><h3>Chunk by section: the handbook becomes 283 clauses</h3><p>The first rule of the chunker, and why a clause is the right size for a policy question.</p></div></div>
