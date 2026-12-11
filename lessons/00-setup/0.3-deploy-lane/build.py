@@ -1076,6 +1076,10 @@ EXCERPTS = {
     "roster_plan": ("commands/lane.py - roster_plan(): the memberships and policies make roster writes", block("commands/lane.py", "    sa = lambda name:", n=7)),
     "chat_gate": ("services/frontend/chat.py - what the UI shows a signed-in person", block("services/frontend/chat.py", "def chat_page(user):", n=9)),
     "mk_bq_views": ("the kit's Makefile - the bq-views target", block("Makefile", "# The SQL that terraform does not own.", n=7)),
+    "mk_batch_ceiling": ("the kit's Makefile - the inline ceiling the worker gets once the batch job is declared",
+                         block("Makefile", "# The ingest worker's inline ceiling", n=4)),
+    "ui_admin_url": ("services/frontend/admin_dashboard.py - the UI's Admin page: one link, to ADMIN_URL",
+                     block("services/frontend/admin_dashboard.py", "    if ADMIN_URL:", n=4)),
 }
 assert EXCERPTS["infra_inspect"][1].rstrip().endswith('"remove state to bypass this check.")'), EXCERPTS["infra_inspect"][1][-80:]
 assert EXCERPTS["infra_plan"][1].rstrip().endswith("""print("Review the displayed changes, then run this command with 'apply' instead of 'plan'.")""")
@@ -1089,12 +1093,36 @@ fill = filler(EXCERPTS, window)
 # ====================================================================== what only the author's live run can print (RUN_LIST.md)
 REC = {name: pb.recorded(LESSON, name + ".txt") for name in (
     "make_plan_summary", "plan_by_type", "make_up_tail", "run_services", "vector_shard",
-    "ui_unauthenticated", "iap_policy", "ui_signed_in", "make_roster")}
+    "ui_unauthenticated", "iap_policy", "ui_signed_in", "make_roster", "make_corpus")}
 m = re.search(r"Plan: (\d+) to add, (\d+) to change, (\d+) to destroy", REC["make_plan_summary"])
 if m and int(m.group(1)) != N_RESOURCES:
     print(f"NOTE: the recorded plan adds {m.group(1)}; the files declare {N_RESOURCES} for one ADMIN_EMAILS address - reconcile before publishing")
 
 # ====================================================================== the tokens the parts carry
+# ====================================================================== the corpus make ingest-corpus uploads (evals/upload.sh's rule)
+from pypdf import PdfReader  # noqa: E402
+
+
+def uploaded(tenant_dir: Path) -> list[Path]:
+    """evals/upload.sh's selection: every file but a .md whose .pdf or .mp4 twin exists, and *.segments.json."""
+    out = []
+    for f in sorted(p for p in tenant_dir.iterdir() if p.is_file()):
+        if f.suffix == ".md" and (f.with_suffix(".pdf").exists() or f.with_suffix(".mp4").exists()):
+            continue
+        if f.name.endswith(".segments.json"):
+            continue
+        out.append(f)
+    return out
+
+
+assert "a .md whose .pdf twin exists stays home" in kit("evals/upload.sh"), "upload.sh's rule moved: re-read it"
+CORPUS_FILES = [f for d in sorted((KIT / "evals" / "corpus").iterdir()) if d.is_dir() for f in uploaded(d)]
+CORPUS_PDF = {f: len(PdfReader(str(f)).pages) for f in CORPUS_FILES if f.suffix == ".pdf"}
+BATCH_CEILING = int(re.search(r"^MAX_INLINE_PAGES \?= \$\(if \$\(filter true,\$\(BATCH_JOB\)\),(\d+),\d+\)$",
+                              kit("Makefile"), re.M).group(1))
+LONG_PDF = sorted(n for n in CORPUS_PDF.values() if n > BATCH_CEILING)
+assert {86, 116, 236} <= set(LONG_PDF), LONG_PDF          # the three Acts the 9 December run measured past 600 s
+
 T = {
     "N_SA": str(N_SA), "N_SA_WORD": word(N_SA), "N_SA_ALL": str(N_SA_ALL), "N_SERVICES": str(N_SERVICES), "N_SERVICES_WORD": word(N_SERVICES),
     "N_BUCKETS": str(len(BUCKETS)), "N_BUCKETS_WORD": word(len(BUCKETS)), "N_FS_INDEXES": str(N_FS_INDEXES), "N_FS_VECTOR": str(N_FS_VECTOR),
@@ -1116,6 +1144,10 @@ T = {
     "STORE_TABLE": STORE_TABLE, "BUILT_TWICE": " and ".join(code(s) for s in BUILT_TWICE), "OFF_AT": OFF_AT,
     "MIN_FLOORED": (lambda xs: ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else "".join(xs))(
         [code(s) for s, v in SVC.items() if v["min"] == "${MIN_INSTANCES:-0}"]),
+    "N_CORPUS_FILES": f"{len(CORPUS_FILES)}", "N_CORPUS_PDF": f"{len(CORPUS_PDF)}",
+    "N_CORPUS_PAGES": f"{sum(CORPUS_PDF.values()):,}", "N_LONG_PDF": word(len(LONG_PDF)),
+    "LONG_PAGES": f"{BATCH_CEILING}", "BATCH_CEILING": f"{BATCH_CEILING}",
+    "REC_CORPUS": output("output - the batch lane, the corpus and acme's sources (the author's run)", REC["make_corpus"]),
     "N_SERVICES_CAP": word(N_SERVICES).capitalize(), "N_BUCKETS_CAP": word(len(BUCKETS)).capitalize(), "CONN_MIN_WORD": word(CONN_MIN),
     "N_WIDE_WORD": word(len(WIDE)).capitalize(), "N_JOBS_WORD": word(GROUP_N["runs a job or a node"]),
     "N_FIXTURES_WORD": word(GROUP_N["a fixture: an identity the tests call as"]),
