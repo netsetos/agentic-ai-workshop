@@ -241,10 +241,48 @@ part_a = pb.part(LESSON, "a")
 assert part_a.count("%%ROUTES_WIDE%%") == 1 and part_a.count("%%ROUTES_TALL%%") == 1
 part_a = part_a.replace("%%ROUTES_WIDE%%", routes_wide()).replace("%%ROUTES_TALL%%", routes_tall())
 
+# ------------------------------------------------------------------ step 8: the Layout Parser bench, run at build time
+# The excerpts are the kit's lines; the two expected windows are the bench's own output on its sample, captured here,
+# so the page cannot state a count the file does not print.
+import contextlib, importlib.util, io  # noqa: E402,E401
+_spec = importlib.util.spec_from_file_location("layout_reader", KIT / "commands/layout_reader.py")
+LR = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(LR)
+
+
+def _bench(*argv):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert LR.main(list(argv)) == 0
+    return out.getvalue().rstrip("\n")
+
+
+def _expected(label, text):
+    return ('<div class="cw"><div class="ch-bar"><span>' + _html.escape(label) + '</span><span class="ro">read only</span></div>'
+            '<pre tabindex="0">' + _html.escape(text, quote=False) + "</pre></div>")
+
+
+_doc = json.loads(LR.SAMPLE.read_text(encoding="utf-8"))["document"]
+_table = next(p for p in LR.pieces(_doc) if p["kind"] == "table")
+_cells = sum(len(r) for r in _table["header"] + _table["rows"])
+assert all(c in LR.flat_pages(_doc)[0].split("\n") for r in _table["header"] + _table["rows"] for c in r)   # one cell a line
+assert "layout_reader" not in ING + PAR + MK                                                    # a bench: nothing calls it
+_page2 = _bench("--page", "2")
+_page2 = _page2[_page2.index("===== page 2, with the structure kept"):]
+fill_c = filler({
+    "page_texts": ("services/ingest/parser.py - _page_texts()", block("services/ingest/parser.py", "def _page_texts(")),
+    "pieces": ("commands/layout_reader.py - pieces()", block("commands/layout_reader.py", "def pieces(")),
+})
+part_c = fill_c(pb.part(LESSON, "c"))
+for _mark, _value in (("%%LAYOUT_OUT%%", _expected("expected", _bench())), ("%%LAYOUT_OUT_2%%", _expected("expected", _page2)),
+                      ("%%CELL_LINES%%", str(_cells)), ("%%TABLE_ROWS%%", str(len(_table["rows"])))):
+    assert part_c.count(_mark) == 1, _mark
+    part_c = part_c.replace(_mark, _value)
+
 body = "".join([
     part_a,
     setup,
     pb.part(LESSON, "b"),
-    pb.part(LESSON, "c"),
+    part_c,
 ])
 finish(LESSON, title, EXTRA_CSS, body, JS)

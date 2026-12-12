@@ -8,7 +8,7 @@ The sequence comes from each main HTML; the 0 lessons whose main HTML is not wri
 - [B.4: Encode with BERT-style models: embeddings and rankers](module_B/lesson_B_4/README.md) — 4 files; main_html
 - [B.5: Generate with GPT-style models: decoding and run-to-run variance](module_B/lesson_B_5/README.md) — 5 files; main_html
 - [1.1: Understand source, tenant, page and chunk contracts](module_01/lesson_1_1/README.md) — 9 files; main_html
-- [1.2: Parse documents and compare chunk boundaries](module_01/lesson_1_2/README.md) — 8 files; main_html
+- [1.2: Parse documents and compare chunk boundaries](module_01/lesson_1_2/README.md) — 9 files; main_html
 - [1.3: Create and validate compatible embeddings](module_01/lesson_1_3/README.md) — 9 files; main_html
 - [1.4: Write, inspect and verify indexed records](module_01/lesson_1_4/README.md) — 9 files; main_html
 - [1.5: Follow upload events, retries, dead-letter handling and the batch lane](module_01/lesson_1_5/README.md) — 11 files; main_html

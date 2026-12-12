@@ -5,11 +5,11 @@
   "source_kind": "main_html",
   "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_2/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_1.2_Parse_Chunk_WIX.html",
-  "source_sha": "586beb69435cb2257abf416568377f563dcf30c1",
+  "source_sha": "60390b6200eb24390c8625b0b3dc49e6a5c2fe20",
   "shared_setup_windows": [
     1
   ],
-  "source_window_count": 31,
+  "source_window_count": 37,
   "persist_variables": [
     "API",
     "API_URL",
@@ -18,7 +18,8 @@
     "NUMBER",
     "PROJECT",
     "REGION",
-    "TENANT"
+    "TENANT",
+    "p"
   ],
   "headings": [
     {
@@ -164,6 +165,14 @@
     {
       "level": 4,
       "heading": "Two copies, one rule"
+    },
+    {
+      "level": 4,
+      "heading": "On the bench: what the Layout Parser said, and the worker does not keep"
+    },
+    {
+      "level": 4,
+      "heading": "Why the worker does not read it this way yet"
     },
     {
       "level": 4,
@@ -500,6 +509,63 @@
           "manual_checkpoint": null
         }
       ],
+      "next": "demo_08_one_chunker_in_two_places_and_what_parsing_bills.py"
+    },
+    {
+      "id": "demo_08_one_chunker_in_two_places_and_what_parsing_bills",
+      "lesson": "1.2",
+      "file": "demo_08_one_chunker_in_two_places_and_what_parsing_bills.py",
+      "category": "required",
+      "requires": [
+        "demo_07_compare_the_boundaries_two_parsers_one_document"
+      ],
+      "heading": "One chunker in two places, and what parsing bills",
+      "purpose": "The kit carries one file that reads the same answer and keeps the rest, commands/layout_reader.py. It is a bench: no service, image or make target calls it, and the chunks on your lane are still made by the code above. Its pieces() walks the same blocks and writes down what each one is. Three things differ from walk(). A table is one piece, whole, with its header row. Every piece names the heading it sits under, which path tracks as the walk goes down and up. A page header or footer is left out. Run it on the sample the kit ships, at Rs 0. The sample is written by hand in the shape of a Layout Parser answer, from the kit's synthetic annual report; it is not a recording of Document AI. Three things differ from walk(). A table is one piece, whole, with its header row. Every piece names the heading it sits under, which path tracks as the walk goes down and up. A page header or footer is left out. Run it on the sample the kit ships, at Rs 0. The sample is written by hand in the shape of a Layout Parser answer, from the kit's synthetic annual report; it is not a recording of Document AI. Read the two readings of page 1 against each other. In the worker's, the revenue table is 24 lines, one cell each, and nothing says that 508 is India's figure for FY2026. In the bench's it is one Markdown table of 5 rows under its header, the title is no longer repeated by the page header, and the last block says which heading each piece belongs to. Page 2 has a list instead of a table:",
+      "anchor": "s8",
+      "anchors": [
+        "s8"
+      ],
+      "section_number": 8,
+      "windows": [
+        34,
+        36
+      ],
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_2/GUIDE.md",
+      "source_lines": [
+        901,
+        963
+      ],
+      "offline": false,
+      "live_verified": false,
+      "implementation": "mixed_python_and_kit_cli",
+      "steps": [
+        {
+          "heading": "One chunker in two places, and what parsing bills",
+          "subheading": "On the bench: what the Layout Parser said, and the worker does not keep",
+          "purpose": "The kit carries one file that reads the same answer and keeps the rest, commands/layout_reader.py. It is a bench: no service, image or make target calls it, and the chunks on your lane are still made by the code above. Its pieces() walks the same blocks and writes down what each one is. Three things differ from walk(). A table is one piece, whole, with its header row. Every piece names the heading it sits under, which path tracks as the walk goes down and up. A page header or footer is left out. Run it on the sample the kit ships, at Rs 0. The sample is written by hand in the shape of a Layout Parser answer, from the kit's synthetic annual report; it is not a recording of Document AI.",
+          "label": "bash — run in the operator shell, in $DEMO_ROOT (Rs 0: no credential, no call)",
+          "expected": "source: layout_parser_sample.json (a sample written by hand in the answer's shape; Rs 0)\npages 2\nblocks the parser named: footer 2, header 2, heading-1 1, heading-2 3, list 1, paragraph 30, table 1\nkept by this reading: headings 4, tables 1 (on page 1); page headers and footers left out 4\n\n===== page 1, as the worker reads it (services/ingest/parser.py) =====\nACME Manufacturing — Annual Report FY2026\nACME Manufacturing — Annual Report FY2026\nSynthetic financials. Invented figures.\nAR-02 — Revenue by region\nRegion\nFY2025 (Rs cr)\nFY2026 (Rs cr)\nGrowth\nIndia\n412\n508\n23.3%\nAPAC ex-India\n188\n236\n25.5%\nEMEA\n96\n91\n-5.2%\nAmericas\n143\n170\n18.9%\nTotal\n839\n1,005\n19.8%\n[Figure 3, p.12] Revenue by region, FY2025 vs FY2026 — grouped bar chart.\nPage 1 of 2\n\n===== page 1, with the structure kept (this bench) =====\n# ACME Manufacturing — Annual Report FY2026\n\nSynthetic financials. Invented figures.\n\n## AR-02 — Revenue by region\n\n| Region | FY2025 (Rs cr) | FY2026 (Rs cr) | Growth |\n| --- | --- | --- | --- |\n| India | 412 | 508 | 23.3% |\n| APAC ex-India | 188 | 236 | 25.5% |\n| EMEA | 96 | 91 | -5.2% |\n| Americas | 143 | 170 | 18.9% |\n| Total | 839 | 1,005 | 19.8% |\n\n[Figure 3, p.12] Revenue by region, FY2025 vs FY2026 — grouped bar chart.\n\n===== page 1: the heading each piece sits under =====\n  1  ACME Manufacturing — Annual Report FY2026\n  2  AR-02 — Revenue by region",
+          "adaptations": [],
+          "id": "source_34",
+          "function": "step_01_on_the_bench_what_the_layout_parser_said_a",
+          "window": 34,
+          "source_line": 901,
+          "manual_checkpoint": null
+        },
+        {
+          "heading": "One chunker in two places, and what parsing bills",
+          "subheading": "On the bench: what the Layout Parser said, and the worker does not keep",
+          "purpose": "Three things differ from walk(). A table is one piece, whole, with its header row. Every piece names the heading it sits under, which path tracks as the walk goes down and up. A page header or footer is left out. Run it on the sample the kit ships, at Rs 0. The sample is written by hand in the shape of a Layout Parser answer, from the kit's synthetic annual report; it is not a recording of Document AI. Read the two readings of page 1 against each other. In the worker's, the revenue table is 24 lines, one cell each, and nothing says that 508 is India's figure for FY2026. In the bench's it is one Markdown table of 5 rows under its header, the title is no longer repeated by the page header, and the last block says which heading each piece belongs to. Page 2 has a list instead of a table:",
+          "label": "bash — run in the operator shell, in $DEMO_ROOT (Rs 0)",
+          "expected": "===== page 2, with the structure kept (this bench) =====\n## AR-05 — Headcount\n\nHeadcount closed at 4,180, up from 3,742. Attrition was 11.4%, down from 14.9% in FY2025.\n\n## AR-09 — Capital expenditure\n\nCapex was Rs 78 crore, of which:\n\n- Rs 31 crore was the Hyderabad plant expansion\n- Rs 12 crore was cloud and data platform\n\n===== page 2: the heading each piece sits under =====\n  1  AR-05 — Headcount\n  2  AR-09 — Capital expenditure",
+          "adaptations": [],
+          "id": "source_36",
+          "function": "step_02_on_the_bench_what_the_layout_parser_said_a",
+          "window": 36,
+          "source_line": 963,
+          "manual_checkpoint": null
+        }
+      ],
       "next": "See README: optional choices, then setup/finish.py if listed."
     },
     {
@@ -691,6 +757,34 @@
       "heading": "One chunker in two places, and what parsing bills",
       "anchor": "s8",
       "line": 790
+    },
+    {
+      "window": 32,
+      "label": "services/ingest/parser.py - _page_texts()",
+      "heading": "One chunker in two places, and what parsing bills",
+      "anchor": "s8",
+      "line": 816
+    },
+    {
+      "window": 33,
+      "label": "commands/layout_reader.py - pieces()",
+      "heading": "One chunker in two places, and what parsing bills",
+      "anchor": "s8",
+      "line": 856
+    },
+    {
+      "window": 35,
+      "label": "expected",
+      "heading": "One chunker in two places, and what parsing bills",
+      "anchor": "s8",
+      "line": 903
+    },
+    {
+      "window": 37,
+      "label": "expected",
+      "heading": "One chunker in two places, and what parsing bills",
+      "anchor": "s8",
+      "line": 965
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

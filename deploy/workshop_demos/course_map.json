@@ -47,9 +47,9 @@
     {
       "lesson": "1.2",
       "title": "Parse documents and compare chunk boundaries",
-      "source_sha": "586beb69435cb2257abf416568377f563dcf30c1",
+      "source_sha": "60390b6200eb24390c8625b0b3dc49e6a5c2fe20",
       "source_kind": "main_html",
-      "demos": 8
+      "demos": 9
     },
     {
       "lesson": "1.3",

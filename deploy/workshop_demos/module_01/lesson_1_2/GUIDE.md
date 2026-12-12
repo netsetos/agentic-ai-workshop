@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_1.2_Parse_Chunk_WIX.html`, reviewed at blob `586beb69435cb2257abf416568377f563dcf30c1`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_1.2_Parse_Chunk_WIX.html`, reviewed at blob `60390b6200eb24390c8625b0b3dc49e6a5c2fe20`. Learners read that page on the course site; this guide keeps its prose.
 
 Before a document can be searched it has to be read, and before it can be cited it has to be cut into pieces small enough to compare with a question. This lesson opens the two steps that do that in DocuMind: the parser that turns a PDF into pages of text through Document AI, and the chunker that turns text into addressed pieces. You will count pages, cut a handbook into clauses, cut an Act into page windows, and compare the pieces two different parsers make of the same document on your own lane.
 
@@ -200,13 +200,33 @@ You held the two parsers' outputs side by side and found where they parted: a co
 
 ### One chunker in two places, and what parsing bills
 
-Why the chunking rule is written twice, how the kit keeps the two copies honest, and where the rupees go.
+Why the chunking rule is written twice, how the kit keeps the two copies honest, what the Layout Parser said that the worker does not keep, and where the rupees go.
 
 #### Two copies, one rule
 
 The chunker lives in `services/ingest/main.py` for the worker and again in `shared/documind_corpus.py` for everything that runs outside the worker's image: the notebooks that seed a Colab lane, the Rs 0 lane on a laptop, and the offline evaluation gate that runs on every push. The image cannot import a notebook and a notebook cannot import the image, so the block is pasted into both, with the same constants and the same two rules. The kit's own check holds the two to identical output on the same text - the same 65 windows from the Code on Wages mirror, the same 283 clauses from the handbook. Two small differences are deliberate: the loader gives a Markdown chunk `page_start: 1` where the worker gives `None`, and the loader's chunk ids are the human form `acme:hr_policy_2026#NP-03` while the worker's are the version-and-position form from lesson 1.1.
 
 Compare it with `_windows()` in step 6: the same loop, one difference in what it returns (the worker keeps the start offset too). The comment on the first line points at the worker's file, which is how a reader knows where the twin lives.
+
+#### On the bench: what the Layout Parser said, and the worker does not keep
+
+Step 3 said the Layout Parser understands headings, tables and reading order. It does, and it says so in its answer: instead of pages of text it returns `document_layout`, a list of blocks that each name what they are. A text block carries a type (`heading-1` to `heading-5`, `paragraph`, `header`, `footer`), a table block carries header rows, body rows and cells, a list block carries entries, and every block carries the page it starts on. The blocks under a heading sit inside it.
+
+The worker reads that answer with the second half of `_page_texts()`. Read what `walk()` keeps of each block: its text, and its page.
+
+So on a lane a heading is a line like any other, a table is one line per cell with its rows and columns gone, and the page's running header and footer are lines in the middle of the text. The chunker in step 6 then cuts that text by counting characters. Nothing is wrong with the answer the parser gave; the kit uses a part of it.
+
+The kit carries one file that reads the same answer and keeps the rest, `commands/layout_reader.py`. It is a bench: no service, image or make target calls it, and the chunks on your lane are still made by the code above. Its `pieces()` walks the same blocks and writes down what each one is.
+
+Three things differ from `walk()`. A table is one piece, whole, with its header row. Every piece names the heading it sits under, which `path` tracks as the walk goes down and up. A page header or footer is left out. Run it on the sample the kit ships, at Rs 0. The sample is written by hand in the shape of a Layout Parser answer, from the kit's synthetic annual report; it is not a recording of Document AI.
+
+Read the two readings of page 1 against each other. In the worker's, the revenue table is 24 lines, one cell each, and nothing says that `508` is India's figure for FY2026. In the bench's it is one Markdown table of 5 rows under its header, the title is no longer repeated by the page header, and the last block says which heading each piece belongs to. Page 2 has a list instead of a table:
+
+#### Why the worker does not read it this way yet
+
+Because each of these is a decision about every chunk on the lane, not a parser setting.
+
+The kit's own check, `commands/tests/test_layout_reader.py`, holds the bench's worker-side reading to `_page_texts()` itself and fails if any file under `services/`, `shared/` or `mk/` starts to name the bench. Whether a structure-keeping reader is worth those costs is a question for measurement, and Module 3's golden set is where it gets one.
 
 #### What parsing bills, and what it does not
 

@@ -1,0 +1,636 @@
+{
+ "_note": "Written by hand, not recorded from Document AI. It has the shape of a Layout Parser answer over REST (document.documentLayout.blocks; the field names are google-cloud-documentai 3.15.0's, in JSON form) and the words of the kit's synthetic annual report, evals/corpus/acme/annual_report_2026.md, laid out on two pages with a running header and footer. What a real Layout Parser names on a real PDF, commands/layout_reader.py --file shows.",
+ "document": {
+  "documentLayout": {
+   "blocks": [
+    {
+     "blockId": "29",
+     "pageSpan": {
+      "pageStart": 1,
+      "pageEnd": 1
+     },
+     "textBlock": {
+      "text": "ACME Manufacturing — Annual Report FY2026",
+      "type": "header"
+     }
+    },
+    {
+     "blockId": "40",
+     "pageSpan": {
+      "pageStart": 1,
+      "pageEnd": 1
+     },
+     "textBlock": {
+      "text": "ACME Manufacturing — Annual Report FY2026",
+      "type": "heading-1",
+      "blocks": [
+       {
+        "blockId": "30",
+        "pageSpan": {
+         "pageStart": 1,
+         "pageEnd": 1
+        },
+        "textBlock": {
+         "text": "Synthetic financials. Invented figures.",
+         "type": "paragraph"
+        }
+       },
+       {
+        "blockId": "32",
+        "pageSpan": {
+         "pageStart": 1,
+         "pageEnd": 1
+        },
+        "textBlock": {
+         "text": "AR-02 — Revenue by region",
+         "type": "heading-2",
+         "blocks": [
+          {
+           "blockId": "25",
+           "pageSpan": {
+            "pageStart": 1,
+            "pageEnd": 1
+           },
+           "tableBlock": {
+            "headerRows": [
+             {
+              "cells": [
+               {
+                "blocks": [
+                 {
+                  "blockId": "1",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "Region",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "2",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "FY2025 (Rs cr)",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "3",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "FY2026 (Rs cr)",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "4",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "Growth",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               }
+              ]
+             }
+            ],
+            "bodyRows": [
+             {
+              "cells": [
+               {
+                "blocks": [
+                 {
+                  "blockId": "5",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "India",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "6",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "412",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "7",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "508",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "8",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "23.3%",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               }
+              ]
+             },
+             {
+              "cells": [
+               {
+                "blocks": [
+                 {
+                  "blockId": "9",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "APAC ex-India",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "10",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "188",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "11",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "236",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "12",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "25.5%",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               }
+              ]
+             },
+             {
+              "cells": [
+               {
+                "blocks": [
+                 {
+                  "blockId": "13",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "EMEA",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "14",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "96",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "15",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "91",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "16",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "-5.2%",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               }
+              ]
+             },
+             {
+              "cells": [
+               {
+                "blocks": [
+                 {
+                  "blockId": "17",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "Americas",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "18",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "143",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "19",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "170",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "20",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "18.9%",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               }
+              ]
+             },
+             {
+              "cells": [
+               {
+                "blocks": [
+                 {
+                  "blockId": "21",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "Total",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "22",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "839",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "23",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "1,005",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               },
+               {
+                "blocks": [
+                 {
+                  "blockId": "24",
+                  "pageSpan": {
+                   "pageStart": 1,
+                   "pageEnd": 1
+                  },
+                  "textBlock": {
+                   "text": "19.8%",
+                   "type": "paragraph"
+                  }
+                 }
+                ],
+                "rowSpan": 1,
+                "colSpan": 1
+               }
+              ]
+             }
+            ]
+           }
+          },
+          {
+           "blockId": "31",
+           "pageSpan": {
+            "pageStart": 1,
+            "pageEnd": 1
+           },
+           "textBlock": {
+            "text": "[Figure 3, p.12] Revenue by region, FY2025 vs FY2026 — grouped bar chart.",
+            "type": "paragraph"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "blockId": "33",
+        "pageSpan": {
+         "pageStart": 1,
+         "pageEnd": 1
+        },
+        "textBlock": {
+         "text": "Page 1 of 2",
+         "type": "footer"
+        }
+       },
+       {
+        "blockId": "34",
+        "pageSpan": {
+         "pageStart": 2,
+         "pageEnd": 2
+        },
+        "textBlock": {
+         "text": "ACME Manufacturing — Annual Report FY2026",
+         "type": "header"
+        }
+       },
+       {
+        "blockId": "36",
+        "pageSpan": {
+         "pageStart": 2,
+         "pageEnd": 2
+        },
+        "textBlock": {
+         "text": "AR-05 — Headcount",
+         "type": "heading-2",
+         "blocks": [
+          {
+           "blockId": "35",
+           "pageSpan": {
+            "pageStart": 2,
+            "pageEnd": 2
+           },
+           "textBlock": {
+            "text": "Headcount closed at 4,180, up from 3,742. Attrition was 11.4%, down from 14.9% in FY2025.",
+            "type": "paragraph"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "blockId": "38",
+        "pageSpan": {
+         "pageStart": 2,
+         "pageEnd": 2
+        },
+        "textBlock": {
+         "text": "AR-09 — Capital expenditure",
+         "type": "heading-2",
+         "blocks": [
+          {
+           "blockId": "37",
+           "pageSpan": {
+            "pageStart": 2,
+            "pageEnd": 2
+           },
+           "textBlock": {
+            "text": "Capex was Rs 78 crore, of which:",
+            "type": "paragraph"
+           }
+          },
+          {
+           "blockId": "28",
+           "pageSpan": {
+            "pageStart": 2,
+            "pageEnd": 2
+           },
+           "listBlock": {
+            "type": "unordered",
+            "listEntries": [
+             {
+              "blocks": [
+               {
+                "blockId": "26",
+                "pageSpan": {
+                 "pageStart": 2,
+                 "pageEnd": 2
+                },
+                "textBlock": {
+                 "text": "Rs 31 crore was the Hyderabad plant expansion",
+                 "type": "paragraph"
+                }
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "blockId": "27",
+                "pageSpan": {
+                 "pageStart": 2,
+                 "pageEnd": 2
+                },
+                "textBlock": {
+                 "text": "Rs 12 crore was cloud and data platform",
+                 "type": "paragraph"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "blockId": "39",
+        "pageSpan": {
+         "pageStart": 2,
+         "pageEnd": 2
+        },
+        "textBlock": {
+         "text": "Page 2 of 2",
+         "type": "footer"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

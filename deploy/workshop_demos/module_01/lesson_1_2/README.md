@@ -14,6 +14,7 @@ The number after `demo_` is the visible HTML section number, not the demo count 
 | 5 | [demo_05_chunk_by_section_the_handbook_becomes_283_clauses.py](demo_05_chunk_by_section_the_handbook_becomes_283_clauses.py) | Chunk by section: the handbook becomes 283 clauses |
 | 6 | [demo_06_chunk_by_window_an_act_becomes_page_windows.py](demo_06_chunk_by_window_an_act_becomes_page_windows.py) | Chunk by window: an Act becomes page windows |
 | 7 | [demo_07_compare_the_boundaries_two_parsers_one_document.py](demo_07_compare_the_boundaries_two_parsers_one_document.py) | Compare the boundaries: two parsers, one document |
+| 8 | [demo_08_one_chunker_in_two_places_and_what_parsing_bills.py](demo_08_one_chunker_in_two_places_and_what_parsing_bills.py) | One chunker in two places, and what parsing bills |
 
 ## Before starting
 
@@ -227,6 +228,104 @@ lane text starts: 'Definitions.\n2\nTHE GAZETTE OF INDIA EXTRAORDINARY\n[PART II
 mirror text starts: '2 THE GAZETTE OF INDIA EXTRAORDINARY [P ART II—\n2. In this Code, unless the cont'
 ```
 
+### demo_08_one_chunker_in_two_places_and_what_parsing_bills.py
+
+The kit carries one file that reads the same answer and keeps the rest, commands/layout_reader.py. It is a bench: no service, image or make target calls it, and the chunks on your lane are still made by the code above. Its pieces() walks the same blocks and writes down what each one is. Three things differ from walk(). A table is one piece, whole, with its header row. Every piece names the heading it sits under, which path tracks as the walk goes down and up. A page header or footer is left out. Run it on the sample the kit ships, at Rs 0. The sample is written by hand in the shape of a Layout Parser answer, from the kit's synthetic annual report; it is not a recording of Document AI. Three things differ from walk(). A table is one piece, whole, with its header row. Every piece names the heading it sits under, which path tracks as the walk goes down and up. A page header or footer is left out. Run it on the sample the kit ships, at Rs 0. The sample is written by hand in the shape of a Layout Parser answer, from the kit's synthetic annual report; it is not a recording of Document AI. Read the two readings of page 1 against each other. In the worker's, the revenue table is 24 lines, one cell each, and nothing says that 508 is India's figure for FY2026. In the bench's it is one Markdown table of 5 rows under its header, the title is no longer repeated by the page header, and the last block says which heading each piece belongs to. Page 2 has a list instead of a table:
+
+**`step_01_on_the_bench_what_the_layout_parser_said_a(session)` — One chunker in two places, and what parsing bills / On the bench: what the Layout Parser said, and the worker does not keep**
+
+The kit carries one file that reads the same answer and keeps the rest, commands/layout_reader.py. It is a bench: no service, image or make target calls it, and the chunks on your lane are still made by the code above. Its pieces() walks the same blocks and writes down what each one is. Three things differ from walk(). A table is one piece, whole, with its header row. Every piece names the heading it sits under, which path tracks as the walk goes down and up. A page header or footer is left out. Run it on the sample the kit ships, at Rs 0. The sample is written by hand in the shape of a Layout Parser answer, from the kit's synthetic annual report; it is not a recording of Document AI.
+
+Operation: bash — run in the operator shell, in $DEMO_ROOT (Rs 0: no credential, no call).
+
+Expected shape, not a promised result:
+
+```text
+source: layout_parser_sample.json (a sample written by hand in the answer's shape; Rs 0)
+pages 2
+blocks the parser named: footer 2, header 2, heading-1 1, heading-2 3, list 1, paragraph 30, table 1
+kept by this reading: headings 4, tables 1 (on page 1); page headers and footers left out 4
+
+===== page 1, as the worker reads it (services/ingest/parser.py) =====
+ACME Manufacturing — Annual Report FY2026
+ACME Manufacturing — Annual Report FY2026
+Synthetic financials. Invented figures.
+AR-02 — Revenue by region
+Region
+FY2025 (Rs cr)
+FY2026 (Rs cr)
+Growth
+India
+412
+508
+23.3%
+APAC ex-India
+188
+236
+25.5%
+EMEA
+96
+91
+-5.2%
+Americas
+143
+170
+18.9%
+Total
+839
+1,005
+19.8%
+[Figure 3, p.12] Revenue by region, FY2025 vs FY2026 — grouped bar chart.
+Page 1 of 2
+
+===== page 1, with the structure kept (this bench) =====
+# ACME Manufacturing — Annual Report FY2026
+
+Synthetic financials. Invented figures.
+
+## AR-02 — Revenue by region
+
+| Region | FY2025 (Rs cr) | FY2026 (Rs cr) | Growth |
+| --- | --- | --- | --- |
+| India | 412 | 508 | 23.3% |
+| APAC ex-India | 188 | 236 | 25.5% |
+| EMEA | 96 | 91 | -5.2% |
+| Americas | 143 | 170 | 18.9% |
+| Total | 839 | 1,005 | 19.8% |
+
+[Figure 3, p.12] Revenue by region, FY2025 vs FY2026 — grouped bar chart.
+
+===== page 1: the heading each piece sits under =====
+  1  ACME Manufacturing — Annual Report FY2026
+  2  AR-02 — Revenue by region
+```
+
+**`step_02_on_the_bench_what_the_layout_parser_said_a(session)` — One chunker in two places, and what parsing bills / On the bench: what the Layout Parser said, and the worker does not keep**
+
+Three things differ from walk(). A table is one piece, whole, with its header row. Every piece names the heading it sits under, which path tracks as the walk goes down and up. A page header or footer is left out. Run it on the sample the kit ships, at Rs 0. The sample is written by hand in the shape of a Layout Parser answer, from the kit's synthetic annual report; it is not a recording of Document AI. Read the two readings of page 1 against each other. In the worker's, the revenue table is 24 lines, one cell each, and nothing says that 508 is India's figure for FY2026. In the bench's it is one Markdown table of 5 rows under its header, the title is no longer repeated by the page header, and the last block says which heading each piece belongs to. Page 2 has a list instead of a table:
+
+Operation: bash — run in the operator shell, in $DEMO_ROOT (Rs 0).
+
+Expected shape, not a promised result:
+
+```text
+===== page 2, with the structure kept (this bench) =====
+## AR-05 — Headcount
+
+Headcount closed at 4,180, up from 3,742. Attrition was 11.4%, down from 14.9% in FY2025.
+
+## AR-09 — Capital expenditure
+
+Capex was Rs 78 crore, of which:
+
+- Rs 31 crore was the Hyderabad plant expansion
+- Rs 12 crore was cloud and data platform
+
+===== page 2: the heading each piece sits under =====
+  1  AR-05 — Headcount
+  2  AR-09 — Capital expenditure
+```
+
 ### setup/restore_settings.py
 
 At lesson end: DocuMind can answer a tenant's questions from four stores: its own Vector Search index (the ANN tier), the Firestore rung beneath it, or two managed mirrors, Vertex AI RAG Engine and Vertex AI Search. make up pins acme to RAG Engine and zeta to Vertex AI Search so every store the course teaches is exercised. A managed store holds the text of every current version, but not the kit's addresses: its citations come back with ids like acme:acme_497809ff...#rag-532341da71fe, a page of null even for a PDF, and stages.retrieval_backend: rag_engine. This lesson is about the kit's own rows, so point acme at them for the duration and put the pin back at the end. Module 2 compares the four stores; Module 7 studies the mirrors. The pin back is a separate window on purpose: pasted together with the line above, it would put acme straight back on RAG Engine before the lesson began. Leave it until the lesson's last step is done.
@@ -245,6 +344,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_1.2_Parse_Chunk_WIX.html`. All 31 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `586beb69435cb2257abf416568377f563dcf30c1`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_1.2_Parse_Chunk_WIX.html`. All 37 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `60390b6200eb24390c8625b0b3dc49e6a5c2fe20`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

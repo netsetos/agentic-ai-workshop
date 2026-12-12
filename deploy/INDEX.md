@@ -6,7 +6,7 @@ tree on every pull request. **Named in**: a lesson page names the file (a comman
 Lesson numbers are the Agents Workshop's (course-manifest.json). A file with neither is not yet explained
 by a lesson; its own docstring, README.md and UNOWNED.md are where it is described.
 
-1668 files; 247 quoted by a lesson, 374 shown or named by one.
+1672 files; 248 quoted by a lesson, 376 shown or named by one.
 
 | File | Kind | Quoted in | Named in |
 |---|---|---|---|
@@ -62,6 +62,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `commands/infrastructure.py` | code | 0.1, 0.3, 0.4, 0.6, 11.1 | 0.5, 1.8, 5.6, 10.4, 11.5 |
 | `commands/ingest-one.sh` | code | 8.1 | 0.4, 0.6, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
 | `commands/lane.py` | code | 0.3, 0.4, 0.5, 3.9, 4.6, 5.3 | 0.6, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 4.1, 4.2, 4.3, 4.4, 4.5, 4.7, 4.8, 4.9, 5.1, 5.2, 5.4, 5.5, 5.6, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4 |
+| `commands/layout_reader.py` | code | 1.2 | - |
 | `commands/lesson-12.1.sh` | code | 0.3 | 0.1, 0.5 |
 | `commands/lesson-12.2.sh` | code | 0.6, 2.5, 3.9, 4.6 | 0.3, 4.4, 4.7, 5.6, 10.4, 11.6, 11.7 |
 | `commands/lesson-12.3.sh` | code | - | 0.3, 11.7 |
@@ -105,6 +106,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `commands/tests/capstone_fork/evals/reports/gate-documind-api-00043-fix.json` | config | - | - |
 | `commands/tests/capstone_fork/evals/reports/gate.json` | config | - | - |
 | `commands/tests/capstone_fork/evals/reports/smoke-deployed.jsonl` | data | - | - |
+| `commands/tests/layout_parser_sample.json` | config | - | - |
 | `commands/tests/terraform_reapply.tftest.hcl` | code | - | - |
 | `commands/tests/test_a2a_peer.py` | code | - | - |
 | `commands/tests/test_adk_planner.py` | code | - | 10.2 |
@@ -151,6 +153,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `commands/tests/test_infrastructure.py` | code | - | - |
 | `commands/tests/test_ingest_reliability.py` | code | - | - |
 | `commands/tests/test_lane.py` | code | - | - |
+| `commands/tests/test_layout_reader.py` | code | - | 1.2 |
 | `commands/tests/test_local_lane.py` | code | - | - |
 | `commands/tests/test_managed_peer.py` | code | - | - |
 | `commands/tests/test_managed_sync.py` | code | - | - |
@@ -576,6 +579,7 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `workshop_demos/module_01/lesson_1_2/demo_05_chunk_by_section_the_handbook_becomes_283_clauses.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_2/demo_06_chunk_by_window_an_act_becomes_page_windows.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_2/demo_07_compare_the_boundaries_two_parsers_one_document.py` | code | - | - |
+| `workshop_demos/module_01/lesson_1_2/demo_08_one_chunker_in_two_places_and_what_parsing_bills.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_2/lesson_map.json` | config | - | - |
 | `workshop_demos/module_01/lesson_1_2/setup/finish.py` | code | - | - |
 | `workshop_demos/module_01/lesson_1_2/setup/prepare.py` | code | - | - |

@@ -788,7 +788,8 @@ mirror text starts: '2 THE GAZETTE OF INDIA EXTRAORDINARY [P ART II&mdash;\n2. I
 <p>You held the two parsers' outputs side by side and found where they parted: a couple of pages where a few extra characters pushed a window over 2,000 and forced one more cut. Same document, same rule, different text. The lesson is not that one parser is wrong; it is that a boundary is a property of the text you cut, so anything that depends on a boundary must be checked on the text the lane actually holds.</p></div>
 
 <!-- ============================ STEP 8 ============================ -->
-<div class="step" id="s8"><div class="step-n">8</div><div><span class="kicker">Level 5 &middot; Advanced</span><h3>One chunker in two places, and what parsing bills</h3><p>Why the chunking rule is written twice, how the kit keeps the two copies honest, and where the rupees go.</p></div></div>
+<div class="step" id="s8"><div class="step-n">8</div><div><span class="kicker">Level 5 &middot; Advanced</span><h3>One chunker in two places, and what parsing bills</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_2/demo_08_one_chunker_in_two_places_and_what_parsing_bills.py" target="_blank" rel="noopener"><code>demo_08_one_chunker_in_two_places_and_what_parsing_bills.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<p>Why the chunking rule is written twice, how the kit keeps the two copies honest, what the Layout Parser said that the worker does not keep, and where the rupees go.</p></div></div>
 
 <h4>Two copies, one rule</h4>
 <p>The chunker lives in <code>services/ingest/main.py</code> for the worker and again in <code>shared/documind_corpus.py</code> for everything that runs outside the worker's image: the notebooks that seed a Colab lane, the Rs 0 lane on a laptop, and the offline evaluation gate that runs on every push. The image cannot import a notebook and a notebook cannot import the image, so the block is pasted into both, with the same constants and the same two rules. The kit's own check holds the two to identical output on the same text - the same 65 windows from the Code on Wages mirror, the same 283 clauses from the handbook. Two small differences are deliberate: the loader gives a Markdown chunk <code>page_start: 1</code> where the worker gives <code>None</code>, and the loader's chunk ids are the human form <code>acme:hr_policy_2026#NP-03</code> while the worker's are the version-and-position form from lesson 1.1.</p>
@@ -814,6 +815,189 @@ mirror text starts: '2 THE GAZETTE OF INDIA EXTRAORDINARY [P ART II&mdash;\n2. I
     <span class="kw">return</span> out</pre></div>
 
 <p>Compare it with <code>_windows()</code> in step 6: the same loop, one difference in what it returns (the worker keeps the start offset too). The comment on the first line points at the worker's file, which is how a reader knows where the twin lives.</p>
+
+<h4>On the bench: what the Layout Parser said, and the worker does not keep</h4>
+<p>Step 3 said the Layout Parser understands headings, tables and reading order. It does, and it says so in its answer: instead of pages of text it returns <code>document_layout</code>, a list of blocks that each name what they are. A text block carries a type (<code>heading-1</code> to <code>heading-5</code>, <code>paragraph</code>, <code>header</code>, <code>footer</code>), a table block carries header rows, body rows and cells, a list block carries entries, and every block carries the page it starts on. The blocks under a heading sit inside it.</p>
+<p>The worker reads that answer with the second half of <code>_page_texts()</code>. Read what <code>walk()</code> keeps of each block: its text, and its page.</p>
+
+<div class="cw"><div class="ch-bar"><span>services/ingest/parser.py - _page_texts()</span><span class="ro">read only</span></div><pre tabindex="0"><span class="kw">def</span> <span class="fn">_page_texts</span>(doc) -&gt; list[str]:
+    <span class="st">&quot;&quot;&quot;One string per page, so the worker can put a form feed between pages and _chunk()
+    can name the page a chunk starts on - the page_start a citation shows.
+
+    OCR fills `pages`, each with a text anchor into `text`. Layout Parser fills
+    `document_layout` instead: blocks with their own text and a page span. Either way the
+    result is pages in order; a document with neither is one page of whatever text it has.&quot;&quot;&quot;</span>
+    <span class="kw">if</span> doc.pages:
+        pages = []
+        <span class="kw">for</span> page <span class="kw">in</span> doc.pages:
+            parts = [doc.text[int(seg.start_index):int(seg.end_index)]
+                     <span class="kw">for</span> seg <span class="kw">in</span> page.layout.text_anchor.text_segments]
+            pages.append(<span class="st">&quot;&quot;</span>.join(parts))
+        <span class="kw">return</span> pages
+    by_page: dict[int, list[str]] = {}
+
+    <span class="kw">def</span> <span class="fn">walk</span>(blocks):
+        <span class="kw">for</span> block <span class="kw">in</span> blocks:
+            page = int(block.page_span.page_start <span class="kw">or</span> <span class="nu">1</span>)
+            <span class="kw">if</span> block.text_block.text:
+                by_page.setdefault(page, []).append(block.text_block.text)
+            walk(block.text_block.blocks)
+            <span class="kw">for</span> row <span class="kw">in</span> list(block.table_block.header_rows) + list(block.table_block.body_rows):
+                <span class="kw">for</span> cell <span class="kw">in</span> row.cells:
+                    walk(cell.blocks)
+            <span class="kw">if</span> block.list_block.list_entries:
+                <span class="kw">for</span> entry <span class="kw">in</span> block.list_block.list_entries:
+                    walk(entry.blocks)
+
+    walk(doc.document_layout.blocks)
+    <span class="kw">if</span> by_page:
+        last = max(by_page)
+        <span class="kw">return</span> [<span class="st">&quot;\n&quot;</span>.join(by_page.get(p, [])) <span class="kw">for</span> p <span class="kw">in</span> range(<span class="nu">1</span>, last + <span class="nu">1</span>)]
+    <span class="kw">return</span> [doc.text]</pre></div>
+
+
+<p>So on a lane a heading is a line like any other, a table is one line per cell with its rows and columns gone, and the page's running header and footer are lines in the middle of the text. The chunker in step 6 then cuts that text by counting characters. Nothing is wrong with the answer the parser gave; the kit uses a part of it.</p>
+
+<p>The kit carries one file that reads the same answer and keeps the rest, <code>commands/layout_reader.py</code>. It is a bench: no service, image or make target calls it, and the chunks on your lane are still made by the code above. Its <code>pieces()</code> walks the same blocks and writes down what each one is.</p>
+
+<div class="cw"><div class="ch-bar"><span>commands/layout_reader.py - pieces()</span><span class="ro">read only</span></div><pre tabindex="0"><span class="kw">def</span> <span class="fn">pieces</span>(document: dict, furniture: bool = <span class="kw">False</span>) -&gt; list[dict]:
+    <span class="st">&quot;&quot;&quot;The answer&#x27;s blocks in reading order, each with what the parser said about it.
+
+    {&quot;kind&quot;: &quot;heading&quot; | &quot;text&quot; | &quot;table&quot; | &quot;list&quot;, &quot;page&quot;: int, &quot;section&quot;: the heading it sits under or None,
+     &quot;text&quot;: str, and for a heading &quot;level&quot;, for a table &quot;header&quot; and &quot;rows&quot;, for a list &quot;items&quot;}.
+    A table or a list is ONE piece, whole, on the page it starts on. Page headers and footers are left out unless
+    furniture is True.&quot;&quot;&quot;</span>
+    out: list[dict] = []
+    path: list[tuple[int, str]] = []          <span class="cm"># the headings above the block being read, outermost first</span>
+
+    <span class="kw">def</span> <span class="fn">walk</span>(blocks):
+        <span class="kw">for</span> block <span class="kw">in</span> blocks <span class="kw">or</span> []:
+            page = int((block.get(<span class="st">&quot;pageSpan&quot;</span>) <span class="kw">or</span> {}).get(<span class="st">&quot;pageStart&quot;</span>) <span class="kw">or</span> <span class="nu">1</span>)
+            text_block, table, lst = block.get(<span class="st">&quot;textBlock&quot;</span>) <span class="kw">or</span> {}, block.get(<span class="st">&quot;tableBlock&quot;</span>) <span class="kw">or</span> {}, block.get(<span class="st">&quot;listBlock&quot;</span>) <span class="kw">or</span> {}
+            section = path[-<span class="nu">1</span>][<span class="nu">1</span>] <span class="kw">if</span> path <span class="kw">else</span> <span class="kw">None</span>
+            <span class="kw">if</span> table:
+                header, rows = _rows(table)
+                out.append({<span class="st">&quot;kind&quot;</span>: <span class="st">&quot;table&quot;</span>, <span class="st">&quot;page&quot;</span>: page, <span class="st">&quot;section&quot;</span>: section, <span class="st">&quot;header&quot;</span>: header, <span class="st">&quot;rows&quot;</span>: rows,
+                            <span class="st">&quot;text&quot;</span>: _table_markdown(header, rows)})
+            <span class="kw">elif</span> lst:
+                items = [_text_of(entry.get(<span class="st">&quot;blocks&quot;</span>)) <span class="kw">for</span> entry <span class="kw">in</span> lst.get(<span class="st">&quot;listEntries&quot;</span>) <span class="kw">or</span> []]
+                items = [i <span class="kw">for</span> i <span class="kw">in</span> items <span class="kw">if</span> i]
+                out.append({<span class="st">&quot;kind&quot;</span>: <span class="st">&quot;list&quot;</span>, <span class="st">&quot;page&quot;</span>: page, <span class="st">&quot;section&quot;</span>: section, <span class="st">&quot;items&quot;</span>: items,
+                            <span class="st">&quot;text&quot;</span>: <span class="st">&quot;\n&quot;</span>.join(f<span class="st">&quot;- {i}&quot;</span> <span class="kw">for</span> i <span class="kw">in</span> items)})
+            <span class="kw">elif</span> text_block:
+                kind, text = text_block.get(<span class="st">&quot;type&quot;</span>) <span class="kw">or</span> <span class="st">&quot;paragraph&quot;</span>, <span class="st">&quot; &quot;</span>.join((text_block.get(<span class="st">&quot;text&quot;</span>) <span class="kw">or</span> <span class="st">&quot;&quot;</span>).split())
+                level = _level(kind)
+                <span class="kw">if</span> kind <span class="kw">in</span> FURNITURE <span class="kw">and</span> <span class="kw">not</span> furniture:
+                    <span class="kw">pass</span>
+                <span class="kw">elif</span> level <span class="kw">and</span> text:
+                    <span class="kw">while</span> path <span class="kw">and</span> path[-<span class="nu">1</span>][<span class="nu">0</span>] &gt;= level:
+                        path.pop()
+                    out.append({<span class="st">&quot;kind&quot;</span>: <span class="st">&quot;heading&quot;</span>, <span class="st">&quot;page&quot;</span>: page, <span class="st">&quot;section&quot;</span>: path[-<span class="nu">1</span>][<span class="nu">1</span>] <span class="kw">if</span> path <span class="kw">else</span> <span class="kw">None</span>,
+                                <span class="st">&quot;level&quot;</span>: level, <span class="st">&quot;text&quot;</span>: text})
+                    path.append((level, text))
+                <span class="kw">elif</span> text:
+                    out.append({<span class="st">&quot;kind&quot;</span>: <span class="st">&quot;text&quot;</span>, <span class="st">&quot;page&quot;</span>: page, <span class="st">&quot;section&quot;</span>: section, <span class="st">&quot;text&quot;</span>: text})
+                walk(text_block.get(<span class="st">&quot;blocks&quot;</span>))
+
+    walk((document.get(<span class="st">&quot;documentLayout&quot;</span>) <span class="kw">or</span> {}).get(<span class="st">&quot;blocks&quot;</span>))
+    <span class="kw">return</span> out</pre></div>
+
+
+<p>Three things differ from <code>walk()</code>. A table is one piece, whole, with its header row. Every piece names the heading it sits under, which <code>path</code> tracks as the walk goes down and up. A page header or footer is left out. Run it on the sample the kit ships, at Rs 0. The sample is written by hand in the shape of a Layout Parser answer, from the kit's synthetic annual report; it is not a recording of Document AI.</p>
+
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT (Rs 0: no credential, no call)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">python commands/layout_reader.py</pre></div>
+
+<div class="cw"><div class="ch-bar"><span>expected</span><span class="ro">read only</span></div><pre tabindex="0">source: layout_parser_sample.json (a sample written by hand in the answer's shape; Rs 0)
+pages 2
+blocks the parser named: footer 2, header 2, heading-1 1, heading-2 3, list 1, paragraph 30, table 1
+kept by this reading: headings 4, tables 1 (on page 1); page headers and footers left out 4
+
+===== page 1, as the worker reads it (services/ingest/parser.py) =====
+ACME Manufacturing — Annual Report FY2026
+ACME Manufacturing — Annual Report FY2026
+Synthetic financials. Invented figures.
+AR-02 — Revenue by region
+Region
+FY2025 (Rs cr)
+FY2026 (Rs cr)
+Growth
+India
+412
+508
+23.3%
+APAC ex-India
+188
+236
+25.5%
+EMEA
+96
+91
+-5.2%
+Americas
+143
+170
+18.9%
+Total
+839
+1,005
+19.8%
+[Figure 3, p.12] Revenue by region, FY2025 vs FY2026 — grouped bar chart.
+Page 1 of 2
+
+===== page 1, with the structure kept (this bench) =====
+# ACME Manufacturing — Annual Report FY2026
+
+Synthetic financials. Invented figures.
+
+## AR-02 — Revenue by region
+
+| Region | FY2025 (Rs cr) | FY2026 (Rs cr) | Growth |
+| --- | --- | --- | --- |
+| India | 412 | 508 | 23.3% |
+| APAC ex-India | 188 | 236 | 25.5% |
+| EMEA | 96 | 91 | -5.2% |
+| Americas | 143 | 170 | 18.9% |
+| Total | 839 | 1,005 | 19.8% |
+
+[Figure 3, p.12] Revenue by region, FY2025 vs FY2026 — grouped bar chart.
+
+===== page 1: the heading each piece sits under =====
+  1  ACME Manufacturing — Annual Report FY2026
+  2  AR-02 — Revenue by region</pre></div>
+
+<p>Read the two readings of page 1 against each other. In the worker's, the revenue table is 24 lines, one cell each, and nothing says that <code>508</code> is India's figure for FY2026. In the bench's it is one Markdown table of 5 rows under its header, the title is no longer repeated by the page header, and the last block says which heading each piece belongs to. Page 2 has a list instead of a table:</p>
+
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT (Rs 0)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">python commands/layout_reader.py --page 2 | sed -n '/structure kept/,$p'</pre></div>
+
+<div class="cw"><div class="ch-bar"><span>expected</span><span class="ro">read only</span></div><pre tabindex="0">===== page 2, with the structure kept (this bench) =====
+## AR-05 — Headcount
+
+Headcount closed at 4,180, up from 3,742. Attrition was 11.4%, down from 14.9% in FY2025.
+
+## AR-09 — Capital expenditure
+
+Capex was Rs 78 crore, of which:
+
+- Rs 31 crore was the Hyderabad plant expansion
+- Rs 12 crore was cloud and data platform
+
+===== page 2: the heading each piece sits under =====
+  1  AR-05 — Headcount
+  2  AR-09 — Capital expenditure</pre></div>
+
+<h4>Why the worker does not read it this way yet</h4>
+<p>Because each of these is a decision about every chunk on the lane, not a parser setting.</p>
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>If the worker kept</th><th>It would gain</th><th>It would cost</th></tr></thead>
+<tbody>
+<tr><td>Tables as Markdown</td><td data-label="It would gain">a quote the model and the reader can follow, row by row</td><td data-label="It would cost">every chunk that holds a table changes its text and hash, and is embedded again</td></tr>
+<tr><td>A table as one chunk</td><td data-label="It would gain">no window cutting a table in two</td><td data-label="It would cost">a change to the chunker, which is written twice: both copies, and the check that holds them together</td></tr>
+<tr><td>Headings as <code>## </code> lines</td><td data-label="It would gain">nothing, as the chunker stands</td><td data-label="It would cost"><code>_chunk()</code> reads <code>## </code> as the handbook's rule: one chunk per section with <code>page_start</code> <code>None</code>, so an Act's citations would lose their page</td></tr>
+<tr><td>The heading on each chunk</td><td data-label="It would gain">a citation that names the section as well as the page</td><td data-label="It would cost">nothing for ranking unless the heading is also in the text that is embedded</td></tr>
+<tr><td>Any of it</td><td data-label="It would gain">only on a <code>us</code> lane</td><td data-label="It would cost">an OCR lane (<code>RESIDENCY=india</code>) gets no <code>document_layout</code>, so the two residencies would cut one file differently</td></tr>
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<p>The kit's own check, <code>commands/tests/test_layout_reader.py</code>, holds the bench's worker-side reading to <code>_page_texts()</code> itself and fails if any file under <code>services/</code>, <code>shared/</code> or <code>mk/</code> starts to name the bench. Whether a structure-keeping reader is worth those costs is a question for measurement, and Module 3's golden set is where it gets one.</p>
 
 <h4>What parsing bills, and what it does not</h4>
 <div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">

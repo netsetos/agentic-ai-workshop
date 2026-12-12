@@ -63,7 +63,7 @@ mirror text starts: '2 THE GAZETTE OF INDIA EXTRAORDINARY [P ART II&mdash;\n2. I
 <p>You held the two parsers' outputs side by side and found where they parted: a couple of pages where a few extra characters pushed a window over 2,000 and forced one more cut. Same document, same rule, different text. The lesson is not that one parser is wrong; it is that a boundary is a property of the text you cut, so anything that depends on a boundary must be checked on the text the lane actually holds.</p></div>
 
 <!-- ============================ STEP 8 ============================ -->
-<div class="step" id="s8"><div class="step-n">8</div><div><span class="kicker">Level 5 &middot; Advanced</span><h3>One chunker in two places, and what parsing bills</h3><p>Why the chunking rule is written twice, how the kit keeps the two copies honest, and where the rupees go.</p></div></div>
+<div class="step" id="s8"><div class="step-n">8</div><div><span class="kicker">Level 5 &middot; Advanced</span><h3>One chunker in two places, and what parsing bills</h3><p>Why the chunking rule is written twice, how the kit keeps the two copies honest, what the Layout Parser said that the worker does not keep, and where the rupees go.</p></div></div>
 
 <h4>Two copies, one rule</h4>
 <p>The chunker lives in <code>services/ingest/main.py</code> for the worker and again in <code>shared/documind_corpus.py</code> for everything that runs outside the worker's image: the notebooks that seed a Colab lane, the Rs 0 lane on a laptop, and the offline evaluation gate that runs on every push. The image cannot import a notebook and a notebook cannot import the image, so the block is pasted into both, with the same constants and the same two rules. The kit's own check holds the two to identical output on the same text - the same 65 windows from the Code on Wages mirror, the same 283 clauses from the handbook. Two small differences are deliberate: the loader gives a Markdown chunk <code>page_start: 1</code> where the worker gives <code>None</code>, and the loader's chunk ids are the human form <code>acme:hr_policy_2026#NP-03</code> while the worker's are the version-and-position form from lesson 1.1.</p>
@@ -89,6 +89,44 @@ mirror text starts: '2 THE GAZETTE OF INDIA EXTRAORDINARY [P ART II&mdash;\n2. I
     <span class="kw">return</span> out</pre></div>
 
 <p>Compare it with <code>_windows()</code> in step 6: the same loop, one difference in what it returns (the worker keeps the start offset too). The comment on the first line points at the worker's file, which is how a reader knows where the twin lives.</p>
+
+<h4>On the bench: what the Layout Parser said, and the worker does not keep</h4>
+<p>Step 3 said the Layout Parser understands headings, tables and reading order. It does, and it says so in its answer: instead of pages of text it returns <code>document_layout</code>, a list of blocks that each name what they are. A text block carries a type (<code>heading-1</code> to <code>heading-5</code>, <code>paragraph</code>, <code>header</code>, <code>footer</code>), a table block carries header rows, body rows and cells, a list block carries entries, and every block carries the page it starts on. The blocks under a heading sit inside it.</p>
+<p>The worker reads that answer with the second half of <code>_page_texts()</code>. Read what <code>walk()</code> keeps of each block: its text, and its page.</p>
+
+@@page_texts@@
+
+<p>So on a lane a heading is a line like any other, a table is one line per cell with its rows and columns gone, and the page's running header and footer are lines in the middle of the text. The chunker in step 6 then cuts that text by counting characters. Nothing is wrong with the answer the parser gave; the kit uses a part of it.</p>
+
+<p>The kit carries one file that reads the same answer and keeps the rest, <code>commands/layout_reader.py</code>. It is a bench: no service, image or make target calls it, and the chunks on your lane are still made by the code above. Its <code>pieces()</code> walks the same blocks and writes down what each one is.</p>
+
+@@pieces@@
+
+<p>Three things differ from <code>walk()</code>. A table is one piece, whole, with its header row. Every piece names the heading it sits under, which <code>path</code> tracks as the walk goes down and up. A page header or footer is left out. Run it on the sample the kit ships, at Rs 0. The sample is written by hand in the shape of a Layout Parser answer, from the kit's synthetic annual report; it is not a recording of Document AI.</p>
+
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT (Rs 0: no credential, no call)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">python commands/layout_reader.py</pre></div>
+
+%%LAYOUT_OUT%%
+
+<p>Read the two readings of page 1 against each other. In the worker's, the revenue table is %%CELL_LINES%% lines, one cell each, and nothing says that <code>508</code> is India's figure for FY2026. In the bench's it is one Markdown table of %%TABLE_ROWS%% rows under its header, the title is no longer repeated by the page header, and the last block says which heading each piece belongs to. Page 2 has a list instead of a table:</p>
+
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in $DEMO_ROOT (Rs 0)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">python commands/layout_reader.py --page 2 | sed -n '/structure kept/,$p'</pre></div>
+
+%%LAYOUT_OUT_2%%
+
+<h4>Why the worker does not read it this way yet</h4>
+<p>Because each of these is a decision about every chunk on the lane, not a parser setting.</p>
+<div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
+<thead><tr><th>If the worker kept</th><th>It would gain</th><th>It would cost</th></tr></thead>
+<tbody>
+<tr><td>Tables as Markdown</td><td data-label="It would gain">a quote the model and the reader can follow, row by row</td><td data-label="It would cost">every chunk that holds a table changes its text and hash, and is embedded again</td></tr>
+<tr><td>A table as one chunk</td><td data-label="It would gain">no window cutting a table in two</td><td data-label="It would cost">a change to the chunker, which is written twice: both copies, and the check that holds them together</td></tr>
+<tr><td>Headings as <code>## </code> lines</td><td data-label="It would gain">nothing, as the chunker stands</td><td data-label="It would cost"><code>_chunk()</code> reads <code>## </code> as the handbook's rule: one chunk per section with <code>page_start</code> <code>None</code>, so an Act's citations would lose their page</td></tr>
+<tr><td>The heading on each chunk</td><td data-label="It would gain">a citation that names the section as well as the page</td><td data-label="It would cost">nothing for ranking unless the heading is also in the text that is embedded</td></tr>
+<tr><td>Any of it</td><td data-label="It would gain">only on a <code>us</code> lane</td><td data-label="It would cost">an OCR lane (<code>RESIDENCY=india</code>) gets no <code>document_layout</code>, so the two residencies would cut one file differently</td></tr>
+</tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
+
+<p>The kit's own check, <code>commands/tests/test_layout_reader.py</code>, holds the bench's worker-side reading to <code>_page_texts()</code> itself and fails if any file under <code>services/</code>, <code>shared/</code> or <code>mk/</code> starts to name the bench. Whether a structure-keeping reader is worth those costs is a question for measurement, and Module 3's golden set is where it gets one.</p>
 
 <h4>What parsing bills, and what it does not</h4>
 <div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">
