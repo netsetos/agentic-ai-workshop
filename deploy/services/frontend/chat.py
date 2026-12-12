@@ -22,9 +22,11 @@ from voice import cached_tts, transcribe
 
 RAG_API_URL = os.environ["RAG_API_URL"]
 # The chat SERVICE (12.8). When set, the page reaches it: three agent brains over the one
-# retrieve() (8.7, gap G6), chosen per turn from the sidebar, plus a link to open the surface
-# itself (gap G13). Unset - the local profile, or no chat deployed - and this page stays what
-# it always was: a thin streaming client over rag-api, which is the "direct" brain.
+# retrieve() (8.7, gap G6), chosen per turn from the sidebar. It is a server-to-server address,
+# never a link for the browser: the service admits only service accounts (12.8's invoker loop)
+# and serves no page, so a person sent there gets a 403. Unset - the local profile, or no chat
+# deployed - and this page stays what it always was: a thin streaming client over rag-api,
+# which is the "direct" brain.
 CHAT_URL = os.environ.get("CHAT_URL", "").rstrip("/")
 BRAINS = ("direct", "langchain", "langgraph", "adk")
 USD_INR = 85
@@ -115,7 +117,6 @@ def chat_page(user):
             brain = st.radio("Brain", BRAINS, index=0,
                              help="direct = this page streaming from rag-api; the others run "
                                   "in documind-chat with tools, a guard and a checkpointer")
-            st.link_button("Open DocuMind Chat", CHAT_URL)   # the surface itself (gap G13)
         else:
             brain = "direct"
         # No temperature or top_p. gemini-3.6-flash ignores temperature, top_p
