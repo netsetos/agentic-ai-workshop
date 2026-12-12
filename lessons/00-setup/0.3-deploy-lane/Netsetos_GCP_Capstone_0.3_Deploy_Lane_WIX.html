@@ -656,19 +656,19 @@ resource <span class="st">&quot;google_service_account_iam_member&quot;</span> <
   member             = <span class="st">&quot;serviceAccount:${google_service_account.cicd.email}&quot;</span>
 }</pre></div>
 
-<p>Minting tokens is the other way in. <code>make up</code> ends its deploy step with <code>make operators</code>, which lets each address in <code>ADMIN_EMAILS</code> mint tokens as the UI's account and the outsider; that is how your shell calls the API as a surface would (lesson 1.1's setup does exactly that) and as a stranger would. Project Owner does not carry this permission, and the kit's first live run stopped on its absence.</p>
-<div class="cw"><div class="ch-bar"><span>the kit&#x27;s Makefile - make operators, the last step of deploy-services</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm"># The people who operate this deployment mint identity tokens AS the UI&#x27;s service account</span>
-<span class="cm"># (make smoke, make eval-live, 12.2&#x27;s SMOKE block) and as the outsider fixture (the eval&#x27;s</span>
-<span class="cm"># refusal rows, every smoke&#x27;s last check). Project Owner does not carry that permission; this</span>
-<span class="cm"># grant does. The first live run stopped on exactly this: &quot;Failed to impersonate documind-ui-sa&quot;.</span>
+<p>Minting tokens is the other way in. <code>make up</code> ends its deploy step with <code>make operators</code>, which lets each address in <code>ADMIN_EMAILS</code> mint tokens as the UI's account and the outsider; that is how your shell calls the API as a surface would (lesson 1.1's setup does exactly that) and as a stranger would. Project Owner does not carry this permission, and the kit's first live run stopped on its absence. A grant gcloud refuses fails the target, and so <code>make up</code>, with the address and the account named, rather than leaving a lane whose smoke cannot call the API; the placeholder <code>ADMIN_EMAILS</code> keeps when you pass none is skipped with a line that says so.</p>
+<div class="cw"><div class="ch-bar"><span>the kit&#x27;s Makefile - make operators, the last step of deploy-services</span><span class="ro">read only</span></div><pre tabindex="0"><span class="cm"># The people who operate this deployment mint identity tokens AS the UI&#x27;s service account (make smoke, make eval-live,</span>
+<span class="cm"># 12.2&#x27;s SMOKE block) and as the outsider fixture (the eval&#x27;s refusal rows, every smoke&#x27;s last check). Project Owner</span>
+<span class="cm"># does not carry that permission; this grant does. The first live run stopped on exactly this: &quot;Failed to impersonate</span>
+<span class="cm"># documind-ui-sa&quot;. A grant gcloud refuses is named at the end and fails the target, and with it deploy-services and up.</span>
 operators: guard-project
-	@<span class="kw">for</span> who <span class="kw">in</span> $$(echo <span class="st">&quot;$(ADMIN_EMAILS)&quot;</span> | tr <span class="st">&#x27;,&#x27;</span> <span class="st">&#x27; &#x27;</span>); do \
+	@failed=; <span class="kw">for</span> who <span class="kw">in</span> $$(echo <span class="st">&quot;$(ADMIN_EMAILS)&quot;</span> | tr <span class="st">&#x27;,&#x27;</span> <span class="st">&#x27; &#x27;</span>); do [ <span class="st">&quot;$$who&quot;</span> != admin@documind.example.com ] || \
+	  { echo <span class="st">&quot;&gt;&gt; $$who is ADMIN_EMAILS&#x27; placeholder, so nobody was granted: make operators ADMIN_EMAILS=you@example.com&quot;</span>; <span class="kw">continue</span>; }; \
 	  <span class="kw">for</span> sa <span class="kw">in</span> documind-ui-sa documind-outsider-sa; do \
-	    gcloud iam service-accounts add-iam-policy-binding $$sa@$(PROJECT).iam.gserviceaccount.com \
-	      --project=$(PROJECT) --member=<span class="st">&quot;user:$$who&quot;</span> --role=roles/iam.serviceAccountTokenCreator \
-	      --condition=<span class="kw">None</span> --quiet &gt;/dev/null &amp;&amp; echo <span class="st">&quot;&gt;&gt; $$who may mint tokens as $$sa&quot;</span>; \
-	  done; \
-	done</pre></div>
+	    <span class="kw">if</span> gcloud iam service-accounts add-iam-policy-binding $$sa@$(PROJECT).iam.gserviceaccount.com --project=$(PROJECT) \
+	      --member=<span class="st">&quot;user:$$who&quot;</span> --role=roles/iam.serviceAccountTokenCreator --condition=<span class="kw">None</span> --quiet &gt;/dev/null; \
+	    then echo <span class="st">&quot;&gt;&gt; $$who may mint tokens as $$sa&quot;</span>; <span class="kw">else</span> failed=<span class="st">&quot;$${failed:+$$failed, }$$who as $$sa&quot;</span>; fi; done; done; \
+	[ -z <span class="st">&quot;$$failed&quot;</span> ] || { echo <span class="st">&quot;ERROR: not granted, so these cannot mint tokens: $$failed (gcloud&#x27;s error for each is above). Run make operators again&quot;</span> &gt;&amp;<span class="nu">2</span>; exit <span class="nu">1</span>; }</pre></div>
 
 
 <h4>One account's roles, with the reasons for the missing ones</h4>

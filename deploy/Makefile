@@ -377,18 +377,18 @@ deploy-services: guard-project tf-backend
 	    && echo ">> documind-api: 100% of traffic to $$REV, the revision this deploy created (a candidate tag had pinned it - F44)"; fi
 	$(MAKE) operators
 
-# The people who operate this deployment mint identity tokens AS the UI's service account
-# (make smoke, make eval-live, 12.2's SMOKE block) and as the outsider fixture (the eval's
-# refusal rows, every smoke's last check). Project Owner does not carry that permission; this
-# grant does. The first live run stopped on exactly this: "Failed to impersonate documind-ui-sa".
+# The people who operate this deployment mint identity tokens AS the UI's service account (make smoke, make eval-live,
+# 12.2's SMOKE block) and as the outsider fixture (the eval's refusal rows, every smoke's last check). Project Owner
+# does not carry that permission; this grant does. The first live run stopped on exactly this: "Failed to impersonate
+# documind-ui-sa". A grant gcloud refuses is named at the end and fails the target, and with it deploy-services and up.
 operators: guard-project
-	@for who in $$(echo "$(ADMIN_EMAILS)" | tr ',' ' '); do \
+	@failed=; for who in $$(echo "$(ADMIN_EMAILS)" | tr ',' ' '); do [ "$$who" != admin@documind.example.com ] || \
+	  { echo ">> $$who is ADMIN_EMAILS' placeholder, so nobody was granted: make operators ADMIN_EMAILS=you@example.com"; continue; }; \
 	  for sa in documind-ui-sa documind-outsider-sa; do \
-	    gcloud iam service-accounts add-iam-policy-binding $$sa@$(PROJECT).iam.gserviceaccount.com \
-	      --project=$(PROJECT) --member="user:$$who" --role=roles/iam.serviceAccountTokenCreator \
-	      --condition=None --quiet >/dev/null && echo ">> $$who may mint tokens as $$sa"; \
-	  done; \
-	done
+	    if gcloud iam service-accounts add-iam-policy-binding $$sa@$(PROJECT).iam.gserviceaccount.com --project=$(PROJECT) \
+	      --member="user:$$who" --role=roles/iam.serviceAccountTokenCreator --condition=None --quiet >/dev/null; \
+	    then echo ">> $$who may mint tokens as $$sa"; else failed="$${failed:+$$failed, }$$who as $$sa"; fi; done; done; \
+	[ -z "$$failed" ] || { echo "ERROR: not granted, so these cannot mint tokens: $$failed (gcloud's error for each is above). Run make operators again" >&2; exit 1; }
 
 # Firestore refuses find_nearest with FAILED_PRECONDITION until the composite vector indexes
 # are READY - minutes at this corpus size, and a smoke test that runs before that reads as

@@ -14,7 +14,7 @@ import re
 import sys
 import types
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -39,10 +39,12 @@ MANIFEST = json.loads((ROOT / "evals" / "manifest.json").read_text(encoding="utf
 
 # ------------------------------------------------------------------ a Firestore small enough to read
 class Snap:
-    def __init__(self, db, path):
+    def __init__(self, db, path, field_paths=None):
         self._db, self.path, self.id = db, path, path[-1]
         data = db.docs.get(path)
         self.exists = data is not None
+        if data is not None and field_paths is not None:                  # a projection: those fields and no others
+            data = {f: data[f] for f in field_paths if f in data}
         self._data = None if data is None else json.loads(json.dumps(data, default=str))
         self.reference = Ref(db, path)
         self.update_time = db.times.get(path)
@@ -109,9 +111,21 @@ class Batch:
             ref.update(fields)
 
 
+class ServiceUnavailable(Exception):
+    """google.api_core.exceptions.ServiceUnavailable, as relabel._get_all imports it (api_core() puts it there)."""
+
+
+def api_core():
+    exc = types.ModuleType("google.api_core.exceptions")
+    exc.ServiceUnavailable = ServiceUnavailable
+    return patch.dict(sys.modules, {"google": types.ModuleType("google"), "google.api_core": types.ModuleType("google.api_core"),
+                                    "google.api_core.exceptions": exc})
+
+
 class FakeDB:
     def __init__(self):
         self.docs, self.times, self.commits, self.fail_reads, self._clock = {}, {}, [], False, 0
+        self.reads, self.breaks = [], []    # each get_all: (refs, field_paths); errors the next streams break with
 
     def write(self, path, data, merge):
         self._clock += 1
@@ -124,8 +138,15 @@ class FakeDB:
     def batch(self):
         return Batch(self)
 
-    def get_all(self, refs):
-        return [Snap(self, r.path) for r in refs]
+    def get_all(self, refs, field_paths=None):
+        """A generator, as the client's: a stream that breaks does so after it has yielded some of its rows."""
+        refs = list(refs)
+        self.reads.append((len(refs), None if field_paths is None else tuple(field_paths)))
+        broken = self.breaks.pop(0) if self.breaks else None
+        for n, r in enumerate(refs):
+            if broken is not None and n == len(refs) // 2:
+                raise broken
+            yield Snap(self, r.path, field_paths)
 
 
 class Doc:
@@ -562,6 +583,79 @@ class RelabelTests(unittest.TestCase):
         rows = {i: db.docs[("chunks", i)]["doc_type"] for i in tier if i.startswith(f"acme:{hb[5:]}#")}
         self.assertEqual(set(rows.values()), {"unknown"})        # the rows were never written
         self.assertEqual({i: tier[i] for i in rows}, rows)       # and no datapoint runs ahead of them
+
+    def statute(self, db, rows=380):
+        """acme's cgst_act_2017.pdf as the lane held it on 11 December 2026: 380 current rows, pinned as a statute."""
+        doc_types.set_class(db, "acme", "acme/cgst_act_2017.pdf", "statute", "acme_cgst", "op", "operator")
+        for i in range(rows):
+            chunk(db, f"acme:cgst#{i}", "acme/cgst_act_2017.pdf", "acme_cgst", "unknown")
+        return relabel.plan(relabel.read_rows(db, "acme"), doc_types.read_registry(db, "acme"))
+
+    def test_a_large_version_is_read_fifty_rows_at_a_time(self):
+        """One get_all over the version's 380 full rows broke off from Cloud Shell on every run; 50 at a time did not.
+        The read after the upsert asks only for what _live reads."""
+        db = FakeDB()
+        actions = self.statute(db)
+        calls = []
+        done = relabel.apply(db, "acme", actions, index_name="idx", repair=repair_stub(calls))
+        self.assertEqual((done["firestore_rows"], done["vector_datapoints"], done["failed"]), (380, 380, []))
+        self.assertEqual(len({c[0] for c in calls}), 380)
+        chunks = [50] * 7 + [30]
+        self.assertEqual(relabel.READ_CHUNK, 50)
+        self.assertEqual(db.reads, [(n, None) for n in chunks] + [(n, ("current", "staged")) for n in chunks])
+        self.assertEqual({r["doc_type"] for p, r in db.docs.items() if p[0] == "chunks"}, {"statute"})
+
+    def test_a_stream_that_breaks_is_read_again(self):
+        """503 "Stream removed (ping timeout)" midway through a chunk: that chunk is read again, its first rows are not
+        counted twice, and the version applies cleanly - as the operator's wrapper did on the lane."""
+        db = FakeDB()
+        actions = self.statute(db)
+        db.breaks = [ServiceUnavailable("503 Stream removed (ping timeout)")]
+        calls = []
+        with api_core(), patch.object(relabel, "READ_WAIT", 0), redirect_stderr(io.StringIO()) as err:
+            done = relabel.apply(db, "acme", actions, index_name="idx", repair=repair_stub(calls))
+        self.assertEqual((done["firestore_rows"], done["vector_datapoints"], done["failed"]), (380, 380, []))
+        self.assertEqual(sorted(c[0] for c in calls), sorted(f"acme:cgst#{i}" for i in range(380)))   # each row once
+        self.assertEqual(db.reads[:2], [(50, None), (50, None)])
+        self.assertEqual(len(db.reads), 17)
+        line = json.loads(err.getvalue())
+        self.assertEqual((line["event"], line["rows"], line["read"], line["of"]), ("relabel_read_again", 50, 1, 3))
+        self.assertIn("ping timeout", line["error"])
+
+    def test_a_read_that_keeps_breaking_fails_its_version_only(self):
+        """READ_TRIES reads of one chunk, then the version is one line in failed with nothing upserted or written,
+        and the next plan lists it again. Any other error is not read again."""
+        db = FakeDB()
+        actions = self.statute(db)
+        db.breaks = [ServiceUnavailable("503 Stream removed (ping timeout)")] * relabel.READ_TRIES
+        calls = []
+        with api_core(), patch.object(relabel, "READ_WAIT", 0), redirect_stderr(io.StringIO()) as err:
+            done = relabel.apply(db, "acme", actions, index_name="idx", repair=repair_stub(calls))
+        self.assertEqual(db.reads, [(50, None)] * 3)
+        self.assertEqual(len(err.getvalue().splitlines()), 2)                 # a line before each read again
+        self.assertEqual([f.split(":")[0] for f in done["failed"]], ["version acme_cgst"])
+        self.assertIn("ServiceUnavailable", done["failed"][0])
+        self.assertEqual((calls, done["firestore_rows"]), ([], 0))
+        again = relabel.plan(relabel.read_rows(db, "acme"), doc_types.read_registry(db, "acme"))
+        self.assertEqual([line["rows"] for line in relabel.plan_lines(again)], [380])
+        db.reads, db.breaks = [], [RuntimeError("403 permission denied")]
+        with api_core():
+            done = relabel.apply(db, "acme", again, index_name="idx", repair=repair_stub(calls))
+        self.assertEqual((db.reads, done["failed"][0].split(":")[1].strip()), ([(50, None)], "RuntimeError"))
+
+    def test_the_tier_put_back_reads_its_rows_once_for_both_lists(self):
+        """_restore_tier goes over its snapshots twice - the rows to put back, then the ids a swap retired - so it
+        reads a list: over get_all's generator the second pass saw nothing and a retired id stayed on the tier."""
+        db = FakeDB()
+        chunk(db, "acme:r#0", "acme/hr_policy_2026.md", "acme_r", "unknown")
+        chunk(db, "acme:r#1", "acme/hr_policy_2026.md", "acme_r", "unknown", current=False, superseded_by="acme_s")
+        out = {"vector_restored": 0, "vector_removed": 0, "failed": []}
+        calls, removed = [], []
+        refs = [db.collection("chunks").document(i) for i in ("acme:r#0", "acme:r#1")]
+        relabel._restore_tier(db, {"doc_key": "acme_r", "to": "policy"}, refs, out, "idx", repair_stub(calls),
+                              lambda idx, ids: removed.extend(ids))
+        self.assertEqual(([c[0] for c in calls], removed), (["acme:r#0"], ["acme:r#1"]))
+        self.assertEqual(out, {"vector_restored": 1, "vector_removed": 1, "failed": []})
 
     def test_a_deferred_bigquery_statement_is_not_a_clean_exit(self):
         db = FakeDB()

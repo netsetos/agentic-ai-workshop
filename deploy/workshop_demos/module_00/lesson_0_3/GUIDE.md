@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_0.3_Deploy_Lane_WIX.html`, reviewed at blob `219c46262f763fc252b4b74bf90270b08b3c8157`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_0.3_Deploy_Lane_WIX.html`, reviewed at blob `130421f392c7adffcce8597ea9797dfd954e1fa1`. Learners read that page on the course site; this guide keeps its prose.
 
 Lesson 0.2 left you with an operator shell and a lane that runs on your laptop for nothing. This lesson builds the real one in your Google Cloud project, and reads it before it exists: the accounts the kit creates and what each of them may touch, the stores it declares, the switches that would add more, and the items that bill by the hour whether anyone uses them or not. Then you run one `make plan`, read it, let the kit's guard check it, and run one `make up` from a blank project: images built, every service deployed as its own account, the UI behind Google's sign-in, and your address on the roster.
 
@@ -196,7 +196,7 @@ Two columns carry the design. Who may call it is the caller graph: each service 
 
 A role you cannot hold yourself is a role you can borrow from any account you may become, so the grants on accounts matter as much as the grants they hold. The pipeline's account must act as every account it deploys a service as; that is inherent. What the kit controls is the list: 8 accounts named one by one, never `roles/iam.serviceAccountUser` on the project, which would include every account created later.
 
-Minting tokens is the other way in. `make up` ends its deploy step with `make operators`, which lets each address in `ADMIN_EMAILS` mint tokens as the UI's account and the outsider; that is how your shell calls the API as a surface would (lesson 1.1's setup does exactly that) and as a stranger would. Project Owner does not carry this permission, and the kit's first live run stopped on its absence.
+Minting tokens is the other way in. `make up` ends its deploy step with `make operators`, which lets each address in `ADMIN_EMAILS` mint tokens as the UI's account and the outsider; that is how your shell calls the API as a surface would (lesson 1.1's setup does exactly that) and as a stranger would. Project Owner does not carry this permission, and the kit's first live run stopped on its absence. A grant gcloud refuses fails the target, and so `make up`, with the address and the account named, rather than leaving a lane whose smoke cannot call the API; the placeholder `ADMIN_EMAILS` keeps when you pass none is skipped with a line that says so.
 
 #### One account's roles, with the reasons for the missing ones
 
