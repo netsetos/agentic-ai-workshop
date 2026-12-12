@@ -49,11 +49,6 @@ The HTML displays public learner-file links under its headings. Source hashes re
 
 | Lesson | Source | Required section/plan files | Optional/recovery files | Cleanup files | HTML windows |
 |---|---|---:|---:|---:|---:|
-| [1.1: Reproduce the local environment and read the master diagram](module_00/lesson_0_2/README.md) | Course plan; no HTML | 3 | 0 | 1 | — |
-| [1.2: Prove a first success and diagnose a first failure](module_00/lesson_0_2/README.md) | Course plan; no HTML | 2 | 0 | 0 | — |
-| [2.1: Understand the project, identities and resource map](module_00/lesson_0_3/README.md) | Course plan; no HTML | 2 | 0 | 0 | — |
-| [2.2: Review and start the prepared deployment](module_00/lesson_0_3/README.md) | Course plan; no HTML | 3 | 1 | 0 | — |
-| [2.3: Check readiness, save progress and close the session](module_00/lesson_0_4/README.md) | Course plan; no HTML | 2 | 0 | 1 | — |
 | [3.1: Understand source, tenant, page and chunk contracts](module_01/lesson_1_1/README.md) | HTML | 7 | 0 | 1 | 36 |
 | [3.2: Parse documents and compare chunk boundaries](module_01/lesson_1_2/README.md) | HTML | 6 | 0 | 2 | 29 |
 | [3.3: Create and validate compatible embeddings](module_01/lesson_1_3/README.md) | HTML | 7 | 0 | 2 | 48 |

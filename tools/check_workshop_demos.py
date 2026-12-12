@@ -15,7 +15,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pagekit.demo_links import annotate, sections, strip_links
 from pagekit.pagebuild import page_path
-from build_workshop_demos import page_windows, slug
+from build_workshop_demos import NO_DEMOS, page_windows, slug
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKSHOP = ROOT / "deploy/workshop_demos"
@@ -53,7 +53,7 @@ def main():
     manifest = json.loads((ROOT / "course-manifest.json").read_text())
     # Every written lesson has a folder, and so does every course-plan lesson; a lesson planned but not started has none.
     from workshop_demo_additions import course_plan_recipes
-    expected = {lesson for module in manifest["modules"].values() for lesson, spec in module["lessons"].items()
+    expected = {lesson for number, module in manifest["modules"].items() if number not in NO_DEMOS for lesson, spec in module["lessons"].items()
                 if spec.get("slug")} | set(course_plan_recipes())
     maps = sorted(WORKSHOP.glob("module_*/lesson_*/lesson_map.json"))
     seen, native, commands, windows = set(), 0, 0, 0

@@ -6,7 +6,7 @@ tree on every pull request. **Named in**: a lesson page names the file (a comman
 Lesson numbers are the Agents Workshop's (course-manifest.json). A file with neither is not yet explained
 by a lesson; its own docstring, README.md and UNOWNED.md are where it is described.
 
-1742 files; 247 quoted by a lesson, 374 shown or named by one.
+1668 files; 247 quoted by a lesson, 374 shown or named by one.
 
 | File | Kind | Quoted in | Named in |
 |---|---|---|---|
@@ -556,80 +556,6 @@ by a lesson; its own docstring, README.md and UNOWNED.md are where it is describ
 | `workshop_demos/README.md` | doc | - | - |
 | `workshop_demos/REVIEW.md` | doc | - | - |
 | `workshop_demos/course_map.json` | config | - | - |
-| `workshop_demos/module_00/README.md` | doc | - | - |
-| `workshop_demos/module_00/lesson_0_1/GUIDE.md` | doc | - | - |
-| `workshop_demos/module_00/lesson_0_1/README.md` | doc | - | - |
-| `workshop_demos/module_00/lesson_0_1/demo_03_the_billing_account_free_trial_or_paid.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_1/demo_04_the_project_create_it_link_it_make_it_the_default.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_1/demo_05_the_apis_41_services_in_three_calls.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_1/demo_06_the_budget_an_alert_on_the_billing_account.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_1/demo_08_the_standing_cost_what_bills_by_the_hour_per_day_and_per_weekend.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_1/demo_09_verify_it_yourself_the_checklist.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_1/lesson_map.json` | config | - | - |
-| `workshop_demos/module_00/lesson_0_1/setup/prepare.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_2/GUIDE.md` | doc | - | - |
-| `workshop_demos/module_00/lesson_0_2/README.md` | doc | - | - |
-| `workshop_demos/module_00/lesson_0_2/cleanup/demo_06_diagnose_a_first_failure_one_loosened_row.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_2/demo_04_the_rs_0_lane_the_notice_period_question_with_citations.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_2/demo_05_prove_a_first_success_make_dryrun.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_2/demo_06_diagnose_a_first_failure_one_loosened_row.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_2/lesson_map.json` | config | - | - |
-| `workshop_demos/module_00/lesson_0_2/setup/finish.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_2/setup/prepare.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_3/GUIDE.md` | doc | - | - |
-| `workshop_demos/module_00/lesson_0_3/README.md` | doc | - | - |
-| `workshop_demos/module_00/lesson_0_3/demo_03_a_blank_project_made_ready_for_a_plan.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_3/demo_06_make_plan_a_saved_plan_checked_before_you_apply_it.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_3/demo_07_make_up_apply_that_plan_then_build_deploy_and_seed.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_3/demo_08_seven_services_and_the_account_each_runs_as.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_3/demo_09_the_ui_behind_iap_and_the_roster_behind_the_ui.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_3/lesson_map.json` | config | - | - |
-| `workshop_demos/module_00/lesson_0_3/recovery/demo_03_a_blank_project_made_ready_for_a_plan.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_3/recovery/demo_07_make_up_apply_that_plan_then_build_deploy_and_seed.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_4/GUIDE.md` | doc | - | - |
-| `workshop_demos/module_00/lesson_0_4/README.md` | doc | - | - |
-| `workshop_demos/module_00/lesson_0_4/demo_03_the_ui_the_smoke_s_question_asked_by_you.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_4/demo_04_make_preflight_what_the_lane_stands_on.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_4/demo_05_make_smoke_one_line_per_check.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_4/demo_06_break_it_once_a_tenant_nobody_lists.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_4/demo_07_rest_health_ready_and_version_by_hand.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_4/demo_08_save_the_session_the_state_the_inputs_the_keys.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_4/demo_09_make_off_and_zero_instances.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_4/demo_10_what_still_bills_when_nothing_runs.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_4/demo_11_next_session_a_restored_shell.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_4/demo_12_make_down_and_what_only_deleting_the_project_removes.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_4/lesson_map.json` | config | - | - |
-| `workshop_demos/module_00/lesson_0_4/recovery/demo_08_save_the_session_the_state_the_inputs_the_keys.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_4/setup/finish.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_4/setup/prepare.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_4/setup/restore_settings.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_5/GUIDE.md` | doc | - | - |
-| `workshop_demos/module_00/lesson_0_5/README.md` | doc | - | - |
-| `workshop_demos/module_00/lesson_0_5/demo_03_prepare_the_project_and_the_shell_the_project_the_sign_in_the_variables_the_tool.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_5/demo_04_prepare_python_and_the_kit_the_3_12_environment_the_clone_from_main_the_dependen.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_5/demo_05_prepare_terraform_the_apis_and_the_state_bucket_its_sign_in_the_billing_account.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_5/demo_06_run_terraform_init_one_saved_plan_the_apply_the_vector_index.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_5/demo_07_restore_the_shell_pin_git_sha_export_the_runtime_settings_and_prepare_the_secret.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_5/demo_08_gate_the_build_then_build_all_seven_images.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_5/demo_09_deploy_the_seven_services_the_worker_and_the_api_the_admin_console_chat_the_ui_m.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_5/demo_10_tenants_put_people_and_services_on_the_rosters.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_5/demo_11_finish_what_make_up_finishes_the_index_wait_the_managed_stores_and_the_bigquery.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_5/demo_12_verify_all_seven_services.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_5/demo_13_open_the_ui_and_ask_a_first_question.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_5/lesson_map.json` | config | - | - |
-| `workshop_demos/module_00/lesson_0_5/setup/prepare.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_6/GUIDE.md` | doc | - | - |
-| `workshop_demos/module_00/lesson_0_6/README.md` | doc | - | - |
-| `workshop_demos/module_00/lesson_0_6/demo_03_the_case_queues_who_receives_each_kind_of_case.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_6/demo_04_roles_and_the_two_other_people_a_case_needs.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_6/demo_05_the_case_room_s_worker_casework_true_planned_and_brought_up.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_6/demo_06_the_switch_the_worker_on_acme_s_roster_then_on.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_6/demo_07_one_case_end_to_end_as_three_people.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_6/lesson_map.json` | config | - | - |
-| `workshop_demos/module_00/lesson_0_6/recovery/demo_08_optional_ask_the_desk.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_6/setup/finish.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_6/setup/prepare.py` | code | - | - |
-| `workshop_demos/module_00/lesson_0_6/setup/restore_settings.py` | code | - | - |
 | `workshop_demos/module_01/README.md` | doc | - | - |
 | `workshop_demos/module_01/lesson_1_1/GUIDE.md` | doc | - | - |
 | `workshop_demos/module_01/lesson_1_1/README.md` | doc | - | - |

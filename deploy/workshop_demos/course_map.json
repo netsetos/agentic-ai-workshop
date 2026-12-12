@@ -1,6 +1,6 @@
 {
   "modules": 14,
-  "lessons_expected": 98,
+  "lessons_expected": 92,
   "lessons": [
     {
       "lesson": "B.1",
@@ -36,48 +36,6 @@
       "source_sha": "4e158840272cef0e6d365f2359970974eb2c8656",
       "source_kind": "main_html",
       "demos": 5
-    },
-    {
-      "lesson": "0.1",
-      "title": "Set up the Google Cloud billing account, budget and project",
-      "source_sha": "d70c2974f95dbceeb6f775002ec6e58aad6ba2d5",
-      "source_kind": "main_html",
-      "demos": 7
-    },
-    {
-      "lesson": "0.2",
-      "title": "Reproduce the local environment, read the master diagram and prove a first success",
-      "source_sha": "ded56053d151dc98e56653053762e735522fe15f",
-      "source_kind": "main_html",
-      "demos": 6
-    },
-    {
-      "lesson": "0.3",
-      "title": "Understand the project, identities and resource map, and deploy the lane",
-      "source_sha": "27c447c84ef7e048d2fa80d4cf7a5e9c30b2748b",
-      "source_kind": "main_html",
-      "demos": 7
-    },
-    {
-      "lesson": "0.4",
-      "title": "Prove the lane, break it once, and switch it off",
-      "source_sha": "fe9b4393a0d3f895f2542d8a841e87aea8487cb2",
-      "source_kind": "main_html",
-      "demos": 14
-    },
-    {
-      "lesson": "0.5",
-      "title": "Set up the cloud lane end to end: clone in Cloud Shell, create the infrastructure with Terraform, deploy every service and the UI",
-      "source_sha": "97a168567d07cfa9021b6dce894a795486f0955e",
-      "source_kind": "main_html",
-      "demos": 12
-    },
-    {
-      "lesson": "0.6",
-      "title": "Switch on the Desk and the Case Room: case queues, roles, three people and the casework worker",
-      "source_sha": "c639544d7b34589213d1f65b64e03f29cf718ae8",
-      "source_kind": "main_html",
-      "demos": 9
     },
     {
       "lesson": "1.1",
