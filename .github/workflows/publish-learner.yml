@@ -1,14 +1,14 @@
 name: publish learner
 
-# Publishes deploy/ to netsetos/agents_workshop_learner after the checks pass on main.
+# Publishes deploy/ to netsetostech/agentic-ai-workshop-learner after the checks pass on main.
 #
 # OFF until it is switched on on purpose. To switch it on:
-#   1. create a deploy key with write access on netsetos/agents_workshop_learner (Settings > Deploy keys);
+#   1. create a deploy key with write access on netsetostech/agentic-ai-workshop-learner (Settings > Deploy keys);
 #   2. store its private half here as the repository secret LEARNER_DEPLOY_KEY;
 #   3. set the repository variable LEARNER_PUBLISH to "on".
 # Until then the job is skipped (not failed), and a publish is run by hand:
-#   python tools/publish_learner.py --dest ../agents_workshop_learner --commit
-#   git -C ../agents_workshop_learner push origin main
+#   python tools/publish_learner.py --dest ../agentic-ai-workshop-learner --commit
+#   git -C ../agentic-ai-workshop-learner push origin main
 
 on:
   workflow_run:
@@ -34,7 +34,7 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          repository: netsetos/agents_workshop_learner
+          repository: netsetostech/agentic-ai-workshop-learner
           path: learner
           ssh-key: ${{ secrets.LEARNER_DEPLOY_KEY }}
 
