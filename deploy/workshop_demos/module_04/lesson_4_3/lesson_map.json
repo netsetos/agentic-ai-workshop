@@ -3,9 +3,9 @@
   "lesson": "4.3",
   "title": "Place evals in the pipeline: CI, the candidate gate and live traffic",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_4.3_Placing_Evals_WIX.html",
-  "source_sha": "67bf859b284dfdb4ca8a5cfa8db03e338447995e",
+  "source_sha": "55b25c8a537be2b629c3ea3bf67de8f51c62b44f",
   "shared_setup_windows": [
     1
   ],
@@ -197,7 +197,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
       "source_lines": [
         384
       ],
@@ -243,7 +243,7 @@
         11,
         13
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
       "source_lines": [
         460,
         511,
@@ -319,7 +319,7 @@
         24,
         26
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
       "source_lines": [
         606,
         619,
@@ -420,7 +420,7 @@
         30,
         32
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
       "source_lines": [
         748,
         799
@@ -476,7 +476,7 @@
       "windows": [
         37
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
       "source_lines": [
         865
       ],
@@ -518,7 +518,7 @@
       "windows": [
         42
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
       "source_lines": [
         1002
       ],
@@ -558,7 +558,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_3/GUIDE.md",
       "source_lines": [
         390
       ],

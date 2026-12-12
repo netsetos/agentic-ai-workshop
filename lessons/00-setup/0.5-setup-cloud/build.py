@@ -71,7 +71,7 @@ CLOSING = re.search(r"^make (wait-index [^\\\n]*?)\s*\\$", PARTS[2], re.M).group
 assert CLOSING == ["wait-index", "managed-stores", "bq-views-when-ready", "vector-status"] and set(CLOSING) <= set(UP_TARGETS), CLOSING
 TRUST = re.search(r"<!--BASH bash - Inputs.*?<!--/BASH-->", PARTS[1], re.S).group(0)    # T4: the learner's fork, never the author's repository
 assert 'TF_VAR_github_repository="$GH_REPO"' in TRUST and 'TF_VAR_github_repository_id="$GH_REPO_ID"' in TRUST, TRUST
-assert '"netsetos/agents_workshop_learner" ]]' in TRUST and not re.search(r"TF_VAR_github_repository(_id)?='", TRUST), TRUST
+assert '"netsetostech/agentic-ai-workshop-learner" ]]' in TRUST and not re.search(r"TF_VAR_github_repository(_id)?='", TRUST), TRUST
 SERVICES = EXCERPTS["services"][1].split("=", 1)[1].split("\n")[0].split()
 assert SERVICES == ["ingest", "api", "admin", "ui", "chat", "mcp", "agent"], SERVICES
 PLAN = EXCERPTS["roster_plan"][1]

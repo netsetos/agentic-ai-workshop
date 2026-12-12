@@ -83,7 +83,21 @@ def step_02_make_smoke_one_line_per_check(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: [awaiting the author's run: data/smoke_green.txt]
+    Observe: python smoke/smoke.py
+
+      DocuMind AI — live smoke test
+      target: https://documind-api-NUMBER.asia-south1.run.app
+      --------------------------------------------------------
+      [PASS] health  {"status":"ok"}
+      [PASS] ready  {"status":"ready"}
+      [PASS] query  answerable=True citations=3  'Generally, gratuity is payable to an employee after completing continu'
+      [PASS] vector tier  20 of 20 chunks came from the index
+      [PASS] no token refused  status=403
+      [ -- ] semantic cache  SEMANTIC_CACHE is off on this service (/version) — skipped
+      [info] sink rows today: 0
+      [info] tenant_daily not queryable yet — non-fatal
+      --------------------------------------------------------
+      5 pass · 0 fail
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_02)

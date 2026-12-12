@@ -21,7 +21,7 @@
 %%OUT_TOOLS%%
 
 <h4>The clone, the venv and the install</h4>
-<p>Then make the operator shell. The block below clones the kit from the public learner repository, <code>netsetos/agents_workshop_learner</code>, into <code>~/deploy_module_rag</code> the first time and pulls the latest kit every time after. It makes <code>~/rag-shell-venv</code> with Python 3.12 once, and activates it. Then it sources the kit's restart helper, <code>commands/session-restart.sh</code>, which only defines functions, and calls two of them: the first installs the operator packages and checks them, the second checks Terraform. Paste it whole.</p>
+<p>Then make the operator shell. The block below clones the kit from the public learner repository, <code>netsetostech/agentic-ai-workshop-learner</code>, into <code>~/deploy_module_rag</code> the first time and pulls the latest kit every time after. It makes <code>~/rag-shell-venv</code> with Python 3.12 once, and activates it. Then it sources the kit's restart helper, <code>commands/session-restart.sh</code>, which only defines functions, and calls two of them: the first installs the operator packages and checks them, the second checks Terraform. Paste it whole.</p>
 %%CELL_SETUP%%
 %%OUT_SETUP%%
 <p>Every line of the block is safe to run again, and that is how you restore the shell in a new terminal: run it again, and it pulls, activates and re-checks instead of installing from scratch.</p>

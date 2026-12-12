@@ -3,7 +3,7 @@
   "lesson": "B.2",
   "title": "Turn text into tokens and embeddings",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_2/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_2/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_B.2_Tokens_Embeddings_WIX.html",
   "source_sha": "fb775486b8dc9dcea9744341eb3de5626e11017f",
   "shared_setup_windows": [
@@ -162,7 +162,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_2/GUIDE.md",
       "source_lines": [
         351
       ],
@@ -204,7 +204,7 @@
       "windows": [
         9
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_2/GUIDE.md",
       "source_lines": [
         448
       ],
@@ -246,7 +246,7 @@
       "windows": [
         13
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_2/GUIDE.md",
       "source_lines": [
         536
       ],
@@ -288,7 +288,7 @@
       "windows": [
         17
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_2/GUIDE.md",
       "source_lines": [
         582
       ],
@@ -330,7 +330,7 @@
       "windows": [
         19
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_2/GUIDE.md",
       "source_lines": [
         620
       ],
@@ -372,7 +372,7 @@
       "windows": [
         27
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_2/GUIDE.md",
       "source_lines": [
         746
       ],

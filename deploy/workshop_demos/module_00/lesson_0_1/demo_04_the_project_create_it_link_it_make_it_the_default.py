@@ -50,7 +50,17 @@ def step_01_with_gcloud(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: [awaiting the author's run: data/project_link.txt]
+    Observe: Create in progress for [https://cloudresourcemanager.googleapis.com/v1/projects/documind-ai-YOUR-ID].
+    Waiting for [operations/create_project.global.NUMBER] to finish...
+    .done.
+    Enabling service [cloudapis.googleapis.com] on project [documind-ai-YOUR-ID]...
+    Operation "operations/acat.p2-NUMBER-a788a44e-64a5-46fc-aa58-NUMBER" finished successfully.
+    Updated property [core/project] to [documind-ai-YOUR-ID].
+    [environment: untagged] Read more to tag: g.co/cloud/project-env-tag.
+    billingAccountName: billingAccounts/XXXXXX-XXXXXX-XXXXXX
+    billingEnabled: true
+    name: projects/documind-ai-YOUR-ID/billingInfo
+    projectId: documind-ai-YOUR-ID
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_01)

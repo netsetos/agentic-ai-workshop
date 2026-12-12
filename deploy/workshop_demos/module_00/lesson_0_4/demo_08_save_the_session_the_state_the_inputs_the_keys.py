@@ -42,7 +42,9 @@ def step_01_the_saved_inputs_beside_the_terraform(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: [awaiting the author's run: data/state_inputs.txt]
+    Observe: 453401  2026-12-11T14:26:14Z  gs://documind-ai-YOUR-ID-tfstate/documind/documind-ai-YOUR-ID/default.tfstate
+    TOTAL: 1 objects, 453401 bytes (442.77kiB)
+    ['billing_account_id', 'deploy_ref', 'github_repository', 'github_repository_id', 'project_id', 'region']
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_01)

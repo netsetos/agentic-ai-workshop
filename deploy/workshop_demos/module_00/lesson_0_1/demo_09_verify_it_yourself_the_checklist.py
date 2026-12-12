@@ -41,7 +41,11 @@ def step_01_verify_it_yourself_the_checklist(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: [awaiting the author's run: data/verify.txt]
+    Observe: billingAccountName: billingAccounts/XXXXXX-XXXXXX-XXXXXX
+    billingEnabled: true
+    name: projects/documind-ai-YOUR-ID/billingInfo
+    projectId: documind-ai-YOUR-ID
+    documind-ai-YOUR-ID
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_01)

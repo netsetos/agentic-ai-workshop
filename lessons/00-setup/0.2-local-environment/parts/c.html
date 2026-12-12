@@ -50,7 +50,7 @@
 <thead><tr><th>#</th><th>Claim</th><th>The check</th><th>Pass looks like</th></tr></thead>
 <tbody>
 <tr><td>1</td><td data-label="Claim">The tools are installed</td><td data-label="The check">the tool check in the setup section</td><td data-label="Pass looks like">a path on every line; only <code>docker</code> may say <code>MISSING</code></td></tr>
-<tr><td>2</td><td data-label="Claim">The kit is a clone</td><td data-label="The check"><code>git -C "$DEMO_ROOT" remote get-url origin</code></td><td data-label="Pass looks like"><code>https://github.com/netsetos/agents_workshop_learner.git</code></td></tr>
+<tr><td>2</td><td data-label="Claim">The kit is a clone</td><td data-label="The check"><code>git -C "$DEMO_ROOT" remote get-url origin</code></td><td data-label="Pass looks like"><code>https://github.com/netsetostech/agentic-ai-workshop-learner.git</code></td></tr>
 <tr><td>3</td><td data-label="Claim">The operator venv holds the kit's pins</td><td data-label="The check"><code>rag_check_python_dependencies</code>, after sourcing the restart helper</td><td data-label="Pass looks like"><code>%%PASS_DEPS%%</code></td></tr>
 <tr><td>4</td><td data-label="Claim">Terraform is new enough</td><td data-label="The check"><code>rag_require_terraform</code></td><td data-label="Pass looks like"><code>PASS: Terraform X.Y.Z is available at ...</code>, with X.Y.Z at %%TF_MIN%% or newer</td></tr>
 <tr><td>5</td><td data-label="Claim">The Rs 0 lane holds acme's corpus</td><td data-label="The check">the first line of <code>make chat-local</code></td><td data-label="Pass looks like"><code>%%SEED_LINE%%</code></td></tr>

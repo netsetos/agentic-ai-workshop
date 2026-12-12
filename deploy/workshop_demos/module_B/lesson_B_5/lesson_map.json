@@ -3,7 +3,7 @@
   "lesson": "B.5",
   "title": "Generate with GPT-style models: decoding and run-to-run variance",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_5/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_5/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_B.5_Decoder_Models_WIX.html",
   "source_sha": "4e158840272cef0e6d365f2359970974eb2c8656",
   "shared_setup_windows": [
@@ -135,7 +135,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_5/GUIDE.md",
       "source_lines": [
         359
       ],
@@ -177,7 +177,7 @@
       "windows": [
         7
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_5/GUIDE.md",
       "source_lines": [
         414
       ],
@@ -219,7 +219,7 @@
       "windows": [
         9
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_5/GUIDE.md",
       "source_lines": [
         462
       ],
@@ -261,7 +261,7 @@
       "windows": [
         22
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_5/GUIDE.md",
       "source_lines": [
         684
       ],
@@ -303,7 +303,7 @@
       "windows": [
         25
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_5/GUIDE.md",
       "source_lines": [
         761
       ],

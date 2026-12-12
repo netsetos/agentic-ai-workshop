@@ -24,10 +24,10 @@ def main():
 
     origin = git("remote", "get-url", "origin")
     if origin.rstrip("/").removesuffix(".git") not in {
-        "https://github.com/netsetos/agents_workshop_learner",
-        "git@github.com:netsetos/agents_workshop_learner",
+        "https://github.com/netsetostech/agentic-ai-workshop-learner",
+        "git@github.com:netsetostech/agentic-ai-workshop-learner",
     }:
-        raise RuntimeError("This updater expects the existing agents_workshop_learner clone. Inspect origin manually.")
+        raise RuntimeError("This updater expects the existing agentic-ai-workshop-learner clone. Inspect origin manually.")
     branch = git("branch", "--show-current")
     if not branch:
         raise RuntimeError("Detached HEAD: switch to your intended tracked branch first.")

@@ -154,16 +154,16 @@ rag_load_project_billing
 
 <p>Every input the kit's <code>make plan</code> would pass, and the CI trust, saved into the same inputs file. Inputs not listed keep their <code>variables.tf</code> defaults: the Google Chat door, the Desk job and GKE Autopilot stay off.</p>
 
-<p>The CI trust (<code>terraform/wif.tf</code>) lets GitHub Actions workflows from <strong>one</strong> repository, on <strong>one</strong> branch, become <code>sa-documind-cicd</code> in your project with no key file. That account can deploy code that runs as your services, so the repository must be one you own. It is never the repository you cloned: <code>netsetos/agents_workshop_learner</code> is the course author's, and trusting it would let the author's workflows deploy into your lane. On GitHub, open that repository and choose <strong>Fork</strong>; your fork is <code>YOUR-GITHUB-USER/agents_workshop_learner</code>. Lesson 11.1 builds and deploys through this trust. Name your fork in <code>GH_REPO</code>; the block looks up its numeric id, the value the trust is really keyed on, and stops on the author's repository or an empty answer.</p>
+<p>The CI trust (<code>terraform/wif.tf</code>) lets GitHub Actions workflows from <strong>one</strong> repository, on <strong>one</strong> branch, become <code>sa-documind-cicd</code> in your project with no key file. That account can deploy code that runs as your services, so the repository must be one you own. It is never the repository you cloned: <code>netsetostech/agentic-ai-workshop-learner</code> is the course author's, and trusting it would let the author's workflows deploy into your lane. On GitHub, open that repository and choose <strong>Fork</strong>; your fork is <code>YOUR-GITHUB-USER/agentic-ai-workshop-learner</code>. Lesson 11.1 builds and deploys through this trust. Name your fork in <code>GH_REPO</code>; the block looks up its numeric id, the value the trust is really keyed on, and stops on the author's repository or an empty answer.</p>
 
 <!--BASH bash - Inputs (your fork, not the example's)-->
-export GH_REPO=YOUR-GITHUB-USER/agents_workshop_learner   # your fork: a repository you own
+export GH_REPO=YOUR-GITHUB-USER/agentic-ai-workshop-learner   # your fork: a repository you own
 rag_configure_terraform_inputs() {
   [[ "${GH_REPO:-}" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ && "$GH_REPO" != YOUR-GITHUB-USER/* ]] || {
     printf 'STOP: export GH_REPO=OWNER/REPO, your fork of the kit, before this block.\n' >&2
     return 1
   }
-  [[ "${GH_REPO,,}" != "netsetos/agents_workshop_learner" ]] || {
+  [[ "${GH_REPO,,}" != "netsetostech/agentic-ai-workshop-learner" ]] || {
     printf 'STOP: %s is the course author'"'"'s repository; trusting it would let its workflows deploy into your project. Fork it and name your fork.\n' "$GH_REPO" >&2
     return 1
   }

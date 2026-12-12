@@ -34,7 +34,7 @@ Terraform replacements into the terminal.
 ## 1. Update source once, preserving local deployment data
 
 The kit is the public repository
-[netsetos/agents_workshop_learner](https://github.com/netsetos/agents_workshop_learner), branch `main`,
+[netsetostech/agentic-ai-workshop-learner](https://github.com/netsetostech/agentic-ai-workshop-learner), branch `main`,
 with the kit at its root. The deployment directory is a clone of it, so an update is a `git pull`.
 
 For an existing workstation deployment whose directory was filled file by file, the block below
@@ -44,7 +44,7 @@ evidence or downloaded PDFs. It does replace tracked source files with the Git v
 the old ones. On a new machine it clones; on a clone it pulls.
 
 ```bash
-export DEMO_ROOT="$HOME/deploy_module_rag" KIT_REPO=https://github.com/netsetos/agents_workshop_learner.git
+export DEMO_ROOT="$HOME/deploy_module_rag" KIT_REPO=https://github.com/netsetostech/agentic-ai-workshop-learner.git
 if [ ! -d "$DEMO_ROOT" ]; then git clone -q "$KIT_REPO" "$DEMO_ROOT"
 elif [ ! -d "$DEMO_ROOT/.git" ]; then
   tar -czf "$DEMO_ROOT-before-git.tgz" --exclude=.terraform -C "$(dirname "$DEMO_ROOT")" "$(basename "$DEMO_ROOT")" \
@@ -118,11 +118,11 @@ will deploy your lane. That is your own fork of the public kit (lesson 0.3): the
 workflows in `.github/workflows/` run from the fork, under the fork's own secrets
 and `production` environment, and `wif.tf` trusts exactly that repository, by
 its immutable numeric id, on `main`. Downloading the code anonymously from
-`netsetos/agents_workshop_learner` does not make the upstream repository your
+`netsetostech/agentic-ai-workshop-learner` does not make the upstream repository your
 CI; nothing you push there runs, and it is never the trusted repository.
 
 ```bash
-FORK="your-github-user/agents_workshop_learner"          # your fork, not the upstream
+FORK="your-github-user/agentic-ai-workshop-learner"          # your fork, not the upstream
 python commands/infrastructure.py prepare --project "$PROJECT" --region "$REGION" \
   --github-repository "$FORK" \
   --github-repository-id "$(gh api "repos/$FORK" --jq .id)" \

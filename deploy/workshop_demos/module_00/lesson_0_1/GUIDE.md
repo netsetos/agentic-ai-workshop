@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_0.1_Billing_Project_WIX.html`, reviewed at blob `942926b9d8fb2dfb282e1f1cbd06c74ba68c2fdf`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_0.1_Billing_Project_WIX.html`, reviewed at blob `d70c2974f95dbceeb6f775002ec6e58aad6ba2d5`. Learners read that page on the course site; this guide keeps its prose.
 
 Before the kit builds anything, someone has to pay for it, and someone has to be told when it costs more than planned. This lesson sets up the three things every later lesson stands on: a billing account, on the free trial or paid; a project of its own for the lane, linked to that account, with the 41 APIs the kit uses switched on; and a budget that emails at the kit's own thresholds. Then it prices what the lane will cost per day just for existing, from the kit's Terraform, so you know the number before lesson 0.3 starts the meter.
 

@@ -3,9 +3,9 @@
   "lesson": "6.5",
   "title": "Distinguish agent state, conversation history and knowledge",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_5/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_5/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_6.5_State_History_WIX.html",
-  "source_sha": "3d699c928bafbead2e60d2b52e59eb316dee14bc",
+  "source_sha": "495f3e4a6e7a8ca17207645551bbdf146fa075fa",
   "shared_setup_windows": [
     1
   ],
@@ -149,7 +149,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_5/GUIDE.md",
       "source_lines": [
         362
       ],
@@ -194,7 +194,7 @@
         8,
         10
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_5/GUIDE.md",
       "source_lines": [
         405,
         414
@@ -250,7 +250,7 @@
       "windows": [
         13
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_5/GUIDE.md",
       "source_lines": [
         504
       ],
@@ -292,7 +292,7 @@
       "windows": [
         16
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_5/GUIDE.md",
       "source_lines": [
         563
       ],
@@ -334,7 +334,7 @@
       "windows": [
         18
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_5/GUIDE.md",
       "source_lines": [
         608
       ],
@@ -374,7 +374,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_5/GUIDE.md",
       "source_lines": [
         368
       ],

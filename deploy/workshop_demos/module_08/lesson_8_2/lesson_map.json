@@ -3,9 +3,9 @@
   "lesson": "8.2",
   "title": "Change a chunker, re-embed and reconcile",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_8.2_Rechunk_Reembed_WIX.html",
-  "source_sha": "7d507d2e1cd9190ab807f5cbc042da6e26b6c08f",
+  "source_sha": "9075e91e22a75bdc265fa126c7df93c3b1f3fad1",
   "shared_setup_windows": [
     1
   ],
@@ -164,7 +164,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
       "source_lines": [
         379
       ],
@@ -208,7 +208,7 @@
       "windows": [
         11
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
       "source_lines": [
         462
       ],
@@ -250,7 +250,7 @@
       "windows": [
         13
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
       "source_lines": [
         491
       ],
@@ -294,7 +294,7 @@
         17,
         21
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
       "source_lines": [
         543,
         560,
@@ -366,7 +366,7 @@
       "windows": [
         26
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
       "source_lines": [
         639
       ],
@@ -409,7 +409,7 @@
         28,
         30
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
       "source_lines": [
         664,
         690
@@ -468,7 +468,7 @@
         38,
         41
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
       "source_lines": [
         754,
         783,
@@ -553,7 +553,7 @@
         43,
         45
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
       "source_lines": [
         870,
         880
@@ -607,7 +607,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_08/lesson_8_2/GUIDE.md",
       "source_lines": [
         385
       ],

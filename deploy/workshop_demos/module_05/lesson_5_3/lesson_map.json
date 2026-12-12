@@ -3,9 +3,9 @@
   "lesson": "5.3",
   "title": "Deploy MCP and verify authorized access",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_5.3_MCP_Deploy_WIX.html",
-  "source_sha": "b31eaecfb0c4d3b1fcb106f6f3bdfa471a08a5dc",
+  "source_sha": "eddefeca0c7a5e39d25dd2d60496f10bc6b6b987",
   "shared_setup_windows": [
     1
   ],
@@ -149,7 +149,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
       "source_lines": [
         363
       ],
@@ -193,7 +193,7 @@
       "windows": [
         9
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
       "source_lines": [
         413
       ],
@@ -236,7 +236,7 @@
         11,
         14
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
       "source_lines": [
         459,
         489
@@ -290,7 +290,7 @@
       "windows": [
         13
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
       "source_lines": [
         478
       ],
@@ -332,7 +332,7 @@
       "windows": [
         16
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
       "source_lines": [
         525
       ],
@@ -375,7 +375,7 @@
         19,
         21
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
       "source_lines": [
         564,
         600
@@ -429,7 +429,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_3/GUIDE.md",
       "source_lines": [
         369
       ],

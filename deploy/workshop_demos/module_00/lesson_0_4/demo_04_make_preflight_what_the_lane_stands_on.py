@@ -41,7 +41,21 @@ def step_01_make_preflight_what_the_lane_stands_on(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: [awaiting the author's run: data/preflight.txt]
+    Observe: ok    gcloud on PATH
+      ok    terraform on PATH
+      ok    make on PATH
+      ok    python on PATH
+      ok    terraform 1.16.6 (backend.tf wants >= 1.9)
+      ok    signed in as you@example.com
+      ok    project documind-ai-YOUR-ID exists
+      ok    billing linked
+      ok    state bucket gs://documind-ai-YOUR-ID-tfstate
+      ok    APIs enabled
+      ok    google-cloud-firestore for make roster
+      ok    model gemini-3.1-flash-lite answers on this project
+
+    preflight clean - next: make plan, then make up
+    not checkable from here: the OAuth consent screen (Google Auth Platform > Branding) - IAP needs it
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_01)

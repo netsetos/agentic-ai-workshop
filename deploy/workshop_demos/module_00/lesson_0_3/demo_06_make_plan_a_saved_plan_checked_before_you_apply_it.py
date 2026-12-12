@@ -27,7 +27,7 @@ RETRY_FAILED_STEP = False
 
 # Original CLI workflow for step_01_make_plan_a_saved_plan_checked_before_you.
 COMMANDS_01 = """make plan PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS" 2>&1 | tee "$HOME/plan.log"
-grep -E '^(PASS|CI trust|STOP|Plan:)|Reviewed plan|Review the' "$HOME/plan.log"
+grep -E '^(PASS|CI trust|STOP)|Plan:|Reviewed plan|Review the' "$HOME/plan.log"   # Terraform colours its Plan: line even in a file, so it is matched anywhere in the line
 
 """
 

@@ -3,9 +3,9 @@
   "lesson": "11.7",
   "title": "Reproduce the agent failures production shows and no eval row does",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_11.7_Production_Gotchas_WIX.html",
-  "source_sha": "4c928c041a138563c6001a287b79ca9d88fc1997",
+  "source_sha": "ded124eaf959d407067eeb8e408789edc82fd1a8",
   "shared_setup_windows": [
     1
   ],
@@ -206,7 +206,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
         403
       ],
@@ -251,7 +251,7 @@
         7,
         9
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
         449,
         469
@@ -307,7 +307,7 @@
       "windows": [
         18
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
         644
       ],
@@ -351,7 +351,7 @@
         23,
         25
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
         735,
         765,
@@ -421,7 +421,7 @@
       "windows": [
         27
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
         850
       ],
@@ -465,7 +465,7 @@
         33,
         35
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
         925,
         971,
@@ -535,7 +535,7 @@
       "windows": [
         37
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
         1008
       ],
@@ -580,7 +580,7 @@
         40,
         42
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
         1034,
         1081
@@ -636,7 +636,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_7/GUIDE.md",
       "source_lines": [
         409
       ],

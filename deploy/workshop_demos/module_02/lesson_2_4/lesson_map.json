@@ -3,9 +3,9 @@
   "lesson": "2.4",
   "title": "Test fallback without losing tenant or metadata filters",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_2.4_Fallback_WIX.html",
-  "source_sha": "2000fe0ff4fbd82eeb07904063f9c4800a401941",
+  "source_sha": "40852b690ef71fbe387e4c8c456fb2f1a1bbb2c9",
   "shared_setup_windows": [
     1
   ],
@@ -198,7 +198,7 @@
         3,
         6
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
       "source_lines": [
         388,
         404
@@ -259,7 +259,7 @@
       "windows": [
         11
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
       "source_lines": [
         497
       ],
@@ -303,7 +303,7 @@
         18,
         20
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
       "source_lines": [
         593,
         606,
@@ -376,7 +376,7 @@
         25,
         27
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
       "source_lines": [
         659,
         681
@@ -432,7 +432,7 @@
       "windows": [
         31
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
       "source_lines": [
         728
       ],
@@ -474,7 +474,7 @@
       "windows": [
         37
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
       "source_lines": [
         780
       ],
@@ -516,7 +516,7 @@
       "windows": [
         42
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
       "source_lines": [
         852
       ],
@@ -556,7 +556,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_4/GUIDE.md",
       "source_lines": [
         394
       ],

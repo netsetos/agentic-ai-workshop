@@ -3,9 +3,9 @@
   "lesson": "11.8",
   "title": "Complete the independent capstone and operational handover",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_11.8_Capstone_Handover_WIX.html",
-  "source_sha": "755bf433e9168d8a73ccf0f5d43bcd6c529eb3a6",
+  "source_sha": "f40608aa1169b2fdedbd5506d33aae2187b6458d",
   "shared_setup_windows": [
     1
   ],
@@ -222,7 +222,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
       "source_lines": [
         398
       ],
@@ -266,7 +266,7 @@
       "windows": [
         16
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
       "source_lines": [
         644
       ],
@@ -312,7 +312,7 @@
         24,
         26
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
       "source_lines": [
         657,
         706,
@@ -416,7 +416,7 @@
       "windows": [
         28
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
       "source_lines": [
         903
       ],
@@ -461,7 +461,7 @@
         30,
         32
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
       "source_lines": [
         981,
         999
@@ -520,7 +520,7 @@
         37,
         39
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
       "source_lines": [
         1088,
         1162
@@ -574,7 +574,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_8/GUIDE.md",
       "source_lines": [
         404
       ],

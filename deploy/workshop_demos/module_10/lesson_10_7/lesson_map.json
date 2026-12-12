@@ -3,9 +3,9 @@
   "lesson": "10.7",
   "title": "Hand one question to the A2A peer, and stop loops and deadlocks",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_10.7_A2A_Handoff_WIX.html",
-  "source_sha": "317a8a4a258fa7484af461466b0f5768fa786b10",
+  "source_sha": "89489408668b6536aa64fb12b0c42eab2cab7994",
   "shared_setup_windows": [
     1
   ],
@@ -235,7 +235,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
       "source_lines": [
         392
       ],
@@ -277,7 +277,7 @@
       "windows": [
         6
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
       "source_lines": [
         408
       ],
@@ -319,7 +319,7 @@
       "windows": [
         7
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
       "source_lines": [
         420
       ],
@@ -361,7 +361,7 @@
       "windows": [
         16
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
       "source_lines": [
         526
       ],
@@ -404,7 +404,7 @@
         21,
         24
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
       "source_lines": [
         628,
         646
@@ -461,7 +461,7 @@
         26,
         28
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
       "source_lines": [
         662,
         668
@@ -518,7 +518,7 @@
         31,
         33
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
       "source_lines": [
         713,
         741
@@ -575,7 +575,7 @@
         38,
         41
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
       "source_lines": [
         796,
         833
@@ -634,7 +634,7 @@
         47,
         48
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
       "source_lines": [
         956,
         959
@@ -690,7 +690,7 @@
       "windows": [
         52
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
       "source_lines": [
         1048
       ],
@@ -730,7 +730,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_7/GUIDE.md",
       "source_lines": [
         398
       ],

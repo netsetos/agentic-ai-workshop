@@ -3,9 +3,9 @@
   "lesson": "7.4",
   "title": "Compare quality and test update/withdrawal freshness",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_4/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_4/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_7.4_Mirror_Freshness_WIX.html",
-  "source_sha": "a125e44207864ba40330c6fc86173a9a6fb17712",
+  "source_sha": "b8bb74bac5ee7be1b0cbbc3f005cb042fb359654",
   "shared_setup_windows": [
     1
   ],
@@ -136,7 +136,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_4/GUIDE.md",
       "source_lines": [
         387
       ],
@@ -180,7 +180,7 @@
       "windows": [
         7
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_4/GUIDE.md",
       "source_lines": [
         436
       ],
@@ -222,7 +222,7 @@
       "windows": [
         11
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_4/GUIDE.md",
       "source_lines": [
         593
       ],
@@ -265,7 +265,7 @@
         13,
         16
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_4/GUIDE.md",
       "source_lines": [
         659,
         755
@@ -322,7 +322,7 @@
         20,
         22
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_4/GUIDE.md",
       "source_lines": [
         802,
         826
@@ -376,7 +376,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_4/GUIDE.md",
       "source_lines": [
         393
       ],

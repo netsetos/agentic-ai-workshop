@@ -42,7 +42,9 @@ def step_01_before_you_run_anything_open_cloud_shell(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: [awaiting the author's run: data/setup_check.txt]
+    Observe: Google Cloud SDK 589.0.0
+    you@example.com
+    (unset)
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_01)

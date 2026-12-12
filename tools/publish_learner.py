@@ -1,8 +1,8 @@
 """Publish the kit: deploy/ at HEAD becomes the whole of the public learner repository.
 
     python tools/publish_learner.py --check                           # scan what would be published, publish nothing
-    python tools/publish_learner.py --dest ../agents_workshop_learner           # replace that checkout's files, staged
-    python tools/publish_learner.py --dest ../agents_workshop_learner --commit  # and commit, naming this repo's commit
+    python tools/publish_learner.py --dest ../agentic-ai-workshop-learner           # replace that checkout's files, staged
+    python tools/publish_learner.py --dest ../agentic-ai-workshop-learner --commit  # and commit, naming this repo's commit
 
 The learner repository is generated. Every file in it comes from deploy/ as committed here, byte for byte,
 with its executable bit; a file there that deploy/ does not have is deleted by the next publish. Only what git
@@ -10,7 +10,7 @@ tracks under deploy/ travels, so ignored state, caches and tfvars never do. Noth
 tools/leakscan.py finds anything: key material, a real project id or number, a personal mailbox, a page or a
 notebook, or a string you deny (PUBLISH_DENY, .publish-deny).
 
-Pushing stays a separate, deliberate step:  git -C ../agents_workshop_learner push origin main
+Pushing stays a separate, deliberate step:  git -C ../agentic-ai-workshop-learner push origin main
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from tools.leakscan import deny_strings, refused_name, scan_text  # noqa: E402
 
-LEARNER_REPO = "netsetos/agents_workshop_learner"
+LEARNER_REPO = "netsetostech/agentic-ai-workshop-learner"
 PREFIX = "deploy/"
 
 
@@ -83,7 +83,7 @@ def scan(tree: list[tuple[str, str, str]], content: dict[str, bytes]) -> list[st
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="scan only; publish nothing")
-    ap.add_argument("--dest", help="a checkout of netsetos/agents_workshop_learner")
+    ap.add_argument("--dest", help="a checkout of netsetostech/agentic-ai-workshop-learner")
     ap.add_argument("--commit", action="store_true", help="commit in the destination after staging")
     ap.add_argument("--message", action="append", default=[], help="an extra paragraph for the commit message")
     ap.add_argument("--trailer", action="append", default=[], help="a trailer line for the commit message")

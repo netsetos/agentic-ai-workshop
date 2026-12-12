@@ -43,11 +43,11 @@ variable "gemini_quota_override" {
 # WIF provider trusts every repository on GitHub, which is the whole internet.
 # The default names the public kit; a learner's lane names their own fork, the
 # repository whose Actions deploy it (lesson 0.3: infrastructure.py prepare
-# --github-repository <you>/agents_workshop_learner, 13 October 2026), and the
+# --github-repository <you>/agentic-ai-workshop-learner, 13 October 2026), and the
 # numeric id below must be that repository's, so a stale name fails closed.
 variable "github_repository" {
   type        = string
-  default     = "netsetos/agents_workshop_learner"
+  default     = "netsetostech/agentic-ai-workshop-learner"
   description = "owner/repo permitted through Workload Identity Federation"
 }
 

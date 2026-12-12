@@ -3,9 +3,9 @@
   "lesson": "11.3",
   "title": "Promote, roll back and repair a controlled failure",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_11.3_Promote_Rollback_WIX.html",
-  "source_sha": "ebc973c7ecc9467df73d5fb1e4b5daf99da5814c",
+  "source_sha": "8af5af6effed71eba8b7ee90d43e90548e5f64b0",
   "shared_setup_windows": [
     1
   ],
@@ -261,7 +261,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
       "source_lines": [
         384
       ],
@@ -305,7 +305,7 @@
       "windows": [
         19
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
       "source_lines": [
         898
       ],
@@ -354,7 +354,7 @@
         39,
         41
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
       "source_lines": [
         1097,
         1107,
@@ -506,7 +506,7 @@
         46,
         48
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
       "source_lines": [
         1242,
         1249,
@@ -582,7 +582,7 @@
       "windows": [
         50
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
       "source_lines": [
         1272
       ],
@@ -622,7 +622,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
       "source_lines": [
         390
       ],
@@ -664,7 +664,7 @@
       "windows": [
         38
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_3/GUIDE.md",
       "source_lines": [
         1145
       ],

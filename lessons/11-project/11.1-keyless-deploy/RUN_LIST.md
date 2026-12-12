@@ -15,10 +15,10 @@ run it), and the make lines of the local operator path.
 ## Before the first run
 
 - **The lane:** deployed by `make up` (lesson 0.3), with its CI trust on a **public fork the author owns** of
-  `netsetos/agents_workshop_learner`, on `refs/heads/main`, as a learner's lane is (decision 11). The trust cannot be
+  `netsetostech/agentic-ai-workshop-learner`, on `refs/heads/main`, as a learner's lane is (decision 11). The trust cannot be
   moved on an existing lane (`infrastructure.py` refuses the plan), so if the author's lane trusts another repository,
   these runs need a lane created with such a fork.
-- **The fork:** synced with the upstream's `main` (`gh repo sync YOUR-GITHUB-USER/agents_workshop_learner`), so the run
+- **The fork:** synced with the upstream's `main` (`gh repo sync YOUR-GITHUB-USER/agentic-ai-workshop-learner`), so the run
   builds the kit the lane runs; its workflows enabled once in the fork's Actions tab.
 - **Where:** the operator shell (Cloud Shell), in the kit (`~/deploy_module_rag`), on the machine that ran `make plan`,
   after the page's shared setup block, which exports `PROJECT`, `REGION=asia-south1`, `NUMBER` and `API` and defines
@@ -117,7 +117,7 @@ Expect:
 
 ```
 your lane trusts YOUR-GITHUB-USER/YOUR-REPO, id REPO_ID, on refs/heads/main
-GitHub: YOUR-GITHUB-USER/YOUR-REPO, PUBLIC, a fork of netsetos/agents_workshop_learner
+GitHub: YOUR-GITHUB-USER/YOUR-REPO, PUBLIC, a fork of netsetostech/agentic-ai-workshop-learner
 its GitHub id: REPO_ID
 workflow documind-cd: active
 workflow DocuMind dry run (Tier A): active

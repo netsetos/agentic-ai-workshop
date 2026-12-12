@@ -324,13 +324,13 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none;}
 
 <p>Three of these words come in pairs that are easy to confuse, and the lesson keeps them apart. A <em>floor</em> is a setting and an <em>instance count</em> is a measurement: step 9 lowers the first and reads the second. The <em>standing cost</em> is what the lane bills idle, and it has nothing to do with floors: step 10 prices it. And a <em>saved session</em> holds names and values, never credentials: step 11 mints fresh tokens on the way back.</p>
 
-<h3 id="setup">Before you run anything: set up the shell</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>First-time IDE setup: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/setup/README.md" target="_blank" rel="noopener">interpreter, configuration and authentication</a>.</li><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/setup/prepare.py" target="_blank" rel="noopener"><code>setup/prepare.py</code></a>.</li><li>At lesson end: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/setup/restore_settings.py" target="_blank" rel="noopener"><code>setup/restore_settings.py</code></a>.</li><li>At lesson end, run <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/setup/finish.py" target="_blank" rel="noopener"><code>setup/finish.py</code></a> to execute all remaining restoration steps.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<h3 id="setup">Before you run anything: set up the shell</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>First-time IDE setup: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/setup/README.md" target="_blank" rel="noopener">interpreter, configuration and authentication</a>.</li><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/setup/prepare.py" target="_blank" rel="noopener"><code>setup/prepare.py</code></a>.</li><li>At lesson end: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/setup/restore_settings.py" target="_blank" rel="noopener"><code>setup/restore_settings.py</code></a>.</li><li>At lesson end, run <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/setup/finish.py" target="_blank" rel="noopener"><code>setup/finish.py</code></a> to execute all remaining restoration steps.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 
 <p>You need three things open: the DocuMind UI at <code>https://documind-ui-NUMBER.REGION.run.app</code> signed in as a roster member, the operator shell you set up in Module 0 (the <code>rag-shell-venv</code> environment, the kit at <code>$DEMO_ROOT</code> as a clone of the public learner repository, and the restart helper), and a Python cell in that same shell or in Colab with <code>google-cloud-firestore</code> installed and Application Default Credentials. Every command on this page is one you run; every output shown is what the lane prints. Where a value belongs to your lane (a project number, a hash), it is written as <code>NUMBER</code> or shortened with <code>...</code>.</p>
 
-<p>Set up the shell once per session. The block below works on any machine with <code>git</code> and <code>gcloud</code> signed in. The first time, it clones the kit from the public learner repository, <code>netsetos/agents_workshop_learner</code>, into <code>~/deploy_module_rag</code>; every session after, it pulls the latest kit. Then it reads your project from the gcloud configuration (so there is nothing to type), moves into the kit, builds the API URL from the project number, and defines two small functions that mint identity tokens. The last line proves the API answers.</p>
+<p>Set up the shell once per session. The block below works on any machine with <code>git</code> and <code>gcloud</code> signed in. The first time, it clones the kit from the public learner repository, <code>netsetostech/agentic-ai-workshop-learner</code>, into <code>~/deploy_module_rag</code>; every session after, it pulls the latest kit. Then it reads your project from the gcloud configuration (so there is nothing to type), moves into the kit, builds the API URL from the project number, and defines two small functions that mint identity tokens. The last line proves the API answers.</p>
 
-<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, once per session</span><button class="cp" type="button">copy</button></div><pre tabindex="0">export DEMO_ROOT="${DEMO_ROOT:-$HOME/deploy_module_rag}" KIT_REPO=https://github.com/netsetos/agents_workshop_learner.git
+<div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, once per session</span><button class="cp" type="button">copy</button></div><pre tabindex="0">export DEMO_ROOT="${DEMO_ROOT:-$HOME/deploy_module_rag}" KIT_REPO=https://github.com/netsetostech/agentic-ai-workshop-learner.git
 if [ ! -d "$DEMO_ROOT" ]; then git clone -q "$KIT_REPO" "$DEMO_ROOT"      <span class="cm"># a new machine: the kit is one clone</span>
 elif [ ! -d "$DEMO_ROOT/.git" ]; then                                     <span class="cm"># a kit copied file by file: keep a copy, make it a clone</span>
   tar -czf "$DEMO_ROOT-before-git.tgz" --exclude=.terraform -C "$(dirname "$DEMO_ROOT")" "$(basename "$DEMO_ROOT")" \
@@ -403,7 +403,7 @@ make tenant-backend PROJECT=$PROJECT TENANT=acme RETRIEVAL_BACKEND=rag_engine</p
 
 
 <!-- ============================ STEP 3 ============================ -->
-<div class="step" id="s3"><div class="step-n">3</div><div><span class="kicker">Level 2 &middot; The UI</span><h3>The UI: the smoke's question, asked by you</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_03_the_ui_the_smoke_s_question_asked_by_you.py" target="_blank" rel="noopener"><code>demo_03_the_ui_the_smoke_s_question_asked_by_you.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s3"><div class="step-n">3</div><div><span class="kicker">Level 2 &middot; The UI</span><h3>The UI: the smoke's question, asked by you</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_03_the_ui_the_smoke_s_question_asked_by_you.py" target="_blank" rel="noopener"><code>demo_03_the_ui_the_smoke_s_question_asked_by_you.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>Before any command, use the lane the way a person does, and notice which identity is asking.</p></div></div>
 
 <p>The smoke test in step 5 asks one question. Ask it yourself first, in the browser, so that you know what a working answer looks like before a script judges one. The UI's address is built from your project number and region, the same way the setup block built <code>API</code>:</p>
@@ -439,7 +439,7 @@ make tenant-backend PROJECT=$PROJECT TENANT=acme RETRIEVAL_BACKEND=rag_engine</p
 <p>The shell is a different caller. The setup block's <code>tok</code> function mints a token for <code>documind-ui-sa</code>, the UI's own service account, which <code>make roster</code> put on all three golden rosters. That is why a shell call may name any of the three tenants, and it is also why the shell must name one: the account belongs to three, and nothing guesses which. Step 6 shows what happens when the smoke names none.</p>
 
 <!-- ============================ STEP 4 ============================ -->
-<div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 3 &middot; The kit</span><h3>make preflight: what the lane stands on</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_04_make_preflight_what_the_lane_stands_on.py" target="_blank" rel="noopener"><code>demo_04_make_preflight_what_the_lane_stands_on.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 3 &middot; The kit</span><h3>make preflight: what the lane stands on</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_04_make_preflight_what_the_lane_stands_on.py" target="_blank" rel="noopener"><code>demo_04_make_preflight_what_the_lane_stands_on.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>12 checks that create nothing, each one naming its own fix.</p></div></div>
 
 <p><code>make preflight</code> is one line of the Makefile: it hands four variables to a shell script and runs it.</p>
@@ -543,13 +543,27 @@ exit $bad</pre></div>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in the kit (read-only; creates nothing; under a minute)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">export TFSTATE_BUCKET="${TFSTATE_BUCKET:-$PROJECT-tfstate}"   # lesson 0.3's state bucket: preflight.sh's own usage line names it &lt;project&gt;-tfstate
 make preflight PROJECT="$PROJECT" TFSTATE_BUCKET="$TFSTATE_BUCKET" REGION="$REGION"</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (the author&#x27;s lane: your ids, times and counts are yours)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/preflight.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (the author&#x27;s lane: your ids, times and counts are yours)</span><span class="ro">read only</span></div><pre tabindex="0">  ok    gcloud on PATH
+  ok    terraform on PATH
+  ok    make on PATH
+  ok    python on PATH
+  ok    terraform 1.16.6 (backend.tf wants &gt;= 1.9)
+  ok    signed in as you@example.com
+  ok    project documind-ai-YOUR-ID exists
+  ok    billing linked
+  ok    state bucket gs://documind-ai-YOUR-ID-tfstate
+  ok    APIs enabled
+  ok    google-cloud-firestore for make roster
+  ok    model gemini-3.1-flash-lite answers on this project
+
+preflight clean - next: make plan, then make up
+not checkable from here: the OAuth consent screen (Google Auth Platform &gt; Branding) - IAP needs it</pre></div>
 
 
 <p>Read it as a checklist. Every line should say <code>ok</code>, and the summary should say <code>preflight clean</code>. The advice after it, <em>next: make plan, then make up</em>, is the script speaking to a project that has no lane yet; yours has one, so read the line as "nothing the lane stands on has moved". That is what preflight is for on a running lane: a billing account unlinked, an API disabled, an expired sign-in or an old Terraform in a new shell shows up here, as one <code>MISS</code> with its fix, before a <code>make</code> target stops halfway. The last line names the one thing no command can check from the shell: the OAuth consent screen that IAP needs.</p>
 
 <!-- ============================ STEP 5 ============================ -->
-<div class="step" id="s5"><div class="step-n">5</div><div><span class="kicker">Level 3 &middot; The kit</span><h3>make smoke: one line per check</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_05_make_smoke_one_line_per_check.py" target="_blank" rel="noopener"><code>demo_05_make_smoke_one_line_per_check.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s5"><div class="step-n">5</div><div><span class="kicker">Level 3 &middot; The kit</span><h3>make smoke: one line per check</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_05_make_smoke_one_line_per_check.py" target="_blank" rel="noopener"><code>demo_05_make_smoke_one_line_per_check.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>A cited answer, the index that found it, and a refusal, read from the script that asserts them.</p></div></div>
 
 <p><code>make smoke</code> is the shortest target in the Makefile, and its header advertises it with one variable:</p>
@@ -703,7 +717,21 @@ exit 2</pre></div>
 
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in the kit (one question answered, one refused; about a minute)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make smoke DOCUMIND_API_URL="$API" DOCUMIND_PROJECT="$PROJECT" DOCUMIND_TENANT="$TENANT"</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (the author&#x27;s lane: your ids, times and counts are yours)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/smoke_green.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (the author&#x27;s lane: your ids, times and counts are yours)</span><span class="ro">read only</span></div><pre tabindex="0">python smoke/smoke.py
+
+  DocuMind AI — live smoke test
+  target: https://documind-api-NUMBER.asia-south1.run.app
+  --------------------------------------------------------
+  [PASS] health  {"status":"ok"}
+  [PASS] ready  {"status":"ready"}
+  [PASS] query  answerable=True citations=3  'Generally, gratuity is payable to an employee after completing continu'
+  [PASS] vector tier  20 of 20 chunks came from the index
+  [PASS] no token refused  status=403
+  [ -- ] semantic cache  SEMANTIC_CACHE is off on this service (/version) — skipped
+  [info] sink rows today: 0
+  [info] tenant_daily not queryable yet — non-fatal
+  --------------------------------------------------------
+  5 pass · 0 fail</pre></div>
 
 
 <p>Read it top to bottom. Each <code>[PASS]</code> line is one check, with the evidence beside it: the bodies of <code>/health</code> and <code>/ready</code>, the start of the cited answer, how many chunks the index supplied, and the status the anonymous call received. A <code>[ -- ]</code> line is a check that did not apply and says why: the semantic cache is off on the lane, so there is nothing to assert. The <code>[info]</code> lines are BigQuery counts the script prints and never asserts. The summary counts passes and failures, and the script exits 0 only with no failure, so <code>make</code> reports nothing after it.</p>
@@ -725,7 +753,7 @@ gcloud run services describe documind-admin --region="$REGION" --project="$PROJE
 <p>Open the address in the browser you signed in with: the Usage tab now counts the smoke's questions for acme, with their tokens, the slowest answers and the share that found no answer. The Tenants, Audit Log, DLP and Ingestion tabs needed no views and worked from step 9 of lesson 0.3.</p>
 
 <!-- ============================ STEP 6 ============================ -->
-<div class="step" id="s6"><div class="step-n">6</div><div><span class="kicker">Level 3 &middot; A failure</span><h3>Break it once: a tenant nobody lists</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_06_break_it_once_a_tenant_nobody_lists.py" target="_blank" rel="noopener"><code>demo_06_break_it_once_a_tenant_nobody_lists.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s6"><div class="step-n">6</div><div><span class="kicker">Level 3 &middot; A failure</span><h3>Break it once: a tenant nobody lists</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_06_break_it_once_a_tenant_nobody_lists.py" target="_blank" rel="noopener"><code>demo_06_break_it_once_a_tenant_nobody_lists.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>The same smoke without <code>DOCUMIND_TENANT</code>: one check fails, and you follow it to the code that printed it and the code that refused.</p></div></div>
 
 <p>Run the smoke again without the tenant, which the Makefile's header example leaves out too. Keep the URL and the project, so the smoke still has an identity to ask with. <code>env -u</code> makes sure no <code>DOCUMIND_TENANT</code> survives from an earlier shell, and the last command prints <code>make</code>'s own exit status.</p>
@@ -733,7 +761,23 @@ gcloud run services describe documind-admin --region="$REGION" --project="$PROJE
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in the kit (the same smoke without a tenant: one check fails, on purpose)</span><button class="cp" type="button">copy</button></div><pre tabindex="0"># on purpose: no DOCUMIND_TENANT, which the Makefile's header example leaves out too
 env -u DOCUMIND_TENANT make smoke DOCUMIND_API_URL="$API" DOCUMIND_PROJECT="$PROJECT"; echo "exit status: $?"</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (the author&#x27;s lane: your ids, times and counts are yours)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/smoke_broken.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (the author&#x27;s lane: your ids, times and counts are yours)</span><span class="ro">read only</span></div><pre tabindex="0">python smoke/smoke.py
+
+  DocuMind AI — live smoke test
+  target: https://documind-api-NUMBER.asia-south1.run.app
+  --------------------------------------------------------
+  [PASS] health  {"status":"ok"}
+  [PASS] ready  {"status":"ready"}
+  [FAIL] query  status=403 body={"detail":"not a member of this tenant"}
+  [PASS] no token refused  status=403
+  [ -- ] semantic cache  SEMANTIC_CACHE is off on this service (/version) — skipped
+  [info] sink rows today: 0
+  [info] tenant_daily rows: 0  &lt;-- EMPTY. Ask five questions through the UI, then re-run. If it stays empty, check the sink filter matches BOTH event=query and event=stream.
+  --------------------------------------------------------
+  3 pass · 1 fail
+
+make: *** [Makefile:523: smoke] Error 1
+exit status: 2</pre></div>
 
 
 <p><strong>Read the failure in order.</strong> The health and readiness lines still pass, so the token got through Cloud Run's door and the service is up. The query line fails, and it says two things: the status, 403, and the body, the API's own words, <code>not a member of this tenant</code>. The vector-tier line is simply absent, because there was no answer to inspect. The anonymous call is still refused, so the door is still shut to strangers. The summary counts one failure; <code>smoke.py</code> exits 1, and <code>make</code> reports <code>Error 1</code> on the recipe line and exits 2 itself. One failure, and everything around it working, is the shape of a configuration mistake, not an outage.</p>
@@ -807,7 +851,13 @@ would set globex: data_region=in</pre></div>
 
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in the kit (two Firestore reads; writes nothing)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">for t in tenant-smoke acme; do echo "== $t"; GOOGLE_CLOUD_PROJECT="$PROJECT" python -m shared.tenancy list "$t"; done</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (the author&#x27;s lane: your ids, times and counts are yours)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/roster_read.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (the author&#x27;s lane: your ids, times and counts are yours)</span><span class="ro">read only</span></div><pre tabindex="0">== tenant-smoke
+== acme
+documind-agent-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+you@example.com</pre></div>
 
 
 <p><code>tenant-smoke</code> has no members; acme lists the service accounts and your email. <strong>The repair</strong> is the variable, not the roster: run step 5's command again, with <code>DOCUMIND_TENANT="$TENANT"</code>, and its <code>[PASS]</code> lines come back. Putting <code>documind-ui-sa</code> on a roster called <code>tenant-smoke</code> would not repair it. The roster check would pass, and check 3 would fail one step later as <em>refused or uncited</em>, because that tenant has no documents to answer from: a refused caller turned into a refused answer.</p>
@@ -816,7 +866,7 @@ would set globex: data_region=in</pre></div>
 <p><strong>No token, or an account not allowed to invoke the service:</strong> Cloud Run's own 403, before the API runs; the anonymous check in step 5 and the last line of step 7 show it. <strong>A token that cannot be accepted</strong> (the wrong audience, expired, no email in it): a 401, from Cloud Run's door or from the API's <code>verify_iap</code>, because nobody can say who is asking. <strong>A verified caller on the wrong roster:</strong> the 403 above, with the API's words, <code>not a member of this tenant</code>. Read the status and the body together and you know which of the three you are looking at before you open a single log.</p></div>
 
 <!-- ============================ STEP 7 ============================ -->
-<div class="step" id="s7"><div class="step-n">7</div><div><span class="kicker">Level 4 &middot; REST</span><h3>REST: /health, /ready and /version by hand</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_07_rest_health_ready_and_version_by_hand.py" target="_blank" rel="noopener"><code>demo_07_rest_health_ready_and_version_by_hand.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s7"><div class="step-n">7</div><div><span class="kicker">Level 4 &middot; REST</span><h3>REST: /health, /ready and /version by hand</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_07_rest_health_ready_and_version_by_hand.py" target="_blank" rel="noopener"><code>demo_07_rest_health_ready_and_version_by_hand.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>The three GETs the smoke and the restore both use, and what each one can and cannot prove.</p></div></div>
 
 <p>Call them yourself, with the setup block's token, then call <code>/health</code> once more with no token at all:</p>
@@ -824,7 +874,19 @@ would set globex: data_region=in</pre></div>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell (four GETs; tok is the setup block&#x27;s function)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">for p in health ready version; do echo "GET /$p"; curl -s -w '\nHTTP %{http_code}\n' "$API/$p" -H "Authorization: Bearer $(tok "$API")"; done
 curl -s -o /dev/null -w 'GET /health with no token: HTTP %{http_code}\n' "$API/health"</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (the author&#x27;s lane: your ids, times and counts are yours)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/rest_reads.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (the author&#x27;s lane: your ids, times and counts are yours)</span><span class="ro">read only</span></div><pre tabindex="0">GET /health
+WARNING: This command is using service account impersonation. All API calls will be executed as [documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com].
+{"status":"ok"}
+HTTP 200
+GET /ready
+WARNING: This command is using service account impersonation. All API calls will be executed as [documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com].
+{"status":"ready"}
+HTTP 200
+GET /version
+WARNING: This command is using service account impersonation. All API calls will be executed as [documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com].
+{"model_backend":"vertex","generator_model":"gemini-3.1-flash-lite","prompt":"documind-rag@v3","retrieval_mode":"dense","retrieval_backend":"vector","retrieval_graph":"off","graph_backend":"firestore","embedding":"text-embedding-005@1","retrieval_current_only":"off","semantic_cache":"off","git_sha":"dc3da9c"}
+HTTP 200
+GET /health with no token: HTTP 403</pre></div>
 
 
 <p>Here is what answers. <code>/health</code> is one line, and <code>/version</code> returns the configuration the revision was deployed with:</p>
@@ -873,7 +935,7 @@ curl -s -o /dev/null -w 'GET /health with no token: HTTP %{http_code}\n' "$API/h
 <p>None of the three takes the caller's identity: no <code>verify_iap</code>, no tenant. The token gets you through Cloud Run's door, and that is all they need, which is why <code>rag_resume</code> can use them in step 11 to prove a restored shell reaches the API. The fourth line shows the door itself: with no token, Cloud Run refuses before the API runs. Read <code>/version</code> field by field once, because it is the first thing to check when an answer changes and nobody deployed: the generator model, the prompt and its version, the retrieval mode and default backend, the graph switch, the embedding the query vectors come from, the ledger's pre-filter, the semantic cache, and the commit the image was built from.</p>
 
 <!-- ============================ STEP 8 ============================ -->
-<div class="step" id="s8"><div class="step-n">8</div><div><span class="kicker">Level 5 &middot; Direct reads</span><h3>Save the session: the state, the inputs, the keys</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_08_save_the_session_the_state_the_inputs_the_keys.py" target="_blank" rel="noopener"><code>demo_08_save_the_session_the_state_the_inputs_the_keys.py</code></a>.</li><li>Recovery only: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/recovery/demo_08_save_the_session_the_state_the_inputs_the_keys.py" target="_blank" rel="noopener"><code>recovery/demo_08_save_the_session_the_state_the_inputs_the_keys.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s8"><div class="step-n">8</div><div><span class="kicker">Level 5 &middot; Direct reads</span><h3>Save the session: the state, the inputs, the keys</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_08_save_the_session_the_state_the_inputs_the_keys.py" target="_blank" rel="noopener"><code>demo_08_save_the_session_the_state_the_inputs_the_keys.py</code></a>.</li><li>Recovery only: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/recovery/demo_08_save_the_session_the_state_the_inputs_the_keys.py" target="_blank" rel="noopener"><code>recovery/demo_08_save_the_session_the_state_the_inputs_the_keys.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>Three things carry a lane from one session to the next, each in its own place, none of them a secret.</p></div></div>
 
 <p>"Saving progress" in the kit is not one file. Terraform's record of what exists lives in your state bucket, the values the planner confirmed live beside the Terraform, and your shell's settings live in your home directory. Read the first two directly, then save the third.</p>
@@ -917,7 +979,9 @@ CRITICAL = (<span class="st">&quot;project_id&quot;</span>, <span class="st">&qu
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, in the kit (reads one object&#x27;s listing and one local file)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">gcloud storage ls -l "gs://$TFSTATE_BUCKET/**/default.tfstate"      # the state make up wrote
 python -c 'import json; print(sorted(json.load(open("terraform/runbook-project.auto.tfvars.json"))))'   # the inputs' names, not their values</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (the author&#x27;s lane: your ids, times and counts are yours)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/state_inputs.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (the author&#x27;s lane: your ids, times and counts are yours)</span><span class="ro">read only</span></div><pre tabindex="0">    453401  2026-12-11T14:26:14Z  gs://documind-ai-YOUR-ID-tfstate/documind/documind-ai-YOUR-ID/default.tfstate
+TOTAL: 1 objects, 453401 bytes (442.77kiB)
+['billing_account_id', 'deploy_ref', 'github_repository', 'github_repository_id', 'project_id', 'region']</pre></div>
 
 
 <p>One state object, and the inputs file's names without their values. If the second line says the file does not exist, the inputs live on the machine that ran <code>make plan</code>, and that is where the next <code>make plan</code> must run.</p>
@@ -1035,7 +1099,7 @@ sed 's/=.*//' ~/rag-resume.env; stat -c '%a %n' ~/rag-resume.env   # the names s
 <p>The <code>PASS</code> line names the file, the names under it are the keys it wrote, and the mode is 600, readable by you alone. Save at the end of every session, after the last change to your shell: a saved session is only as current as the shell it came from.</p>
 
 <!-- ============================ STEP 9 ============================ -->
-<div class="step" id="s9"><div class="step-n">9</div><div><span class="kicker">Level 5 &middot; Switch off</span><h3>make off, and zero instances</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_09_make_off_and_zero_instances.py" target="_blank" rel="noopener"><code>demo_09_make_off_and_zero_instances.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s9"><div class="step-n">9</div><div><span class="kicker">Level 5 &middot; Switch off</span><h3>make off, and zero instances</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_09_make_off_and_zero_instances.py" target="_blank" rel="noopener"><code>demo_09_make_off_and_zero_instances.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>Four floors lowered, three of them not yet deployed, then the count that proves the lane is quiet.</p></div></div>
 
 <p>First put acme's pin back: run the setup section's second window, the one labelled for the end of the lesson. Then switch off. This is the whole target:</p>
@@ -1122,7 +1186,7 @@ PY</pre></div>
 <p><code>none - zero instances</code>: no Cloud Run service is answering, and none is billing. Make no request to the lane between <code>make off</code> and the read: the UI, a curl, even the resume's checks in step 11 start an instance and restart the clock. Zero instances is everything <code>make off</code> can do. It is not the end of the bill.</p>
 
 <!-- ============================ STEP 10 ============================ -->
-<div class="step" id="s10"><div class="step-n">10</div><div><span class="kicker">Level 5 &middot; The bill</span><h3>What still bills when nothing runs</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_10_what_still_bills_when_nothing_runs.py" target="_blank" rel="noopener"><code>demo_10_what_still_bills_when_nothing_runs.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s10"><div class="step-n">10</div><div><span class="kicker">Level 5 &middot; The bill</span><h3>What still bills when nothing runs</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_10_what_still_bills_when_nothing_runs.py" target="_blank" rel="noopener"><code>demo_10_what_still_bills_when_nothing_runs.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>Six lines Terraform declared, each billed by the hour, read from the declarations and priced.</p></div></div>
 
 <p>With every service at zero, six things on the lane still bill by the hour. None of them is an instance Cloud Run can scale away; each is capacity Terraform provisioned, and each declaration says what it costs or where to look.</p>
@@ -1261,13 +1325,29 @@ gcloud container node-pools list --cluster=documind-autopilot --region="$REGION"
 gcloud compute networks vpc-access connectors describe documind-vpc --region="$REGION" --project="$PROJECT" \
   --format="table(name.basename(),machineType,minInstances,maxInstances)"</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (the author&#x27;s lane: your ids, times and counts are yours)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/standing_resources.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (the author&#x27;s lane: your ids, times and counts are yours)</span><span class="ro">read only</span></div><pre tabindex="0">Using endpoint [https://asia-south1-aiplatform.googleapis.com/]
+DISPLAY_NAME       MACHINE_TYPE   MIN_REPLICA_COUNT
+documind-endpoint  e2-standard-2  1
+Using endpoint [https://asia-south1-aiplatform.googleapis.com/]
+DISPLAY_NAME     SHARD_SIZE
+documind-chunks  SHARD_SIZE_SMALL
+NAME            CONFIG                EDITION     PROCESSING_UNITS
+documind-graph  regional-asia-south1  ENTERPRISE  100
+NAME                 TIER         REGION       STATUS
+documind-gateway     db-f1-micro  asia-south1  RUNNABLE
+documind-checkpoint  db-f1-micro  asia-south1  RUNNABLE
+NAME                LOCATION     ENABLED  CURRENT_NODE_COUNT
+documind-autopilot  asia-south1           1
+NAME          MACHINE_TYPE   DISK_TYPE    DISK_SIZE_GB  LOCATIONS
+documind-lab  e2-standard-2  pd-standard  30            asia-south1-a
+NAME          MACHINE_TYPE  MIN_INSTANCES  MAX_INSTANCES
+documind-vpc  e2-micro      2              6</pre></div>
 
 
 <p>If your index says <code>SHARD_SIZE_SMALL</code> on <code>e2-standard-2</code>, use the SMALL figures: the panel in step 1 switches between them. Everything else in the listing should match the table line for line.</p>
 
 <!-- ============================ STEP 11 ============================ -->
-<div class="step" id="s11"><div class="step-n">11</div><div><span class="kicker">Level 5 &middot; Restore</span><h3>Next session: a restored shell</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_11_next_session_a_restored_shell.py" target="_blank" rel="noopener"><code>demo_11_next_session_a_restored_shell.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s11"><div class="step-n">11</div><div><span class="kicker">Level 5 &middot; Restore</span><h3>Next session: a restored shell</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_11_next_session_a_restored_shell.py" target="_blank" rel="noopener"><code>demo_11_next_session_a_restored_shell.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>A new shell, one function, and proof that it found the same project and region, and an API that answers.</p></div></div>
 
 <p>Next weekend, the shell you saved from is gone. Open a new one and restore it:</p>
@@ -1325,7 +1405,7 @@ echo "PROJECT=$PROJECT REGION=$REGION API_URL=$API_URL"</pre></div>
 <p>The proof is in the last lines: the project and region the shell found are the ones you saved, the API URL is the serving revision's, and the three GETs answered. From here, copy <code>API_URL</code> into <code>API</code> and run the setup block's function lines, as the setup section says, and the session carries on where the last one stopped. If the resume stops, its <code>STOP</code> line names the fix. Missing packages: run <code>rag_install_python_dependencies</code>, a function in the same file, which installs the four requirement files the check reads plus <code>numpy</code> and <code>rank-bm25</code>, then checks again. A Python sign-in failure: <code>gcloud auth application-default login</code>, then the resume again. <em>No saved operator session</em>: step 8's save never ran.</p>
 
 <!-- ============================ STEP 12 ============================ -->
-<div class="step" id="s12"><div class="step-n">12</div><div><span class="kicker">Level 5 &middot; Teardown</span><h3>make down, and what only deleting the project removes</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_12_make_down_and_what_only_deleting_the_project_removes.py" target="_blank" rel="noopener"><code>demo_12_make_down_and_what_only_deleting_the_project_removes.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s12"><div class="step-n">12</div><div><span class="kicker">Level 5 &middot; Teardown</span><h3>make down, and what only deleting the project removes</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/demo_12_make_down_and_what_only_deleting_the_project_removes.py" target="_blank" rel="noopener"><code>demo_12_make_down_and_what_only_deleting_the_project_removes.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>The kit's teardown, what its destroy cannot remove, and the one command that ends the bill.</p></div></div>
 
 <div class="box box-red"><div class="box-title">Read this step now; run it when you are finished</div>

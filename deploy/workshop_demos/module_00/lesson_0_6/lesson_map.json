@@ -3,9 +3,9 @@
   "lesson": "0.6",
   "title": "Switch on the Desk and the Case Room: case queues, roles, three people and the casework worker",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_0.6_Desk_Case_Room_WIX.html",
-  "source_sha": "46932827f756c670d344af9c5e37fc491d65a24b",
+  "source_sha": "c639544d7b34589213d1f65b64e03f29cf718ae8",
   "shared_setup_windows": [
     1
   ],
@@ -103,7 +103,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
       "source_lines": [
         354
       ],
@@ -147,7 +147,7 @@
       "windows": [
         7
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
       "source_lines": [
         383
       ],
@@ -190,7 +190,7 @@
         11,
         13
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
       "source_lines": [
         416,
         425
@@ -246,7 +246,7 @@
       "windows": [
         17
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
       "source_lines": [
         468
       ],
@@ -288,7 +288,7 @@
       "windows": [
         23
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
       "source_lines": [
         524
       ],
@@ -330,7 +330,7 @@
       "windows": [
         26
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
       "source_lines": [
         548
       ],
@@ -370,7 +370,7 @@
       "windows": [
         28
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
       "source_lines": [
         560
       ],
@@ -410,7 +410,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_6/GUIDE.md",
       "source_lines": [
         360
       ],

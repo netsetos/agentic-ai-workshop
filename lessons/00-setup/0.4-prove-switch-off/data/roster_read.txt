@@ -1,0 +1,7 @@
+== tenant-smoke
+== acme
+documind-agent-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+you@example.com

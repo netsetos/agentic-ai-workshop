@@ -1096,7 +1096,7 @@ EXCERPTS = {
     "ui_admin_url": ("services/frontend/admin_dashboard.py - the UI's Admin page: one link, to ADMIN_URL",
                      block("services/frontend/admin_dashboard.py", "    if ADMIN_URL:", n=4)),
 }
-assert EXCERPTS["infra_inspect"][1].rstrip().endswith('"remove state to bypass this check.")'), EXCERPTS["infra_inspect"][1][-80:]
+assert EXCERPTS["infra_inspect"][1].rstrip().endswith('remove state to bypass this check.")'), EXCERPTS["infra_inspect"][1][-80:]
 assert EXCERPTS["infra_plan"][1].rstrip().endswith("""print("Review the displayed changes, then run this command with 'apply' instead of 'plan'.")""")
 assert EXCERPTS["mk_up"][1].rstrip().endswith("bq-views-when-ready vector-status")
 assert EXCERPTS["ui_iap"][1].rstrip().endswith("done")

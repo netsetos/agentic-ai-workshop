@@ -20,7 +20,7 @@ from build_workshop_demos import page_windows, slug
 ROOT = Path(__file__).resolve().parents[1]
 WORKSHOP = ROOT / "deploy/workshop_demos"
 PRIVATE = "github.com/netsetos/agents_workshop/"          # the authoring repository: learners get a 404
-PUBLIC = "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/"
+PUBLIC = "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/"
 
 
 def check_links():

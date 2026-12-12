@@ -48,7 +48,7 @@ title = ("<title>Lesson 11.1 Build and deploy using keyless identity - a GitHub 
          "it is, and gets an hour as the pipeline's account | Netsetos</title>\n")
 PROJ = "documind-ai-YOUR-ID"
 REPO = "YOUR-GITHUB-USER/YOUR-REPO"                 # lesson 0.3's placeholder for the repository the lane trusts
-UPSTREAM = "netsetos/agents_workshop_learner"
+UPSTREAM = "netsetostech/agentic-ai-workshop-learner"
 
 
 def kit(rel: str) -> str:

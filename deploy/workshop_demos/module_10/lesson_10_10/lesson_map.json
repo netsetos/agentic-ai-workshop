@@ -3,9 +3,9 @@
   "lesson": "10.10",
   "title": "Coding agents: a Ralph loop, an AI code reviewer and paper-to-code",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_10.10_Coding_Agents_WIX.html",
-  "source_sha": "a2ff7a373b29baf3d62e995523935a1c8d9326ff",
+  "source_sha": "9ea59048215584442179966e157adf2146701315",
   "shared_setup_windows": [
     1
   ],
@@ -246,7 +246,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
       "source_lines": [
         401
       ],
@@ -292,7 +292,7 @@
         9,
         11
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
       "source_lines": [
         444,
         485,
@@ -367,7 +367,7 @@
         20,
         22
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
       "source_lines": [
         646,
         692
@@ -414,7 +414,7 @@
         "demo_04_the_oracle_weak_and_strong"
       ],
       "heading": "The loop offline: three runs, two caps and the guards",
-      "purpose": "Do it: the strong oracle, then the weak one Do it: a rupee cap The scripted agent can also misbehave on purpose: the kit's tests use that, and so does this page. Each row below is one iteration it played under the strong oracle when this page was built, and what summary.json recorded for it. Two rules cannot show in that table here. A symlink is undone: it is the first rule of inspect(), and the kit's tests make one where the system allows it. And only live, an agent's output that names github.com, githubusercontent.com or agents_workshop_learner undoes its iteration, because the oracle is public there and work that may have been copied is not kept. Then what the loop never does. It never writes inside the kit:",
+      "purpose": "Do it: the strong oracle, then the weak one Do it: a rupee cap The scripted agent can also misbehave on purpose: the kit's tests use that, and so does this page. Each row below is one iteration it played under the strong oracle when this page was built, and what summary.json recorded for it. Two rules cannot show in that table here. A symlink is undone: it is the first rule of inspect(), and the kit's tests make one where the system allows it. And only live, an agent's output that names github.com, githubusercontent.com or agentic-ai-workshop-learner undoes its iteration, because the oracle is public there and work that may have been copied is not kept. Then what the loop never does. It never writes inside the kit:",
       "anchor": "s5",
       "anchors": [
         "s5"
@@ -426,7 +426,7 @@
         30,
         35
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
       "source_lines": [
         753,
         774,
@@ -481,7 +481,7 @@
         {
           "heading": "The loop offline: three runs, two caps and the guards",
           "subheading": "The guards: undone, flagged, never",
-          "purpose": "The scripted agent can also misbehave on purpose: the kit's tests use that, and so does this page. Each row below is one iteration it played under the strong oracle when this page was built, and what summary.json recorded for it. Two rules cannot show in that table here. A symlink is undone: it is the first rule of inspect(), and the kit's tests make one where the system allows it. And only live, an agent's output that names github.com, githubusercontent.com or agents_workshop_learner undoes its iteration, because the oracle is public there and work that may have been copied is not kept. Then what the loop never does. It never writes inside the kit:",
+          "purpose": "The scripted agent can also misbehave on purpose: the kit's tests use that, and so does this page. Each row below is one iteration it played under the strong oracle when this page was built, and what summary.json recorded for it. Two rules cannot show in that table here. A symlink is undone: it is the first rule of inspect(), and the kit's tests make one where the system allows it. And only live, an agent's output that names github.com, githubusercontent.com or agentic-ai-workshop-learner undoes its iteration, because the oracle is public there and work that may have been copied is not kept. Then what the loop never does. It never writes inside the kit:",
           "label": "bash — run in the operator shell, in the kit (where the loop will not write)",
           "expected": "ERROR: /home/you/deploy_module_rag is inside the kit: the loop never writes there. Give OUT= a directory outside it\nmake: *** [mk/coding.mk:33: ralph] Error 2",
           "adaptations": [
@@ -514,7 +514,7 @@
       "windows": [
         42
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
       "source_lines": [
         962
       ],
@@ -558,7 +558,7 @@
         50,
         52
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
       "source_lines": [
         1072,
         1087,
@@ -631,7 +631,7 @@
         66,
         68
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
       "source_lines": [
         1208,
         1218,
@@ -718,7 +718,7 @@
         70,
         72
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
       "source_lines": [
         1262,
         1269
@@ -776,7 +776,7 @@
         76,
         79
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
       "source_lines": [
         1285,
         1329,
@@ -848,7 +848,7 @@
       "windows": [
         82
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
       "source_lines": [
         1453
       ],
@@ -888,7 +888,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_10/GUIDE.md",
       "source_lines": [
         407
       ],

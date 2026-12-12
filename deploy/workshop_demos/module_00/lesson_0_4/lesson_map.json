@@ -3,9 +3,9 @@
   "lesson": "0.4",
   "title": "Prove the lane, break it once, and switch it off",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_0.4_Prove_Switch_Off_WIX.html",
-  "source_sha": "cb452cf18c020a72f14e17dd9f2232dd48113d10",
+  "source_sha": "fe9b4393a0d3f895f2542d8a841e87aea8487cb2",
   "shared_setup_windows": [
     1
   ],
@@ -144,7 +144,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
         389
       ],
@@ -188,7 +188,7 @@
       "windows": [
         6
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
         409
       ],
@@ -230,7 +230,7 @@
       "windows": [
         11
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
         540
       ],
@@ -243,7 +243,7 @@
           "subheading": "make preflight: what the lane stands on",
           "purpose": "The script is short enough to read whole. It checks the tools (gcloud, terraform, make, python), that Terraform is at least 1.9, that gcloud is signed in, that the project exists and has billing, that the state bucket exists, that 22 APIs are enabled, that the one Python package make roster needs is importable, and that the lane's model answers on your project. That last check is one call of a few tokens; every other check is a read. Every MISS line carries the command that fixes it. Run it with your state bucket. The Makefile and the script both default to the bucket named after the project, <project>-tfstate, the one lesson 0.3 created, and the cell exports that name unless you have already exported another: step 8 reads the state through it.",
           "label": "bash — run in the operator shell, in the kit (read-only; creates nothing; under a minute)",
-          "expected": "[awaiting the author's run: data/preflight.txt]",
+          "expected": "ok    gcloud on PATH\n  ok    terraform on PATH\n  ok    make on PATH\n  ok    python on PATH\n  ok    terraform 1.16.6 (backend.tf wants >= 1.9)\n  ok    signed in as you@example.com\n  ok    project documind-ai-YOUR-ID exists\n  ok    billing linked\n  ok    state bucket gs://documind-ai-YOUR-ID-tfstate\n  ok    APIs enabled\n  ok    google-cloud-firestore for make roster\n  ok    model gemini-3.1-flash-lite answers on this project\n\npreflight clean - next: make plan, then make up\nnot checkable from here: the OAuth consent screen (Google Auth Platform > Branding) - IAP needs it",
           "adaptations": [],
           "id": "source_11",
           "function": "step_01_make_preflight_what_the_lane_stands_on",
@@ -274,11 +274,11 @@
         21,
         24
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        575,
-        700,
-        719
+        589,
+        714,
+        747
       ],
       "offline": false,
       "live_verified": false,
@@ -296,7 +296,7 @@
           "id": "source_15",
           "function": "step_01_make_smoke_one_line_per_check",
           "window": 15,
-          "source_line": 575,
+          "source_line": 589,
           "manual_checkpoint": null
         },
         {
@@ -304,12 +304,12 @@
           "subheading": "make smoke: one line per check",
           "purpose": "The last required check asks the same question with no token at all. A service that answers everybody would pass every check above it, so this one asserts a refusal: 401 or 403, and anything else is a failure. Run it with the three variables, the tenant included. API, PROJECT and TENANT come from the setup block; TENANT is acme.",
           "label": "bash — run in the operator shell, in the kit (one question answered, one refused; about a minute)",
-          "expected": "[awaiting the author's run: data/smoke_green.txt]",
+          "expected": "python smoke/smoke.py\n\n  DocuMind AI — live smoke test\n  target: https://documind-api-NUMBER.asia-south1.run.app\n  --------------------------------------------------------\n  [PASS] health  {\"status\":\"ok\"}\n  [PASS] ready  {\"status\":\"ready\"}\n  [PASS] query  answerable=True citations=3  'Generally, gratuity is payable to an employee after completing continu'\n  [PASS] vector tier  20 of 20 chunks came from the index\n  [PASS] no token refused  status=403\n  [ -- ] semantic cache  SEMANTIC_CACHE is off on this service (/version) — skipped\n  [info] sink rows today: 0\n  [info] tenant_daily not queryable yet — non-fatal\n  --------------------------------------------------------\n  5 pass · 0 fail",
           "adaptations": [],
           "id": "source_21",
           "function": "step_02_make_smoke_one_line_per_check",
           "window": 21,
-          "source_line": 700,
+          "source_line": 714,
           "manual_checkpoint": null
         },
         {
@@ -322,7 +322,7 @@
           "id": "source_24",
           "function": "step_03_now_the_admin_dashboard_s_usage_views",
           "window": 24,
-          "source_line": 719,
+          "source_line": 747,
           "manual_checkpoint": null
         }
       ],
@@ -348,11 +348,11 @@
         31,
         33
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        728,
-        783,
-        803
+        756,
+        827,
+        847
       ],
       "offline": false,
       "live_verified": false,
@@ -363,14 +363,14 @@
           "subheading": "Break it once: a tenant nobody lists",
           "purpose": "The same smoke without DOCUMIND_TENANT: one check fails, and you follow it to the code that printed it and the code that refused. Run the smoke again without the tenant, which the Makefile's header example leaves out too. Keep the URL and the project, so the smoke still has an identity to ask with. env -u makes sure no DOCUMIND_TENANT survives from an earlier shell, and the last command prints make's own exit status.",
           "label": "bash — run in the operator shell, in the kit (the same smoke without a tenant: one check fails, on purpose)",
-          "expected": "[awaiting the author's run: data/smoke_broken.txt]",
+          "expected": "python smoke/smoke.py\n\n  DocuMind AI — live smoke test\n  target: https://documind-api-NUMBER.asia-south1.run.app\n  --------------------------------------------------------\n  [PASS] health  {\"status\":\"ok\"}\n  [PASS] ready  {\"status\":\"ready\"}\n  [FAIL] query  status=403 body={\"detail\":\"not a member of this tenant\"}\n  [PASS] no token refused  status=403\n  [ -- ] semantic cache  SEMANTIC_CACHE is off on this service (/version) — skipped\n  [info] sink rows today: 0\n  [info] tenant_daily rows: 0  <-- EMPTY. Ask five questions through the UI, then re-run. If it stays empty, check the sink filter matches BOTH event=query and event=stream.\n  --------------------------------------------------------\n  3 pass · 1 fail\n\nmake: *** [Makefile:523: smoke] Error 1\nexit status: 2",
           "adaptations": [
-            "Run with the page's shell semantics: the cell prints its own exit status after a command (cmd; echo \"exit $?\"), and the page's prose says which commands here fail on purpose. Its expected output is not recorded yet, so the demo cannot read the failure from it. Every line runs, a put-back line included, and the step ends green; compare the printed status with the page."
+            "Run with the page's shell semantics: the page's expected output shows a command in this cell failing (a refusal, a red check, an oracle's FAIL), which is the cell's answer. Every line runs, a put-back line included, and the step ends green; compare the output with the expected window."
           ],
           "id": "source_25",
           "function": "step_01_break_it_once_a_tenant_nobody_lists",
           "window": 25,
-          "source_line": 728,
+          "source_line": 756,
           "manual_checkpoint": null
         },
         {
@@ -383,7 +383,7 @@
           "id": "source_31",
           "function": "step_02_break_it_once_a_tenant_nobody_lists",
           "window": 31,
-          "source_line": 783,
+          "source_line": 827,
           "manual_checkpoint": null
         },
         {
@@ -391,12 +391,12 @@
           "subheading": "Break it once: a tenant nobody lists",
           "purpose": "Check the roster. Which tenants is documind-ui-sa on? make roster decides, through one function in commands/lane.py, and its dry run prints the plan without touching Firestore: The UI's account is on acme, zeta and globex, and no line names tenant-smoke. The plan is what make roster wrote in lesson 0.3. To see the rosters as they are now, read them from Firestore with the kit's own module:",
           "label": "bash — run in the operator shell, in the kit (two Firestore reads; writes nothing)",
-          "expected": "[awaiting the author's run: data/roster_read.txt]",
+          "expected": "== tenant-smoke\n== acme\ndocumind-agent-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com\ndocumind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com\ndocumind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com\ndocumind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com\nyou@example.com",
           "adaptations": [],
           "id": "source_33",
           "function": "step_03_break_it_once_a_tenant_nobody_lists",
           "window": 33,
-          "source_line": 803,
+          "source_line": 847,
           "manual_checkpoint": null
         }
       ],
@@ -420,9 +420,9 @@
       "windows": [
         35
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        818
+        868
       ],
       "offline": false,
       "live_verified": false,
@@ -433,12 +433,12 @@
           "subheading": "REST: /health, /ready and /version by hand",
           "purpose": "The three GETs the smoke and the restore both use, and what each one can and cannot prove. Call them yourself, with the setup block's token, then call /health once more with no token at all:",
           "label": "bash — run in the operator shell (four GETs; tok is the setup block's function)",
-          "expected": "[awaiting the author's run: data/rest_reads.txt]",
+          "expected": "GET /health\nWARNING: This command is using service account impersonation. All API calls will be executed as [documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com].\n{\"status\":\"ok\"}\nHTTP 200\nGET /ready\nWARNING: This command is using service account impersonation. All API calls will be executed as [documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com].\n{\"status\":\"ready\"}\nHTTP 200\nGET /version\nWARNING: This command is using service account impersonation. All API calls will be executed as [documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com].\n{\"model_backend\":\"vertex\",\"generator_model\":\"gemini-3.1-flash-lite\",\"prompt\":\"documind-rag@v3\",\"retrieval_mode\":\"dense\",\"retrieval_backend\":\"vector\",\"retrieval_graph\":\"off\",\"graph_backend\":\"firestore\",\"embedding\":\"text-embedding-005@1\",\"retrieval_current_only\":\"off\",\"semantic_cache\":\"off\",\"git_sha\":\"dc3da9c\"}\nHTTP 200\nGET /health with no token: HTTP 403",
           "adaptations": [],
           "id": "source_35",
           "function": "step_01_rest_health_ready_and_version_by_hand",
           "window": 35,
-          "source_line": 818,
+          "source_line": 868,
           "manual_checkpoint": null
         }
       ],
@@ -463,10 +463,10 @@
         43,
         50
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        910,
-        1020
+        972,
+        1084
       ],
       "offline": false,
       "live_verified": false,
@@ -477,12 +477,12 @@
           "subheading": "The saved inputs, beside the Terraform",
           "purpose": "infrastructure.py writes the six values it confirmed (project_id, region, billing_account_id, github_repository, github_repository_id, deploy_ref) to the inputs file, and every later plan, check and apply reads them back. A different project or region in the same checkout is refused, never migrated. The selected-plan record is the other file, and it does not outlive the apply: So after make up there is no saved plan waiting to be applied again; the next change to the lane starts with a new make plan, which is the point. Read both:",
           "label": "bash — run in the operator shell, in the kit (reads one object's listing and one local file)",
-          "expected": "[awaiting the author's run: data/state_inputs.txt]",
+          "expected": "453401  2026-12-11T14:26:14Z  gs://documind-ai-YOUR-ID-tfstate/documind/documind-ai-YOUR-ID/default.tfstate\nTOTAL: 1 objects, 453401 bytes (442.77kiB)\n['billing_account_id', 'deploy_ref', 'github_repository', 'github_repository_id', 'project_id', 'region']",
           "adaptations": [],
           "id": "source_43",
           "function": "step_01_the_saved_inputs_beside_the_terraform",
           "window": 43,
-          "source_line": 910,
+          "source_line": 972,
           "manual_checkpoint": null
         },
         {
@@ -495,7 +495,7 @@
           "id": "source_50",
           "function": "step_02_the_session_keys_in_your_home_directory",
           "window": 50,
-          "source_line": 1020,
+          "source_line": 1084,
           "manual_checkpoint": null
         }
       ],
@@ -517,9 +517,9 @@
       "windows": [
         49
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        1010
+        1074
       ],
       "offline": false,
       "live_verified": false,
@@ -535,7 +535,7 @@
           "id": "source_49",
           "function": "step_01_the_session_keys_in_your_home_directory",
           "window": 49,
-          "source_line": 1010,
+          "source_line": 1074,
           "manual_checkpoint": null
         }
       ],
@@ -560,10 +560,10 @@
         54,
         58
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        1062,
-        1084
+        1126,
+        1148
       ],
       "offline": false,
       "live_verified": false,
@@ -579,7 +579,7 @@
           "id": "source_54",
           "function": "step_01_make_off_and_zero_instances",
           "window": 54,
-          "source_line": 1062,
+          "source_line": 1126,
           "manual_checkpoint": null
         },
         {
@@ -592,7 +592,7 @@
           "id": "source_58",
           "function": "step_02_make_off_and_zero_instances",
           "window": 58,
-          "source_line": 1084,
+          "source_line": 1148,
           "manual_checkpoint": null
         }
       ],
@@ -616,9 +616,9 @@
       "windows": [
         66
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        1244
+        1308
       ],
       "offline": false,
       "live_verified": false,
@@ -629,12 +629,12 @@
           "subheading": "The arithmetic",
           "purpose": "The table prices the lane where it runs. Its services, index, databases and cluster are in Mumbai, asia-south1 (Spanner's configuration is regional-asia-south1 on every lane), and each unit price is Mumbai's list price as Google's pages gave it on 7 October 2026, before tax. Prices change, and an Indian billing account is charged at Google's own rupee prices rather than at Rs 85 to the dollar. The number that counts is your bill: in the console, Billing, then Reports, filtered to your project and grouped by SKU, on a day the lane sat idle. What the table leaves out bills by size or by use rather than by the hour: Firestore, the buckets, the container images, the two RAG Engine corpora and the two data stores, the nightly job's minute, the BigQuery tables' few rows. At the corpus's size these are small next to the six lines, and the bill shows them as well. Now read the six lines on your own lane: the machine behind the deployed index and the shard size the API picked, Spanner's edition and units, the databases' tier, the cluster's location and node, the connector's machines.",
           "label": "bash — run in the operator shell (read-only: seven listings of what bills by the hour)",
-          "expected": "[awaiting the author's run: data/standing_resources.txt]",
+          "expected": "Using endpoint [https://asia-south1-aiplatform.googleapis.com/]\nDISPLAY_NAME       MACHINE_TYPE   MIN_REPLICA_COUNT\ndocumind-endpoint  e2-standard-2  1\nUsing endpoint [https://asia-south1-aiplatform.googleapis.com/]\nDISPLAY_NAME     SHARD_SIZE\ndocumind-chunks  SHARD_SIZE_SMALL\nNAME            CONFIG                EDITION     PROCESSING_UNITS\ndocumind-graph  regional-asia-south1  ENTERPRISE  100\nNAME                 TIER         REGION       STATUS\ndocumind-gateway     db-f1-micro  asia-south1  RUNNABLE\ndocumind-checkpoint  db-f1-micro  asia-south1  RUNNABLE\nNAME                LOCATION     ENABLED  CURRENT_NODE_COUNT\ndocumind-autopilot  asia-south1           1\nNAME          MACHINE_TYPE   DISK_TYPE    DISK_SIZE_GB  LOCATIONS\ndocumind-lab  e2-standard-2  pd-standard  30            asia-south1-a\nNAME          MACHINE_TYPE  MIN_INSTANCES  MAX_INSTANCES\ndocumind-vpc  e2-micro      2              6",
           "adaptations": [],
           "id": "source_66",
           "function": "step_01_the_arithmetic",
           "window": 66,
-          "source_line": 1244,
+          "source_line": 1308,
           "manual_checkpoint": null
         }
       ],
@@ -658,9 +658,9 @@
       "windows": [
         68
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        1265
+        1345
       ],
       "offline": false,
       "live_verified": false,
@@ -676,7 +676,7 @@
           "id": "source_68",
           "function": "step_01_next_session_a_restored_shell",
           "window": 68,
-          "source_line": 1265,
+          "source_line": 1345,
           "manual_checkpoint": null
         }
       ],
@@ -700,9 +700,9 @@
       "windows": [
         77
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
-        1388
+        1468
       ],
       "offline": false,
       "live_verified": false,
@@ -720,7 +720,7 @@
           "id": "source_77",
           "function": "step_01_make_down_and_what_only_deleting_the_proje",
           "window": 77,
-          "source_line": 1388,
+          "source_line": 1468,
           "manual_checkpoint": null
         }
       ],
@@ -742,7 +742,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_4/GUIDE.md",
       "source_lines": [
         395
       ],
@@ -844,357 +844,357 @@
       "label": "Makefile - the header's example, and make smoke itself",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 553
+      "line": 567
     },
     {
       "window": 14,
       "label": "smoke/smoke.py - what it reads from the environment",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 561
+      "line": 575
     },
     {
       "window": 16,
       "label": "expected (smoke.py run here on the kit at build time, with no network)",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 577
+      "line": 591
     },
     {
       "window": 17,
       "label": "smoke/smoke.py - checks 1 and 2: /health and /ready",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 617
+      "line": 631
     },
     {
       "window": 18,
       "label": "smoke/smoke.py - check 3: a question the corpus answers, cited",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 636
+      "line": 650
     },
     {
       "window": 19,
       "label": "smoke/smoke.py - check 3a: the ANN tier, asserted only on vector",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 666
+      "line": 680
     },
     {
       "window": 20,
       "label": "smoke/smoke.py - check 3b: the same question with no token",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 689
+      "line": 703
     },
     {
       "window": 22,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 702
+      "line": 716
     },
     {
       "window": 23,
       "label": "the kit's Makefile - the bq-views target",
       "heading": "make smoke: one line per check",
       "anchor": "s5",
-      "line": 711
+      "line": 739
     },
     {
       "window": 26,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "Break it once: a tenant nobody lists",
       "anchor": "s6",
-      "line": 731
+      "line": 759
     },
     {
       "window": 27,
       "label": "services/rag-api/main.py - /v1/query asks the roster first",
       "heading": "Break it once: a tenant nobody lists",
       "anchor": "s6",
-      "line": 740
+      "line": 784
     },
     {
       "window": 28,
       "label": "services/rag-api/auth.py - enforce_membership(): the 403 and its words",
       "heading": "Break it once: a tenant nobody lists",
       "anchor": "s6",
-      "line": 744
+      "line": 788
     },
     {
       "window": 29,
       "label": "smoke/smoke.py - the docstring's identity paragraph",
       "heading": "Break it once: a tenant nobody lists",
       "anchor": "s6",
-      "line": 758
+      "line": 802
     },
     {
       "window": 30,
       "label": "commands/lane.py - roster_plan(): who make roster puts on which roster",
       "heading": "Break it once: a tenant nobody lists",
       "anchor": "s6",
-      "line": 766
+      "line": 810
     },
     {
       "window": 32,
       "label": "expected (lane.py's dry run, run here on the kit at build time; documind-ai-YOUR-ID and the email stand for yours)",
       "heading": "Break it once: a tenant nobody lists",
       "anchor": "s6",
-      "line": 785
+      "line": 829
     },
     {
       "window": 34,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "Break it once: a tenant nobody lists",
       "anchor": "s6",
-      "line": 805
+      "line": 849
     },
     {
       "window": 36,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "REST: /health, /ready and /version by hand",
       "anchor": "s7",
-      "line": 821
+      "line": 871
     },
     {
       "window": 37,
       "label": "services/rag-api/main.py - /health and /version",
       "heading": "REST: /health, /ready and /version by hand",
       "anchor": "s7",
-      "line": 826
+      "line": 888
     },
     {
       "window": 38,
       "label": "services/rag-api/main.py - /ready: the clients built, the index endpoint reached",
       "heading": "REST: /health, /ready and /version by hand",
       "anchor": "s7",
-      "line": 852
+      "line": 914
     },
     {
       "window": 39,
       "label": "Makefile - where the Terraform state lives",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 875
+      "line": 937
     },
     {
       "window": 40,
       "label": "commands/infrastructure.py - the two files it keeps beside the Terraform",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 884
+      "line": 946
     },
     {
       "window": 41,
       "label": "commands/infrastructure.py - saved_inputs(): a different project or region is refused",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 889
+      "line": 951
     },
     {
       "window": 42,
       "label": "commands/infrastructure.py - apply(): the checked plan is consumed",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 900
+      "line": 962
     },
     {
       "window": 44,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 913
+      "line": 975
     },
     {
       "window": 45,
       "label": "commands/session-restart.sh - _rag_session_keys(): the names it saves",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 921
+      "line": 985
     },
     {
       "window": 46,
       "label": "commands/session-restart.sh - rag_save_session()",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 939
+      "line": 1003
     },
     {
       "window": 47,
       "label": "commands/session-restart.sh - _rag_verify_base_snapshot(): what a save and a resume require",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 980
+      "line": 1044
     },
     {
       "window": 48,
       "label": "commands/git-source.sh - the source session file's format",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 1002
+      "line": 1066
     },
     {
       "window": 51,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "Save the session: the state, the inputs, the keys",
       "anchor": "s8",
-      "line": 1025
+      "line": 1089
     },
     {
       "window": 52,
       "label": "Makefile - make off: four floors, the GKE workload, then the floors printed",
       "heading": "make off, and zero instances",
       "anchor": "s9",
-      "line": 1035
+      "line": 1099
     },
     {
       "window": 53,
       "label": "terraform/off.tf - the same switches at 23:00 IST, every night",
       "heading": "make off, and zero instances",
       "anchor": "s9",
-      "line": 1051
+      "line": 1115
     },
     {
       "window": 55,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "make off, and zero instances",
       "anchor": "s9",
-      "line": 1064
+      "line": 1128
     },
     {
       "window": 56,
       "label": "terraform/alerts.tf - instance_count, the gauge the zero read uses",
       "heading": "make off, and zero instances",
       "anchor": "s9",
-      "line": 1069
+      "line": 1133
     },
     {
       "window": 57,
       "label": "Makefile - the floor make up deploys with",
       "heading": "make off, and zero instances",
       "anchor": "s9",
-      "line": 1078
+      "line": 1142
     },
     {
       "window": 59,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "make off, and zero instances",
       "anchor": "s9",
-      "line": 1111
+      "line": 1175
     },
     {
       "window": 60,
       "label": "terraform/vector.tf - the deployed index: one replica, billed while it serves",
       "heading": "What still bills when nothing runs",
       "anchor": "s10",
-      "line": 1124
+      "line": 1188
     },
     {
       "window": 61,
       "label": "terraform/vector.tf - the machine follows the index's shard size",
       "heading": "What still bills when nothing runs",
       "anchor": "s10",
-      "line": 1149
+      "line": 1213
     },
     {
       "window": 62,
       "label": "terraform/spanner.tf - Enterprise, 100 processing units, by the hour",
       "heading": "What still bills when nothing runs",
       "anchor": "s10",
-      "line": 1162
+      "line": 1226
     },
     {
       "window": 63,
       "label": "terraform/cloudsql.tf - the kit's own price for a db-f1-micro",
       "heading": "What still bills when nothing runs",
       "anchor": "s10",
-      "line": 1180
+      "line": 1244
     },
     {
       "window": 64,
       "label": "terraform/gke.tf - the cluster is regional, and its one lab node",
       "heading": "What still bills when nothing runs",
       "anchor": "s10",
-      "line": 1188
+      "line": 1252
     },
     {
       "window": 65,
       "label": "terraform/network.tf - the VPC connector: never fewer than two instances",
       "heading": "What still bills when nothing runs",
       "anchor": "s10",
-      "line": 1208
+      "line": 1272
     },
     {
       "window": 67,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "What still bills when nothing runs",
       "anchor": "s10",
-      "line": 1255
+      "line": 1319
     },
     {
       "window": 69,
       "label": "commands/session-restart.sh - rag_resume(): the saved names back, then the project's settings",
       "heading": "Next session: a restored shell",
       "anchor": "s11",
-      "line": 1271
+      "line": 1351
     },
     {
       "window": 70,
       "label": "commands/session-restart.sh - rag_resume(): the last lines",
       "heading": "Next session: a restored shell",
       "anchor": "s11",
-      "line": 1290
+      "line": 1370
     },
     {
       "window": 71,
       "label": "commands/session-restart.sh - rag_check_resumed_api(): the three GETs",
       "heading": "Next session: a restored shell",
       "anchor": "s11",
-      "line": 1302
+      "line": 1382
     },
     {
       "window": 72,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "Next session: a restored shell",
       "anchor": "s11",
-      "line": 1312
+      "line": 1392
     },
     {
       "window": 73,
       "label": "Makefile - make down: the services first, then terraform destroy, then the list",
       "heading": "make down, and what only deleting the project removes",
       "anchor": "s12",
-      "line": 1323
+      "line": 1403
     },
     {
       "window": 74,
       "label": "Makefile - down-services: what terraform destroy does not own",
       "heading": "make down, and what only deleting the project removes",
       "anchor": "s12",
-      "line": 1348
+      "line": 1428
     },
     {
       "window": 75,
       "label": "terraform/managed.tf - the two Vertex AI Search data stores: no guard against the destroy",
       "heading": "make down, and what only deleting the project removes",
       "anchor": "s12",
-      "line": 1371
+      "line": 1451
     },
     {
       "window": 76,
       "label": "Makefile - the switch that declares them, and the variable destroy passes",
       "heading": "make down, and what only deleting the project removes",
       "anchor": "s12",
-      "line": 1379
+      "line": 1459
     },
     {
       "window": 78,
       "label": "expected (the author's lane: your ids, times and counts are yours)",
       "heading": "make down, and what only deleting the project removes",
       "anchor": "s12",
-      "line": 1390
+      "line": 1470
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

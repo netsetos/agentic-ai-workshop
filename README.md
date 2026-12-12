@@ -5,7 +5,7 @@ The authoring repository of the Agents Workshop: the v5 edition of Netsetos' Gen
 
 - **the lesson pages**, pasted into Wix (netsetos.com) by the author;
 - **the kit**, `deploy/`, published byte for byte as the public
-  [netsetos/agents_workshop_learner](https://github.com/netsetos/agents_workshop_learner), which every learner clones.
+  [netsetostech/agentic-ai-workshop-learner](https://github.com/netsetostech/agentic-ai-workshop-learner), which every learner clones.
 
 ## What is where
 
@@ -40,9 +40,9 @@ rebuilt.
 ## Publish the kit
 
 ```bash
-git clone https://github.com/netsetos/agents_workshop_learner.git ../agents_workshop_learner   # once
-python tools/publish_learner.py --dest ../agents_workshop_learner --commit
-git -C ../agents_workshop_learner push origin main
+git clone https://github.com/netsetostech/agentic-ai-workshop-learner.git ../agentic-ai-workshop-learner   # once
+python tools/publish_learner.py --dest ../agentic-ai-workshop-learner --commit
+git -C ../agentic-ai-workshop-learner push origin main
 ```
 
 The publish copies what is committed under `deploy/` at HEAD, including the executable bits, and deletes anything else

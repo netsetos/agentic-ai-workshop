@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_0.5_Setup_Cloud_WIX.html`, reviewed at blob `4f96becea77c01a53caf521c55a37f5e89226b0f`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_0.5_Setup_Cloud_WIX.html`, reviewed at blob `97a168567d07cfa9021b6dce894a795486f0955e`. Learners read that page on the course site; this guide keeps its prose.
 
 One runbook, in order, from an empty browser tab to a working DocuMind in your own Google Cloud project. Phase 1 prepares Cloud Shell: the project, the tools, Python 3.12 and the kit from `main`. Phase 2 creates the infrastructure with one reviewed Terraform plan. Phase 3 pins the commit you build from, builds 7 images, deploys every service and the UI behind Google sign-in, and puts you and the services on the tenant rosters so the UI answers.
 
@@ -204,7 +204,7 @@ Every Terraform input, exported and saved.
 
 Every input the kit's `make plan` would pass, and the CI trust, saved into the same inputs file. Inputs not listed keep their `variables.tf` defaults: the Google Chat door, the Desk job and GKE Autopilot stay off.
 
-The CI trust (`terraform/wif.tf`) lets GitHub Actions workflows from one repository, on one branch, become `sa-documind-cicd` in your project with no key file. That account can deploy code that runs as your services, so the repository must be one you own. It is never the repository you cloned: `netsetos/agents_workshop_learner` is the course author's, and trusting it would let the author's workflows deploy into your lane. On GitHub, open that repository and choose Fork; your fork is `YOUR-GITHUB-USER/agents_workshop_learner`. Lesson 11.1 builds and deploys through this trust. Name your fork in `GH_REPO`; the block looks up its numeric id, the value the trust is really keyed on, and stops on the author's repository or an empty answer.
+The CI trust (`terraform/wif.tf`) lets GitHub Actions workflows from one repository, on one branch, become `sa-documind-cicd` in your project with no key file. That account can deploy code that runs as your services, so the repository must be one you own. It is never the repository you cloned: `netsetostech/agentic-ai-workshop-learner` is the course author's, and trusting it would let the author's workflows deploy into your lane. On GitHub, open that repository and choose Fork; your fork is `YOUR-GITHUB-USER/agentic-ai-workshop-learner`. Lesson 11.1 builds and deploys through this trust. Name your fork in `GH_REPO`; the block looks up its numeric id, the value the trust is really keyed on, and stops on the author's repository or an empty answer.
 
 Prints `PASS: CI trust saved`, the inputs, including `GitHub repository:` your fork and its numeric id, and your alert email, then `PASS: settings saved`.
 
@@ -404,7 +404,7 @@ Then the documents. Nothing above uploads any, so every store is still empty. Fi
 
 The upload returns in seconds and the work happens behind it. A short document is parsed, embedded and written inside its own request, within about ten minutes of the upload. A PDF over the ceiling is not parsed there: the worker queues it and starts the batch job itself, one execution for each document it queues, so there is nothing for you to start. On the author's lane on 11 December 2026 the 86- and 116-page Acts took 12 to 19 minutes each, and the 236-page Act about half an hour. When no execution is still running, read the ledger:
 
-`make sources` lists all 21 of acme's files as `indexed`, each with a chunk count, and `make dlq` lists nothing. An execution with a number under `FAILED` met an error after it parsed its document, and the batch lane does not take a failed document again by itself; a file `make dlq` lists was refused by the worker on every delivery. For both, put the cause right and run `make ingest-corpus` again: the worker skips what it has already indexed and gives the rest a new delivery. Lesson 1.5 explains both lanes.
+`make sources` lists all 21 of acme's files as `indexed`, each with a chunk count, and `make dlq` lists nothing unless a delivery failed. An execution with a number under `FAILED` met an error after it parsed its document, and the batch lane does not take a failed document again by itself; a file `make dlq` lists was refused by the worker on every delivery. For both, put the cause right and run `make ingest-corpus` again: the worker skips what it has already indexed and gives the rest a new delivery. A dead letter stays in `make dlq`'s list after its file has been put right; what counts then is the file's row in `make sources`. Lesson 1.5 explains both lanes.
 
 RAG Engine corpora are not Terraform's to destroy: `make down` runs `managed-stores-down` before its destroy, and so must you if you take the lane apart by hand.
 

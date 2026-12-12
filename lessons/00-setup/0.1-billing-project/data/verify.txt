@@ -1,0 +1,5 @@
+billingAccountName: billingAccounts/XXXXXX-XXXXXX-XXXXXX
+billingEnabled: true
+name: projects/documind-ai-YOUR-ID/billingInfo
+projectId: documind-ai-YOUR-ID
+documind-ai-YOUR-ID

@@ -3,9 +3,9 @@
   "lesson": "9.3",
   "title": "Inspect the vLLM service and the GKE alternative",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_3/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_3/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_9.3_VLLM_GKE_WIX.html",
-  "source_sha": "c1c3a8488e65d2434527d5959991d2ca5a30bf91",
+  "source_sha": "3f7f384fbf740a35908679c2c1c0ad7ff2e69e44",
   "shared_setup_windows": [
     1
   ],
@@ -135,7 +135,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_3/GUIDE.md",
       "source_lines": [
         383
       ],
@@ -179,7 +179,7 @@
       "windows": [
         10
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_3/GUIDE.md",
       "source_lines": [
         466
       ],
@@ -221,7 +221,7 @@
       "windows": [
         14
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_3/GUIDE.md",
       "source_lines": [
         577
       ],
@@ -264,7 +264,7 @@
         17,
         19
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_3/GUIDE.md",
       "source_lines": [
         649,
         685
@@ -322,7 +322,7 @@
       "windows": [
         22
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_3/GUIDE.md",
       "source_lines": [
         722
       ],
@@ -362,7 +362,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_3/GUIDE.md",
       "source_lines": [
         389
       ],

@@ -121,8 +121,9 @@ def inspect_plan(plan, expected):
     if blocked:
         raise Stop("Plan blocked: " + "; ".join(blocked) + ". A switch the lane was applied with may be off: give make "
                    "plan, make up, make desk-job, reconcile-job and batch-job the " + ", ".join(SWITCHES[:-1]) + " and "
-                   + SWITCHES[-1] + " of the last apply. Otherwise review Terraform configuration; do not delete data or "
-                   "remove state to bypass this check.")
+                   + SWITCHES[-1] + " of the last apply. ADMIN_EMAILS may not be the list of the last apply either: it "
+                   "names the alert channels and who IAP admits, and an empty one deletes them. Otherwise review "
+                   "Terraform configuration; do not delete data or remove state to bypass this check.")
 
 
 class Infrastructure:

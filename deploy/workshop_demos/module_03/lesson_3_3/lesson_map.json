@@ -3,9 +3,9 @@
   "lesson": "3.3",
   "title": "Recognise prompt failure modes and fix them in the prompt",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_3.3_Prompt_Failures_WIX.html",
-  "source_sha": "2234cf3cb8c2625c7b3c783425458e19c04d13ec",
+  "source_sha": "b4508dea06549c781f5606009875707a20905e77",
   "shared_setup_windows": [
     1
   ],
@@ -208,7 +208,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
       "source_lines": [
         393
       ],
@@ -252,7 +252,7 @@
       "windows": [
         16
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
       "source_lines": [
         634
       ],
@@ -294,7 +294,7 @@
       "windows": [
         19
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
       "source_lines": [
         685
       ],
@@ -338,7 +338,7 @@
       "windows": [
         21
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
       "source_lines": [
         701
       ],
@@ -386,7 +386,7 @@
         35,
         37
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
       "source_lines": [
         923,
         955,
@@ -484,7 +484,7 @@
       "windows": [
         41
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
       "source_lines": [
         1055
       ],
@@ -524,7 +524,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_3/GUIDE.md",
       "source_lines": [
         399
       ],

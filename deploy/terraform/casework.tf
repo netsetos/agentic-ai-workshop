@@ -241,8 +241,11 @@ resource "google_cloud_run_v2_service" "casework" {
     }
   }
 
+  # scaling (11 December 2026): Cloud Run fills the service's own scaling block with zeros that this file does not
+  # declare, and every plan after the apply wanted to set them to null: make up's drift check said so on each lane the
+  # worker was added to. The template's scaling above is the one this file sets.
   lifecycle {
-    ignore_changes = [client, client_version]
+    ignore_changes = [client, client_version, scaling]
   }
   depends_on = [google_secret_manager_secret_iam_member.casework_dsn, google_project_iam_member.casework_sql_client]
 }

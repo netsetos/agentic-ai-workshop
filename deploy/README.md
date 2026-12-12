@@ -4,11 +4,11 @@ A repeatable way to **validate** (and, on GCP, **stand up**) the whole DocuMind 
 stack the Agents Workshop builds, lesson by lesson.
 
 > **This tree is the kit, and it is generated.** It is published from `deploy/` in the private
-> authoring repository to [netsetos/agents_workshop_learner](https://github.com/netsetos/agents_workshop_learner),
+> authoring repository to [netsetostech/agentic-ai-workshop-learner](https://github.com/netsetostech/agentic-ai-workshop-learner),
 > where it is the repository root. Every publish replaces the learner repository's files, so a change
 > belongs in the authoring repository; an edit made only here is overwritten.
 >
-> **Your copy is a clone.** `git clone https://github.com/netsetos/agents_workshop_learner.git ~/deploy_module_rag`
+> **Your copy is a clone.** `git clone https://github.com/netsetostech/agentic-ai-workshop-learner.git ~/deploy_module_rag`
 > the first time, `git -C ~/deploy_module_rag pull` for every update. [INFRASTRUCTURE.md](INFRASTRUCTURE.md)
 > step 1 turns a directory that was filled file by file into a clone without touching your local state.
 >

@@ -11,7 +11,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOCK = re.compile(r'<!-- IDE-DEMO-LINKS -->.*?<!-- /IDE-DEMO-LINKS -->\n?', re.S)
-PUBLIC = 'https://github.com/netsetos/agents_workshop_learner/blob/main/'
+PUBLIC = 'https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/'
 
 
 def strip_links(page):

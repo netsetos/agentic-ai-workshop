@@ -10,7 +10,7 @@
   "default_region": "us-central1",
   "kit_dir": "deploy",
   "lessons_dir": "lessons",
-  "learner_repo": "netsetos/agents_workshop_learner",
+  "learner_repo": "netsetostech/agentic-ai-workshop-learner",
   "plan": "plan/course-roadmap-v5-2026-09-22.md",
   "modules": {
     "B": {

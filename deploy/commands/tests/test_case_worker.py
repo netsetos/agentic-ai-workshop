@@ -1011,6 +1011,8 @@ class TheTerraform(unittest.TestCase):
         self.assertIn("deletion_protection = false", svc)            # the provider's own default is true: make down
         self.assertIn(f'timeout                          = "{worker.ACK_DEADLINE_S}s"', svc)
         self.assertIn("max_instance_request_concurrency = 1", svc)
+        # Cloud Run fills the service's own scaling block with zeros; left unignored, every plan after the apply is a drift
+        self.assertIn("ignore_changes = [client, client_version, scaling]", svc)
         self.assertIn("image = var.casework_image", svc)
         self.assertIn("secret  = google_secret_manager_secret.checkpoint_dsn.secret_id", svc)
         self.assertIn("instances = [google_sql_database_instance.checkpoint.connection_name]", svc)

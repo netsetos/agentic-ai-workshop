@@ -3,9 +3,9 @@
   "lesson": "5.4",
   "title": "Implement the main LangGraph workflow",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_4/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_4/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_5.4_LangGraph_WIX.html",
-  "source_sha": "1121e2c5893fb67f511df04c6ed9e2d261309687",
+  "source_sha": "bd00c8408dda6dc69cfd5d098eff4569b91ed575",
   "shared_setup_windows": [
     1
   ],
@@ -142,7 +142,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_4/GUIDE.md",
       "source_lines": [
         369
       ],
@@ -187,7 +187,7 @@
         7,
         9
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_4/GUIDE.md",
       "source_lines": [
         405,
         412
@@ -243,7 +243,7 @@
       "windows": [
         13
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_4/GUIDE.md",
       "source_lines": [
         489
       ],
@@ -285,7 +285,7 @@
       "windows": [
         17
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_4/GUIDE.md",
       "source_lines": [
         571
       ],
@@ -325,7 +325,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_4/GUIDE.md",
       "source_lines": [
         375
       ],

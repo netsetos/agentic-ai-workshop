@@ -1,0 +1,17 @@
+python smoke/smoke.py
+
+  DocuMind AI — live smoke test
+  target: https://documind-api-NUMBER.asia-south1.run.app
+  --------------------------------------------------------
+  [PASS] health  {"status":"ok"}
+  [PASS] ready  {"status":"ready"}
+  [FAIL] query  status=403 body={"detail":"not a member of this tenant"}
+  [PASS] no token refused  status=403
+  [ -- ] semantic cache  SEMANTIC_CACHE is off on this service (/version) — skipped
+  [info] sink rows today: 0
+  [info] tenant_daily rows: 0  <-- EMPTY. Ask five questions through the UI, then re-run. If it stays empty, check the sink filter matches BOTH event=query and event=stream.
+  --------------------------------------------------------
+  3 pass · 1 fail
+
+make: *** [Makefile:523: smoke] Error 1
+exit status: 2
