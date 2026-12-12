@@ -1,0 +1,5 @@
+PASS: saved confirmed inputs to /home/you/deploy_module_rag/terraform/runbook-project.auto.tfvars.json
+CI trust: YOUR-GITHUB-USER/YOUR-REPO (ID NUMBER) / refs/heads/main
+Plan: 237 to add, 0 to change, 0 to destroy.
+PASS: no deletes/replacements or existing CI trust changes. Reviewed plan: /home/you/deploy_module_rag/terraform/rag-20261211T105809Z-f67a634b6a.tfplan
+Review the displayed changes, then run this command with 'apply' instead of 'plan'.

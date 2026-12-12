@@ -3,9 +3,9 @@
   "lesson": "6.2",
   "title": "Compare context caching and answer caching",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_6.2_Cache_Compare_WIX.html",
-  "source_sha": "f6e45963618ac1bbc22713ae43454621e0c2cc89",
+  "source_sha": "f514e42ba27a7b3ad140bac8f3c0c0aa9ec1768b",
   "shared_setup_windows": [
     1
   ],
@@ -152,7 +152,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
       "source_lines": [
         392
       ],
@@ -198,7 +198,7 @@
         12,
         14
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
       "source_lines": [
         498,
         518,
@@ -268,7 +268,7 @@
       "windows": [
         17
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
       "source_lines": [
         567
       ],
@@ -310,7 +310,7 @@
       "windows": [
         23
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
       "source_lines": [
         663
       ],
@@ -353,7 +353,7 @@
         25,
         27
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
       "source_lines": [
         681,
         691
@@ -409,7 +409,7 @@
       "windows": [
         29
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
       "source_lines": [
         717
       ],
@@ -449,7 +449,7 @@
       "windows": [
         31
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
       "source_lines": [
         752
       ],
@@ -489,7 +489,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_2/GUIDE.md",
       "source_lines": [
         398
       ],

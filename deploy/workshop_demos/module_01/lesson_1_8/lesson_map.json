@@ -3,9 +3,9 @@
   "lesson": "1.8",
   "title": "Restore documents and reconcile index differences",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_1.8_Restore_Reconcile_WIX.html",
-  "source_sha": "20864f903bb640ceaccbf7f1471afd38133c1a40",
+  "source_sha": "6a34008a1f501c8d58ce05a8d0ed4c3d3eddd911",
   "shared_setup_windows": [
     8
   ],
@@ -170,7 +170,7 @@
       ],
       "section_number": 2,
       "windows": [],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         335,
         431
@@ -226,7 +226,7 @@
       "windows": [
         10
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         500
       ],
@@ -271,7 +271,7 @@
         11,
         12
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         527,
         549
@@ -328,7 +328,7 @@
         13,
         14
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         653,
         655
@@ -384,7 +384,7 @@
       "windows": [
         15
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         668
       ],
@@ -428,7 +428,7 @@
         17,
         20
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         675,
         677,
@@ -499,7 +499,7 @@
         21,
         22
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         721,
         734
@@ -553,7 +553,7 @@
       "windows": [
         25
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         772
       ],
@@ -598,7 +598,7 @@
         28,
         29
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         797,
         802,
@@ -682,7 +682,7 @@
       "windows": [
         35
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         952
       ],
@@ -724,7 +724,7 @@
       "windows": [
         39
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         989
       ],
@@ -765,7 +765,7 @@
         40,
         42
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         993,
         1003
@@ -825,7 +825,7 @@
       "windows": [
         47
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         1043
       ],
@@ -865,7 +865,7 @@
       "windows": [
         51
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         1063
       ],
@@ -908,7 +908,7 @@
         49,
         53
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_8/GUIDE.md",
       "source_lines": [
         1020,
         1024,

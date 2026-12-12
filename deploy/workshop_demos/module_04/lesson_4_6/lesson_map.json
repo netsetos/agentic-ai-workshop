@@ -3,9 +3,9 @@
   "lesson": "4.6",
   "title": "Trace authenticated identity into tenant membership",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_4.6_Identity_Tenancy_WIX.html",
-  "source_sha": "6b238c2f3e5566d1037cc3a46bd735cc7f6af483",
+  "source_sha": "4877765c9d2335915b2685f1204ad192ea1f772a",
   "shared_setup_windows": [
     1
   ],
@@ -155,7 +155,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
       "source_lines": [
         370
       ],
@@ -200,7 +200,7 @@
         10,
         12
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
       "source_lines": [
         477,
         502
@@ -257,7 +257,7 @@
         17,
         19
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
       "source_lines": [
         573,
         602
@@ -313,7 +313,7 @@
       "windows": [
         24
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
       "source_lines": [
         685
       ],
@@ -355,7 +355,7 @@
       "windows": [
         27
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
       "source_lines": [
         701
       ],
@@ -397,7 +397,7 @@
       "windows": [
         29
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
       "source_lines": [
         726
       ],
@@ -439,7 +439,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_04/lesson_4_6/GUIDE.md",
       "source_lines": [
         376
       ],

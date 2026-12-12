@@ -3,7 +3,7 @@
   "lesson": "B.1",
   "title": "Run Python the way the kit does: venvs, JSON and HTTP calls",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_1/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_1/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_B.1_Python_Basics_WIX.html",
   "source_sha": "f4d2498c1d4f075abfc9aceae38fda1006ea0913",
   "shared_setup_windows": [
@@ -132,7 +132,7 @@
         5,
         7
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_1/GUIDE.md",
       "source_lines": [
         374,
         408
@@ -188,7 +188,7 @@
       "windows": [
         13
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_1/GUIDE.md",
       "source_lines": [
         545
       ],
@@ -230,7 +230,7 @@
       "windows": [
         18
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_1/GUIDE.md",
       "source_lines": [
         637
       ],
@@ -272,7 +272,7 @@
       "windows": [
         24
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_1/GUIDE.md",
       "source_lines": [
         778
       ],
@@ -316,7 +316,7 @@
       "windows": [
         30
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_B/lesson_B_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_B/lesson_B_1/GUIDE.md",
       "source_lines": [
         909
       ],

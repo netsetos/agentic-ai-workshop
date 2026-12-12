@@ -1,0 +1,4 @@
+Using endpoint [https://asia-south1-aiplatform.googleapis.com/]
+SHARD_SIZE_SMALL
+Using endpoint [https://asia-south1-aiplatform.googleapis.com/]
+e2-standard-2	1

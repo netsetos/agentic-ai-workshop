@@ -333,14 +333,14 @@ PY
 <p>Once you have built images in Build and deploy, they are tied to the commit saved in <code>GIT_SHA</code>. Pulling newer code afterwards does not change the running services; the pin block in Phase 3 will notice the difference and tell you to either go back to the saved commit or rebuild every image.</p></div>
 
 <!--BASH bash - Clone or update-->
-# Always the latest main of netsetos/agents_workshop_learner.
-export RAG_REPO_URL='https://github.com/netsetos/agents_workshop_learner.git'
+# Always the latest main of netsetostech/agentic-ai-workshop-learner.
+export RAG_REPO_URL='https://github.com/netsetostech/agentic-ai-workshop-learner.git'
 export DEMO_ROOT="${DEMO_ROOT:-$HOME/deploy_module_rag}"
 (
   set -euo pipefail
   if [ -d "$DEMO_ROOT/.git" ]; then
     case "$(git -C "$DEMO_ROOT" remote get-url origin)" in
-      "$RAG_REPO_URL"|https://github.com/netsetos/agents_workshop_learner|git@github.com:netsetos/agents_workshop_learner.git) ;;
+      "$RAG_REPO_URL"|https://github.com/netsetostech/agentic-ai-workshop-learner|git@github.com:netsetostech/agentic-ai-workshop-learner.git) ;;
       *) echo "STOP: $DEMO_ROOT is a clone of a different repository. Move it aside first." >&2; exit 1 ;;
     esac
     git -C "$DEMO_ROOT" fetch origin main

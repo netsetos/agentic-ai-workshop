@@ -3,9 +3,9 @@
   "lesson": "11.6",
   "title": "Exercise model routing, budgets and shutdown controls",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_6/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_6/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_11.6_Cost_Controls_WIX.html",
-  "source_sha": "0ceda414e1b1dc286ff3eccbfe2bbc012a76d151",
+  "source_sha": "827e2f1de39187a57fc8838532427bcc83170664",
   "shared_setup_windows": [
     1
   ],
@@ -152,7 +152,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_6/GUIDE.md",
       "source_lines": [
         383
       ],
@@ -196,7 +196,7 @@
       "windows": [
         9
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_6/GUIDE.md",
       "source_lines": [
         462
       ],
@@ -238,7 +238,7 @@
       "windows": [
         11
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_6/GUIDE.md",
       "source_lines": [
         523
       ],
@@ -282,7 +282,7 @@
         15,
         17
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_6/GUIDE.md",
       "source_lines": [
         580,
         612,
@@ -354,7 +354,7 @@
         22,
         24
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_6/GUIDE.md",
       "source_lines": [
         658,
         684,
@@ -427,7 +427,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_11/lesson_11_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_11/lesson_11_6/GUIDE.md",
       "source_lines": [
         389
       ],

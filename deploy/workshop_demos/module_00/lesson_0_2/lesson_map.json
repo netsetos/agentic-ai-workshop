@@ -3,9 +3,9 @@
   "lesson": "0.2",
   "title": "Reproduce the local environment, read the master diagram and prove a first success",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_2/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_2/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_0.2_Local_Environment_WIX.html",
-  "source_sha": "85e2202e72428915b7e756ed7b78580c0a2044a3",
+  "source_sha": "ded56053d151dc98e56653053762e735522fe15f",
   "shared_setup_windows": [
     3
   ],
@@ -161,7 +161,7 @@
       "windows": [
         1
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_2/GUIDE.md",
       "source_lines": [
         335
       ],
@@ -209,7 +209,7 @@
         16,
         21
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_2/GUIDE.md",
       "source_lines": [
         525,
         533,
@@ -311,7 +311,7 @@
       "windows": [
         25
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_2/GUIDE.md",
       "source_lines": [
         726
       ],
@@ -355,7 +355,7 @@
         31,
         33
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_2/GUIDE.md",
       "source_lines": [
         791,
         809,
@@ -425,7 +425,7 @@
       "windows": [
         36
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_2/GUIDE.md",
       "source_lines": [
         872
       ],

@@ -26,7 +26,7 @@ class LayoutTests(unittest.TestCase):
         page = '<div class="step" id="s5"><div class="step-n">5</div><h3>Version</h3>\n<p>Use the same bytes.</p></div>\n'
         mapping = {'demos': [{'file':'demo_05_version.py','anchor':'s5','anchors':['s5'],'category':'required'}]}
         shown = annotate('1.1',page,mapping)
-        self.assertIn('agents_workshop_learner/blob/main/', shown)
+        self.assertIn('agentic-ai-workshop-learner/blob/main/', shown)
         self.assertIn('demo_05_version.py', shown)
         self.assertEqual(strip_links(shown),page)
         self.assertEqual(annotate('1.1',shown,mapping),shown)

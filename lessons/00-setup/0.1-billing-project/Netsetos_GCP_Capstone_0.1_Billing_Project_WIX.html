@@ -331,7 +331,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none;}
 
 <p>The first five are set once, in this lesson, and every later lesson reads them: the kit discovers your billing account from the project rather than asking for it, and its helper refuses to plan in a project that has none. The last five are the vocabulary of money for the rest of the course; lesson 11.6 comes back to budgets from the other side, as the month's spend that changes which model answers.</p>
 
-<h3 id="setup">Before you run anything: open Cloud Shell</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>First-time IDE setup: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/setup/README.md" target="_blank" rel="noopener">interpreter, configuration and authentication</a>.</li><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_1/setup/prepare.py" target="_blank" rel="noopener"><code>setup/prepare.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<h3 id="setup">Before you run anything: open Cloud Shell</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>First-time IDE setup: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/setup/README.md" target="_blank" rel="noopener">interpreter, configuration and authentication</a>.</li><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_1/setup/prepare.py" target="_blank" rel="noopener"><code>setup/prepare.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 
 
 <p>This lesson needs a Google account, a browser, and a shell where the gcloud CLI acts as you. Cloud Shell is the simplest: a terminal in the browser, on a Debian machine Google provisions for you, with the gcloud CLI already installed and 5 GB of free persistent disk as your home directory. Open the Google Cloud console at <code>console.cloud.google.com</code>, sign in with the Google account you will use for the whole course, and click <em>Activate Cloud Shell</em>, the terminal icon at the top right. A laptop works too, if the gcloud CLI is installed and signed in; lesson 0.2 sets a laptop up properly. Nothing on this page needs the kit: there is no clone yet, no Python environment and no lane, and every command here costs Rs 0.</p>
@@ -342,7 +342,9 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none;}
 gcloud config get-value account
 gcloud config get-value project</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (recorded in Cloud Shell; your version and account)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/setup_check.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (recorded in Cloud Shell; your version and account)</span><span class="ro">read only</span></div><pre tabindex="0">Google Cloud SDK 589.0.0
+you@example.com
+(unset)</pre></div>
 
 
 <div class="box box-amber"><div class="box-title">If a line fails</div>
@@ -352,7 +354,7 @@ gcloud config get-value project</pre></div>
 <p>Every window has a label. A label that starts with <strong>bash</strong> is a block to paste into Cloud Shell, whole, and press Enter; the one Python cell is wrapped in <code>python - &lt;&lt;'PY' ... PY</code> so it pastes the same way. A label that names a kit file (<code>terraform/budget.tf</code>, <code>Makefile</code>) is the kit's own code, quoted line for line: you will have the files from lesson 0.2, and here they are to read. A label that starts with <em>expected</em> is what the command printed when the author ran it. Where a value belongs to your account the page shows a placeholder instead: <code>XXXXXX-XXXXXX-XXXXXX</code> for a billing account, <code>documind-ai-YOUR-ID</code> for the project, <code>NUMBER</code> for its number, <code>you@example.com</code> for your sign-in.</p>
 
 <!-- ============================ STEP 3 ============================ -->
-<div class="step" id="s3"><div class="step-n">3</div><div><span class="kicker">Level 2 &middot; Console, then gcloud</span><h3>The billing account: free trial or paid</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_1/demo_03_the_billing_account_free_trial_or_paid.py" target="_blank" rel="noopener"><code>demo_03_the_billing_account_free_trial_or_paid.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s3"><div class="step-n">3</div><div><span class="kicker">Level 2 &middot; Console, then gcloud</span><h3>The billing account: free trial or paid</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_1/demo_03_the_billing_account_free_trial_or_paid.py" target="_blank" rel="noopener"><code>demo_03_the_billing_account_free_trial_or_paid.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>Where the money comes from, what the trial gives and takes away, what is different in India, and the one command that lists your accounts.</p></div></div>
 
 <h4>Definition</h4>
@@ -392,14 +394,15 @@ gcloud config get-value project</pre></div>
 <p>One command lists every billing account your Google account can see. The one you want says <code>True</code> under <code>OPEN</code>; its <code>ACCOUNT_ID</code> is what step 4 links the project to.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in Cloud Shell (read-only)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">gcloud billing accounts list</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (recorded; your account id and name)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/billing_accounts.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (recorded; your account id and name)</span><span class="ro">read only</span></div><pre tabindex="0">ACCOUNT_ID            NAME                OPEN  MASTER_ACCOUNT_ID
+XXXXXX-XXXXXX-XXXXXX  My Billing Account  True</pre></div>
 
 
 <div class="wjh"><div class="wjh-title">What just happened</div>
 <p>gcloud asked the Cloud Billing API, as you, for the billing accounts your sign-in may use. An account missing from this list is one you cannot link a project to; an account with <code>False</code> under <code>OPEN</code> is closed, which is how a trial that ended without an upgrade looks, and it pays for nothing. Nothing was created: listing is free, and so is everything else in this lesson.</p></div>
 
 <!-- ============================ STEP 4 ============================ -->
-<div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 2 &middot; Console, then gcloud</span><h3>The project: create it, link it, make it the default</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_1/demo_04_the_project_create_it_link_it_make_it_the_default.py" target="_blank" rel="noopener"><code>demo_04_the_project_create_it_link_it_make_it_the_default.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s4"><div class="step-n">4</div><div><span class="kicker">Level 2 &middot; Console, then gcloud</span><h3>The project: create it, link it, make it the default</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_1/demo_04_the_project_create_it_link_it_make_it_the_default.py" target="_blank" rel="noopener"><code>demo_04_the_project_create_it_link_it_make_it_the_default.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>Three names for one box, the rule the kit's helper holds the ID to, and the two commands that make the lane's project.</p></div></div>
 
 <h4>Definition</h4>
@@ -419,14 +422,24 @@ export PROJECT=documind-ai-YOUR-ID      <span class="cm"># yours: 6 to 30 charac
 gcloud projects create "$PROJECT" --name="DocuMind lane" --set-as-default
 gcloud billing projects link "$PROJECT" --billing-account="$BILLING"</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (recorded; your ids and operation numbers)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/project_link.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (recorded; your ids and operation numbers)</span><span class="ro">read only</span></div><pre tabindex="0">Create in progress for [https://cloudresourcemanager.googleapis.com/v1/projects/documind-ai-YOUR-ID].
+Waiting for [operations/create_project.global.NUMBER] to finish...
+.done.
+Enabling service [cloudapis.googleapis.com] on project [documind-ai-YOUR-ID]...
+Operation "operations/acat.p2-NUMBER-a788a44e-64a5-46fc-aa58-NUMBER" finished successfully.
+Updated property [core/project] to [documind-ai-YOUR-ID].
+[environment: untagged] Read more to tag: g.co/cloud/project-env-tag.
+billingAccountName: billingAccounts/XXXXXX-XXXXXX-XXXXXX
+billingEnabled: true
+name: projects/documind-ai-YOUR-ID/billingInfo
+projectId: documind-ai-YOUR-ID</pre></div>
 
 
 <div class="wjh"><div class="wjh-title">What just happened</div>
 <p>The first command asked Resource Manager for a new project with your ID, and switched gcloud to it. The second linked the project to the billing account and printed its billing information: the account's name and <code>billingEnabled: true</code>, the two things the kit reads before it plans (step 7). From this moment the project can spend, but nothing in it can: no resource exists, and the kit's APIs are not on yet. An ID someone already holds answers with an error on the first command: choose another suffix and run the block again.</p></div>
 
 <!-- ============================ STEP 5 ============================ -->
-<div class="step" id="s5"><div class="step-n">5</div><div><span class="kicker">Level 2 &middot; gcloud</span><h3>The APIs: 41 services in three calls</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_1/demo_05_the_apis_41_services_in_three_calls.py" target="_blank" rel="noopener"><code>demo_05_the_apis_41_services_in_three_calls.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s5"><div class="step-n">5</div><div><span class="kicker">Level 2 &middot; gcloud</span><h3>The APIs: 41 services in three calls</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_1/demo_05_the_apis_41_services_in_three_calls.py" target="_blank" rel="noopener"><code>demo_05_the_apis_41_services_in_three_calls.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>Why an API has to be switched on, the kit's list and the target that runs it, and a loop that counts them.</p></div></div>
 
 <h4>Definition</h4>
@@ -483,7 +496,11 @@ gcloud services enable \
 gcloud services enable \
   sts.googleapis.com</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (recorded; your operation ids)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/apis_enable.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (recorded; your operation ids)</span><span class="ro">read only</span></div><pre tabindex="0">[environment: untagged] Read more to tag: g.co/cloud/project-env-tag.
+Updated property [core/project].
+Operation "operations/acf.p2-NUMBER-0e1984be-baef-4b3a-a8a6-dd86cbe30177" finished successfully.
+Operation "operations/acf.p2-NUMBER-411d151d-149c-4ade-93ab-41a190889723" finished successfully.
+Operation "operations/acat.p2-NUMBER-0a2d8ef2-c7bf-44ab-bd2e-55314348da90" finished successfully.</pre></div>
 
 
 <h4>Count them</h4>
@@ -504,7 +521,8 @@ done
 echo "the kit's 41: $((41 - missing)) enabled, $missing missing"
 echo "enabled on the project in all: $(grep -c . &lt;&lt;&lt; "$enabled")"</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (recorded; the last line is your project's own total)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/apis_check.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (recorded; the last line is your project's own total)</span><span class="ro">read only</span></div><pre tabindex="0">the kit's 41: 41 enabled, 0 missing
+enabled on the project in all: 72</pre></div>
 
 
 <h4>What the 41 are for</h4>
@@ -526,7 +544,7 @@ echo "enabled on the project in all: $(grep -c . &lt;&lt;&lt; "$enabled")"</pre>
 
 
 <!-- ============================ STEP 6 ============================ -->
-<div class="step" id="s6"><div class="step-n">6</div><div><span class="kicker">Level 2 &middot; Console, then gcloud</span><h3>The budget: an alert on the billing account</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_1/demo_06_the_budget_an_alert_on_the_billing_account.py" target="_blank" rel="noopener"><code>demo_06_the_budget_an_alert_on_the_billing_account.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s6"><div class="step-n">6</div><div><span class="kicker">Level 2 &middot; Console, then gcloud</span><h3>The budget: an alert on the billing account</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_1/demo_06_the_budget_an_alert_on_the_billing_account.py" target="_blank" rel="noopener"><code>demo_06_the_budget_an_alert_on_the_billing_account.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>An amount, four thresholds and the people who hear, set in the console at the kit's own values, then read back with gcloud.</p></div></div>
 
 <h4>Definition</h4>
@@ -554,7 +572,31 @@ echo "enabled on the project in all: $(grep -c . &lt;&lt;&lt; "$enabled")"</pre>
   --filter='displayName="Billing account guard"' \
   --format='yaml(displayName,amount,thresholdRules,budgetFilter.calendarPeriod,budgetFilter.creditTypesTreatment,budgetFilter.creditTypes)'</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (recorded on the author's account)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/budgets_list.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (recorded on the author's account)</span><span class="ro">read only</span></div><pre tabindex="0">---
+amount:
+  specifiedAmount:
+    currencyCode: INR
+    units: '5000'
+budgetFilter:
+  calendarPeriod: MONTH
+  creditTypes:
+  - SUSTAINED_USAGE_DISCOUNT
+  - DISCOUNT
+  - COMMITTED_USAGE_DISCOUNT
+  - FREE_TIER
+  - COMMITTED_USAGE_DISCOUNT_DOLLAR_BASE
+  - SUBSCRIPTION_BENEFIT
+  creditTypesTreatment: INCLUDE_SPECIFIED_CREDITS
+displayName: Billing account guard
+thresholdRules:
+- spendBasis: CURRENT_SPEND
+  thresholdPercent: 0.5
+- spendBasis: CURRENT_SPEND
+  thresholdPercent: 0.8
+- spendBasis: CURRENT_SPEND
+  thresholdPercent: 1.0
+- spendBasis: FORECASTED_SPEND
+  thresholdPercent: 1.2</pre></div>
 
 
 <div class="wjh"><div class="wjh-title">What just happened</div>
@@ -719,7 +761,7 @@ TF_EXTRA_VARS = -var audit_lock=$(AUDIT_LOCK) \
 <p>The credits row is the one real difference. On a paid account a credit is money you do not pay, so cost after credits is the bill, and that is what the kit's default measures. Yours is set for the first month of a course that may run on the trial, where the credit hides the rate the lane spends at. While both exist, an email from yours and silence from the kit's is the trial's credit at work.</p>
 
 <!-- ============================ STEP 8 ============================ -->
-<div class="step" id="s8"><div class="step-n">8</div><div><span class="kicker">Level 4 &middot; Price it</span><h3>The standing cost: what bills by the hour, per day and per weekend</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_1/demo_08_the_standing_cost_what_bills_by_the_hour_per_day_and_per_weekend.py" target="_blank" rel="noopener"><code>demo_08_the_standing_cost_what_bills_by_the_hour_per_day_and_per_weekend.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s8"><div class="step-n">8</div><div><span class="kicker">Level 4 &middot; Price it</span><h3>The standing cost: what bills by the hour, per day and per weekend</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_1/demo_08_the_standing_cost_what_bills_by_the_hour_per_day_and_per_weekend.py" target="_blank" rel="noopener"><code>demo_08_the_standing_cost_what_bills_by_the_hour_per_day_and_per_weekend.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>Six declarations in the kit's Terraform, each priced at Google's Mumbai list price, then set against the budget, the trial, and the switches that do and do not stop them.</p></div></div>
 
 <h4>Definition</h4>
@@ -900,14 +942,18 @@ medium shard: USD 1.3070 an hour = Rs 2,666 a day, Rs 5,333 a weekend, Rs 81,100
 <p>This is the lesson's proof. In your notes, with today's date: <strong>Rs 1,057 a day</strong> with a small-shard index, <strong>Rs 2,666 a day</strong> with a medium one; Rs 2,114 or Rs 5,333 for a weekend left up. The lane lesson 0.3 deploys gets the small-shard index; the larger figure is for an index created before the kit named its size. Lesson 0.4 comes back to this number when it switches the lane off.</p></div>
 
 <!-- ============================ STEP 9 ============================ -->
-<div class="step" id="s9"><div class="step-n">9</div><div><span class="kicker">Level 5 &middot; Verify</span><h3>Verify it yourself: the checklist</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_1/demo_09_verify_it_yourself_the_checklist.py" target="_blank" rel="noopener"><code>demo_09_verify_it_yourself_the_checklist.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s9"><div class="step-n">9</div><div><span class="kicker">Level 5 &middot; Verify</span><h3>Verify it yourself: the checklist</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_1/demo_09_verify_it_yourself_the_checklist.py" target="_blank" rel="noopener"><code>demo_09_verify_it_yourself_the_checklist.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>Eight checks, each one block above, each with the value that proves it on your account.</p></div></div>
 
 <p>One more read-only block first: the project's billing information, the record the kit's helper reads in step 7, and gcloud's default project.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in Cloud Shell (read-only)</span><button class="cp" type="button">copy</button></div><pre tabindex="0">gcloud billing projects describe "$PROJECT"
 gcloud config get-value project</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>expected (recorded; your ids)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/verify.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>expected (recorded; your ids)</span><span class="ro">read only</span></div><pre tabindex="0">billingAccountName: billingAccounts/XXXXXX-XXXXXX-XXXXXX
+billingEnabled: true
+name: projects/documind-ai-YOUR-ID/billingInfo
+projectId: documind-ai-YOUR-ID
+documind-ai-YOUR-ID</pre></div>
 
 
 <div class="tw"><div class="tw-scroll" tabindex="0"><table class="comp-table">

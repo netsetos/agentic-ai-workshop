@@ -41,7 +41,17 @@ def step_01_rest_health_ready_and_version_by_hand(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: [awaiting the author's run: data/rest_reads.txt]
+    Observe: GET /health
+    WARNING: This command is using service account impersonation. All API calls will be executed as [documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com].
+    {"status":"ok"}
+    HTTP 200
+    GET /ready
+    WARNING: This command is using service account impersonation. All API calls will be executed as [documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com].
+    {"status":"ready"}
+    HTTP 200
+    GET /version
+    WARNING: This command is using service account impersonation. All API calls will be executed as [documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com].
+    {"model_backend":"vertex","generator_model":"gemini-3.1-flash-lite","prompt":"documind-rag@v3","retrieval_mode":"dense","retrieval_backen
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_01)

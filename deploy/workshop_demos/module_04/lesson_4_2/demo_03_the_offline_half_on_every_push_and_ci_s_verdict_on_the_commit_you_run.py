@@ -70,7 +70,7 @@ def step_02_the_gate_as_ci_runs_it_and_ci_s_result_on(session):
       6999d24  push  success  2026-09-22
     """
     import json, subprocess, urllib.request
-    url = "https://api.github.com/repos/netsetos/agents_workshop_learner/actions/workflows/documind-dryrun.yml/runs?per_page=3"
+    url = "https://api.github.com/repos/netsetostech/agentic-ai-workshop-learner/actions/workflows/documind-dryrun.yml/runs?per_page=3"
     runs = json.load(urllib.request.urlopen(url, timeout=30))["workflow_runs"]
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     print("your kit is at", head[:7])

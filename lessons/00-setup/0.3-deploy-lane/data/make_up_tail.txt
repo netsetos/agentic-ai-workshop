@@ -1,0 +1,28 @@
+real	118m46.604s
+user	1m40.192s
+sys	0m23.490s
+DEBUG: serving_config=''
+{"event": "rag_corpus_ready", "tenant": "acme", "corpus": "projects/NUMBER/locations/us-central1/ragCorpora/6751832625335238656", "note": "one corpus per tenant, found by name; RAG Engine storage bills while it exists - make down names it"}
+make[2]: Leaving directory '/home/you/deploy_module_rag'
+make[2]: Entering directory '/home/you/deploy_module_rag'
+cd services/ingest && GOOGLE_CLOUD_PROJECT=documind-ai-YOUR-ID RAG_LOCATION=us-central1 EMBEDDING_MODEL=text-embedding-005 \
+  python managed.py --project documind-ai-YOUR-ID --create-corpus --tenant zeta
+DEBUG: gapic_vertex_ai_search_config=
+DEBUG: serving_config=''
+{"event": "rag_corpus_ready", "tenant": "zeta", "corpus": "projects/NUMBER/locations/us-central1/ragCorpora/2410362584550080512", "note": "one corpus per tenant, found by name; RAG Engine storage bills while it exists - make down names it"}
+make[2]: Leaving directory '/home/you/deploy_module_rag'
+acme: retrieval_backend=rag_engine
+zeta: retrieval_backend=vertex_search
+>> managed stores ready: corpora for acme zeta; acme reads rag_engine, zeta vertex_search, globex the kit's rows; make managed-status after make ingest-corpus
+>> bq-views deferred: the log sink's table appears after the API's first answer - run make bq-views after make smoke
+Using endpoint [https://asia-south1-aiplatform.googleapis.com/]
+displayName: documind-chunks
+indexStats:
+  shardsCount: 1
+indexUpdateMethod: STREAM_UPDATE
+Using endpoint [https://asia-south1-aiplatform.googleapis.com/]
+deployedIndexes:
+- id: documind_chunks_v1
+  indexSyncTime: '2026-12-11T12:56:26.913899Z'
+displayName: documind-endpoint
+make[1]: Leaving directory '/home/you/deploy_module_rag'

@@ -3,9 +3,9 @@
   "lesson": "3.2",
   "title": "Prompt with chain of thought and few-shot exemplars",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_3.2_CoT_Few_Shot_WIX.html",
-  "source_sha": "9d08b333f5364f71179e7d150f0b9463217dd55e",
+  "source_sha": "d80f1fcfc48a5ed482940398188bdc14a7465af7",
   "shared_setup_windows": [
     1
   ],
@@ -212,7 +212,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
       "source_lines": [
         425
       ],
@@ -256,7 +256,7 @@
       "windows": [
         6
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
       "source_lines": [
         448
       ],
@@ -301,7 +301,7 @@
         18,
         20
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
       "source_lines": [
         639,
         670
@@ -357,7 +357,7 @@
       "windows": [
         22
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
       "source_lines": [
         691
       ],
@@ -399,7 +399,7 @@
       "windows": [
         24
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
       "source_lines": [
         731
       ],
@@ -442,7 +442,7 @@
         26,
         28
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
       "source_lines": [
         754,
         762
@@ -500,7 +500,7 @@
         42,
         44
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
       "source_lines": [
         916,
         953,
@@ -571,7 +571,7 @@
         46,
         48
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
       "source_lines": [
         1027,
         1032
@@ -631,7 +631,7 @@
       "windows": [
         50
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
       "source_lines": [
         1049
       ],
@@ -671,7 +671,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_2/GUIDE.md",
       "source_lines": [
         431
       ],

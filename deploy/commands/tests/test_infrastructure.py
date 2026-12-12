@@ -320,6 +320,21 @@ class LaneSwitchesAreKept(unittest.TestCase):
         self.assertTrue((kit / "mk" / "lane.mk").read_text().rstrip().endswith("-include $(TF_DIR)/lane-switches.mk"))
         self.assertIn("terraform/lane-switches.mk", (kit / ".gitignore").read_text().splitlines())
 
+    def test_a_refused_delete_names_the_switches_and_the_admin_list(self):
+        # 11 December 2026: a plan made with an empty ADMIN_EMAILS deletes the alert channel, and the refusal used to
+        # blame the switches alone.
+        expected = {key: "x" for key in infra.CRITICAL}
+        plan = {"variables": {key: {"value": "x"} for key in infra.CRITICAL},
+                "resource_changes": [{"address": "google_monitoring_notification_channel.email[\"a@b.example\"]",
+                                      "type": "google_monitoring_notification_channel",
+                                      "change": {"actions": ["delete"], "before": {}, "after": None}}]}
+        with self.assertRaises(infra.Stop) as stop:
+            infra.inspect_plan(plan, expected)
+        text = str(stop.exception)
+        self.assertIn("google_monitoring_notification_channel.email", text)
+        for needle in ("BATCH_JOB", "CASEWORK", "ADMIN_EMAILS may not be the list of the last apply"):
+            self.assertIn(needle, text)
+
     def test_the_lanes_model_is_kept_when_it_is_not_the_kits_own(self):
         # A project that cannot call gemini-3.6-flash names its model once, on make plan; the kit's own is not written.
         self.assertEqual(infra.lane_switches(self.plan(lane_model="gemini-3.1-flash-lite")),

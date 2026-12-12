@@ -3,9 +3,9 @@
   "lesson": "0.3",
   "title": "Understand the project, identities and resource map, and deploy the lane",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_0.3_Deploy_Lane_WIX.html",
-  "source_sha": "130421f392c7adffcce8597ea9797dfd954e1fa1",
+  "source_sha": "27c447c84ef7e048d2fa80d4cf7a5e9c30b2748b",
   "shared_setup_windows": [
     1
   ],
@@ -184,7 +184,7 @@
       "category": "required",
       "requires": [],
       "heading": "A blank project, made ready for a plan",
-      "purpose": "A Google Cloud API is off until a project turns it on, and Terraform cannot create a resource whose API is off. make apis turns on the 41 the lane uses, in three calls, because the Service Usage API takes at most twenty at a time. It is safe to run again; an API already on stays on. Terraform keeps its record of what it built, the state, in a bucket, so that the next plan in any shell compares the files with what exists instead of trying to create everything again. Bucket names are global: the first person in the world to create a name owns it, so the kit names yours after your project. <project>-tfstate is the default of the Makefile and of smoke/preflight.sh, and the setup block exported the same name as TFSTATE_BUCKET, with TFSTATE_PREFIX, so the targets that connect to the state later (make tf-backend, make down) find this one. Versioning keeps every earlier copy of the state file, which is how a damaged state is recovered. The kit includes a keyless pipeline: terraform/wif.tf declares a workload identity pool that lets GitHub Actions workflows from one repository, on one branch, become sa-documind-cicd, the pipeline's account, with no key file anywhere. That account may act as 8 accounts (step 4), which makes this one of the most powerful settings in your project: whoever controls that repository's workflows can deploy code that runs as your services. Lesson 11.1 builds and deploys through this trust. A new project has to name it now, and the kit refuses to guess. Name a repository you own, for instance your fork of netsetos/agents_workshop_learner. Its numeric id is what the trust is really keyed on, because a repository's name can be released and claimed by someone else and its id cannot. prepare then reads your project and its billing account, checks that the project has no GitHub provider the state does not know about, and saves the three values with your project, region and billing account in terraform/runbook-project.auto.tfvars.json, a local file Git ignores. Every later plan reads them from there. IAP signs people in with Google's OAuth, and an OAuth sign-in needs a consent screen with a name on it. Configure it once in the console, under Google Auth Platform > Branding: an app name such as DocuMind and your address as the support e-mail. The kit cannot check this for you, and its preflight says so on its last line. Whether you need more depends on where your project lives: IAP signs people in with Google's OAuth, and an OAuth sign-in needs a consent screen with a name on it. Configure it once in the console, under Google Auth Platform > Branding: an app name such as DocuMind and your address as the support e-mail. The kit cannot check this for you, and its preflight says so on its last line. Whether you need more depends on where your project lives: If it prints organization and the people you will let in belong to that organization, IAP's Google-managed sign-in is enough. If it prints nothing, which is the usual case for a project made with a personal account, Google's IAP guide says you must bring your own OAuth client: IAP's managed client serves only people inside an organization, and a project outside any organization has none. In the console, create one under Google Auth Platform > Clients (or APIs & Services > Credentials), type Web application; once it exists, add the redirect URI https://iap.googleapis.com/v1/oauth/clientIds/CLIENT_ID:handleRedirect with its own client id in place of CLIENT_ID. Set the consent screen's audience to External; while it is in testing, list each address in ADMIN_EMAILS as a test user. Then hand the client to IAP for the whole project: make preflight creates nothing. It reads the four tools on PATH and Terraform's version, your sign-in, the project and its billing, the state bucket, 22 of the APIs and the one Python package make roster needs, and it calls the lane's model once, for a few tokens. A line that starts with MISS carries the command that fixes it.",
+      "purpose": "A Google Cloud API is off until a project turns it on, and Terraform cannot create a resource whose API is off. make apis turns on the 41 the lane uses, in three calls, because the Service Usage API takes at most twenty at a time. It is safe to run again; an API already on stays on. Terraform keeps its record of what it built, the state, in a bucket, so that the next plan in any shell compares the files with what exists instead of trying to create everything again. Bucket names are global: the first person in the world to create a name owns it, so the kit names yours after your project. <project>-tfstate is the default of the Makefile and of smoke/preflight.sh, and the setup block exported the same name as TFSTATE_BUCKET, with TFSTATE_PREFIX, so the targets that connect to the state later (make tf-backend, make down) find this one. Versioning keeps every earlier copy of the state file, which is how a damaged state is recovered. The kit includes a keyless pipeline: terraform/wif.tf declares a workload identity pool that lets GitHub Actions workflows from one repository, on one branch, become sa-documind-cicd, the pipeline's account, with no key file anywhere. That account may act as 8 accounts (step 4), which makes this one of the most powerful settings in your project: whoever controls that repository's workflows can deploy code that runs as your services. Lesson 11.1 builds and deploys through this trust. A new project has to name it now, and the kit refuses to guess. Name a repository you own, for instance your fork of netsetostech/agentic-ai-workshop-learner. Its numeric id is what the trust is really keyed on, because a repository's name can be released and claimed by someone else and its id cannot. prepare then reads your project and its billing account, checks that the project has no GitHub provider the state does not know about, and saves the three values with your project, region and billing account in terraform/runbook-project.auto.tfvars.json, a local file Git ignores. Every later plan reads them from there. IAP signs people in with Google's OAuth, and an OAuth sign-in needs a consent screen with a name on it. Configure it once in the console, under Google Auth Platform > Branding: an app name such as DocuMind and your address as the support e-mail. The kit cannot check this for you, and its preflight says so on its last line. Whether you need more depends on where your project lives: IAP signs people in with Google's OAuth, and an OAuth sign-in needs a consent screen with a name on it. Configure it once in the console, under Google Auth Platform > Branding: an app name such as DocuMind and your address as the support e-mail. The kit cannot check this for you, and its preflight says so on its last line. Whether you need more depends on where your project lives: If it prints organization and the people you will let in belong to that organization, IAP's Google-managed sign-in is enough. If it prints nothing, which is the usual case for a project made with a personal account, Google's IAP guide says you must bring your own OAuth client: IAP's managed client serves only people inside an organization, and a project outside any organization has none. In the console, create one under Google Auth Platform > Clients (or APIs & Services > Credentials), type Web application; once it exists, add the redirect URI https://iap.googleapis.com/v1/oauth/clientIds/CLIENT_ID:handleRedirect with its own client id in place of CLIENT_ID. Set the consent screen's audience to External; while it is in testing, list each address in ADMIN_EMAILS as a test user. Then hand the client to IAP for the whole project: make preflight creates nothing. It reads the four tools on PATH and Terraform's version, your sign-in, the project and its billing, the state bucket, 22 of the APIs and the one Python package make roster needs, and it calls the lane's model once, for a few tokens. A line that starts with MISS carries the command that fixes it.",
       "anchor": "s3",
       "anchors": [
         "s3"
@@ -198,7 +198,7 @@
         12,
         14
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
         437,
         442,
@@ -240,7 +240,7 @@
         {
           "heading": "A blank project, made ready for a plan",
           "subheading": "3. The one repository you trust to deploy",
-          "purpose": "The kit includes a keyless pipeline: terraform/wif.tf declares a workload identity pool that lets GitHub Actions workflows from one repository, on one branch, become sa-documind-cicd, the pipeline's account, with no key file anywhere. That account may act as 8 accounts (step 4), which makes this one of the most powerful settings in your project: whoever controls that repository's workflows can deploy code that runs as your services. Lesson 11.1 builds and deploys through this trust. A new project has to name it now, and the kit refuses to guess. Name a repository you own, for instance your fork of netsetos/agents_workshop_learner. Its numeric id is what the trust is really keyed on, because a repository's name can be released and claimed by someone else and its id cannot. prepare then reads your project and its billing account, checks that the project has no GitHub provider the state does not know about, and saves the three values with your project, region and billing account in terraform/runbook-project.auto.tfvars.json, a local file Git ignores. Every later plan reads them from there.",
+          "purpose": "The kit includes a keyless pipeline: terraform/wif.tf declares a workload identity pool that lets GitHub Actions workflows from one repository, on one branch, become sa-documind-cicd, the pipeline's account, with no key file anywhere. That account may act as 8 accounts (step 4), which makes this one of the most powerful settings in your project: whoever controls that repository's workflows can deploy code that runs as your services. Lesson 11.1 builds and deploys through this trust. A new project has to name it now, and the kit refuses to guess. Name a repository you own, for instance your fork of netsetostech/agentic-ai-workshop-learner. Its numeric id is what the trust is really keyed on, because a repository's name can be released and claimed by someone else and its id cannot. prepare then reads your project and its billing account, checks that the project has no GitHub provider the state does not know about, and saves the three values with your project, region and billing account in terraform/runbook-project.auto.tfvars.json, a local file Git ignores. Every later plan reads them from there.",
           "label": "bash — run in the operator shell, once per project (your repository, not the example's)",
           "expected": "PASS: saved confirmed inputs to /home/you/deploy_module_rag/terraform/runbook-project.auto.tfvars.json\nCI trust: YOUR-GITHUB-USER/YOUR-REPO (ID NUMBER) / refs/heads/main",
           "adaptations": [],
@@ -308,7 +308,7 @@
       "windows": [
         17
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
         528
       ],
@@ -351,10 +351,10 @@
         38,
         40
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1027,
-        1035
+        1028,
+        1040
       ],
       "offline": false,
       "live_verified": false,
@@ -370,7 +370,7 @@
           "id": "source_38",
           "function": "step_01_make_plan_a_saved_plan_checked_before_you",
           "window": 38,
-          "source_line": 1027,
+          "source_line": 1028,
           "manual_checkpoint": null
         },
         {
@@ -383,7 +383,7 @@
           "id": "source_40",
           "function": "step_02_every_resource_counted_from_the_saved_plan",
           "window": 40,
-          "source_line": 1035,
+          "source_line": 1040,
           "manual_checkpoint": null
         }
       ],
@@ -409,11 +409,11 @@
         54,
         55
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1202,
-        1232,
-        1237
+        1264,
+        1321,
+        1326
       ],
       "offline": false,
       "live_verified": false,
@@ -429,7 +429,7 @@
           "id": "source_49",
           "function": "step_01_make_up_apply_that_plan_then_build_deploy",
           "window": 49,
-          "source_line": 1202,
+          "source_line": 1264,
           "manual_checkpoint": null
         },
         {
@@ -442,7 +442,7 @@
           "id": "source_54",
           "function": "step_02_then_the_documents_make_up_loads_none",
           "window": 54,
-          "source_line": 1232,
+          "source_line": 1321,
           "manual_checkpoint": null
         },
         {
@@ -455,7 +455,7 @@
           "id": "source_55",
           "function": "step_03_then_the_documents_make_up_loads_none",
           "window": 55,
-          "source_line": 1237,
+          "source_line": 1326,
           "manual_checkpoint": null
         }
       ],
@@ -477,9 +477,9 @@
       "windows": [
         52
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1218
+        1307
       ],
       "offline": false,
       "live_verified": false,
@@ -495,7 +495,7 @@
           "id": "source_52",
           "function": "step_01_make_up_apply_that_plan_then_build_deploy",
           "window": 52,
-          "source_line": 1218,
+          "source_line": 1307,
           "manual_checkpoint": null
         }
       ],
@@ -520,10 +520,10 @@
         57,
         59
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1249,
-        1258
+        1338,
+        1355
       ],
       "offline": false,
       "live_verified": false,
@@ -539,7 +539,7 @@
           "id": "source_57",
           "function": "step_01_seven_services_and_the_account_each_runs_a",
           "window": 57,
-          "source_line": 1249,
+          "source_line": 1338,
           "manual_checkpoint": null
         },
         {
@@ -552,7 +552,7 @@
           "id": "source_59",
           "function": "step_02_the_shard_size_of_your_index",
           "window": 59,
-          "source_line": 1258,
+          "source_line": 1355,
           "manual_checkpoint": null
         }
       ],
@@ -579,12 +579,12 @@
         71,
         75
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/GUIDE.md",
       "source_lines": [
-        1312,
-        1320,
-        1342,
-        1369
+        1412,
+        1425,
+        1451,
+        1491
       ],
       "offline": false,
       "live_verified": false,
@@ -600,7 +600,7 @@
           "id": "source_64",
           "function": "step_01_the_ui_behind_iap_and_the_roster_behind_th",
           "window": 64,
-          "source_line": 1312,
+          "source_line": 1412,
           "manual_checkpoint": null
         },
         {
@@ -613,7 +613,7 @@
           "id": "source_67",
           "function": "step_02_the_ui_behind_iap_and_the_roster_behind_th",
           "window": 67,
-          "source_line": 1320,
+          "source_line": 1425,
           "manual_checkpoint": null
         },
         {
@@ -626,7 +626,7 @@
           "id": "source_71",
           "function": "step_03_the_roster_make_up_wrote",
           "window": 71,
-          "source_line": 1342,
+          "source_line": 1451,
           "manual_checkpoint": null
         },
         {
@@ -639,7 +639,7 @@
           "id": "source_75",
           "function": "step_04_the_admin_dashboard_the_platform_team_s_vi",
           "window": 75,
-          "source_line": 1369,
+          "source_line": 1491,
           "manual_checkpoint": null
         }
       ],
@@ -855,224 +855,224 @@
       "label": "output - make plan on a blank project, the summary lines (the author's run)",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
-      "line": 1030
+      "line": 1031
     },
     {
       "window": 41,
       "label": "output - the saved plan, counted by type (the author's run)",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
-      "line": 1048
+      "line": 1053
     },
     {
       "window": 42,
       "label": "text - the instances terraform/*.tf declares for a blank lane, by type (computed from the files at build time)",
       "heading": "make plan: a saved plan, checked before you apply it",
       "anchor": "s6",
-      "line": 1050
+      "line": 1112
     },
     {
       "window": 43,
       "label": "the kit's Makefile - the up target",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1113
+      "line": 1175
     },
     {
       "window": 44,
       "label": "commands/infrastructure.py - apply(): check twice, then apply exactly that file",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1121
+      "line": 1183
     },
     {
       "window": 45,
       "label": "the kit's Makefile - the build target",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1147
+      "line": 1209
     },
     {
       "window": 46,
       "label": "cloudbuild.yaml - one config, a Dockerfile named per service",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1164
+      "line": 1226
     },
     {
       "window": 47,
       "label": "the kit's Makefile - the seven services and the scripts that deploy them",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1178
+      "line": 1240
     },
     {
       "window": 48,
       "label": "the kit's Makefile - deploy-services: the DEPLOY block of each script, run as it is",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1189
+      "line": 1251
     },
     {
       "window": 50,
       "label": "output - the last lines of make up from a blank project, and how long it took (the author's run)",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1205
+      "line": 1267
     },
     {
       "window": 51,
       "label": "the kit's Makefile - the bq-views target",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1210
+      "line": 1299
     },
     {
       "window": 53,
       "label": "deploy/mk/lane.mk - the inline ceiling the worker gets once the batch job is declared",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1227
+      "line": 1316
     },
     {
       "window": 56,
       "label": "output - the batch lane, the corpus and acme's sources (the author's run)",
       "heading": "make up: apply that plan, then build, deploy and seed",
       "anchor": "s7",
-      "line": 1241
+      "line": 1330
     },
     {
       "window": 58,
       "label": "output - the services, and the account each runs as (the author's run)",
       "heading": "Seven services, and the account each runs as",
       "anchor": "s8",
-      "line": 1252
+      "line": 1341
     },
     {
       "window": 60,
       "label": "output - the index's shard size, and the machine it deployed (the author's run)",
       "heading": "Seven services, and the account each runs as",
       "anchor": "s8",
-      "line": 1262
+      "line": 1359
     },
     {
       "window": 61,
       "label": "commands/lesson-12.4.sh - the UI: IAP on the service itself",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1269
+      "line": 1369
     },
     {
       "window": 62,
       "label": "commands/lesson-12.4.sh - who invokes it, and who may sign in",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1276
+      "line": 1376
     },
     {
       "window": 63,
       "label": "services/frontend/chat.py - what the UI shows a signed-in person",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1300
+      "line": 1400
     },
     {
       "window": 65,
       "label": "output - the UI without a sign-in (the author's run)",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1314
+      "line": 1414
     },
     {
       "window": 66,
       "label": "output - who may pass IAP on documind-ui (the author's run)",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1316
+      "line": 1416
     },
     {
       "window": 68,
       "label": "output - what each kind of visitor saw in the browser (the author's notes)",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1321
+      "line": 1426
     },
     {
       "window": 69,
       "label": "mk/ingestion.mk - the roster target",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1327
+      "line": 1436
     },
     {
       "window": 70,
       "label": "commands/lane.py - roster_plan(): the memberships and policies make roster writes",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1333
+      "line": 1442
     },
     {
       "window": 72,
       "label": "expected - the dry run, computed from commands/lane.py at build time",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1344
+      "line": 1453
     },
     {
       "window": 73,
       "label": "output - make roster on the new lane (the author's run)",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1359
+      "line": 1468
     },
     {
       "window": 74,
       "label": "services/frontend/admin_dashboard.py - the UI's Admin page: one link, to ADMIN_URL",
       "heading": "The UI behind IAP, and the roster behind the UI",
       "anchor": "s9",
-      "line": 1364
+      "line": 1486
     },
     {
       "window": 76,
       "label": "README.md - the one shape, and what bills while it exists",
       "heading": "What bills by the hour, in rupees",
       "anchor": "s10",
-      "line": 1376
+      "line": 1498
     },
     {
       "window": 77,
       "label": "terraform/spanner.tf - the Spanner instance: provisioned, and billed by the hour",
       "heading": "What bills by the hour, in rupees",
       "anchor": "s10",
-      "line": 1380
+      "line": 1502
     },
     {
       "window": 78,
       "label": "terraform/cloudsql.tf - what the checkpointer's instance costs, by the kit's own account",
       "heading": "What bills by the hour, in rupees",
       "anchor": "s10",
-      "line": 1395
+      "line": 1517
     },
     {
       "window": 79,
       "label": "terraform/gke.tf - the one node",
       "heading": "What bills by the hour, in rupees",
       "anchor": "s10",
-      "line": 1401
+      "line": 1523
     },
     {
       "window": 80,
       "label": "terraform/network.tf - the connector",
       "heading": "What bills by the hour, in rupees",
       "anchor": "s10",
-      "line": 1421
+      "line": 1543
     },
     {
       "window": 81,
       "label": "gke/README.md - the kit's own price table for the cluster fee",
       "heading": "What bills by the hour, in rupees",
       "anchor": "s10",
-      "line": 1430
+      "line": 1552
     }
   ],
   "live_verification": "Not run by the generator; validate on the intended workstation/lane.",

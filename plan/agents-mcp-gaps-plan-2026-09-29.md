@@ -108,7 +108,7 @@ Rules that hold across phases:
 - **Kit comments say "workshop lesson N.M".** The kit's comments use the earlier notebook numbering, and 11.4 and 12.4
   already name other lessons there (`smoke/smoke_slm.py:3`, `mk/ingestion.mk:20`; `commands/lesson-12.4.sh` deploys
   the UI).
-- **Publishing.** A kit change reaches `netsetos/agents_workshop_learner` only with the author's explicit go-ahead, each
+- **Publishing.** A kit change reaches `netsetostech/agentic-ai-workshop-learner` only with the author's explicit go-ahead, each
   time: `python tools/publish_learner.py --dest <learner checkout> --commit`, then push.
 
 ## 4. The gaps

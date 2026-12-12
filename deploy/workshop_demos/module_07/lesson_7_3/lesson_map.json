@@ -3,9 +3,9 @@
   "lesson": "7.3",
   "title": "Configure and query managed retrieval mirrors",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_3/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_3/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_7.3_Managed_Mirrors_WIX.html",
-  "source_sha": "3281212510aa6d9609fab245b5304486f6909ead",
+  "source_sha": "c2058b1f0d8f19092316cb277634fa0e11170fb5",
   "shared_setup_windows": [
     1
   ],
@@ -138,7 +138,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_3/GUIDE.md",
       "source_lines": [
         400
       ],
@@ -182,7 +182,7 @@
       "windows": [
         9
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_3/GUIDE.md",
       "source_lines": [
         480
       ],
@@ -224,7 +224,7 @@
       "windows": [
         13
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_3/GUIDE.md",
       "source_lines": [
         592
       ],
@@ -267,7 +267,7 @@
         17,
         19
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_3/GUIDE.md",
       "source_lines": [
         649,
         695
@@ -325,7 +325,7 @@
         23,
         25
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_3/GUIDE.md",
       "source_lines": [
         747,
         765,
@@ -393,7 +393,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_3/GUIDE.md",
       "source_lines": [
         406
       ],

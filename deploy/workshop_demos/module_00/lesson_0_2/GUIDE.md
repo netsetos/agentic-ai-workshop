@@ -4,7 +4,7 @@ Read this beside the section-numbered demo files. The prose below follows the ma
 its terminal setup is replaced by the documented Python setup. Read-only code
 and sample output are not executable steps. Sample values are not live results.
 
-Source: the lesson's main page, `Netsetos_GCP_Capstone_0.2_Local_Environment_WIX.html`, reviewed at blob `85e2202e72428915b7e756ed7b78580c0a2044a3`. Learners read that page on the course site; this guide keeps its prose.
+Source: the lesson's main page, `Netsetos_GCP_Capstone_0.2_Local_Environment_WIX.html`, reviewed at blob `ded56053d151dc98e56653053762e735522fe15f`. Learners read that page on the course site; this guide keeps its prose.
 
 Every later lesson starts from the same place: a terminal on your machine, the kit cloned into ~/deploy_module_rag, and its Python in ~/rag-shell-venv. This lesson builds that place and then uses it. You will read the master diagram of DocuMind's two workflows, run the chat service on your laptop with a local model and no cloud at all, and ask it the notice-period question: the answer comes back with citations, for Rs 0. Then you will run the kit's offline gate, watch it pass, loosen one row of the golden set the way a hurried engineer would, read the failure it prints, and repair it.
 
@@ -64,7 +64,7 @@ Install what is missing, open a new terminal so its PATH is fresh, and check. Ea
 
 #### The clone, the venv and the install
 
-Then make the operator shell. The block below clones the kit from the public learner repository, `netsetos/agents_workshop_learner`, into `~/deploy_module_rag` the first time and pulls the latest kit every time after. It makes `~/rag-shell-venv` with Python 3.12 once, and activates it. Then it sources the kit's restart helper, `commands/session-restart.sh`, which only defines functions, and calls two of them: the first installs the operator packages and checks them, the second checks Terraform. Paste it whole.
+Then make the operator shell. The block below clones the kit from the public learner repository, `netsetostech/agentic-ai-workshop-learner`, into `~/deploy_module_rag` the first time and pulls the latest kit every time after. It makes `~/rag-shell-venv` with Python 3.12 once, and activates it. Then it sources the kit's restart helper, `commands/session-restart.sh`, which only defines functions, and calls two of them: the first installs the operator packages and checks them, the second checks Terraform. Paste it whole.
 
 Every line of the block is safe to run again, and that is how you restore the shell in a new terminal: run it again, and it pulls, activates and re-checks instead of installing from scratch.
 

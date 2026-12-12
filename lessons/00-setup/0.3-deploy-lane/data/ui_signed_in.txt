@@ -1,0 +1,5 @@
+(a) Signed in as yourself: the page opens on DocuMind Chat. The sidebar shows you@example.com and Sign out, the
+    pages Chat, Desk, Documents, Studio and Admin, then Tenant: acme, the four brains and the cost of the session.
+(b) A second account without the IAP grant: not tried on this run.
+(c) The project was inside an organization. Once the consent screen existed (Google Auth Platform > Branding,
+    audience Internal), IAP's Google-managed sign-in was enough: no OAuth client of our own was made.

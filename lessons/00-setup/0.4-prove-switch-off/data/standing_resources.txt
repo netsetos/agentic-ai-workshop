@@ -1,0 +1,17 @@
+Using endpoint [https://asia-south1-aiplatform.googleapis.com/]
+DISPLAY_NAME       MACHINE_TYPE   MIN_REPLICA_COUNT
+documind-endpoint  e2-standard-2  1
+Using endpoint [https://asia-south1-aiplatform.googleapis.com/]
+DISPLAY_NAME     SHARD_SIZE
+documind-chunks  SHARD_SIZE_SMALL
+NAME            CONFIG                EDITION     PROCESSING_UNITS
+documind-graph  regional-asia-south1  ENTERPRISE  100
+NAME                 TIER         REGION       STATUS
+documind-gateway     db-f1-micro  asia-south1  RUNNABLE
+documind-checkpoint  db-f1-micro  asia-south1  RUNNABLE
+NAME                LOCATION     ENABLED  CURRENT_NODE_COUNT
+documind-autopilot  asia-south1           1
+NAME          MACHINE_TYPE   DISK_TYPE    DISK_SIZE_GB  LOCATIONS
+documind-lab  e2-standard-2  pd-standard  30            asia-south1-a
+NAME          MACHINE_TYPE  MIN_INSTANCES  MAX_INSTANCES
+documind-vpc  e2-micro      2              6

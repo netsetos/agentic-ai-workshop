@@ -3,9 +3,9 @@
   "lesson": "3.9",
   "title": "System design: a fact-checking system built from DocuMind's parts",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_3.9_Design_Fact_Checking_WIX.html",
-  "source_sha": "af82fe1d1e35eabd754b6aec0d095c10bf085032",
+  "source_sha": "84e0e83b4d0eaf7ea8ae7deff2b01cbe55adaefa",
   "shared_setup_windows": [
     1
   ],
@@ -196,7 +196,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
       "source_lines": [
         376
       ],
@@ -240,7 +240,7 @@
       "windows": [
         15
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
       "source_lines": [
         520
       ],
@@ -282,7 +282,7 @@
       "windows": [
         22
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
       "source_lines": [
         614
       ],
@@ -324,7 +324,7 @@
       "windows": [
         29
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
       "source_lines": [
         750
       ],
@@ -367,7 +367,7 @@
         34,
         36
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
       "source_lines": [
         843,
         894
@@ -424,7 +424,7 @@
         41,
         43
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
       "source_lines": [
         966,
         998
@@ -482,7 +482,7 @@
       "windows": [
         47
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
       "source_lines": [
         1058
       ],
@@ -522,7 +522,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_03/lesson_3_9/GUIDE.md",
       "source_lines": [
         382
       ],

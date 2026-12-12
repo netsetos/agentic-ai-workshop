@@ -49,7 +49,20 @@ def step_01_the_arithmetic(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: [awaiting the author's run: data/standing_resources.txt]
+    Observe: Using endpoint [https://asia-south1-aiplatform.googleapis.com/]
+    DISPLAY_NAME       MACHINE_TYPE   MIN_REPLICA_COUNT
+    documind-endpoint  e2-standard-2  1
+    Using endpoint [https://asia-south1-aiplatform.googleapis.com/]
+    DISPLAY_NAME     SHARD_SIZE
+    documind-chunks  SHARD_SIZE_SMALL
+    NAME            CONFIG                EDITION     PROCESSING_UNITS
+    documind-graph  regional-asia-south1  ENTERPRISE  100
+    NAME                 TIER         REGION       STATUS
+    documind-gateway     db-f1-micro  asia-south1  RUNNABLE
+    documind-checkpoint  db-f1-micro  asia-south1  RUNNABLE
+    NAME                LOCATION     ENABLED  CURRENT_NODE_COUNT
+    documind-autopilot  asia-south1           1
+    NAME          MACHINE_TYPE   D
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_01)

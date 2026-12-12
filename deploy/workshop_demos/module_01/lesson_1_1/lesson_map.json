@@ -5,9 +5,9 @@
   "lesson": "1.1",
   "title": "Understand source, tenant, page and chunk contracts",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_1.1_Contracts_WIX.html",
-  "source_sha": "848a920e5a9ded2b6525cd0e67eb1ae8b996dcd1",
+  "source_sha": "6808741f8c207d7a41391b6db3f96a821b539a88",
   "shared_setup_windows": [
     1
   ],
@@ -211,7 +211,7 @@
       "implementation": "native_python",
       "offline": false,
       "live_verified": false,
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
       "source_lines": [
         417
       ],
@@ -257,7 +257,7 @@
       "implementation": "native_python",
       "offline": false,
       "live_verified": false,
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
       "source_lines": [
         482,
         486,
@@ -334,7 +334,7 @@
       "implementation": "native_python",
       "offline": false,
       "live_verified": false,
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
       "source_lines": [
         580,
         616
@@ -380,7 +380,7 @@
       "implementation": "native_python",
       "offline": false,
       "live_verified": false,
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
       "source_lines": [
         670,
         689
@@ -441,7 +441,7 @@
       "implementation": "native_python",
       "offline": false,
       "live_verified": false,
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
       "source_lines": [
         745,
         756
@@ -502,7 +502,7 @@
       "implementation": "native_python",
       "offline": false,
       "live_verified": false,
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
       "source_lines": [
         824,
         845
@@ -560,7 +560,7 @@
       "implementation": "native_python",
       "offline": true,
       "live_verified": false,
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
       "source_lines": [],
       "steps": [
         {
@@ -599,7 +599,7 @@
       "windows": [
         37
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
       "source_lines": [
         944
       ],
@@ -642,7 +642,7 @@
       "implementation": "native_python",
       "offline": false,
       "live_verified": false,
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_01/lesson_1_1/GUIDE.md",
       "source_lines": [
         423
       ],

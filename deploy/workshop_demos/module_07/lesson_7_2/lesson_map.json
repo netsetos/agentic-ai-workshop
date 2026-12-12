@@ -3,9 +3,9 @@
   "lesson": "7.2",
   "title": "Compare Firestore and Spanner graph paths",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_7.2_Graph_Paths_WIX.html",
-  "source_sha": "46eda3522cc7af03de4e438c5717720fff223156",
+  "source_sha": "70c33bc76cc50bc2874bc22a6ee26dfee92e9d4e",
   "shared_setup_windows": [
     1
   ],
@@ -136,7 +136,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
       "source_lines": [
         390
       ],
@@ -180,7 +180,7 @@
       "windows": [
         9
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
       "source_lines": [
         461
       ],
@@ -222,7 +222,7 @@
       "windows": [
         11
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
       "source_lines": [
         521
       ],
@@ -265,7 +265,7 @@
         15,
         17
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
       "source_lines": [
         616,
         665
@@ -323,7 +323,7 @@
         23,
         26
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
       "source_lines": [
         755,
         796,
@@ -391,7 +391,7 @@
       "windows": [
         25
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
       "source_lines": [
         823
       ],
@@ -431,7 +431,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_07/lesson_7_2/GUIDE.md",
       "source_lines": [
         396
       ],

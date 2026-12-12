@@ -3,9 +3,9 @@
   "lesson": "6.9",
   "title": "Budget working memory: windowing, compaction and write rules",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_6.9_Working_Memory_WIX.html",
-  "source_sha": "56fa31879a33efc1fa05ce81582f42396eff58e2",
+  "source_sha": "e39cec0fccf0c5c34647e46906cc266564e7755b",
   "shared_setup_windows": [
     1
   ],
@@ -174,7 +174,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
       "source_lines": [
         387
       ],
@@ -218,7 +218,7 @@
       "windows": [
         6
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
       "source_lines": [
         413
       ],
@@ -261,7 +261,7 @@
         15,
         17
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
       "source_lines": [
         567,
         573
@@ -319,7 +319,7 @@
         22,
         24
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
       "source_lines": [
         656,
         702,
@@ -389,7 +389,7 @@
       "windows": [
         26
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
       "source_lines": [
         794
       ],
@@ -431,7 +431,7 @@
       "windows": [
         28
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
       "source_lines": [
         818
       ],
@@ -471,7 +471,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_06/lesson_6_9/GUIDE.md",
       "source_lines": [
         393
       ],

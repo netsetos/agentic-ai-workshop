@@ -1,0 +1,14 @@
+you@example.com is on acme
+documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on acme
+documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on zeta
+documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on globex
+documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on acme
+documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on zeta
+documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on globex
+documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on acme
+documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on zeta
+documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on globex
+documind-agent-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on acme
+acme: data_region=any
+zeta: data_region=any
+globex: data_region=in

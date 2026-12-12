@@ -1,0 +1,5 @@
+[environment: untagged] Read more to tag: g.co/cloud/project-env-tag.
+Updated property [core/project].
+Operation "operations/acf.p2-NUMBER-0e1984be-baef-4b3a-a8a6-dd86cbe30177" finished successfully.
+Operation "operations/acf.p2-NUMBER-411d151d-149c-4ade-93ab-41a190889723" finished successfully.
+Operation "operations/acat.p2-NUMBER-0a2d8ef2-c7bf-44ab-bd2e-55314348da90" finished successfully.

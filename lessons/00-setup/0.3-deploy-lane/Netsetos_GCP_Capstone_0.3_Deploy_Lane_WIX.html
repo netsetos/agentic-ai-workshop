@@ -362,7 +362,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none;}
 
 <p>Three of these words are about permission to <em>reach</em> something (project role, invoker, IAP) and three about permission to <em>become</em> something (actAs, Token Creator, the CI trust). The second kind is the dangerous kind: a role you cannot hold yourself is a role you can borrow from any account you may become. Every step below comes back to one of them.</p>
 
-<h3 id="setup">Before you run anything: open the operator shell</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>First-time IDE setup: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/setup/README.md" target="_blank" rel="noopener">interpreter, configuration and authentication</a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<h3 id="setup">Before you run anything: open the operator shell</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>First-time IDE setup: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/setup/README.md" target="_blank" rel="noopener">interpreter, configuration and authentication</a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 
 
 <p>Every command on this page runs in the operator shell you set up in lesson 0.2: the kit cloned at <code>~/deploy_module_rag</code>, the <code>rag-shell-venv</code> environment with the kit's Python packages in it, and gcloud signed in with your lesson 0.1 project as its default. Later lessons open with a block that builds the API's address and mints tokens to call it. This one cannot: the lane does not exist yet. The block below brings the kit up to date, reads the project and the region from gcloud, names the state bucket you create in step 3, sets <code>ADMIN_EMAILS</code> to your own address (the people IAP will let in, and the first name on the roster), and checks the tools <code>make up</code> drives. Run it once per session; every block below uses the variables it exports.</p>
@@ -417,7 +417,7 @@ state: gs://documind-ai-YOUR-ID-tfstate/documind/documind-ai-YOUR-ID</pre></div>
 </tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
 
 <!-- ============================ STEP 3 ============================ -->
-<div class="step" id="s3"><div class="step-n">3</div><div><span class="kicker">Level 2 &middot; The project</span><h3>A blank project, made ready for a plan</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/demo_03_a_blank_project_made_ready_for_a_plan.py" target="_blank" rel="noopener"><code>demo_03_a_blank_project_made_ready_for_a_plan.py</code></a>.</li><li>Recovery only: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/recovery/demo_03_a_blank_project_made_ready_for_a_plan.py" target="_blank" rel="noopener"><code>recovery/demo_03_a_blank_project_made_ready_for_a_plan.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s3"><div class="step-n">3</div><div><span class="kicker">Level 2 &middot; The project</span><h3>A blank project, made ready for a plan</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/demo_03_a_blank_project_made_ready_for_a_plan.py" target="_blank" rel="noopener"><code>demo_03_a_blank_project_made_ready_for_a_plan.py</code></a>.</li><li>Recovery only: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/recovery/demo_03_a_blank_project_made_ready_for_a_plan.py" target="_blank" rel="noopener"><code>recovery/demo_03_a_blank_project_made_ready_for_a_plan.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>The APIs, a state bucket of your own, the one repository you trust, and the sign-in screen IAP will show.</p></div></div>
 
 <p>"Blank" here means the project from lesson 0.1 with billing linked and a budget on it, and nothing of the kit's yet: no Terraform state, no accounts, no services. Four things should exist before <code>make plan</code> and <code>make up</code> run, and the plan itself makes none of them: it reads the project, it never prepares it. Each takes a minute, and the kit's preflight then says whether the project is ready.</p>
@@ -458,7 +458,7 @@ terraform -chdir=terraform init -input=false \
         <span class="kw">raise</span> Stop(<span class="st">&quot;Set the CI branch as refs/heads/BRANCH.&quot;</span>)
     <span class="kw">return</span> {key: value[key] <span class="kw">for</span> key <span class="kw">in</span> TRUST}</pre></div>
 
-<p>Name a repository you own, for instance your fork of <code>netsetos/agents_workshop_learner</code>. Its numeric id is what the trust is really keyed on, because a repository's name can be released and claimed by someone else and its id cannot. <code>prepare</code> then reads your project and its billing account, checks that the project has no GitHub provider the state does not know about, and saves the three values with your project, region and billing account in <code>terraform/runbook-project.auto.tfvars.json</code>, a local file Git ignores. Every later plan reads them from there.</p>
+<p>Name a repository you own, for instance your fork of <code>netsetostech/agentic-ai-workshop-learner</code>. Its numeric id is what the trust is really keyed on, because a repository's name can be released and claimed by someone else and its id cannot. <code>prepare</code> then reads your project and its billing account, checks that the project has no GitHub provider the state does not know about, and saves the three values with your project, region and billing account in <code>terraform/runbook-project.auto.tfvars.json</code>, a local file Git ignores. Every later plan reads them from there.</p>
 <div class="cw"><div class="ch-bar"><span>commands/infrastructure.py - prepare(): read the project, save the confirmed inputs</span><span class="ro">read only</span></div><pre tabindex="0">    <span class="kw">def</span> <span class="fn">prepare</span>(self):
         context = self.context()
         saved = self.saved_inputs()
@@ -924,7 +924,7 @@ SWITCHES = (<span class="st">&quot;DESK_JOB&quot;</span>, <span class="st">&quot
 <p>Nothing on this page turns a switch on. When a later lesson does, the rule is the same for all of them: keep the switch on every later <code>make plan</code> and <code>make up</code>, and on the other job targets, or the next plan stops.</p>
 
 <!-- ============================ STEP 6 ============================ -->
-<div class="step" id="s6"><div class="step-n">6</div><div><span class="kicker">Level 4 &middot; make plan, read verbatim</span><h3>make plan: a saved plan, checked before you apply it</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/demo_06_make_plan_a_saved_plan_checked_before_you_apply_it.py" target="_blank" rel="noopener"><code>demo_06_make_plan_a_saved_plan_checked_before_you_apply_it.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s6"><div class="step-n">6</div><div><span class="kicker">Level 4 &middot; make plan, read verbatim</span><h3>make plan: a saved plan, checked before you apply it</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/demo_06_make_plan_a_saved_plan_checked_before_you_apply_it.py" target="_blank" rel="noopener"><code>demo_06_make_plan_a_saved_plan_checked_before_you_apply_it.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>What the target passes, what <code>infrastructure.py</code> refuses, and the plan that lists every resource.</p></div></div>
 
 <p><code>make plan</code> is one line in the Makefile. It hands <code>commands/infrastructure.py</code> your project and region and a list of Terraform variables: the switches, the managed stores, the embedding, the budget. The critical values, the project, the region, the billing account and the three of the CI trust, are not on that list, and a <code>--var</code> that names one is refused. They come from the inputs file <code>prepare</code> saved in step 3, passed last so that nothing set in a shell can override them.</p>
@@ -1022,15 +1022,20 @@ TF_EXTRA_VARS += -var casework=$(CASEWORK) -var casework_image=$(CASEWORK_IMAGE)
     <span class="kw">if</span> blocked:
         <span class="kw">raise</span> Stop(<span class="st">&quot;Plan blocked: &quot;</span> + <span class="st">&quot;; &quot;</span>.join(blocked) + <span class="st">&quot;. A switch the lane was applied with may be off: give make &quot;</span>
                    <span class="st">&quot;plan, make up, make desk-job, reconcile-job and batch-job the &quot;</span> + <span class="st">&quot;, &quot;</span>.join(SWITCHES[:-<span class="nu">1</span>]) + <span class="st">&quot; and &quot;</span>
-                   + SWITCHES[-<span class="nu">1</span>] + <span class="st">&quot; of the last apply. Otherwise review Terraform configuration; do not delete data or &quot;</span>
-                   <span class="st">&quot;remove state to bypass this check.&quot;</span>)</pre></div>
+                   + SWITCHES[-<span class="nu">1</span>] + <span class="st">&quot; of the last apply. ADMIN_EMAILS may not be the list of the last apply either: it &quot;</span>
+                   <span class="st">&quot;names the alert channels and who IAP admits, and an empty one deletes them. Otherwise review &quot;</span>
+                   <span class="st">&quot;Terraform configuration; do not delete data or remove state to bypass this check.&quot;</span>)</pre></div>
 
 
 <p>Run it now. Terraform prints the whole plan, one block per resource, so the block keeps a copy in <code>~/plan.log</code> and then prints only the lines that summarize it.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell</span><button class="cp" type="button">copy</button></div><pre tabindex="0">make plan PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS" 2&gt;&amp;1 | tee "$HOME/plan.log"
-grep -E '^(PASS|CI trust|STOP|Plan:)|Reviewed plan|Review the' "$HOME/plan.log"</pre></div>
+grep -E '^(PASS|CI trust|STOP)|Plan:|Reviewed plan|Review the' "$HOME/plan.log"   <span class="cm"># Terraform colours its Plan: line even in a file, so it is matched anywhere in the line</span></pre></div>
 <p>The kit's files declare 237 resource instances for this lane (step 5, with one address in <code>ADMIN_EMAILS</code>), so Terraform's summary should be <code>Plan: 237 to add, 0 to change, 0 to destroy.</code> It sits between the two <code>PASS</code> lines <code>infrastructure.py</code> prints: the saved inputs before the plan, the passed check after it.</p>
-<div class="cw"><div class="ch-bar"><span>output - make plan on a blank project, the summary lines (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/make_plan_summary.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>output - make plan on a blank project, the summary lines (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">PASS: saved confirmed inputs to /home/you/deploy_module_rag/terraform/runbook-project.auto.tfvars.json
+CI trust: YOUR-GITHUB-USER/YOUR-REPO (ID NUMBER) / refs/heads/main
+Plan: 237 to add, 0 to change, 0 to destroy.
+PASS: no deletes/replacements or existing CI trust changes. Reviewed plan: /home/you/deploy_module_rag/terraform/rag-20261211T105809Z-f67a634b6a.tfplan
+Review the displayed changes, then run this command with 'apply' instead of 'plan'.</pre></div>
 
 
 <h4>Every resource, counted from the saved plan</h4>
@@ -1048,7 +1053,64 @@ for t, n in sorted(types.items(), key=lambda x: (-x[1], x[0])):
     print(f"{n:4d}  {t}")
 print(f"{sum(types.values()):4d}  in all")
 PY</pre></div>
-<div class="cw"><div class="ch-bar"><span>output - the saved plan, counted by type (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/plan_by_type.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>output - the saved plan, counted by type (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">saved plan: rag-20261211T105809Z-f67a634b6a.tfplan
+actions: {'create': 237}
+  54  google_project_iam_member
+  19  google_service_account
+  18  google_service_account_iam_member
+  17  google_firestore_index
+  14  google_secret_manager_secret_iam_member
+  12  google_logging_metric
+  11  google_monitoring_alert_policy
+  10  google_storage_bucket_iam_member
+   7  google_secret_manager_secret
+   6  google_storage_bucket
+   5  google_firestore_field
+   4  google_bigquery_table
+   3  google_project_service
+   3  google_spanner_database_iam_member
+   2  google_bigquery_dataset
+   2  google_bigquery_dataset_iam_member
+   2  google_clouddeploy_target
+   2  google_discovery_engine_data_store
+   2  google_discovery_engine_schema
+   2  google_project_service_identity
+   2  google_pubsub_subscription
+   2  google_pubsub_topic
+   2  google_pubsub_topic_iam_member
+   2  google_sql_database
+   2  google_sql_database_instance
+   2  google_sql_user
+   2  random_password
+   1  google_artifact_registry_repository
+   1  google_artifact_registry_repository_iam_member
+   1  google_billing_budget
+   1  google_cloud_run_v2_job
+   1  google_cloud_run_v2_job_iam_member
+   1  google_cloud_scheduler_job
+   1  google_clouddeploy_delivery_pipeline
+   1  google_compute_network
+   1  google_compute_subnetwork
+   1  google_container_cluster
+   1  google_container_node_pool
+   1  google_dataplex_datascan
+   1  google_document_ai_processor
+   1  google_firestore_database
+   1  google_iam_workload_identity_pool
+   1  google_iam_workload_identity_pool_provider
+   1  google_logging_project_sink
+   1  google_model_armor_template
+   1  google_monitoring_notification_channel
+   1  google_pubsub_subscription_iam_member
+   1  google_secret_manager_secret_version
+   1  google_spanner_database
+   1  google_spanner_instance
+   1  google_storage_notification
+   1  google_vertex_ai_index
+   1  google_vertex_ai_index_endpoint
+   1  google_vertex_ai_index_endpoint_deployed_index
+   1  google_vpc_access_connector
+ 237  in all</pre></div>
 
 <div class="cw"><div class="ch-bar"><span>text - the instances terraform/*.tf declares for a blank lane, by type (computed from the files at build time)</span><span class="ro">read only</span></div><pre tabindex="0">  54  google_project_iam_member
   19  google_service_account
@@ -1110,7 +1172,7 @@ PY</pre></div>
 <p>Every line of the two should match: 55 resource types, 237 instances, and only <code>create</code> among the actions. A count that differs means the plan read a file or a variable differently from the way this page assumed; find which before the apply, not after it. To read the plan itself, <code>terraform -chdir=terraform show "$PLAN" | less</code> prints it as text; on a later plan, the words to search for are <em>must be replaced</em> and <em>will be destroyed</em>.</p>
 
 <!-- ============================ STEP 7 ============================ -->
-<div class="step" id="s7"><div class="step-n">7</div><div><span class="kicker">Level 4 &middot; make up, read verbatim</span><h3>make up: apply that plan, then build, deploy and seed</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/demo_07_make_up_apply_that_plan_then_build_deploy_and_seed.py" target="_blank" rel="noopener"><code>demo_07_make_up_apply_that_plan_then_build_deploy_and_seed.py</code></a>.</li><li>Recovery only: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/recovery/demo_07_make_up_apply_that_plan_then_build_deploy_and_seed.py" target="_blank" rel="noopener"><code>recovery/demo_07_make_up_apply_that_plan_then_build_deploy_and_seed.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s7"><div class="step-n">7</div><div><span class="kicker">Level 4 &middot; make up, read verbatim</span><h3>make up: apply that plan, then build, deploy and seed</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/demo_07_make_up_apply_that_plan_then_build_deploy_and_seed.py" target="_blank" rel="noopener"><code>demo_07_make_up_apply_that_plan_then_build_deploy_and_seed.py</code></a>.</li><li>Recovery only: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/recovery/demo_07_make_up_apply_that_plan_then_build_deploy_and_seed.py" target="_blank" rel="noopener"><code>recovery/demo_07_make_up_apply_that_plan_then_build_deploy_and_seed.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>One apply of the checked file, then ten more targets, in order.</p></div></div>
 
 <p><code>make up</code> never makes a plan to apply. Its first line applies the plan <code>make plan</code> selected, after checking it twice more: the file's hash, the backend, the inputs and the state's serial must all be what they were when the plan was checked. If anything moved, it stops and asks for a new plan. Then it removes the selection record, so the same file can never be applied twice.</p>
@@ -1206,7 +1268,34 @@ SCRIPTS    = commands/lesson-<span class="nu">12.5</span>.sh commands/lesson-<sp
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell</span><button class="cp" type="button">copy</button></div><pre tabindex="0">tmux new -s up        <span class="cm"># optional: reattach with tmux attach -t up; the variables below are still exported inside it</span>
 time make up PROJECT="$PROJECT" REGION="$REGION" ADMIN_EMAILS="$ADMIN_EMAILS" 2&gt;&amp;1 | tee "$HOME/up.log"
 tail -n 25 "$HOME/up.log"</pre></div>
-<div class="cw"><div class="ch-bar"><span>output - the last lines of make up from a blank project, and how long it took (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/make_up_tail.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>output - the last lines of make up from a blank project, and how long it took (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">real	118m46.604s
+user	1m40.192s
+sys	0m23.490s
+DEBUG: serving_config=''
+{"event": "rag_corpus_ready", "tenant": "acme", "corpus": "projects/NUMBER/locations/us-central1/ragCorpora/6751832625335238656", "note": "one corpus per tenant, found by name; RAG Engine storage bills while it exists - make down names it"}
+make[2]: Leaving directory '/home/you/deploy_module_rag'
+make[2]: Entering directory '/home/you/deploy_module_rag'
+cd services/ingest &amp;&amp; GOOGLE_CLOUD_PROJECT=documind-ai-YOUR-ID RAG_LOCATION=us-central1 EMBEDDING_MODEL=text-embedding-005 \
+  python managed.py --project documind-ai-YOUR-ID --create-corpus --tenant zeta
+DEBUG: gapic_vertex_ai_search_config=
+DEBUG: serving_config=''
+{"event": "rag_corpus_ready", "tenant": "zeta", "corpus": "projects/NUMBER/locations/us-central1/ragCorpora/2410362584550080512", "note": "one corpus per tenant, found by name; RAG Engine storage bills while it exists - make down names it"}
+make[2]: Leaving directory '/home/you/deploy_module_rag'
+acme: retrieval_backend=rag_engine
+zeta: retrieval_backend=vertex_search
+&gt;&gt; managed stores ready: corpora for acme zeta; acme reads rag_engine, zeta vertex_search, globex the kit's rows; make managed-status after make ingest-corpus
+&gt;&gt; bq-views deferred: the log sink's table appears after the API's first answer - run make bq-views after make smoke
+Using endpoint [https://asia-south1-aiplatform.googleapis.com/]
+displayName: documind-chunks
+indexStats:
+  shardsCount: 1
+indexUpdateMethod: STREAM_UPDATE
+Using endpoint [https://asia-south1-aiplatform.googleapis.com/]
+deployedIndexes:
+- id: documind_chunks_v1
+  indexSyncTime: '2026-12-11T12:56:26.913899Z'
+displayName: documind-endpoint
+make[1]: Leaving directory '/home/you/deploy_module_rag'</pre></div>
 
 
 <div class="box box-amber"><div class="box-title">If make up stops</div>
@@ -1241,20 +1330,28 @@ make ingest-corpus PROJECT="$PROJECT"              <span class="cm"># evals/uplo
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell, once the batch executions have finished</span><button class="cp" type="button">copy</button></div><pre tabindex="0">gcloud run jobs executions list --job=documind-ingest-batch --region="$REGION" --project="$PROJECT" \
   --format='table(name,status.completionTime.date("%H:%M"),status.succeededCount,status.failedCount,status.runningCount)'
 make sources PROJECT="$PROJECT" TENANT_ONLY=acme   <span class="cm"># every acme document, its state and its chunk count</span>
-make dlq PROJECT="$PROJECT"                        <span class="cm"># uploads the worker gave up on: none on a healthy lane</span></pre></div>
+make dlq PROJECT="$PROJECT"                        <span class="cm"># uploads the worker gave up on: none, unless something went wrong</span></pre></div>
 <div class="cw"><div class="ch-bar"><span>output - the batch lane, the corpus and acme's sources (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/make_corpus.txt]</pre></div>
 
-<p><code>make sources</code> should list all 21 of acme's files as <code>indexed</code>, each with a chunk count. Two things can leave a file out. An execution with a number under <code>FAILED</code> met an error after it parsed its document, and the batch lane does not take a failed document again by itself. A file that <code>make dlq</code> lists was refused by the worker on every delivery, which is what a model the project cannot call does to the three images. The way back is the same for both: put the cause right, then run <code>make ingest-corpus</code> again. The worker skips every document it has already indexed, as a duplicate, and gives the rest a new delivery. Lesson 1.5 opens both lanes up.</p>
+<p><code>make sources</code> should list all 21 of acme's files as <code>indexed</code>, each with a chunk count. Two things can leave a file out. An execution with a number under <code>FAILED</code> met an error after it parsed its document, and the batch lane does not take a failed document again by itself. A file that <code>make dlq</code> lists was refused by the worker on every delivery, which is what a model the project cannot call does to the three images. The way back is the same for both: put the cause right, then run <code>make ingest-corpus</code> again. The worker skips every document it has already indexed, as a duplicate, and gives the rest a new delivery. A dead letter is a record of a delivery that failed, so it stays in <code>make dlq</code>'s list after its file has been put right; what counts then is the file's row in <code>make sources</code>. Lesson 1.5 opens both lanes up.</p>
 
 <!-- ============================ STEP 8 ============================ -->
-<div class="step" id="s8"><div class="step-n">8</div><div><span class="kicker">Level 5 &middot; The live lane</span><h3>Seven services, and the account each runs as</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/demo_08_seven_services_and_the_account_each_runs_as.py" target="_blank" rel="noopener"><code>demo_08_seven_services_and_the_account_each_runs_as.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s8"><div class="step-n">8</div><div><span class="kicker">Level 5 &middot; The live lane</span><h3>Seven services, and the account each runs as</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/demo_08_seven_services_and_the_account_each_runs_as.py" target="_blank" rel="noopener"><code>demo_08_seven_services_and_the_account_each_runs_as.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>The first proof: the services are up, and each runs as the account step 4 said it would.</p></div></div>
 
 <p>Cloud Run keeps the account a service runs as on the service itself. Listing the services with that one field beside the name is the whole check: 7 rows, each with its own account, matching the table in step 4.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell</span><button class="cp" type="button">copy</button></div><pre tabindex="0">gcloud run services list --project "$PROJECT" --region "$REGION" \
   --format='table(metadata.name:label=SERVICE, spec.template.spec.serviceAccountName:label=RUNS_AS)'
 gcloud run services list --project "$PROJECT" --region "$REGION" --format='value(metadata.name)' | wc -l</pre></div>
-<div class="cw"><div class="ch-bar"><span>output - the services, and the account each runs as (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/run_services.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>output - the services, and the account each runs as (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">SERVICE          RUNS_AS
+documind-admin   documind-admin-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-agent   documind-agent-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-api     documind-api-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-chat    documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-ingest  documind-ingest-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-mcp     documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-ui      documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+7</pre></div>
 
 <p>A service missing from the list was not deployed: <code>~/up.log</code> shows which DEPLOY block stopped, and the services after it in the order (<code>documind-ingest</code>, <code>documind-api</code>, <code>documind-admin</code>, <code>documind-ui</code>, <code>documind-chat</code>, <code>documind-mcp</code>, <code>documind-agent</code>) are missing too, because the loop stops at the first failure. A service running as the Compute Engine default account would mean a script lost its <code>--service-account</code> flag; none of the seven does today. Besides the services, the lane now has two Cloud Run jobs: <code>documind-off</code>, from <code>terraform/off.tf</code>, and <code>documind-checkpoint-setup</code>, which the chat service's script creates and runs to prepare its database.</p>
 
@@ -1264,11 +1361,14 @@ gcloud run services list --project "$PROJECT" --region "$REGION" --format='value
 gcloud ai indexes describe "$(basename "$IDX")" --region="$REGION" --project="$PROJECT" --format='value(metadata.config.shardSize)'
 gcloud ai index-endpoints describe "$(basename "$EP")" --region="$REGION" --project="$PROJECT" \
   --format='value(deployedIndexes[0].dedicatedResources.machineSpec.machineType,deployedIndexes[0].dedicatedResources.minReplicaCount)'</pre></div>
-<div class="cw"><div class="ch-bar"><span>output - the index's shard size, and the machine it deployed (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/vector_shard.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>output - the index's shard size, and the machine it deployed (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">Using endpoint [https://asia-south1-aiplatform.googleapis.com/]
+SHARD_SIZE_SMALL
+Using endpoint [https://asia-south1-aiplatform.googleapis.com/]
+e2-standard-2	1</pre></div>
 
 
 <!-- ============================ STEP 9 ============================ -->
-<div class="step" id="s9"><div class="step-n">9</div><div><span class="kicker">Level 5 &middot; The live lane</span><h3>The UI behind IAP, and the roster behind the UI</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_3/demo_09_the_ui_behind_iap_and_the_roster_behind_the_ui.py" target="_blank" rel="noopener"><code>demo_09_the_ui_behind_iap_and_the_roster_behind_the_ui.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
+<div class="step" id="s9"><div class="step-n">9</div><div><span class="kicker">Level 5 &middot; The live lane</span><h3>The UI behind IAP, and the roster behind the UI</h3><!-- IDE-DEMO-LINKS --><div class="box" style="overflow-wrap:anywhere"><p><b>Run in your IDE</b> · The filename number is this HTML section number. Run the functions in their listed order; do not repeat the terminal cells as well.</p><ul><li>Run here: <a href="https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_3/demo_09_the_ui_behind_iap_and_the_roster_behind_the_ui.py" target="_blank" rel="noopener"><code>demo_09_the_ui_behind_iap_and_the_roster_behind_the_ui.py</code></a>.</li></ul></div><!-- /IDE-DEMO-LINKS -->
 <p>Who gets in, who is turned away at the door, and who gets in but sees nothing.</p></div></div>
 
 <p>The UI's script puts IAP on the service itself: the <code>run.app</code> address is the front door, and nothing reaches the container without passing IAP. Two grants finish the job. IAP's service agent may invoke the service, since it is now the only caller; and each address in <code>ADMIN_EMAILS</code> may pass IAP. Being let in is still not membership: the roster decides what a person sees.</p>
@@ -1317,14 +1417,23 @@ done</pre></div>
 <p>The first two rows can be checked from the shell. A request with no sign-in should come back as a redirect to Google's accounts page (the block cuts the redirect at its query string, which carries the OAuth client's id), and IAP's policy on the service should list your address with the accessor role.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell</span><button class="cp" type="button">copy</button></div><pre tabindex="0">curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' "https://documind-ui-$NUMBER.$REGION.run.app/" | cut -d'?' -f1
 gcloud iap web get-iam-policy --resource-type=cloud-run --service=documind-ui --region="$REGION" --project="$PROJECT"</pre></div>
-<div class="cw"><div class="ch-bar"><span>output - the UI without a sign-in (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/ui_unauthenticated.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>output - the UI without a sign-in (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">302 https://accounts.google.com/o/oauth2/v2/auth</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>output - who may pass IAP on documind-ui (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/iap_policy.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>output - who may pass IAP on documind-ui (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">bindings:
+- members:
+  - user:you@example.com
+  role: roles/iap.httpsResourceAccessor
+etag: BwZiWx9Ck5I=
+version: 1</pre></div>
 
 
 <p>The last two rows need a browser. Open the address the first line below prints, sign in as yourself, and look at the sidebar. Then open it in a private window and sign in with a Google account that is not in <code>ADMIN_EMAILS</code>.</p>
 <div class="cw"><div class="ch-bar"><span>bash &mdash; run in the operator shell</span><button class="cp" type="button">copy</button></div><pre tabindex="0">echo "https://documind-ui-$NUMBER.$REGION.run.app"</pre></div>
-<div class="cw"><div class="ch-bar"><span>output - what each kind of visitor saw in the browser (the author's notes)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/ui_signed_in.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>output - what each kind of visitor saw in the browser (the author's notes)</span><span class="ro">read only</span></div><pre tabindex="0">(a) Signed in as yourself: the page opens on DocuMind Chat. The sidebar shows you@example.com and Sign out, the
+    pages Chat, Desk, Documents, Studio and Admin, then Tenant: acme, the four brains and the cost of the session.
+(b) A second account without the IAP grant: not tried on this run.
+(c) The project was inside an organization. Once the consent screen existed (Google Auth Platform &gt; Branding,
+    audience Internal), IAP's Google-managed sign-in was enough: no OAuth client of our own was made.</pre></div>
 
 <p>A sign-in that fails before IAP's refusal page, with Google's <em>Access blocked</em> or an OAuth error, is the sign-in screen from step 3, not the lane: a project without an organization needs its own OAuth client, and while that client's consent screen is in testing it admits only the test users it lists.</p>
 
@@ -1362,7 +1471,20 @@ would set acme: data_region=any
 would set zeta: data_region=any
 would set globex: data_region=in</pre></div>
 
-<div class="cw"><div class="ch-bar"><span>output - make roster on the new lane (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">[awaiting the author's run: data/make_roster.txt]</pre></div>
+<div class="cw"><div class="ch-bar"><span>output - make roster on the new lane (the author's run)</span><span class="ro">read only</span></div><pre tabindex="0">you@example.com is on acme
+documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on acme
+documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on zeta
+documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on globex
+documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on acme
+documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on zeta
+documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on globex
+documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on acme
+documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on zeta
+documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on globex
+documind-agent-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com is on acme
+acme: data_region=any
+zeta: data_region=any
+globex: data_region=in</pre></div>
 
 
 <h4>The admin dashboard, the platform team's view</h4>
@@ -1470,7 +1592,7 @@ resource <span class="st">&quot;google_spanner_instance&quot;</span> <span class
 <tr><td>10</td><td data-label="Claim">The UI is behind IAP</td><td data-label="The check">the <code>curl</code> in step 9</td><td data-label="Pass looks like"><code>302</code> to <code>accounts.google.com</code></td></tr>
 <tr><td>11</td><td data-label="Claim">Only <code>ADMIN_EMAILS</code> may pass</td><td data-label="The check">IAP's policy in step 9, then a stranger's sign-in</td><td data-label="Pass looks like">your address under <code>roles/iap.httpsResourceAccessor</code>; the stranger turned away by IAP</td></tr>
 <tr><td>12</td><td data-label="Claim">The roster decides what you see</td><td data-label="The check"><code>make roster</code> and your own sign-in in step 9</td><td data-label="Pass looks like">11 lines of the form <code>... is on acme</code>, three <code>data_region</code> lines; <em>Tenant: acme</em> in your sidebar</td></tr>
-<tr><td>13</td><td data-label="Claim">The corpus is indexed, the long Acts through the batch lane</td><td data-label="The check"><code>make sources TENANT_ONLY=acme</code> in step 7, once no batch execution is running</td><td data-label="Pass looks like">all 21 acme files <code>indexed</code>, each with a chunk count; <code>make dlq</code> lists none</td></tr>
+<tr><td>13</td><td data-label="Claim">The corpus is indexed, the long Acts through the batch lane</td><td data-label="The check"><code>make sources TENANT_ONLY=acme</code> in step 7, once no batch execution is running</td><td data-label="Pass looks like">all 21 acme files <code>indexed</code>, each with a chunk count; <code>make dlq</code> lists no file that is not</td></tr>
 <tr><td>14</td><td data-label="Claim">The admin dashboard admits you</td><td data-label="The check">its address from step 9, in a browser signed in with your <code>ADMIN_EMAILS</code> account</td><td data-label="Pass looks like">the dashboard's tabs; Usage reports a missing view until lesson 0.4 runs <code>make bq-views</code></td></tr>
 </tbody></table></div><span class="scroll-hint">&#8596; SWIPE</span></div>
 

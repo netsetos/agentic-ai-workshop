@@ -1,0 +1,25 @@
+---
+amount:
+  specifiedAmount:
+    currencyCode: INR
+    units: '5000'
+budgetFilter:
+  calendarPeriod: MONTH
+  creditTypes:
+  - SUSTAINED_USAGE_DISCOUNT
+  - DISCOUNT
+  - COMMITTED_USAGE_DISCOUNT
+  - FREE_TIER
+  - COMMITTED_USAGE_DISCOUNT_DOLLAR_BASE
+  - SUBSCRIPTION_BENEFIT
+  creditTypesTreatment: INCLUDE_SPECIFIED_CREDITS
+displayName: Billing account guard
+thresholdRules:
+- spendBasis: CURRENT_SPEND
+  thresholdPercent: 0.5
+- spendBasis: CURRENT_SPEND
+  thresholdPercent: 0.8
+- spendBasis: CURRENT_SPEND
+  thresholdPercent: 1.0
+- spendBasis: FORECASTED_SPEND
+  thresholdPercent: 1.2

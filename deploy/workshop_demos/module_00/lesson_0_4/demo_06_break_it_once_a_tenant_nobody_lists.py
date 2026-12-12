@@ -27,10 +27,10 @@ RETRY_FAILED_STEP = False
 
 
 # Original CLI workflow for step_01_break_it_once_a_tenant_nobody_lists.
-COMMANDS_01 = """set +e +o pipefail   # as the page runs it: the cell prints its own exit status, which a failure must reach
+COMMANDS_01 = """set +e +o pipefail   # as the page runs it: its expected output shows a command here failing, as the cell means it to
 # on purpose: no DOCUMIND_TENANT, which the Makefile's header example leaves out too
 env -u DOCUMIND_TENANT make smoke DOCUMIND_API_URL="$API" DOCUMIND_PROJECT="$PROJECT"; echo "exit status: $?"
-true   # the status it printed is the cell's answer: compare it with the page's prose
+true   # that failure is the cell's answer: compare the output with the page's expected window
 
 
 """
@@ -46,7 +46,20 @@ def step_01_break_it_once_a_tenant_nobody_lists(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: [awaiting the author's run: data/smoke_broken.txt]
+    Observe: python smoke/smoke.py
+
+      DocuMind AI — live smoke test
+      target: https://documind-api-NUMBER.asia-south1.run.app
+      --------------------------------------------------------
+      [PASS] health  {"status":"ok"}
+      [PASS] ready  {"status":"ready"}
+      [FAIL] query  status=403 body={"detail":"not a member of this tenant"}
+      [PASS] no token refused  status=403
+      [ -- ] semantic cache  SEMANTIC_CACHE is off on this service (/version) — skipped
+      [info] sink rows today: 0
+      [info] tenant_daily rows: 0  <-- EMPTY. Ask five questions through the UI, then re-run. If it stays empty, check the sink filter matches BOTH event=query and event=stream.
+      --------------------------------------------------------
+      3 
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_01)
@@ -97,7 +110,13 @@ def step_03_break_it_once_a_tenant_nobody_lists(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: [awaiting the author's run: data/roster_read.txt]
+    Observe: == tenant-smoke
+    == acme
+    documind-agent-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+    documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+    documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+    documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+    you@example.com
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_03)

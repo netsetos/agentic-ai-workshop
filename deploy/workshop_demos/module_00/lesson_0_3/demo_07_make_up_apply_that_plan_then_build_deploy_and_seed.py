@@ -77,7 +77,7 @@ def step_02_then_the_documents_make_up_loads_none(session):
 COMMANDS_03 = """gcloud run jobs executions list --job=documind-ingest-batch --region="$REGION" --project="$PROJECT" \\
   --format='table(name,status.completionTime.date("%H:%M"),status.succeededCount,status.failedCount,status.runningCount)'
 make sources PROJECT="$PROJECT" TENANT_ONLY=acme   # every acme document, its state and its chunk count
-make dlq PROJECT="$PROJECT"                        # uploads the worker gave up on: none on a healthy lane
+make dlq PROJECT="$PROJECT"                        # uploads the worker gave up on: none, unless something went wrong
 
 """
 

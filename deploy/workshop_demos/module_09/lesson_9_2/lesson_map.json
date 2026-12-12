@@ -3,9 +3,9 @@
   "lesson": "9.2",
   "title": "Serve a supplied or stock model using Ollama",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_9.2_Ollama_SLM_WIX.html",
-  "source_sha": "ad03345b6479dc15fcf2f07ada5fbee81e098d28",
+  "source_sha": "ddc54d6c2b1cb96988e3d79e198423c15092a2a8",
   "shared_setup_windows": [
     1
   ],
@@ -145,7 +145,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
       "source_lines": [
         387
       ],
@@ -190,7 +190,7 @@
         7,
         8
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
       "source_lines": [
         436,
         438
@@ -246,7 +246,7 @@
       "windows": [
         12
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
       "source_lines": [
         487
       ],
@@ -289,7 +289,7 @@
         17,
         19
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
       "source_lines": [
         584,
         597
@@ -345,7 +345,7 @@
       "windows": [
         21
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
       "source_lines": [
         633
       ],
@@ -392,7 +392,7 @@
         33,
         35
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
       "source_lines": [
         708,
         757,
@@ -502,7 +502,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_2/GUIDE.md",
       "source_lines": [
         393
       ],

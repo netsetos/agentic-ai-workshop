@@ -1,0 +1,11 @@
+Create in progress for [https://cloudresourcemanager.googleapis.com/v1/projects/documind-ai-YOUR-ID].
+Waiting for [operations/create_project.global.8067110251190689948] to finish...
+.done.
+Enabling service [cloudapis.googleapis.com] on project [documind-ai-YOUR-ID]...
+Operation "operations/acat.p2-NUMBER-a788a44e-64a5-46fc-aa58-569204562830" finished successfully.
+Updated property [core/project] to [documind-ai-YOUR-ID].
+[environment: untagged] Read more to tag: g.co/cloud/project-env-tag.
+billingAccountName: billingAccounts/XXXXXX-XXXXXX-XXXXXX
+billingEnabled: true
+name: projects/documind-ai-YOUR-ID/billingInfo
+projectId: documind-ai-YOUR-ID

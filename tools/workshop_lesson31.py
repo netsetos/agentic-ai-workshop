@@ -5,7 +5,7 @@ Function bodies remain authored Python; the common renderer supplies the index.
 """
 import ast
 
-REVIEWED_SOURCE = '848a920e5a9ded2b6525cd0e67eb1ae8b996dcd1'   # section 9's clean-up (window 37): the amendment withdrawn in both tenants, the root object removed; the page ceiling a setting
+REVIEWED_SOURCE = '6808741f8c207d7a41391b6db3f96a821b539a88'   # section 9's clean-up (window 37): the amendment withdrawn in both tenants, the root object removed; the page ceiling a setting
 
 
 def closing_section(builder, folder, source, windows, title, requires):

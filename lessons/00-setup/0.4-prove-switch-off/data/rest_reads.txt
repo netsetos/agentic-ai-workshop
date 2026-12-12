@@ -1,0 +1,13 @@
+GET /health
+WARNING: This command is using service account impersonation. All API calls will be executed as [documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com].
+{"status":"ok"}
+HTTP 200
+GET /ready
+WARNING: This command is using service account impersonation. All API calls will be executed as [documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com].
+{"status":"ready"}
+HTTP 200
+GET /version
+WARNING: This command is using service account impersonation. All API calls will be executed as [documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com].
+{"model_backend":"vertex","generator_model":"gemini-3.1-flash-lite","prompt":"documind-rag@v3","retrieval_mode":"dense","retrieval_backend":"vector","retrieval_graph":"off","graph_backend":"firestore","embedding":"text-embedding-005@1","retrieval_current_only":"off","semantic_cache":"off","git_sha":"dc3da9c"}
+HTTP 200
+GET /health with no token: HTTP 403

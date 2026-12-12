@@ -3,9 +3,9 @@
   "lesson": "5.5",
   "title": "Diagnose tool arguments, access failures and timeouts",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_5/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_5/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_5.5_Tool_Failures_WIX.html",
-  "source_sha": "9bf2e124e515b6b2eb5d599fa7b82bfeaa6c84e3",
+  "source_sha": "bf7d75586ae5ef31a509a47c757b053368ff1b34",
   "shared_setup_windows": [
     1
   ],
@@ -166,7 +166,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_5/GUIDE.md",
       "source_lines": [
         365
       ],
@@ -211,7 +211,7 @@
         11,
         13
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_5/GUIDE.md",
       "source_lines": [
         519,
         526
@@ -270,7 +270,7 @@
         21,
         23
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_5/GUIDE.md",
       "source_lines": [
         666,
         709,
@@ -354,7 +354,7 @@
       "windows": [
         26
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_5/GUIDE.md",
       "source_lines": [
         828
       ],
@@ -396,7 +396,7 @@
       "windows": [
         28
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_5/GUIDE.md",
       "source_lines": [
         855
       ],
@@ -438,7 +438,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_5/GUIDE.md",
       "source_lines": [
         371
       ],

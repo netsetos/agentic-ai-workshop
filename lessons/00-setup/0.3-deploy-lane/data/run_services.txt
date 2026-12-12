@@ -1,0 +1,9 @@
+SERVICE          RUNS_AS
+documind-admin   documind-admin-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-agent   documind-agent-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-api     documind-api-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-chat    documind-chat-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-ingest  documind-ingest-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-mcp     documind-mcp-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+documind-ui      documind-ui-sa@documind-ai-YOUR-ID.iam.gserviceaccount.com
+7

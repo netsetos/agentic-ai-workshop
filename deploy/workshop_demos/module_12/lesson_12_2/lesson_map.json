@@ -3,9 +3,9 @@
   "lesson": "12.2",
   "title": "Validate sanitized datasets and run managed tuning",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_12.2_Managed_Tuning_WIX.html",
-  "source_sha": "d1f41abcd3083351c2951ea8f156ac874787383a",
+  "source_sha": "7d3beedb770c9065f94f916559193fa8329281e9",
   "shared_setup_windows": [
     1
   ],
@@ -148,7 +148,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
       "source_lines": [
         393
       ],
@@ -192,7 +192,7 @@
       "windows": [
         9
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
       "source_lines": [
         455
       ],
@@ -234,7 +234,7 @@
       "windows": [
         12
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
       "source_lines": [
         513
       ],
@@ -276,7 +276,7 @@
       "windows": [
         16
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
       "source_lines": [
         627
       ],
@@ -319,7 +319,7 @@
         19,
         21
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
       "source_lines": [
         659,
         680
@@ -377,7 +377,7 @@
         25,
         27
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
       "source_lines": [
         754,
         820,
@@ -445,7 +445,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_12/lesson_12_2/GUIDE.md",
       "source_lines": [
         399
       ],

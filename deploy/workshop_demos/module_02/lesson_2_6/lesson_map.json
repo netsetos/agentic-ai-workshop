@@ -3,9 +3,9 @@
   "lesson": "2.6",
   "title": "Decide answer-or-refuse with a System One model (Jev)",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_2.6_System_One_WIX.html",
-  "source_sha": "2c5ffaf4fdf36c282a1fd6ba68ee3e9c5728f9c4",
+  "source_sha": "a71a4a37e5e8182b5a09e2a921792eeff03cf4dd",
   "shared_setup_windows": [
     1
   ],
@@ -175,7 +175,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
       "source_lines": [
         468
       ],
@@ -220,7 +220,7 @@
         6,
         8
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
       "source_lines": [
         497,
         511
@@ -276,7 +276,7 @@
       "windows": [
         16
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
       "source_lines": [
         684
       ],
@@ -321,7 +321,7 @@
         29,
         31
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
       "source_lines": [
         800,
         862,
@@ -405,7 +405,7 @@
       "windows": [
         35
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
       "source_lines": [
         1166
       ],
@@ -447,7 +447,7 @@
       "windows": [
         37
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
       "source_lines": [
         1178
       ],
@@ -487,7 +487,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_02/lesson_2_6/GUIDE.md",
       "source_lines": [
         474
       ],

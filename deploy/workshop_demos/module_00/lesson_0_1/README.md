@@ -51,7 +51,9 @@ IDE adaptation: Print the version's first line with sed instead of head: gcloud 
 Expected shape, not a promised result:
 
 ```text
-[awaiting the author's run: data/setup_check.txt]
+Google Cloud SDK 589.0.0
+you@example.com
+(unset)
 ```
 
 ### demo_03_the_billing_account_free_trial_or_paid.py
@@ -67,7 +69,8 @@ Operation: bash — run in Cloud Shell (read-only).
 Expected shape, not a promised result:
 
 ```text
-[awaiting the author's run: data/billing_accounts.txt]
+ACCOUNT_ID            NAME                OPEN  MASTER_ACCOUNT_ID
+XXXXXX-XXXXXX-XXXXXX  My Billing Account  True
 ```
 
 ### demo_04_the_project_create_it_link_it_make_it_the_default.py
@@ -85,7 +88,17 @@ IDE adaptation: The project id comes from settings.local.json and the billing ac
 Expected shape, not a promised result:
 
 ```text
-[awaiting the author's run: data/project_link.txt]
+Create in progress for [https://cloudresourcemanager.googleapis.com/v1/projects/documind-ai-YOUR-ID].
+Waiting for [operations/create_project.global.NUMBER] to finish...
+.done.
+Enabling service [cloudapis.googleapis.com] on project [documind-ai-YOUR-ID]...
+Operation "operations/acat.p2-NUMBER-a788a44e-64a5-46fc-aa58-NUMBER" finished successfully.
+Updated property [core/project] to [documind-ai-YOUR-ID].
+[environment: untagged] Read more to tag: g.co/cloud/project-env-tag.
+billingAccountName: billingAccounts/XXXXXX-XXXXXX-XXXXXX
+billingEnabled: true
+name: projects/documind-ai-YOUR-ID/billingInfo
+projectId: documind-ai-YOUR-ID
 ```
 
 ### demo_05_the_apis_41_services_in_three_calls.py
@@ -101,7 +114,11 @@ Operation: bash — run in Cloud Shell, once (the kit's ENABLE_APIS block: 41 AP
 Expected shape, not a promised result:
 
 ```text
-[awaiting the author's run: data/apis_enable.txt]
+[environment: untagged] Read more to tag: g.co/cloud/project-env-tag.
+Updated property [core/project].
+Operation "operations/acf.p2-NUMBER-0e1984be-baef-4b3a-a8a6-dd86cbe30177" finished successfully.
+Operation "operations/acf.p2-NUMBER-411d151d-149c-4ade-93ab-41a190889723" finished successfully.
+Operation "operations/acat.p2-NUMBER-0a2d8ef2-c7bf-44ab-bd2e-55314348da90" finished successfully.
 ```
 
 **`step_02_count_them(session)` — The APIs: 41 services in three calls / Count them**
@@ -113,7 +130,8 @@ Operation: bash — run in Cloud Shell (read-only).
 Expected shape, not a promised result:
 
 ```text
-[awaiting the author's run: data/apis_check.txt]
+the kit's 41: 41 enabled, 0 missing
+enabled on the project in all: 72
 ```
 
 ### demo_06_the_budget_an_alert_on_the_billing_account.py
@@ -129,7 +147,31 @@ Operation: bash — run in Cloud Shell after the console steps (read-only).
 Expected shape, not a promised result:
 
 ```text
-[awaiting the author's run: data/budgets_list.txt]
+---
+amount:
+  specifiedAmount:
+    currencyCode: INR
+    units: '5000'
+budgetFilter:
+  calendarPeriod: MONTH
+  creditTypes:
+  - SUSTAINED_USAGE_DISCOUNT
+  - DISCOUNT
+  - COMMITTED_USAGE_DISCOUNT
+  - FREE_TIER
+  - COMMITTED_USAGE_DISCOUNT_DOLLAR_BASE
+  - SUBSCRIPTION_BENEFIT
+  creditTypesTreatment: INCLUDE_SPECIFIED_CREDITS
+displayName: Billing account guard
+thresholdRules:
+- spendBasis: CURRENT_SPEND
+  thresholdPercent: 0.5
+- spendBasis: CURRENT_SPEND
+  thresholdPercent: 0.8
+- spendBasis: CURRENT_SPEND
+  thresholdPercent: 1.0
+- spendBasis: FORECASTED_SPEND
+  thresholdPercent: 1.2
 ```
 
 ### demo_08_the_standing_cost_what_bills_by_the_hour_per_day_and_per_weekend.py
@@ -164,11 +206,15 @@ Operation: bash — run in Cloud Shell (read-only).
 Expected shape, not a promised result:
 
 ```text
-[awaiting the author's run: data/verify.txt]
+billingAccountName: billingAccounts/XXXXXX-XXXXXX-XXXXXX
+billingEnabled: true
+name: projects/documind-ai-YOUR-ID/billingInfo
+projectId: documind-ai-YOUR-ID
+documind-ai-YOUR-ID
 ```
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_0.1_Billing_Project_WIX.html`. All 32 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `942926b9d8fb2dfb282e1f1cbd06c74ba68c2fdf`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_0.1_Billing_Project_WIX.html`. All 32 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `d70c2974f95dbceeb6f775002ec6e58aad6ba2d5`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

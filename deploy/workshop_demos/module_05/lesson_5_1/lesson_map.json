@@ -3,9 +3,9 @@
   "lesson": "5.1",
   "title": "Understand tool contracts and the direct agent loop",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_5.1_Agent_Loop_WIX.html",
-  "source_sha": "07d4f517848931c89651cb47d3180d103c5430af",
+  "source_sha": "34f5085bfbb6d443691e620ed42b9f5261f39759",
   "shared_setup_windows": [
     1
   ],
@@ -185,7 +185,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
       "source_lines": [
         371
       ],
@@ -230,7 +230,7 @@
         6,
         8
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
       "source_lines": [
         395,
         416
@@ -286,7 +286,7 @@
       "windows": [
         12
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
       "source_lines": [
         485
       ],
@@ -328,7 +328,7 @@
       "windows": [
         15
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
       "source_lines": [
         553
       ],
@@ -370,7 +370,7 @@
       "windows": [
         19
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
       "source_lines": [
         609
       ],
@@ -414,7 +414,7 @@
         26,
         28
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
       "source_lines": [
         678,
         725,
@@ -484,7 +484,7 @@
       "windows": [
         30
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
       "source_lines": [
         812
       ],
@@ -526,7 +526,7 @@
       "windows": [
         32
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
       "source_lines": [
         838
       ],
@@ -566,7 +566,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_05/lesson_5_1/GUIDE.md",
       "source_lines": [
         377
       ],

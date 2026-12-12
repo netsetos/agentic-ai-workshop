@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 SETUP = Path(__file__).resolve().parents[1] / "setup"
 KIT = Path(__file__).resolve().parents[2]
-LEARNER = "https://github.com/netsetos/agents_workshop_learner.git"
+LEARNER = "https://github.com/netsetostech/agentic-ai-workshop-learner.git"
 
 
 def load_updater():

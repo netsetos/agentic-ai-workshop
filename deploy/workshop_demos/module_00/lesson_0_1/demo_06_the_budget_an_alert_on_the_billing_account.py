@@ -42,7 +42,31 @@ def step_01_back_with_gcloud(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: [awaiting the author's run: data/budgets_list.txt]
+    Observe: ---
+    amount:
+      specifiedAmount:
+        currencyCode: INR
+        units: '5000'
+    budgetFilter:
+      calendarPeriod: MONTH
+      creditTypes:
+      - SUSTAINED_USAGE_DISCOUNT
+      - DISCOUNT
+      - COMMITTED_USAGE_DISCOUNT
+      - FREE_TIER
+      - COMMITTED_USAGE_DISCOUNT_DOLLAR_BASE
+      - SUBSCRIPTION_BENEFIT
+      creditTypesTreatment: INCLUDE_SPECIFIED_CREDITS
+    displayName: Billing account guard
+    thresholdRules:
+    - spendBasis: CURRENT_SPEND
+      thresholdPercent: 0.5
+    - spendBasis: CURRENT_SPEND
+      thresholdPercent: 0.8
+    - spendBasis: CURRENT_SPEND
+      thresholdPercent: 1.0
+    - spendBasis: FORECASTED_SPEND
+      thresholdPercent: 1.2
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_01)

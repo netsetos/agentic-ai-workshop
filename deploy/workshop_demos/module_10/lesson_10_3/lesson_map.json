@@ -3,9 +3,9 @@
   "lesson": "10.3",
   "title": "Check, retry or choose: the critic and refiner pattern",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_10.3_Critic_Refiner_WIX.html",
-  "source_sha": "7dea9d7ffd5ff9269e2969481d0cd7d3175ff4e8",
+  "source_sha": "0fad70b3dc11ab3744e01c91e4c85a9d1a61cfbd",
   "shared_setup_windows": [
     1
   ],
@@ -214,7 +214,7 @@
         3,
         6
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
       "source_lines": [
         408,
         425
@@ -273,7 +273,7 @@
         10,
         13
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
       "source_lines": [
         505,
         597
@@ -331,7 +331,7 @@
         20,
         22
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
       "source_lines": [
         723,
         758,
@@ -402,7 +402,7 @@
         25,
         27
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
       "source_lines": [
         887,
         932
@@ -462,7 +462,7 @@
         39,
         41
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
       "source_lines": [
         1061,
         1077,
@@ -560,7 +560,7 @@
       "windows": [
         43
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
       "source_lines": [
         1228
       ],
@@ -607,7 +607,7 @@
         54,
         56
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
       "source_lines": [
         1255,
         1260,
@@ -717,7 +717,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_10/lesson_10_3/GUIDE.md",
       "source_lines": [
         414
       ],

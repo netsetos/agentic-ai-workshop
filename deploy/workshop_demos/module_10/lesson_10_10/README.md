@@ -222,7 +222,7 @@ the strong oracle with its sweep over 2026 deleted:
 
 ### demo_05_the_loop_offline_three_runs_two_caps_and_the_guards.py
 
-Do it: the strong oracle, then the weak one Do it: a rupee cap The scripted agent can also misbehave on purpose: the kit's tests use that, and so does this page. Each row below is one iteration it played under the strong oracle when this page was built, and what summary.json recorded for it. Two rules cannot show in that table here. A symlink is undone: it is the first rule of inspect(), and the kit's tests make one where the system allows it. And only live, an agent's output that names github.com, githubusercontent.com or agents_workshop_learner undoes its iteration, because the oracle is public there and work that may have been copied is not kept. Then what the loop never does. It never writes inside the kit:
+Do it: the strong oracle, then the weak one Do it: a rupee cap The scripted agent can also misbehave on purpose: the kit's tests use that, and so does this page. Each row below is one iteration it played under the strong oracle when this page was built, and what summary.json recorded for it. Two rules cannot show in that table here. A symlink is undone: it is the first rule of inspect(), and the kit's tests make one where the system allows it. And only live, an agent's output that names github.com, githubusercontent.com or agentic-ai-workshop-learner undoes its iteration, because the oracle is public there and work that may have been copied is not kept. Then what the loop never does. It never writes inside the kit:
 
 **`step_01_the_strong_oracle_then_the_weak_one(session)` — The loop offline: three runs, two caps and the guards / Do it: the strong oracle, then the weak one**
 
@@ -308,7 +308,7 @@ make: *** [mk/coding.mk:33: ralph] Error 1
 
 **`step_04_the_guards_undone_flagged_never(session)` — The loop offline: three runs, two caps and the guards / The guards: undone, flagged, never**
 
-The scripted agent can also misbehave on purpose: the kit's tests use that, and so does this page. Each row below is one iteration it played under the strong oracle when this page was built, and what summary.json recorded for it. Two rules cannot show in that table here. A symlink is undone: it is the first rule of inspect(), and the kit's tests make one where the system allows it. And only live, an agent's output that names github.com, githubusercontent.com or agents_workshop_learner undoes its iteration, because the oracle is public there and work that may have been copied is not kept. Then what the loop never does. It never writes inside the kit:
+The scripted agent can also misbehave on purpose: the kit's tests use that, and so does this page. Each row below is one iteration it played under the strong oracle when this page was built, and what summary.json recorded for it. Two rules cannot show in that table here. A symlink is undone: it is the first rule of inspect(), and the kit's tests make one where the system allows it. And only live, an agent's output that names github.com, githubusercontent.com or agentic-ai-workshop-learner undoes its iteration, because the oracle is public there and work that may have been copied is not kept. Then what the loop never does. It never writes inside the kit:
 
 Operation: bash — run in the operator shell, in the kit (where the loop will not write).
 
@@ -632,6 +632,6 @@ Run the listed cleanup sections in order, even after a failure; retain evidence 
 
 ## Source and coverage
 
-[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_10.10_Coding_Agents_WIX.html`. All 82 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `a2ff7a373b29baf3d62e995523935a1c8d9326ff`.
+[Reading guide](GUIDE.md) retains explanatory prose and UI instructions from the lesson's main page, `Netsetos_GCP_Capstone_10.10_Coding_Agents_WIX.html`. All 82 original windows are accounted for in `lesson_map.json`: executable steps, shared setup, or read-only examples. Reviewed source: `9ea59048215584442179966e157adf2146701315`.
 
 Source line numbers refer to the teaching HTML before generated IDE-link blocks. Use the numbered section anchor/heading to find the example in the rendered page; its link opens this same learner file.

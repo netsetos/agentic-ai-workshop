@@ -85,7 +85,11 @@ def step_01_definition(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: [awaiting the author's run: data/apis_enable.txt]
+    Observe: [environment: untagged] Read more to tag: g.co/cloud/project-env-tag.
+    Updated property [core/project].
+    Operation "operations/acf.p2-NUMBER-0e1984be-baef-4b3a-a8a6-dd86cbe30177" finished successfully.
+    Operation "operations/acf.p2-NUMBER-411d151d-149c-4ade-93ab-41a190889723" finished successfully.
+    Operation "operations/acat.p2-NUMBER-0a2d8ef2-c7bf-44ab-bd2e-55314348da90" finished successfully.
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_01)
@@ -120,7 +124,8 @@ def step_02_count_them(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: [awaiting the author's run: data/apis_check.txt]
+    Observe: the kit's 41: 41 enabled, 0 missing
+    enabled on the project in all: 72
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_02)

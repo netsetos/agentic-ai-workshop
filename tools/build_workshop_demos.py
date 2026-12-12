@@ -28,7 +28,7 @@ from pagekit.demo_links import annotate, sections, strip_links
 WORKSHOP = ROOT / "deploy/workshop_demos"
 # Learners have the public kit, not this authoring repository: every link in the generated files points at the
 # published copy (publish_learner.py puts deploy/workshop_demos at the learner repository's workshop_demos/).
-LEARNERS = "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/"
+LEARNERS = "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/"
 
 
 def published(folder, name):

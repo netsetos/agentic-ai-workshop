@@ -40,7 +40,8 @@ def step_01_find_it_with_gcloud(session):
     Failures propagate to the session; inspect its failed attempt before continuing.
 
     Example: Run this file after its README prerequisites, or set a breakpoint in this function.
-    Observe: [awaiting the author's run: data/billing_accounts.txt]
+    Observe: ACCOUNT_ID            NAME                OPEN  MASTER_ACCOUNT_ID
+    XXXXXX-XXXXXX-XXXXXX  My Billing Account  True
     """
     # Preserve the kit CLI's arguments, conditions and observation order.
     session.shell(COMMANDS_01)

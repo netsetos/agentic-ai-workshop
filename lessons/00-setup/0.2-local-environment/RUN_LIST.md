@@ -38,7 +38,7 @@ docker --version; ollama --version
 
 # terminal 1, run 2: move an existing operator venv aside first, so the run is a first install
 [ -d "$HOME/rag-shell-venv" ] && mv "$HOME/rag-shell-venv" "$HOME/rag-shell-venv.before-0.2"
-export DEMO_ROOT="${DEMO_ROOT:-$HOME/deploy_module_rag}" KIT_REPO=https://github.com/netsetos/agents_workshop_learner.git
+export DEMO_ROOT="${DEMO_ROOT:-$HOME/deploy_module_rag}" KIT_REPO=https://github.com/netsetostech/agentic-ai-workshop-learner.git
 if [ ! -d "$DEMO_ROOT" ]; then git clone -q "$KIT_REPO" "$DEMO_ROOT"
 else git -C "$DEMO_ROOT" pull -q --ff-only; fi
 cd "$DEMO_ROOT" && git log -1 --format='kit %h, %cd' --date=short

@@ -493,7 +493,7 @@ _sm = re.search(r'<div class="cw"><div class="ch-bar"><span>bash &mdash; run in 
 assert _sm, "lesson 1.1's setup block moved"
 SHARED_PRE = _sm.group(1)
 _plain = html.unescape(re.sub(r"<[^>]+>", "", SHARED_PRE))
-for _needle in ('export DEMO_ROOT="${DEMO_ROOT:-$HOME/deploy_module_rag}" KIT_REPO=https://github.com/netsetos/agents_workshop_learner.git',
+for _needle in ('export DEMO_ROOT="${DEMO_ROOT:-$HOME/deploy_module_rag}" KIT_REPO=https://github.com/netsetostech/agentic-ai-workshop-learner.git',
                 'source "$HOME/rag-shell-venv/bin/activate"', "python -m pip install -q google-cloud-firestore",
                 'export PROJECT="$(gcloud config get-value project 2>/dev/null)"', "firestore.Client(project=",
                 'export API="https://documind-api-$NUMBER.$REGION.run.app"', "documind-outsider-sa@", 'curl -s "$API/health"'):
@@ -573,7 +573,7 @@ done
 python3.12 --version; terraform version | head -1; gcloud --version | head -1
 docker --version; ollama --version"""
 
-CELL_SETUP = """export DEMO_ROOT="${DEMO_ROOT:-$HOME/deploy_module_rag}" KIT_REPO=https://github.com/netsetos/agents_workshop_learner.git
+CELL_SETUP = """export DEMO_ROOT="${DEMO_ROOT:-$HOME/deploy_module_rag}" KIT_REPO=https://github.com/netsetostech/agentic-ai-workshop-learner.git
 if [ ! -d "$DEMO_ROOT" ]; then git clone -q "$KIT_REPO" "$DEMO_ROOT"     # the first time: the kit is one clone
 else git -C "$DEMO_ROOT" pull -q --ff-only; fi                          # every time after: the latest kit
 cd "$DEMO_ROOT" && git log -1 --format='kit %h, %cd' --date=short

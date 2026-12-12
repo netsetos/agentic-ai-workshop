@@ -3,9 +3,9 @@
   "lesson": "0.5",
   "title": "Set up the cloud lane end to end: clone in Cloud Shell, create the infrastructure with Terraform, deploy every service and the UI",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_0.5_Setup_Cloud_WIX.html",
-  "source_sha": "4f96becea77c01a53caf521c55a37f5e89226b0f",
+  "source_sha": "97a168567d07cfa9021b6dce894a795486f0955e",
   "shared_setup_windows": [],
   "source_window_count": 65,
   "persist_variables": [
@@ -322,7 +322,7 @@
       "windows": [
         1
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
         316
       ],
@@ -375,7 +375,7 @@
         10,
         11
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
         341,
         352,
@@ -549,7 +549,7 @@
         15,
         16
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
         492,
         529,
@@ -638,7 +638,7 @@
         "demo_04_prepare_python_and_the_kit_the_3_12_environment_the_clone_from_main_the_dependen"
       ],
       "heading": "Prepare Terraform: the APIs and the state bucket, its sign-in, the billing account, the inputs",
-      "purpose": "40 APIs, the service agents, the versioned state bucket. Before you start, finish Phase 1 (S1 to S6) in this terminal with the Python environment active. The API list is the block make apis runs; this step adds the service agents and the state bucket. Application Default Credentials and the quota project. Run this alone, open the URL and sign in with your operator account: The billing account Terraform's budget needs, verified and saved. Every input the kit's make plan would pass, and the CI trust, saved into the same inputs file. Inputs not listed keep their variables.tf defaults: the Google Chat door, the Desk job and GKE Autopilot stay off. The CI trust (terraform/wif.tf) lets GitHub Actions workflows from one repository, on one branch, become sa-documind-cicd in your project with no key file. That account can deploy code that runs as your services, so the repository must be one you own. It is never the repository you cloned: netsetos/agents_workshop_learner is the course author's, and trusting it would let the author's workflows deploy into your lane. On GitHub, open that repository and choose Fork; your fork is YOUR-GITHUB-USER/agents_workshop_learner. Lesson 11.1 builds and deploys through this trust. Name your fork in GH_REPO; the block looks up its numeric id, the value the trust is really keyed on, and stops on the author's repository or an empty answer.",
+      "purpose": "40 APIs, the service agents, the versioned state bucket. Before you start, finish Phase 1 (S1 to S6) in this terminal with the Python environment active. The API list is the block make apis runs; this step adds the service agents and the state bucket. Application Default Credentials and the quota project. Run this alone, open the URL and sign in with your operator account: The billing account Terraform's budget needs, verified and saved. Every input the kit's make plan would pass, and the CI trust, saved into the same inputs file. Inputs not listed keep their variables.tf defaults: the Google Chat door, the Desk job and GKE Autopilot stay off. The CI trust (terraform/wif.tf) lets GitHub Actions workflows from one repository, on one branch, become sa-documind-cicd in your project with no key file. That account can deploy code that runs as your services, so the repository must be one you own. It is never the repository you cloned: netsetostech/agentic-ai-workshop-learner is the course author's, and trusting it would let the author's workflows deploy into your lane. On GitHub, open that repository and choose Fork; your fork is YOUR-GITHUB-USER/agentic-ai-workshop-learner. Lesson 11.1 builds and deploys through this trust. Name your fork in GH_REPO; the block looks up its numeric id, the value the trust is really keyed on, and stops on the author's repository or an empty answer.",
       "anchor": "s5",
       "anchors": [
         "s5"
@@ -651,7 +651,7 @@
         20,
         21
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
         662,
         707,
@@ -718,7 +718,7 @@
         {
           "heading": "Prepare Terraform: the APIs and the state bucket, its sign-in, the billing account, the inputs",
           "subheading": "T4. Set the Terraform inputs",
-          "purpose": "Every input the kit's make plan would pass, and the CI trust, saved into the same inputs file. Inputs not listed keep their variables.tf defaults: the Google Chat door, the Desk job and GKE Autopilot stay off. The CI trust (terraform/wif.tf) lets GitHub Actions workflows from one repository, on one branch, become sa-documind-cicd in your project with no key file. That account can deploy code that runs as your services, so the repository must be one you own. It is never the repository you cloned: netsetos/agents_workshop_learner is the course author's, and trusting it would let the author's workflows deploy into your lane. On GitHub, open that repository and choose Fork; your fork is YOUR-GITHUB-USER/agents_workshop_learner. Lesson 11.1 builds and deploys through this trust. Name your fork in GH_REPO; the block looks up its numeric id, the value the trust is really keyed on, and stops on the author's repository or an empty answer.",
+          "purpose": "Every input the kit's make plan would pass, and the CI trust, saved into the same inputs file. Inputs not listed keep their variables.tf defaults: the Google Chat door, the Desk job and GKE Autopilot stay off. The CI trust (terraform/wif.tf) lets GitHub Actions workflows from one repository, on one branch, become sa-documind-cicd in your project with no key file. That account can deploy code that runs as your services, so the repository must be one you own. It is never the repository you cloned: netsetostech/agentic-ai-workshop-learner is the course author's, and trusting it would let the author's workflows deploy into your lane. On GitHub, open that repository and choose Fork; your fork is YOUR-GITHUB-USER/agentic-ai-workshop-learner. Lesson 11.1 builds and deploys through this trust. Name your fork in GH_REPO; the block looks up its numeric id, the value the trust is really keyed on, and stops on the author's repository or an empty answer.",
           "label": "bash - Inputs (your fork, not the example's)",
           "expected": "",
           "adaptations": [],
@@ -754,7 +754,7 @@
         26,
         27
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
         883,
         888,
@@ -873,7 +873,7 @@
         34,
         35
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
         986,
         1006,
@@ -1016,7 +1016,7 @@
         38,
         39
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
         1204,
         1232,
@@ -1109,7 +1109,7 @@
         48,
         49
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
         1318,
         1343,
@@ -1281,7 +1281,7 @@
         56,
         57
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
         1634,
         1652,
@@ -1381,7 +1381,7 @@
         60,
         61
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
         1712,
         1722,
@@ -1451,7 +1451,7 @@
       "windows": [
         62
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
         1750
       ],
@@ -1495,7 +1495,7 @@
         64,
         65
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_00/lesson_0_5/GUIDE.md",
       "source_lines": [
         1778,
         1788,

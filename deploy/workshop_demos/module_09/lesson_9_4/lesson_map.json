@@ -3,9 +3,9 @@
   "lesson": "9.4",
   "title": "Compare actual backends and verify shutdown behavior",
   "source_kind": "main_html",
-  "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_4/GUIDE.md",
+  "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_4/GUIDE.md",
   "source_page": "Netsetos_GCP_Capstone_9.4_Compare_Shutdown_WIX.html",
-  "source_sha": "1ea91312fa91d3a1ea242c8c3708b51d41943a03",
+  "source_sha": "518af474ebc49df2c89e691acad01bea66082ff6",
   "shared_setup_windows": [
     1
   ],
@@ -130,7 +130,7 @@
       "windows": [
         3
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_4/GUIDE.md",
       "source_lines": [
         385
       ],
@@ -175,7 +175,7 @@
         9,
         11
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_4/GUIDE.md",
       "source_lines": [
         450,
         459
@@ -231,7 +231,7 @@
       "windows": [
         14
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_4/GUIDE.md",
       "source_lines": [
         530
       ],
@@ -273,7 +273,7 @@
       "windows": [
         17
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_4/GUIDE.md",
       "source_lines": [
         612
       ],
@@ -315,7 +315,7 @@
       "windows": [
         20
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_4/GUIDE.md",
       "source_lines": [
         647
       ],
@@ -358,7 +358,7 @@
       "windows": [
         5
       ],
-      "source": "https://github.com/netsetos/agents_workshop_learner/blob/main/workshop_demos/module_09/lesson_9_4/GUIDE.md",
+      "source": "https://github.com/netsetostech/agentic-ai-workshop-learner/blob/main/workshop_demos/module_09/lesson_9_4/GUIDE.md",
       "source_lines": [
         391
       ],

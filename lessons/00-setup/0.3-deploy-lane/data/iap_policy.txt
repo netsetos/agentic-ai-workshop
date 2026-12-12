@@ -1,0 +1,6 @@
+bindings:
+- members:
+  - user:you@example.com
+  role: roles/iap.httpsResourceAccessor
+etag: BwZiWx9Ck5I=
+version: 1
