@@ -30,7 +30,10 @@ import json
 import logging
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import types
 import unittest
 import warnings
@@ -1258,6 +1261,61 @@ class WiringTests(unittest.TestCase):
             self.assertIn(f"\n{line}\n", agents)
         self.assertLess(mk.index("TF_EXTRA_VARS = "), mk.index("include mk/*.mk"))   # += appends to the recursive list
         self.assertIn("INFRA_VARS = $(subst -var ,--var ,$(TF_EXTRA_VARS))", mk)
+
+    def grants(self, target: str, admins: str, refuse: str = "") -> subprocess.CompletedProcess:
+        """make TARGET against a fake gcloud that refuses the grant on the account `refuse` names: through make where
+        there is one, else the recipe expanded as make expands it (its tabs, its variables, $$), run by sh."""
+        text = self.read("Makefile") + "\n" + self.read("mk", "agents.mk")
+        recipe = text.split(f"\n{target}: guard-project\n", 1)[1].split("\n\n", 1)[0]
+        sas = re.search(r"^DESK_EVAL_SAS = (.+)$", text, re.M).group(1)
+        with tempfile.TemporaryDirectory() as d:
+            gcloud = Path(d) / "gcloud"
+            gcloud.write_text('#!/bin/sh\n[ -z "$REFUSE" ] || case "$*" in *"$REFUSE@"*) echo "ERROR: (gcloud) refused" >&2; '
+                              'exit 1;; esac\necho "bindings: []"\n', encoding="utf-8")
+            gcloud.chmod(0o755)
+            script = Path(d) / "recipe.sh"
+            script.write_text("\n".join(x[1:] if x.startswith("\t") else x for x in recipe.split("\n")).lstrip("@")
+                              .replace("$(ADMIN_EMAILS)", admins).replace("$(DESK_EVAL_SAS)", sas)
+                              .replace("$(PROJECT)", "documind-ai-YOUR-ID").replace("$$", "$") + "\n",
+                              encoding="utf-8", newline="\n")
+            cmd = (["make", "--no-print-directory", "-C", str(KIT), target, "PROJECT=documind-ai-YOUR-ID",
+                    f"ADMIN_EMAILS={admins}"] if shutil.which("make") else [shutil.which("sh"), str(script)])
+            return subprocess.run(cmd, capture_output=True, text=True, timeout=60,
+                                  env={**os.environ, "PATH": d + os.pathsep + os.environ.get("PATH", ""), "REFUSE": refuse})
+
+    @unittest.skipUnless(shutil.which("make") or shutil.which("sh"), "make, or a POSIX sh")
+    def test_desk_operators_fails_when_a_grant_does_not_land(self):
+        """A grant gcloud refused used to vanish in the loop: no '>>' line for it, and the target still exited 0 (the
+        first of five on a lane, 11 December 2026). The other grants still run; the target names it and fails."""
+        sas = re.search(r"^DESK_EVAL_SAS = (.+)$", self.read("mk", "agents.mk"), re.M).group(1).split()
+        mint = [f">> you@example.com may mint tokens as {sa}" for sa in sas]
+        ok, refused = self.grants("desk-operators", "you@example.com"), self.grants("desk-operators", "you@example.com",
+                                                                                     "documind-evalacme-sa")
+        self.assertEqual((ok.returncode, ok.stdout.splitlines()), (0, mint), ok.stderr)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertEqual(refused.stdout.splitlines(), mint[1:])                      # the other four still granted
+        self.assertIn("ERROR: not granted, so these cannot mint tokens: you@example.com as documind-evalacme-sa (",
+                      refused.stderr)
+
+    @unittest.skipUnless(shutil.which("make") or shutil.which("sh"), "make, or a POSIX sh")
+    def test_operators_fails_when_a_grant_does_not_land_and_skips_the_placeholder(self):
+        """make operators, the last step of deploy-services (and so of make up), the same way: a refused grant is named
+        and fails it. ADMIN_EMAILS' placeholder is never tried - no grant to it can land - and says so."""
+        def mint(who):
+            return [f">> {who} may mint tokens as documind-ui-sa", f">> {who} may mint tokens as documind-outsider-sa"]
+        ok = self.grants("operators", "you@example.com,ops@example.com")
+        self.assertEqual((ok.returncode, ok.stdout.splitlines()), (0, mint("you@example.com") + mint("ops@example.com")),
+                         ok.stderr)
+        refused = self.grants("operators", "you@example.com,ops@example.com", "documind-ui-sa")
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertEqual(refused.stdout.splitlines(), mint("you@example.com")[1:] + mint("ops@example.com")[1:])
+        self.assertIn("ERROR: not granted, so these cannot mint tokens: you@example.com as documind-ui-sa, "
+                      "ops@example.com as documind-ui-sa (", refused.stderr)
+        default = self.grants("operators", "admin@documind.example.com")         # the Makefile's ADMIN_EMAILS ?=
+        self.assertEqual((default.returncode, default.stdout.splitlines()),
+                         (0, [">> admin@documind.example.com is ADMIN_EMAILS' placeholder, so nobody was granted: "
+                              "make operators ADMIN_EMAILS=you@example.com"]), default.stderr)
+        self.assertIn("\nADMIN_EMAILS  ?= admin@documind.example.com\n", self.read("Makefile"))
 
 
 # ------------------------------------------------------------------ commands/desk_ops.py

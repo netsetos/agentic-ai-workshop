@@ -229,6 +229,7 @@ desk-views: guard-project
 # The operators mint ID tokens as the Desk's eval accounts (make smoke-cases, the routed Desk's eval), as make
 # operators lets them mint as ui-sa and the outsider; that loop is unchanged. Never the Google Chat bridge's account:
 # DESK_EVAL_SAS does not name it, and tools/check_authz.py fails any line in the kit that would let anyone mint as it.
+# A grant gcloud refuses does not stop the others; the target names every one at the end and fails.
 # The overdue job, declared and scheduled hourly (terraform/desk.tf) on the chat image the lane deployed, as
 # make reconcile-job declares the nightly reconcile. It is make plan with DESK_JOB=true, then make up's apply: a switch
 # the lane was applied with and this run left off would delete something, and the plan's guard refuses that first.
@@ -241,10 +242,11 @@ desk-job: guard-project tf-backend
 	@echo ">> keep DESK_JOB=true on every later make plan, make up, make reconcile-job and make batch-job: without it their plan would delete the job, and the guard refuses it"
 
 desk-operators: guard-project
-	@for who in $$(echo "$(ADMIN_EMAILS)" | tr ',' ' '); do for sa in $(DESK_EVAL_SAS); do \
-	  gcloud iam service-accounts add-iam-policy-binding $$sa@$(PROJECT).iam.gserviceaccount.com --project=$(PROJECT) \
-	    --member="user:$$who" --role=roles/iam.serviceAccountTokenCreator --condition=None --quiet >/dev/null \
-	  && echo ">> $$who may mint tokens as $$sa"; done; done
+	@failed=; for who in $$(echo "$(ADMIN_EMAILS)" | tr ',' ' '); do for sa in $(DESK_EVAL_SAS); do \
+	  if gcloud iam service-accounts add-iam-policy-binding $$sa@$(PROJECT).iam.gserviceaccount.com --project=$(PROJECT) \
+	    --member="user:$$who" --role=roles/iam.serviceAccountTokenCreator --condition=None --quiet >/dev/null; \
+	  then echo ">> $$who may mint tokens as $$sa"; else failed="$${failed:+$$failed, }$$who as $$sa"; fi; done; done; \
+	[ -z "$$failed" ] || { echo "ERROR: not granted, so these cannot mint tokens: $$failed (gcloud's error for each is above). Run make desk-operators again" >&2; exit 1; }
 
 # ---------- the agent bench (workshop lessons 10.1-10.3 and 10.5): one task set, many agent patterns ----------
 # Appended below every Desk target, and so are the bench's next targets: lesson 10.4's page reads route-eval's recipe

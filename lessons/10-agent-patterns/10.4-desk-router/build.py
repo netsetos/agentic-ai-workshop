@@ -56,6 +56,19 @@ from pagekit import pagebuild as pb  # noqa: E402
 from pagekit.pagebuild import KIT, block, filler, finish, setup_section, window  # noqa: E402,F401
 
 LESSON = "10.4"
+# The figure turn (jn-03) runs the handbook desk's agent mode, which builds its agent with langchain's create_agent
+# (desk_agent.agent(), imported where it is used). Without that package the agent's ImportError is caught as a model
+# failure and the turn falls back to the direct answer, so the build stopped 1,200 lines in with "mode direct" (12
+# December 2026). Stop here instead, naming the fix: the chat image's two langchain pins on top of this interpreter.
+# Not the whole services/chat/requirements.txt: on top of protobuf 5 its protobuf 6 stopped this build at desk_ops'
+# Vector import with "duplicate file name google/cloud/firestore_v1/types/document.proto".
+LC_PINS = re.findall(r"^(langchain(?:-core)?==\S+)$", (KIT / "services/chat/requirements.txt").read_text(encoding="utf-8"), re.M)
+assert len(LC_PINS) == 2, LC_PINS
+if importlib.util.find_spec("langchain") is None or importlib.util.find_spec("langchain.agents") is None:
+    sys.exit("10.4's build runs the Desk's agent mode, which needs langchain. Install the chat image's pins for it into "
+             f"a venv that keeps this interpreter's other packages: python -m venv --system-site-packages ~/lc-venv && "
+             f"~/lc-venv/bin/python -m pip install {' '.join(LC_PINS)}, then build with ~/lc-venv/bin/python "
+             "(on Windows, Scripts\\python.exe)")
 title = ("<title>Lesson 10.4 Route each question to one specialist agent - the rules first, two signals, one arbiter, "
          "and a desk for each question | Netsetos</title>\n")
 PROJ = "documind-ai-YOUR-ID"

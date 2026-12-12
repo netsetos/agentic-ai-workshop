@@ -42,6 +42,9 @@ run exits 1, and the next plan lists the version again. A failure once the upser
 included) first puts the tier back to the labels the rows hold, so the datapoints never run ahead of rows a later plan
 (--reset, a re-pin) would leave alone.
 
+Rows are read by id READ_CHUNK at a time, each chunk again while Firestore answers UNAVAILABLE (_get_all): one read
+of a large version's full rows broke off from Cloud Shell, and the version failed on every run.
+
 --apply refuses an empty VECTOR_INDEX_NAME (make doc-types reads it from Terraform's output): rows relabelled without
 their datapoints would leave the old label on the restricts where no later plan can see it. --no-index is for a
 deployment with no Vector Search tier at all.
@@ -56,6 +59,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -68,6 +72,10 @@ from shared.doc_types import CLASSES, UNKNOWN  # noqa: E402
 
 BATCH = 400                      # a Firestore batch holds 500 writes; commit early (idempotency.BATCH)
 FIELDS = ["tenant_id", "source_uri", "doc_key", "doc_type", "kind", "current", "staged"]
+LIVE = ["current", "staged"]     # what _live() reads: a check needs no text and no vector
+READ_CHUNK = 50                  # rows per read by id (_get_all)
+READ_TRIES = 3                   # reads of one chunk, the first included, while Firestore answers UNAVAILABLE
+READ_WAIT = 3.0                  # seconds before the second read of a chunk, doubled before each later one
 
 
 def _name_of(gcs_uri: str) -> str:
@@ -285,6 +293,34 @@ def _live(row: dict | None) -> bool:
     return bool(row) and row.get("current") is True and not row.get("staged")
 
 
+def _get_all(db, refs, field_paths: list[str] | None = None) -> list:
+    """The snapshots of refs, read READ_CHUNK at a time, each chunk read again (READ_TRIES in all) when Firestore
+    answers UNAVAILABLE. One get_all is one stream, and the client's retry covers opening it, not a stream that breaks
+    halfway: over a version's 380 full rows (a text and a 768-float embedding each) it failed from Cloud Shell with 503
+    "Stream removed (ping timeout)" three runs in a row (11 December 2026), where 50 at a time went through. A chunk's
+    snapshots are kept once it is read whole, so a read again counts no row twice. A list, not get_all's generator:
+    a caller may go over it more than once."""
+    try:
+        from google.api_core.exceptions import ServiceUnavailable
+    except ImportError:          # the offline tests and stand-ins: no cloud library, and nothing raises it
+        ServiceUnavailable = ()
+    refs, out = list(refs), []
+    for start in range(0, len(refs), READ_CHUNK):
+        part = refs[start:start + READ_CHUNK]
+        for n in range(1, READ_TRIES + 1):
+            try:
+                out += list(db.get_all(part, field_paths=field_paths))
+                break
+            except ServiceUnavailable as e:
+                if n == READ_TRIES:
+                    raise
+                wait = READ_WAIT * 2 ** (n - 1)
+                print(json.dumps({"event": "relabel_read_again", "rows": len(part), "read": n, "of": READ_TRIES,
+                                  "wait_s": wait, "error": f"{type(e).__name__}: {e}"[:160]}), file=sys.stderr, flush=True)
+                time.sleep(wait)
+    return out
+
+
 def _write_labels(db, snaps, targets: dict) -> int:
     """The rows' doc_type, in batches under Firestore's 500-write limit."""
     batch, pending, n = db.batch(), 0, 0
@@ -304,7 +340,7 @@ def _apply_version(db, a: dict, out: dict, index_name: str, repair, remove) -> N
     """Steps 2, then 1 or 5, for one current version."""
     chunks = db.collection("chunks")
     live = []
-    for s in db.get_all([chunks.document(i) for i in a["change"]]):   # read again: a swap since the plan made history
+    for s in _get_all(db, [chunks.document(i) for i in a["change"]]):  # read again: a swap since the plan made history
         if not s.exists:
             continue
         if _live(s.to_dict()):
@@ -322,7 +358,7 @@ def _apply_version(db, a: dict, out: dict, index_name: str, repair, remove) -> N
                 out["vector_datapoints"] += repair(index_name, db, ok)
                 # A swap between the read above and the upsert retired some of these ids and took them off the tier
                 # first; the upsert put them back. Read once more: what is history now leaves the tier, unwritten.
-                gone = sorted(s.id for s in db.get_all([s.reference for s in ok]) if not _live(s.to_dict()))
+                gone = sorted(s.id for s in _get_all(db, [s.reference for s in ok], LIVE) if not _live(s.to_dict()))
                 if gone:
                     if remove is not None:
                         remove(index_name, gone)
@@ -345,7 +381,7 @@ def _restore_tier(db, a: dict, refs: list, out: dict, index_name: str, repair, r
     """After a failure past the upsert: the tier back to the labels the rows hold now, from the rows themselves, and
     an id a swap retired meanwhile off it. If that fails too, a second line in failed says what is left to do."""
     try:
-        snaps = db.get_all(refs)
+        snaps = _get_all(db, refs)                        # read twice below: back, then gone
         back = [s for s in snaps if s.exists and _repairable(s.to_dict() or {})]
         gone = sorted(s.id for s in snaps if not (s.exists and _live(s.to_dict())))
         if back:
@@ -362,7 +398,7 @@ def _restore_tier(db, a: dict, refs: list, out: dict, index_name: str, repair, r
 def _apply_history(db, h: dict, out: dict) -> None:
     """Step 5 on a retired version: its Firestore rows only - they are off the tier and out of the managed stores."""
     chunks = db.collection("chunks")
-    snaps = [s for s in db.get_all([chunks.document(i) for i in h["change"]])
+    snaps = [s for s in _get_all(db, [chunks.document(i) for i in h["change"]], LIVE)
              if s.exists and (s.to_dict() or {}).get("current") is False and not (s.to_dict() or {}).get("staged")]
     out["history_rows"] += _write_labels(db, snaps, h["targets"])
 

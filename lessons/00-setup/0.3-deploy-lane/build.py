@@ -433,7 +433,7 @@ for f, rt, rn, n, keys, gate in BASE:
     for t in targets:
         if t in ACTORS:
             ACTORS[t].append((who, role))
-OPERATOR_TARGETS = re.search(r"for sa in (documind-[a-z-]+(?: documind-[a-z-]+)*); do \\\n\s+gcloud iam service-accounts add-iam-policy-binding \$\$sa@",
+OPERATOR_TARGETS = re.search(r"for sa in (documind-[a-z-]+(?: documind-[a-z-]+)*); do \\\n\s+if gcloud iam service-accounts add-iam-policy-binding \$\$sa@",
                              MAKEFILE).group(1).split()
 for t in OPERATOR_TARGETS:
     ACTORS[t].append(("each address in ADMIN_EMAILS (make operators, run by make up)", "serviceAccountTokenCreator"))

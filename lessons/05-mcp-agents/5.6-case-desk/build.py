@@ -988,7 +988,7 @@ OUT["infra"] = (f"...\nPlan: {N_PLAN_ADD} to add, 1 to change, 0 to destroy.\n" 
                 + "\n".join(">> " + e.replace("$(CHAT_IMAGE)", CHAT_IMAGE) for e in JOB_ECHO) + "\n")
 ROSTER_A, POLICIES = lane.roster_plan(LANE_ID, "acme", [sa("evalacme"), sa("evalgrc")])
 ROSTER_Z, _ = lane.roster_plan(LANE_ID, "zeta", [sa("evalzeta")])
-assert 'echo ">> $$who may mint tokens as $$sa"; done; done' in mk_src
+assert 'then echo ">> $$who may mint tokens as $$sa"; else failed=' in mk_src      # one line per grant that landed
 assert POLICIES == [("acme", "any"), ("zeta", "any"), ("globex", "in")]
 pol = "".join(f"{t}: data_region={r}\n" for t, r in POLICIES)
 OUT["ids"] = ("".join(f">> {ME} may mint tokens as {a}\n" for a in EVAL_SAS)
